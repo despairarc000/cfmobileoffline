@@ -8,6 +8,7 @@ This is a small, explicit routing system analogous in purpose to a Markdown vaul
 |---|---|---|
 | Current project state / checkpoint | [CURRENT_STATE.md](CURRENT_STATE.md) | [DECISIONS.md](DECISIONS.md) |
 | What is the ranked plan to improve bot behavior? | [2026-10-18 bot study](../research/BOT_RESEARCH_2026-10-18.md) | [personality architecture](../research/BEHAVIOR_ARCHITECTURE.md), [native integration options](../research/NATIVE_IMPLEMENTATION_OPTIONS.md), [experiment plan](../research/EXPERIMENT_AND_ACCEPTANCE.md) |
+| How can ChatGPT exchange diagnostic tasks with Termux using minimal mobile data? | [Termux bridge guide](../bridge/README.md) | [restricted worker](../bridge/termux_worker.py), [bridge tests](../tests/test_termux_bridge.py) |
 | How do I start Phase 1 now without redownloading the game? | [Phase 1 command-only guide](../research/PHASE1_COMMAND_ONLY.md) | [local ELF inspector](../termux/phase1_probe.py), [guarded tracer template](../termux/phase1_activity_template.js) |
 | Why did a bot fail to move? | [NAVIGATION.md](NAVIGATION.md) | [function graph](GRAPH.json), [movement trace plan](../research/DYNAMIC_MOVEMENT_TRACE.md), [ARM evidence](../analysis/grAI_key_methods_arm.txt) |
 | What do the actual `grAI` methods do? | [BOT_BEHAVIOR_REVIEW.md](../BOT_BEHAVIOR_REVIEW.md) | [grAI class](../analysis/grAI_definition.txt), [function graph](GRAPH.json) |
@@ -19,6 +20,7 @@ This is a small, explicit routing system analogous in purpose to a Markdown vaul
 
 ```sh
 python3 tools/context_router.py --list
+python3 tools/context_router.py bridge
 python3 tools/context_router.py phase1
 python3 tools/context_router.py research
 python3 tools/research_evidence_audit.py --validate
