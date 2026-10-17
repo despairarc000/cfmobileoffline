@@ -12,16 +12,16 @@ But an AI policy is useless if it can't aim or walk reliably. Prioritize live tr
 
 ## What the current sources support
 
-1. **Native controller candidate:** \`grAI\` is a Unity MonoBehaviour with \`NavMeshAgent\` at field offset 0x0C, Animator at 0x10, attack-state, health, enemy lists and \`jiaodu\` at 0x5C. Methods \`Start\` 0xCC8B40, \`Update\` 0xCC90F0, \`NewDestination\` 0xCC9CEC, \`checkTargetDirForMe\` 0xCC9E00, \`raw\` 0xCCA030, \`kd\` 0xCCA5C4. Recovered from \`analysis/grAI_definition.txt\` and \`BOT_BEHAVIOR_REVIEW.md\`. **We have not proven at runtime that every offline-match bot uses grAI.**
-2. **Current roaming:** \`NewDestination\` reads current Transform, samples \`Random.insideUnitSphere * 30\` (basic patch changes 30 -> 12), then uses NavMesh.SamplePosition with max search radius 100 and areaMask 1. If sample succeeds, it calls \`NavMeshAgent.SetDestination\`. The local routine does not check SetDestination result/path completion or retry; other routines may do so. Source: \`analysis/grAI_key_methods_arm.txt\`, RVA 0xCC9CEC–0xCC9FFC. This is random roaming, not demonstrated enemy pursuit/flank or cover selection.
+1. **Native controller candidate:** `grAI` is a Unity MonoBehaviour with `NavMeshAgent` at field offset 0x0C, Animator at 0x10, attack-state, health, enemy lists and `jiaodu` at 0x5C. Methods `Start` 0xCC8B40, `Update` 0xCC90F0, `NewDestination` 0xCC9CEC, `checkTargetDirForMe` 0xCC9E00, `raw` 0xCCA030, `kd` 0xCCA5C4. Recovered from `analysis/grAI_definition.txt` and `BOT_BEHAVIOR_REVIEW.md`. **We have not proven at runtime that every offline-match bot uses grAI.**
+2. **Current roaming:** `NewDestination` reads current Transform, samples `Random.insideUnitSphere * 30` (basic patch changes 30 -> 12), then uses NavMesh.SamplePosition with max search radius 100 and areaMask 1. If sample succeeds, it calls `NavMeshAgent.SetDestination`. The local routine does not check SetDestination result/path completion or retry; other routines may do so. Source: `analysis/grAI_key_methods_arm.txt`, RVA 0xCC9CEC–0xCC9FFC. This is random roaming, not demonstrated enemy pursuit/flank or cover selection.
 3. **Movement gotcha:** Unity documents that SamplePosition merely finds a nearby NavMesh point; it doesn't test obstructions or guarantee a connected path, can project onto another floor, and can become expensive with a large sample radius. Unity suggests localized sampling and multiple small trials. Therefore the *100-unit sampling radius* is an important design risk worth measuring, NOT a proven root cause. Source: https://docs.unity3d.com/kr/2021.1/ScriptReference/AI.NavMesh.SamplePosition.html
-4. **Asynchronous path contract:** Unity's SetDestination return means a **request was accepted**, not that a full route exists; pathPending may stay true until a later frame. CalculatePath can return true for a partial path, so check \`NavMeshPath.status == PathComplete\`, not simply the Boolean. Sources: https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/ai/navmeshagent/setdestination and https://docs.unity.cn/ScriptReference/AI.NavMeshAgent.CalculatePath.html
-5. **Aim/animation risk:** \`checkTargetDirForMe\` converts relative direction into coarse \`Animator.SetFloat\` values, with no direct Transform rotation setter in that function. It does *not* establish that a different component (notably \`jiaodu\`) fails to turn the actual body or muzzle. Separate body/world yaw, visual upper-body yaw and projectile aim origin before proposing a fix. Source: ARM extract and \`BOT_BEHAVIOR_REVIEW.md\`.
-6. **Vision risk:** \`raw(GameObject)\` is angular/front-facing logic with an approximately 90-degree comparison. This alone is not a proven Physics.Raycast occlusion test, so never treat it as proof that bots see through walls or, conversely, that the entire game lacks LOS checks. Source: ARM extract and behavior review.
-7. **Firing/action risk:** \`grAI.Update\` has a timing literal 0.35 (basic patch 0.15); \`kd\` reads side/state 0x25, ammo/action 0x2C and flag 0x3C, then can launch coroutine-related actions. Which coroutine owns the muzzle or switches animation states remains unresolved. A smaller cooldown is not proof of better precision, damage or intelligence.
-8. **Spawn integration possibility:** \`analysis/bot_classes.txt\` contains \`BP.AddAI(bool,int)\` at 0x780D20 and \`BP.grss(GameObject,int,bool,int,int)\` at 0x781154. It *may* be a useful place to assign per-bot stable profile state, but whether BP is active in this offline match, and how it constructs \`grAI\`, has **not been verified**. Do not hook on name alone.
-9. **Not the same bot:** the separate \`AIBehaviour\` class at 0x77xxxx has traditional \`FindTarget\`, \`Shoot\`, \`MoveandRotateAgent\` APIs. The sources do not establish that it is the live match bot. Do not patch it without testing.
-10. **Missing crucial extracts:** \`grAI.Update\` (0xCC90F0) and \`Start\` bodies are **not** covered by the checked-in \`analysis/grAI_key_methods_arm.txt\` windows, nor are \`jiaodu\` or compiler-generated coroutine MoveNext bodies. Existing narrative mentions them from earlier analysis, but fresh live/native verification remains a prerequisite.
+4. **Asynchronous path contract:** Unity's SetDestination return means a **request was accepted**, not that a full route exists; pathPending may stay true until a later frame. CalculatePath can return true for a partial path, so check `NavMeshPath.status == PathComplete`, not simply the Boolean. Sources: https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/ai/navmeshagent/setdestination and https://docs.unity.cn/ScriptReference/AI.NavMeshAgent.CalculatePath.html
+5. **Aim/animation risk:** `checkTargetDirForMe` converts relative direction into coarse `Animator.SetFloat` values, with no direct Transform rotation setter in that function. It does *not* establish that a different component (notably `jiaodu`) fails to turn the actual body or muzzle. Separate body/world yaw, visual upper-body yaw and projectile aim origin before proposing a fix. Source: ARM extract and `BOT_BEHAVIOR_REVIEW.md`.
+6. **Vision risk:** `raw(GameObject)` is angular/front-facing logic with an approximately 90-degree comparison. This alone is not a proven Physics.Raycast occlusion test, so never treat it as proof that bots see through walls or, conversely, that the entire game lacks LOS checks. Source: ARM extract and behavior review.
+7. **Firing/action risk:** `grAI.Update` has a timing literal 0.35 (basic patch 0.15); `kd` reads side/state 0x25, ammo/action 0x2C and flag 0x3C, then can launch coroutine-related actions. Which coroutine owns the muzzle or switches animation states remains unresolved. A smaller cooldown is not proof of better precision, damage or intelligence.
+8. **Spawn integration possibility:** `analysis/bot_classes.txt` contains `BP.AddAI(bool,int)` at 0x780D20 and `BP.grss(GameObject,int,bool,int,int)` at 0x781154. It *may* be a useful place to assign per-bot stable profile state, but whether BP is active in this offline match, and how it constructs `grAI`, has **not been verified**. Do not hook on name alone.
+9. **Not the same bot:** the separate `AIBehaviour` class at 0x77xxxx has traditional `FindTarget`, `Shoot`, `MoveandRotateAgent` APIs. The sources do not establish that it is the live match bot. Do not patch it without testing.
+10. **Missing crucial extracts:** `grAI.Update` (0xCC90F0) and `Start` bodies are **not** covered by the checked-in `analysis/grAI_key_methods_arm.txt` windows, nor are `jiaodu` or compiler-generated coroutine MoveNext bodies. Existing narrative mentions them from earlier analysis, but fresh live/native verification remains a prerequisite.
 
 These 10 statements are the limit of what we can conclude without directly observing the user's Android runtime or reviewing the missing native functions. The user's local APK has an exact original native hash and an exact old-patched native hash, so **no 1 GB redownload** is needed for the next local extraction/trace.
 
@@ -36,7 +36,7 @@ These 10 statements are the limit of what we can conclude without directly obser
 
 ## Recommended stack
 
-\`\`\`text
+```text
 Game world (read-only, real physics/targets/objectives)  [not built]
    ↓ visibility + hearing events + memory (no x-ray knowledge)
 Per-bot working memory, health, weapon, confidence and pressure
@@ -49,9 +49,9 @@ Existing Unity NavMeshAgent / Animator / weapon routines ONLY
    ↓ actual observed movement, target alignment, hits and state
 Per-bot feedback / learning bounds / telemetry -> next decision
    ↘ team intent (limited, delayed, no omniscient world state)
-\`\`\`
+```
 
-Current Python pieces: \`experimental/player_like_bot.py\` -> \`experimental/dynamic_squad.py\` -> \`experimental/navigation_guard.py\` + \`experimental/bot_controller.py\`. **Their tests do not establish gameplay correctness.** The source adapter still needs genuine Unity observations, candidate construction and one real movement command writer.
+Current Python pieces: `experimental/player_like_bot.py` -> `experimental/dynamic_squad.py` -> `experimental/navigation_guard.py` + `experimental/bot_controller.py`. **Their tests do not establish gameplay correctness.** The source adapter still needs genuine Unity observations, candidate construction and one real movement command writer.
 
 ## Priority decisions
 
@@ -69,4 +69,4 @@ Current Python pieces: \`experimental/player_like_bot.py\` -> \`experimental/dyn
 
 A five-bot match should show visibly diverse, situation-appropriate behavior, with fewer unproductive stuck intervals, correct cover and line-of-fire, controlled reaction delays, no instantaneous rotations, no shooting at targets unseen through geometry, no constant repeated path requests, and no major Android frame-time regression. **The exact numerical thresholds must be calibrated on-device with recorded baseline data**; they are not established by the research documents.
 
-See \`research/BEHAVIOR_ARCHITECTURE.md\`, \`research/NATIVE_IMPLEMENTATION_OPTIONS.md\`, and \`research/EXPERIMENT_AND_ACCEPTANCE.md\` for algorithm, feasibility and actual test gates.
+See `research/BEHAVIOR_ARCHITECTURE.md`, `research/NATIVE_IMPLEMENTATION_OPTIONS.md`, and `research/EXPERIMENT_AND_ACCEPTANCE.md` for algorithm, feasibility and actual test gates.
