@@ -60,7 +60,7 @@ Checkpoint: **2026-10-18, restricted GitHub–Termux bridge prepared and CI test
 ## Low-mobile-data bridge checkpoint
 
 - A **restricted task worker**, not direct SSH, now exists in `bridge/termux_worker.py` with command-only setup in `bridge/README.md`.
-- It uses the user's already authenticated `gh` CLI and a dedicated `cfbridge` GitHub issue label; task title/body/author/action are validated. Allowed actions are `health`, `apk_status`, `phase1_static`, `runtime_precheck`. **No arbitrary shell, APK patching, software installation, secrets, file upload, game dump or process instrumentation.**
+- It uses the user's already authenticated `gh` CLI and an owner-filtered GitHub issue queue; task title/body/author/action are validated (no issue-label creation permission required). Allowed actions are `health`, `apk_status`, `phase1_static`, `runtime_precheck`. **No arbitrary shell, APK patching, software installation, secrets, file upload, game dump or process instrumentation.**
 - `once` fetches tasks only when invoked, while `watch --minutes 30` polls slowly **only while Termux runs**. The worker is **not yet installed or exercised on the user's phone**. Android may stop a background process. No ChatGPT autonomous execution is implied.
 - Security tests `tests/test_termux_bridge.py` mock GitHub and use a tiny synthetic ZIP; passing CI doesn't guarantee GitHub auth on the phone or task-roundtrip operation.
 - Avoid another game download: `cf.apk` and `cf_botpatch.apk` already exist in `~/storage/shared/cfmobileoffline`; `phase1_static` uses the locally installed analyzer and streams only the native library into memory.
