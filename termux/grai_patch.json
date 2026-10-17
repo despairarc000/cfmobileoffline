@@ -1,0 +1,19 @@
+{
+  "abi_path": "lib/armeabi-v7a/libil2cpp.so",
+  "patches": [
+    {
+      "name": "grAI_fire_reengagement",
+      "offset": "0xCC961C",
+      "expected": "3333b33e",
+      "replacement": "9a99193e",
+      "meaning": "float32 0.35 -> 0.15"
+    },
+    {
+      "name": "grAI_destination_radius",
+      "offset": "0xCC9D64",
+      "expected": "0e0ab3ee",
+      "replacement": "080ab2ee",
+      "meaning": "ARM32 vmov.f32 30.0 -> 12.0"
+    }
+  ]
+}
