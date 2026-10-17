@@ -16,6 +16,7 @@ Checkpoint: **2026-10-18, knowledge + navigation foundation, CI verified**. Bran
 | Root-first knowledge routing, graph, evidence rules | **Implemented and CI tested (portable)** | AGENTS.md, topic router, graph, evidence ledger, validation |
 | Map \`grAI.NewDestination\` / NavMesh calls | Static evidence present | \`NAVIGATION.md\` and ARM extract |
 | Navigation recovery guard in portable prototype | **Implemented and CI tested (portable only)** | 25 navigation tests: rejection, pending, stuck, cooldown, arrival, infinity, intentional stop, bot fallback |
+| Personality-to-navigation one-writer controller contract | **Implemented and CI tested (portable only)** | 7 adapter tests; real NavMesh adapter and runtime control not implemented |
 | Actual \`grAI\` navigation failure trace on Android | **Not done** | Validated local Frida/device trace |
 | NavMesh path-complete + cover candidate production in Unity | **Not done** | Verified Unity/IL2CPP hook and API behavior |
 | Native per-bot dynamic camper/rusher/mixed personalities | **Not done** | New native integration patch plus device gameplay |
@@ -23,8 +24,13 @@ Checkpoint: **2026-10-18, knowledge + navigation foundation, CI verified**. Bran
 
 ## Automated verification
 
-- GitHub Actions workflow `.github/workflows/python-research.yml` runs route-graph validation, all Python unit tests, and Termux shell syntax checks. **Latest navigation change before checkpoint documentation passed** in the GitHub Actions run for commit `d2c72b2` (77 Python unit tests; no game binary used). After each subsequent commit check the newest run, because a prior green run does not validate later changes.
+- GitHub Actions workflow `.github/workflows/python-research.yml` runs route-graph validation, all Python unit tests, and Termux shell syntax checks. **Latest navigation change before checkpoint documentation passed** in the GitHub Actions run for commit `d2c72b2` (77 Python unit tests at that commit; later controller added 7 tests for a total of **84**; no game binary used). After each subsequent commit check the newest run, because a prior green run does not validate later changes.
 - The knowledge system is **versioned Git files and an executable CLI router**, not an always-running ICM daemon, Obsidian index, or Graphify service. It requires agents to follow `AGENTS.md` and maintain the graph/ledger as evidence changes.
+
+## Technical handoff
+
+- `experimental/bot_controller.py`: makes a *new* native movement request only through the external guard, not each tactical tick.
+- `integration/NAVIGATION_BRIDGE_CONTRACT.md`: source function addresses, host telemetry/ownership obligations, next device trace and native gate. No actual native hook or device run yet.
 
 ## Critical unknowns
 1. Whether \`grAI.Update\` or a coroutine already checks \`NavMeshAgent.pathStatus\` / \`hasPath\` and recovers failed movement. **Do not claim it never does.**
