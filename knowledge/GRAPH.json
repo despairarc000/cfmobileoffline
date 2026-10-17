@@ -179,6 +179,44 @@
         "tests/test_bot_controller.py"
       ],
       "confidence": "verified-source"
+    },
+    {
+      "id": "BP.AddAI",
+      "kind": "game_method",
+      "address": "0x780D20",
+      "evidence": [
+        "analysis/bot_classes.txt"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "BP.grss",
+      "kind": "game_method",
+      "address": "0x781154",
+      "evidence": [
+        "analysis/bot_classes.txt"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "Research.NativeEvidenceAudit",
+      "kind": "research",
+      "address": null,
+      "evidence": [
+        "tools/research_evidence_audit.py",
+        "research/BOT_RESEARCH_2026-10-18.md"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "id": "Diagnostic.Frida17Probe",
+      "kind": "diagnostic",
+      "address": null,
+      "evidence": [
+        "tools/frida_trace_grai_movement_v2.js",
+        "research/EXPERIMENT_AND_ACCEPTANCE.md"
+      ],
+      "confidence": "prepared-not-run"
     }
   ],
   "edges": [
@@ -356,6 +394,34 @@
         "knowledge/NAVIGATION.md"
       ],
       "confidence": "planned"
+    },
+    {
+      "from": "BP.AddAI",
+      "to": "grAI.Start",
+      "relation": "possible spawn-to-component lifecycle; active runtime relation UNCONFIRMED",
+      "evidence": [
+        "analysis/bot_classes.txt",
+        "research/BOT_RESEARCH_2026-10-18.md"
+      ],
+      "confidence": "hypothesis"
+    },
+    {
+      "from": "Diagnostic.Frida17Probe",
+      "to": "grAI.Update",
+      "relation": "prepared read-only count hook only; NOT run on Android",
+      "evidence": [
+        "tools/frida_trace_grai_movement_v2.js"
+      ],
+      "confidence": "prepared-not-run"
+    },
+    {
+      "from": "Diagnostic.Frida17Probe",
+      "to": "NavMeshAgent.SetDestination",
+      "relation": "prepared bounded raw-register probe only, ABI undecoded",
+      "evidence": [
+        "tools/frida_trace_grai_movement_v2.js"
+      ],
+      "confidence": "prepared-not-run"
     }
   ]
 }
