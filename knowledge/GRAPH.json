@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "scope": "Source-linked navigation research graph; never game binaries",
+  "source_build": "analyzed ARM32 Unity/IL2CPP binary; local native fingerprint in CURRENT_STATE",
+  "nodes": [
+    {
+      "id": "grAI.Start",
+      "kind": "game_method",
+      "address": "0xCC8B40",
+      "evidence": [
+        "analysis/grAI_definition.txt",
+        "BOT_BEHAVIOR_REVIEW.md"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "grAI.Update",
+      "kind": "game_method",
+      "address": "0xCC90F0",
+      "evidence": [
+        "analysis/grAI_definition.txt",
+        "BOT_BEHAVIOR_REVIEW.md"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "grAI.NewDestination",
+      "kind": "game_method",
+      "address": "0xCC9CEC",
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt",
+        "analysis/grAI_definition.txt"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "Unity.Transform",
+      "kind": "game_api",
+      "address": null,
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "Unity.Random.insideUnitSphere",
+      "kind": "game_api",
+      "address": null,
+      "evidence": [
+        "BOT_BEHAVIOR_REVIEW.md"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "NavMesh.SamplePosition",
+      "kind": "game_api",
+      "address": "0xCC54F4",
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt",
+        "research/DYNAMIC_MOVEMENT_TRACE.md"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "NavMeshAgent.SetDestination",
+      "kind": "game_api",
+      "address": "0xCC55D4",
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "NavMeshAgent.get_hasPath",
+      "kind": "game_api",
+      "address": "0xCC5854",
+      "evidence": [
+        "research/DYNAMIC_MOVEMENT_TRACE.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "id": "NavMeshAgent.get_pathPending",
+      "kind": "game_api",
+      "address": "0xCC58A4",
+      "evidence": [
+        "research/DYNAMIC_MOVEMENT_TRACE.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "id": "NavMeshAgent.get_remainingDistance",
+      "kind": "game_api",
+      "address": "0xCC57B4",
+      "evidence": [
+        "research/DYNAMIC_MOVEMENT_TRACE.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "id": "NavMeshAgent.get_velocity",
+      "kind": "game_api",
+      "address": "0xCC56DC",
+      "evidence": [
+        "research/DYNAMIC_MOVEMENT_TRACE.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "id": "NavMeshAgent.set_isStopped",
+      "kind": "game_api",
+      "address": "0xCC59CC",
+      "evidence": [
+        "research/DYNAMIC_MOVEMENT_TRACE.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "id": "grAI.checkTargetDirForMe",
+      "kind": "game_method",
+      "address": "0xCC9E00",
+      "evidence": [
+        "analysis/grAI_definition.txt",
+        "BOT_BEHAVIOR_REVIEW.md"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "grAI.setAnim",
+      "kind": "game_method",
+      "address": "0xCCA680",
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "Python.PlayerLikeBot",
+      "kind": "prototype",
+      "address": null,
+      "evidence": [
+        "experimental/player_like_bot.py"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "id": "Python.DynamicBot",
+      "kind": "prototype",
+      "address": null,
+      "evidence": [
+        "experimental/dynamic_squad.py"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "id": "Python.NavigationGuard",
+      "kind": "prototype",
+      "address": null,
+      "evidence": [
+        "experimental/navigation_guard.py"
+      ],
+      "confidence": "planned"
+    },
+    {
+      "id": "Device.FridaMovementTrace",
+      "kind": "diagnostic",
+      "address": null,
+      "evidence": [
+        "tools/frida_trace_grai_movement.js"
+      ],
+      "confidence": "prepared-not-run"
+    }
+  ],
+  "edges": [
+    {
+      "from": "grAI.Start",
+      "to": "Unity.Transform",
+      "relation": "configures component and bot references",
+      "evidence": [
+        "BOT_BEHAVIOR_REVIEW.md"
+      ],
+      "confidence": "inferred"
+    },
+    {
+      "from": "grAI.Update",
+      "to": "grAI.NewDestination",
+      "relation": "potential branch; exact caller to verify",
+      "evidence": [
+        "research/DYNAMIC_MOVEMENT_TRACE.md"
+      ],
+      "confidence": "hypothesis"
+    },
+    {
+      "from": "grAI.NewDestination",
+      "to": "Unity.Transform",
+      "relation": "reads position",
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "from": "grAI.NewDestination",
+      "to": "Unity.Random.insideUnitSphere",
+      "relation": "generates scaled random candidate",
+      "evidence": [
+        "BOT_BEHAVIOR_REVIEW.md"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "from": "grAI.NewDestination",
+      "to": "NavMesh.SamplePosition",
+      "relation": "calls at 0xCC9DA4",
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "from": "grAI.NewDestination",
+      "to": "NavMeshAgent.SetDestination",
+      "relation": "calls after successful NavMesh sampling at 0xCC9DF0",
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "from": "grAI.checkTargetDirForMe",
+      "to": "grAI.setAnim",
+      "relation": "calls after relative-direction categorization",
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "from": "Python.DynamicBot",
+      "to": "Python.PlayerLikeBot",
+      "relation": "inherits behavioral policy",
+      "evidence": [
+        "experimental/dynamic_squad.py"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "from": "Python.NavigationGuard",
+      "to": "Python.PlayerLikeBot",
+      "relation": "planned host navigation feedback/filter adapter",
+      "evidence": [
+        "knowledge/NAVIGATION.md"
+      ],
+      "confidence": "planned"
+    },
+    {
+      "from": "Device.FridaMovementTrace",
+      "to": "NavMeshAgent.get_hasPath",
+      "relation": "prepared read-only hook",
+      "evidence": [
+        "tools/frida_trace_grai_movement.js"
+      ],
+      "confidence": "prepared-not-run"
+    },
+    {
+      "from": "Device.FridaMovementTrace",
+      "to": "NavMeshAgent.get_pathPending",
+      "relation": "prepared read-only hook",
+      "evidence": [
+        "tools/frida_trace_grai_movement.js"
+      ],
+      "confidence": "prepared-not-run"
+    },
+    {
+      "from": "Device.FridaMovementTrace",
+      "to": "NavMeshAgent.get_remainingDistance",
+      "relation": "prepared read-only hook",
+      "evidence": [
+        "tools/frida_trace_grai_movement.js"
+      ],
+      "confidence": "prepared-not-run"
+    },
+    {
+      "from": "Device.FridaMovementTrace",
+      "to": "NavMeshAgent.get_velocity",
+      "relation": "prepared read-only hook",
+      "evidence": [
+        "tools/frida_trace_grai_movement.js"
+      ],
+      "confidence": "prepared-not-run"
+    },
+    {
+      "from": "Device.FridaMovementTrace",
+      "to": "NavMeshAgent.set_isStopped",
+      "relation": "prepared read-only hook",
+      "evidence": [
+        "tools/frida_trace_grai_movement.js"
+      ],
+      "confidence": "prepared-not-run"
+    }
+  ]
+}
