@@ -237,6 +237,26 @@
         "research/PHASE1_COMMAND_ONLY.md"
       ],
       "confidence": "prepared-not-run"
+    },
+    {
+      "id": "Bridge.TermuxWorker",
+      "kind": "tooling",
+      "address": null,
+      "evidence": [
+        "bridge/termux_worker.py",
+        "tests/test_termux_bridge.py"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "id": "Bridge.GitHubIssueQueue",
+      "kind": "workflow",
+      "address": null,
+      "evidence": [
+        "bridge/README.md",
+        "bridge/termux_worker.py"
+      ],
+      "confidence": "verified-source"
     }
   ],
   "edges": [
@@ -478,6 +498,26 @@
         "termux/phase1_activity_template.js"
       ],
       "confidence": "prepared-not-run"
+    },
+    {
+      "from": "Bridge.GitHubIssueQueue",
+      "to": "Bridge.TermuxWorker",
+      "relation": "private issue task label+owner+action allowlist; requires Termux explicitly running",
+      "evidence": [
+        "bridge/termux_worker.py",
+        "bridge/README.md"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "from": "Bridge.TermuxWorker",
+      "to": "Phase1.LocalNativeProbe",
+      "relation": "reuses locally installed analyzer for SHA-guarded source-only ARM call summaries; no native executable upload",
+      "evidence": [
+        "bridge/termux_worker.py",
+        "termux/phase1_probe.py"
+      ],
+      "confidence": "verified-source"
     }
   ]
 }
