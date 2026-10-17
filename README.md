@@ -1,3 +1,9 @@
+## Low-data GitHub–Termux diagnostic bridge
+
+[Command-only installation and low-data estimates](bridge/README.md) · [restricted worker source](bridge/termux_worker.py) · [mocked security tests](tests/test_termux_bridge.py).
+
+The worker polls a **private GitHub issue label** only while the user runs it in Termux. It has just four permitted read-only actions: health, APK native fingerprint, Phase 1 static call summary, and ADB/Frida availability. It never downloads the game, uploads private APK/ELF bytes, modifies app files, or accepts arbitrary commands from an issue. This is **not an SSH link or automatic 24/7 assistant**; first actual Termux round-trip remains pending.
+
 ## Phase 1 native bot diagnostics (existing APK)
 
 **Start here:** [Phase 1 command-only Termux guide](research/PHASE1_COMMAND_ONLY.md). The [one-command bootstrap](termux/phase1_start.sh) downloads only two small research scripts, verifies the already-local `cf.apk` native library hash, maps selected ARM32 function calls through ELF PT_LOAD segments and reports authorized debugging capability. [The Python analyzer](termux/phase1_probe.py) produces a small **local** report and prepares an optional [Frida activity counter template](termux/phase1_activity_template.js). No large APK, native binary, keys or saved data are uploaded, and no game process is attached automatically.
