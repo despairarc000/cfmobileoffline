@@ -197,7 +197,10 @@ class NavigationGuard:
             return self._failure(t.now, "SetDestination rejected the requested goal")
 
         arrived_by_position = t.position.distance(self.goal) <= self.config.arrival_radius
-        arrived_by_engine = (t.remaining_distance is not None
+        # A zero remainingDistance can belong to a PREVIOUS destination before
+        # Unity has accepted/processed the new path. Wait for startup grace.
+        arrived_by_engine = (age >= self.config.start_grace
+                             and t.remaining_distance is not None
                              and t.remaining_distance <= self.config.arrival_radius
                              and t.has_path and not t.path_pending)
         if arrived_by_position or arrived_by_engine:
@@ -205,6 +208,11 @@ class NavigationGuard:
 
         if t.is_stopped:
             # Stopped by weapon/reload/death/animation code is not a nav failure.
+            # Suspend both the pending and displacement timeout clocks.
+            self.goal_since = t.now
+            self.progress_since = t.now
+            self.progress_position = t.position
+            self.pending = False
             self.phase = NavPhase.STOPPED
             return NavFeedback(self.phase, False, self.goal, "agent intentionally stopped")
 
@@ -231,7 +239,8 @@ class NavigationGuard:
             self.progress_since = t.now
         elif (self.progress_since is not None
               and t.now - self.progress_since >= self.config.stuck_timeout
-              and t.speed < self.config.min_velocity):
+              and (t.speed < self.config.min_velocity
+                   or t.now - self.progress_since >= 2 * self.config.stuck_timeout)):
             return self._failure(t.now, "no measurable progress despite usable path")
 
         self.phase = NavPhase.MOVING
