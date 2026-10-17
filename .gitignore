@@ -1,8 +1,21 @@
+# Do not commit proprietary/mobile game payloads or signing keys.
 *.apk
 *.aab
+*.obb
 *.keystore
 *.jks
+*.p12
+*.pfx
 *.so
 *.dll
 *.dat
 *.resource
+*.unity3d
+*.assets
+*.bundle
+*.pak
+
+# Large generated IL2CPP extraction results are local-only.
+**/il2cpp.h
+**/script.json
+**/global-metadata.dat
