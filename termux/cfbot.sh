@@ -18,7 +18,7 @@ CrossFire Mobile Offline — command-only Termux toolkit
   bash ~/cfbot/cfbot.sh patch /path/game.apk     create separate signed test APK
   bash ~/cfbot/cfbot.sh doctor                   check tools
   bash ~/cfbot/cfbot.sh update                   update small toolkit scripts
-NOTE: patch changes only TWO historical constants, not dynamic bot personalities.
+NOTE: dynamic bot personalities are NOT integrated into the game; only TWO historical constants are patched.
 HELP
 }
 need_file() {
