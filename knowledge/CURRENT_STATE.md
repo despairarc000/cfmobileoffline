@@ -1,6 +1,6 @@
 # CURRENT_STATE — cfmobileoffline
 
-Checkpoint: **2026-10-18, knowledge + navigation foundation**. Branch: \`feat/knowledge-navigation-foundation\`. This file takes precedence over older research status paragraphs.
+Checkpoint: **2026-10-18, knowledge + navigation foundation, CI verified**. Branch: \`feat/knowledge-navigation-foundation\`. This file takes precedence over older research status paragraphs.
 
 ## Verified repository condition
 - The repository is private; the current six original branch tips were cleaned of \`analysis/il2cpp.h\` (~11.8 MB) and \`analysis/script.json\` (~17.7 MB); \`.gitignore\` blocks reintroduction. **Older commits may still contain these objects**; no history rewrite was performed.
@@ -13,13 +13,18 @@ Checkpoint: **2026-10-18, knowledge + navigation foundation**. Branch: \`feat/kn
 
 | Stage | State | Gate / evidence |
 |---|---|---|
-| Root-first knowledge routing, graph, evidence rules | In progress in this branch | Route validator + lightweight Python tests |
+| Root-first knowledge routing, graph, evidence rules | **Implemented and CI tested (portable)** | AGENTS.md, topic router, graph, evidence ledger, validation |
 | Map \`grAI.NewDestination\` / NavMesh calls | Static evidence present | \`NAVIGATION.md\` and ARM extract |
-| Navigation recovery guard in portable prototype | In progress in this branch | Unit tests for failure, pending, stuck, cooldown |
+| Navigation recovery guard in portable prototype | **Implemented and CI tested (portable only)** | 25 navigation tests: rejection, pending, stuck, cooldown, arrival, infinity, intentional stop, bot fallback |
 | Actual \`grAI\` navigation failure trace on Android | **Not done** | Validated local Frida/device trace |
 | NavMesh path-complete + cover candidate production in Unity | **Not done** | Verified Unity/IL2CPP hook and API behavior |
 | Native per-bot dynamic camper/rusher/mixed personalities | **Not done** | New native integration patch plus device gameplay |
 | APK native old two-value patch | Hash verified locally by user | Android gameplay and signing confirmation still required |
+
+## Automated verification
+
+- GitHub Actions workflow `.github/workflows/python-research.yml` runs route-graph validation, all Python unit tests, and Termux shell syntax checks. **Latest navigation change before checkpoint documentation passed** in the GitHub Actions run for commit `d2c72b2` (77 Python unit tests; no game binary used). After each subsequent commit check the newest run, because a prior green run does not validate later changes.
+- The knowledge system is **versioned Git files and an executable CLI router**, not an always-running ICM daemon, Obsidian index, or Graphify service. It requires agents to follow `AGENTS.md` and maintain the graph/ledger as evidence changes.
 
 ## Critical unknowns
 1. Whether \`grAI.Update\` or a coroutine already checks \`NavMeshAgent.pathStatus\` / \`hasPath\` and recovers failed movement. **Do not claim it never does.**
@@ -29,4 +34,4 @@ Checkpoint: **2026-10-18, knowledge + navigation foundation**. Branch: \`feat/kn
 5. Compatible device/test environment for Frida and successful APK signing/installation.
 
 ## Immediate next action
-Run the route validation/tests, then obtain small **read-only device traces** of \`grAI.NewDestination\`, \`NavMeshAgent.SetDestination\`, path pending, has path, remaining distance and velocity, using the original/previously patched APK locally. Only after observing failure mode should we design a build-specific native movement fix. No 1 GB download is needed while the user's existing APK remains accessible.
+Keep route validation/tests green, then obtain small **read-only device traces** of \`grAI.NewDestination\`, \`NavMeshAgent.SetDestination\`, path pending, has path, remaining distance and velocity, using the original/previously patched APK locally. Only after observing failure mode should we design a build-specific native movement fix. No 1 GB download is needed while the user's existing APK remains accessible.
