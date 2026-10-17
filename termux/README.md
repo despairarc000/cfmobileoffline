@@ -1,3 +1,5 @@
+**Preferred workflow: [Command-only start](COMMAND_ONLY_START.md).** Every step, including downloading this private repo's small scripts, runs from Termux with `gh` authentication; no ZIP extraction or 1 GB redownload.
+
 # Termux — reuse local CrossFire Mobile Offline APK
 
 Start with **[LOCAL_APK_REUSE.md](LOCAL_APK_REUSE.md)**.
