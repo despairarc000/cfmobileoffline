@@ -28,16 +28,16 @@ chmod 600 ~/cfbridge/worker.py ~/cfbridge/phase1_probe.py
 python3 ~/cfbridge/worker.py setup
 ```
 
-`setup` adds/ensures a `cfbridge` repository issue label. This is a small GitHub metadata write, not phone execution. It is needed for cheap filtered idle polling. The scripts do **not** auto-update: running a future version requires a deliberate user download/review.
+`setup` verifies GitHub authentication and prepares the local worker directory. **No label-management permission is required.** The scripts do **not** auto-update: running a future version requires a deliberate user download/review.
 
 If `gh` or `python3` is missing, first run `pkg install -y gh python` (extra download), then `gh auth login` if not already logged in.
 
 ## Self-test: create one harmless task and execute it
 
 ```sh
-gh issue create -R despairarc000/cfmobileoffline --title '[CFBRIDGE] Initial health check' --label cfbridge --body $'CFBRIDGE_TASK_V1\n{"action":"health"}'
+gh issue create -R despairarc000/cfmobileoffline --title '[CFBRIDGE] Initial health check' --body $'CFBRIDGE_TASK_V1\n{"action":"health"}'
 python3 ~/cfbridge/worker.py once
-gh issue list -R despairarc000/cfmobileoffline --state closed --label cfbridge --limit 5
+gh issue list -R despairarc000/cfmobileoffline --state closed --limit 5
 ```
 
 The worker runs the task and posts a sanitized result as a comment on the issue, then closes it. Verify the result in the GitHub issue history. The test action checks the worker only; it does not contact the game or upload any APK.
@@ -69,7 +69,6 @@ python3 ~/cfbridge/worker.py status
 Create a private GitHub issue in `despairarc000/cfmobileoffline` with:
 - issue author **exactly** `despairarc000`,
 - title beginning `[CFBRIDGE] `,
-- label **`cfbridge`**,
 - **exactly two lines** of body:
 
 ```text
@@ -83,7 +82,7 @@ Allowed actions, all read-only:
 - `phase1_static`: use the locally installed Python analyzer to summarize ARM32 probable direct-call edges for the previously verified original build. Reads game APK locally in memory, returns tiny source-derived function summaries only. No game process attach.
 - `runtime_precheck`: check only whether ADB/Frida command-line tools are installed and ADB authorized, **without** returning IP, serial, contacts, package list, or executing Frida.
 
-The strict parser ignores requests from any other author, pull requests, missing labels, unknown actions, extra JSON fields, URLs/paths/shell arguments, multi-line injection attempts or oversized tasks. Only three approved tasks run per cycle; duplicate issues are guarded by private local receipts. Results are shared as **private GitHub issue comments**, not encrypted, so authorized collaborators can read summaries. No native game code or user files are uploaded.
+The strict parser ignores requests from any other author, pull requests, invalid titles, unknown actions, extra JSON fields, URLs/paths/shell arguments, multi-line injection attempts or oversized tasks. Only three approved tasks run per cycle; duplicate issues are guarded by private local receipts. Results are shared as **private GitHub issue comments**, not encrypted, so authorized collaborators can read summaries. No native game code or user files are uploaded.
 
 ## Security limits
 
