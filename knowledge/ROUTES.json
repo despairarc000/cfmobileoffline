@@ -28,7 +28,9 @@
         "research/BOT_RESEARCH_2026-10-18.md",
         "research/BEHAVIOR_ARCHITECTURE.md",
         "research/EXPERIMENT_AND_ACCEPTANCE.md",
-        "tools/frida_trace_grai_movement_v2.js"
+        "tools/frida_trace_grai_movement_v2.js",
+        "research/PHASE1_COMMAND_ONLY.md",
+        "termux/phase1_probe.py"
       ]
     },
     "native": {
@@ -44,7 +46,9 @@
         "integration/NAVIGATION_BRIDGE_CONTRACT.md",
         "research/NATIVE_IMPLEMENTATION_OPTIONS.md",
         "tools/research_evidence_audit.py",
-        "tools/frida_trace_grai_movement_v2.js"
+        "tools/frida_trace_grai_movement_v2.js",
+        "research/PHASE1_COMMAND_ONLY.md",
+        "termux/phase1_probe.py"
       ]
     },
     "bots": {
@@ -68,7 +72,9 @@
         "knowledge/DECISIONS.md",
         "termux/COMMAND_ONLY_START.md",
         "termux/local_apk_patch.py",
-        "termux/recover_installed_apk.sh"
+        "termux/recover_installed_apk.sh",
+        "termux/phase1_start.sh",
+        "termux/phase1_probe.py"
       ]
     },
     "compliance": {
@@ -90,7 +96,8 @@
         "tests/test_dynamic_squad.py",
         "tests/test_bot_controller.py",
         "tools/research_evidence_audit.py",
-        "tests/test_research_evidence.py"
+        "tests/test_research_evidence.py",
+        "tests/test_phase1_probe.py"
       ]
     },
     "research": {
@@ -103,7 +110,22 @@
         "research/NATIVE_IMPLEMENTATION_OPTIONS.md",
         "research/EXPERIMENT_AND_ACCEPTANCE.md",
         "tools/research_evidence_audit.py",
-        "tests/test_research_evidence.py"
+        "tests/test_research_evidence.py",
+        "research/PHASE1_COMMAND_ONLY.md",
+        "termux/phase1_probe.py"
+      ]
+    },
+    "phase1": {
+      "description": "Local exact-hash ARM ELF source audit and guarded Frida trace preparation",
+      "files": [
+        "AGENTS.md",
+        "knowledge/CURRENT_STATE.md",
+        "research/PHASE1_COMMAND_ONLY.md",
+        "research/NATIVE_IMPLEMENTATION_OPTIONS.md",
+        "termux/phase1_start.sh",
+        "termux/phase1_probe.py",
+        "termux/phase1_activity_template.js",
+        "tests/test_phase1_probe.py"
       ]
     }
   }

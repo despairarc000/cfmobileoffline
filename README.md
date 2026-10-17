@@ -1,3 +1,9 @@
+## Phase 1 native bot diagnostics (existing APK)
+
+**Start here:** [Phase 1 command-only Termux guide](research/PHASE1_COMMAND_ONLY.md). The [one-command bootstrap](termux/phase1_start.sh) downloads only two small research scripts, verifies the already-local `cf.apk` native library hash, maps selected ARM32 function calls through ELF PT_LOAD segments and reports authorized debugging capability. [The Python analyzer](termux/phase1_probe.py) produces a small **local** report and prepares an optional [Frida activity counter template](termux/phase1_activity_template.js). No large APK, native binary, keys or saved data are uploaded, and no game process is attached automatically.
+
+**Not yet a gameplay change:** the generated Frida script is a future read-only diagnostic with only 16-byte prologue guards, NOT a full installed-binary verification. Running it requires compatible authorized native instrumentation; a normal nonroot ADB connection alone is insufficient.
+
 ## Command-only Termux quickstart
 
 For downloading the small private toolkit directly using commands, and then locating/reusing the already installed APK without a 1 GB Internet download, follow [termux/COMMAND_ONLY_START.md](termux/COMMAND_ONLY_START.md). The command entry point is `termux/cfbot.sh`; commands include `setup`, `find`, `packages`, `recover`, `inspect`, `patch`, `doctor`, and `update`. The patch is still only the two historical constant edits, not dynamic personality AI in-game.

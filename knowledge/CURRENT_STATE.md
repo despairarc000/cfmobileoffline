@@ -1,6 +1,6 @@
 # CURRENT_STATE — cfmobileoffline
 
-Checkpoint: **2026-10-18, player-like bot behavior research + native feasibility audit**. Earlier navigation foundation is implemented and CI verified. Branch: `feat/knowledge-navigation-foundation`. This file takes precedence over older research status paragraphs.
+Checkpoint: **2026-10-18, Phase 1 native diagnostics prepared and CI tested**. Research and navigation foundation previously completed. Active branch: `feat/phase1-native-diagnostics`. This file takes precedence over older research status paragraphs.
 
 ## Verified repository condition
 - The repository is private; the current six original branch tips were cleaned of `analysis/il2cpp.h` (~11.8 MB) and `analysis/script.json` (~17.7 MB); `.gitignore` blocks reintroduction. **Older commits may still contain these objects**; no history rewrite was performed.
@@ -17,7 +17,8 @@ Checkpoint: **2026-10-18, player-like bot behavior research + native feasibility
 | Map `grAI.NewDestination` / NavMesh calls | Static evidence present | `NAVIGATION.md` and ARM extract |
 | Navigation recovery guard in portable prototype | **Implemented and CI tested (portable only)** | 25 navigation tests: rejection, pending, stuck, cooldown, arrival, infinity, intentional stop, bot fallback |
 | Personality-to-navigation one-writer controller contract | **Implemented and CI tested (portable only)** | 7 adapter tests; real NavMesh adapter and runtime control not implemented |
-| Actual `grAI` navigation failure trace on Android | **Not done** | Validated local Frida/device trace |
+| Actual `grAI` navigation failure trace on Android | **Not done** | Verified game process + authorized Frida/device trace |
+| Phase 1 local-only APK/ELF evidence collection | **Implemented; pending user's phone output** | Exact native SHA, ELF PT_LOAD mapping, ARM BL hints, doctor, prologue-guarded trace script |
 | NavMesh path-complete + cover candidate production in Unity | **Not done** | Verified Unity/IL2CPP hook and API behavior |
 | Native per-bot dynamic camper/rusher/mixed personalities | **Not done** | New native integration patch plus device gameplay |
 | APK native old two-value patch | Hash verified locally by user | Android gameplay and signing confirmation still required |
@@ -48,5 +49,13 @@ Checkpoint: **2026-10-18, player-like bot behavior research + native feasibility
 - Source-based finding: random wander sampling uses a max NavMesh search distance of 100, which Unity warns can be expensive/skip obstruction checks; this is a **design risk**, not proven cause of bad bot movement.
 - The Python decision/navigation models remain synthetic. Additional audit tests and CI report only static/code correctness, never real bot gameplay.
 
+## Phase 1 handoff (command-only)
+
+- `research/PHASE1_COMMAND_ONLY.md` is the authoritative on-phone procedure. Download one small private GitHub script `termux/phase1_start.sh`; it fetches two additional small scripts, verifies the existing `cf.apk` SHA-256 and ELF layout, samples possible native call edges, checks ADB/Frida capability, and prepares a guarded Frida script. **No game download, native binary commit, APK modification, installation or runtime attachment.**
+- `termux/phase1_probe.py` is a standard-library Python local inspector. It restricts all known RVAs to the user's prior verified original/patched native library hashes. The ARM BL scan is heuristic, not a full CFG or proof of which functions execute in the game.
+- `termux/phase1_activity_template.js` attaches at most 4 small observation-only hooks and only if a generated 16-byte per-entry guard matches. **It has NOT been run on-device.** These guards do not equal a full runtime ELF hash; actual installed APK and permitted attachment must be verified before use.
+- Unit tests and CI cover synthetic ARM ELF address remapping, BL target arithmetic, unknown-hash refusal, APK immutability, and script generation. This is **not a gameplay result**.
+- Await the user's `inspect` and `doctor` command outputs to choose a feasible live instrumentation strategy, or continue static analysis locally when Frida is unavailable.
+
 ## Immediate next action
-Keep route validation/tests green, verify the local ELF and Frida version, then obtain small **read-only device traces** of `grAI.NewDestination`, `NavMeshAgent.SetDestination`, path pending, has path, remaining distance and velocity, using the original/previously patched APK locally. Only after observing failure mode should we design a build-specific native movement fix. No 1 GB download is needed while the user's existing APK remains accessible.
+Run Phase 1 local SHA/ELF audit with the user's existing cf.apk and get doctor output first; only then attempt compatible authorized **read-only device traces** of `grAI.NewDestination`, `NavMeshAgent.SetDestination`, path pending, has path, remaining distance and velocity, using the original/previously patched APK locally. Only after observing failure mode should we design a build-specific native movement fix. No 1 GB download is needed while the user's existing APK remains accessible.
