@@ -11,3 +11,9 @@ The initial experimental patch is documented in [`patches/BOT_PATCH_NOTES.md`](p
 `analysis/grAI_definition.txt` and `analysis/AIBehaviour_definition.txt` contain recovered IL2CPP type/method definitions. `analysis/bot_classes.txt` contains the broader bot-related class extracts. `analysis/grAI_key_methods_arm.txt` contains ARM32 disassembly around the key routines and their call sites.
 
 All future binary edits should be performed on a copy, verify expected original bytes before patching, preserve the original hash, and record the resulting hash and exact offsets.
+
+## Player-like bot research (experimental)
+
+The `feat/player-like-bot-policy-v1` development branch adds an isolated, deterministic Python decision-policy prototype for more human-like bot behavior. It does **not** modify the original APK or `libil2cpp.so`; see [research/PLAYER_LIKE_BOT_PLAN.md](research/PLAYER_LIKE_BOT_PLAN.md) for the evidence, references, integration map, and unresolved Unity/IL2CPP hooks. Read [experimental/player_like_bot.py](experimental/player_like_bot.py) and run `python -m unittest discover -s tests -v` to verify the simulated policy.
+
+No native behavior improvement is claimed until the real APK can be instrumented and tested.
