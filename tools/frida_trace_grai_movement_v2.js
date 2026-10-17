@@ -9,7 +9,7 @@
  * DO NOT decode ARM hard/soft-float struct/float returns from retval without
  * confirming the exact IL2CPP ABI. The existing old script did that unsafely.
  *
- * No memory writes, retval replacements, object dereferences, or gameplay
+ * No script-directed memory writes, retval replacements, object dereferences, or gameplay
  * changes. Never share sensitive device identifiers/raw native memory dumps.
  *
  * Docs: https://frida.re/docs/javascript-api/
@@ -24,6 +24,8 @@ const MAX_IDENTITIES = 32;
 const REPORT_EVERY_MS = 5000;
 
 const RVA = Object.freeze({
+  BP_AddAI: 0x780D20,           // hypothetical spawn hook, not validated live
+  BP_grss: 0x781154,            // hypothetical spawn helper, not validated live
   grAI_Start: 0xCC8B40,
   grAI_Update: 0xCC90F0,
   grAI_NewDestination: 0xCC9CEC,
@@ -112,6 +114,8 @@ function install(module) {
            ' module_size=' + module.size +
            ' (these offsets are NOT a runtime SHA check)');
 
+  simpleCountHook(module, 'BP_AddAI');
+  simpleCountHook(module, 'BP_grss');
   simpleCountHook(module, 'grAI_Start', 'start');
   simpleCountHook(module, 'grAI_Update', 'update');
   simpleCountHook(module, 'grAI_NewDestination', 'wander');
@@ -147,6 +151,7 @@ function install(module) {
       logEvent('set_isStopped agent=' + args[0] + ' raw=' + args[1]);
     },
   });
+  logEvent('BP spawn hooks are only hypotheses until a real match hit confirms them');
   logEvent('installed ' + hookHandles.length +
            ' read-only probes; summary every ' + REPORT_EVERY_MS + 'ms');
 }
