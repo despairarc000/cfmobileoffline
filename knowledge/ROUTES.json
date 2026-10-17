@@ -74,7 +74,9 @@
         "termux/local_apk_patch.py",
         "termux/recover_installed_apk.sh",
         "termux/phase1_start.sh",
-        "termux/phase1_probe.py"
+        "termux/phase1_probe.py",
+        "bridge/README.md",
+        "bridge/termux_worker.py"
       ]
     },
     "compliance": {
@@ -97,7 +99,8 @@
         "tests/test_bot_controller.py",
         "tools/research_evidence_audit.py",
         "tests/test_research_evidence.py",
-        "tests/test_phase1_probe.py"
+        "tests/test_phase1_probe.py",
+        "tests/test_termux_bridge.py"
       ]
     },
     "research": {
@@ -112,7 +115,8 @@
         "tools/research_evidence_audit.py",
         "tests/test_research_evidence.py",
         "research/PHASE1_COMMAND_ONLY.md",
-        "termux/phase1_probe.py"
+        "termux/phase1_probe.py",
+        "bridge/README.md"
       ]
     },
     "phase1": {
@@ -126,6 +130,18 @@
         "termux/phase1_probe.py",
         "termux/phase1_activity_template.js",
         "tests/test_phase1_probe.py"
+      ]
+    },
+    "bridge": {
+      "description": "Low-bandwidth restricted Termux diagnostic worker and safe GitHub task queue",
+      "files": [
+        "AGENTS.md",
+        "knowledge/CURRENT_STATE.md",
+        "knowledge/DECISIONS.md",
+        "bridge/README.md",
+        "bridge/termux_worker.py",
+        "tests/test_termux_bridge.py",
+        "termux/phase1_probe.py"
       ]
     }
   }
