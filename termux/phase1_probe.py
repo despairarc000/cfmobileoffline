@@ -212,10 +212,10 @@ def check_apk(apk_path: Path, destination: Path = DEFAULT_DIRECTORY,
         if not template.is_file():
             raise ProbeError("missing small JS template; download phase1_activity_template.js")
         source = template.read_text(encoding="utf-8")
-        token = "__GUARDS_PLACEHOLDER__"
+        token = "const GUARDS = __GUARDS_PLACEHOLDER__;"
         if source.count(token) != 1:
             raise ProbeError("invalid Frida template")
-        rendered = source.replace(token, json.dumps(guards))
+        rendered = source.replace(token, "const GUARDS = " + json.dumps(guards) + ";")
         output = destination / "phase1_activity.js"
         write_private(output, rendered)
         report["guarded_script_saved_to"] = str(output)
