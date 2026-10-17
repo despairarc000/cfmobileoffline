@@ -1,3 +1,7 @@
+## Command-only Termux quickstart
+
+For downloading the small private toolkit directly using commands, and then locating/reusing the already installed APK without a 1 GB Internet download, follow [termux/COMMAND_ONLY_START.md](termux/COMMAND_ONLY_START.md). The command entry point is `termux/cfbot.sh`; commands include `setup`, `find`, `packages`, `recover`, `inspect`, `patch`, `doctor`, and `update`. The patch is still only the two historical constant edits, not dynamic personality AI in-game.
+
 # CrossFire Mobile Offline — static bot analysis
 
 This private repository contains static-analysis notes and reversible patch documentation for an offline Unity/IL2CPP Android build. The focus is the `grAI` bot behavior: movement, target selection, aiming, firing, and coroutine state transitions.
