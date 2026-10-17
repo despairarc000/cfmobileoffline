@@ -24,15 +24,22 @@ def issue(number=100, action="health", author="despairarc000", label="cfbridge")
 
 
 class BridgeSecurityTests(unittest.TestCase):
-    def test_owner_task_with_label_is_accepted(self):
+    def test_owner_task_with_correct_payload_is_accepted(self):
         for action in worker.ALLOWED:
             self.assertEqual(worker.parse_task(issue(action=action)), action)
 
     def test_other_user_cannot_trigger_any_task(self):
         self.assertIsNone(worker.parse_task(issue(author="untrusted-user")))
 
-    def test_issues_without_label_are_ignored(self):
-        self.assertIsNone(worker.parse_task(issue(label="other-label")))
+    def test_issue_labels_are_optional_no_permission_needed(self):
+        entry = issue(label="other-label")
+        entry["labels"] = []
+        self.assertEqual(worker.parse_task(entry), "health")
+
+    def test_wrong_title_is_ignored_even_from_repo_owner(self):
+        entry = issue()
+        entry["title"] = "Running arbitrary command"
+        self.assertIsNone(worker.parse_task(entry))
 
     def test_pull_requests_are_ignored(self):
         entry = issue()
@@ -92,7 +99,7 @@ class BridgeSecurityTests(unittest.TestCase):
         self.assertEqual(result, {"present": False})
         self.assertNotIn("secret", str(result))
 
-    def test_polls_only_labeled_issues_and_runs_valid_tasks(self):
+    def test_polls_only_author_issues_and_runs_valid_tasks(self):
         actual = issue(42)
         invalid = issue(41, author="different-user")
         requests = []
@@ -111,7 +118,7 @@ class BridgeSecurityTests(unittest.TestCase):
             self.assertEqual(worker.poll_once(), 1)
             self.assertEqual(worker.poll_once(), 0)
             self.assertEqual(worker.load_receipts(), {42})
-        self.assertTrue(requests[0][0].startswith("issues?state=open&labels=cfbridge"))
+        self.assertTrue(requests[0][0].startswith("issues?state=open&creator=despairarc000"))
         self.assertEqual(sum(x[1] == "POST" for x in requests), 1)
         self.assertTrue(any(x[1] == "PATCH" and x[0] == "issues/42" for x in requests))
         self.assertFalse(any(x[0] == "issues/41" for x in requests))
