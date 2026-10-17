@@ -159,7 +159,7 @@
       "evidence": [
         "experimental/navigation_guard.py"
       ],
-      "confidence": "planned"
+      "confidence": "verified-source"
     },
     {
       "id": "Device.FridaMovementTrace",
@@ -297,6 +297,26 @@
         "tools/frida_trace_grai_movement.js"
       ],
       "confidence": "prepared-not-run"
+    },
+    {
+      "from": "Python.NavigationGuard",
+      "to": "NavMeshAgent.get_pathPending",
+      "relation": "future adapter must consume real path-pending telemetry; not yet wired to game",
+      "evidence": [
+        "experimental/navigation_guard.py",
+        "knowledge/NAVIGATION.md"
+      ],
+      "confidence": "planned"
+    },
+    {
+      "from": "Python.NavigationGuard",
+      "to": "NavMeshAgent.get_remainingDistance",
+      "relation": "prototype handles infinite unknown and confirmed arrivals; native adapter pending",
+      "evidence": [
+        "experimental/navigation_guard.py",
+        "knowledge/NAVIGATION.md"
+      ],
+      "confidence": "planned"
     }
   ]
 }
