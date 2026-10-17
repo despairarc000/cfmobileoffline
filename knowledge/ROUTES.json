@@ -21,7 +21,9 @@
         "experimental/navigation_guard.py",
         "tests/test_navigation_guard.py",
         "analysis/grAI_definition.txt",
-        "analysis/grAI_key_methods_arm.txt"
+        "analysis/grAI_key_methods_arm.txt",
+        "experimental/bot_controller.py",
+        "tests/test_bot_controller.py"
       ]
     },
     "native": {
@@ -44,7 +46,8 @@
         "experimental/player_like_bot.py",
         "experimental/dynamic_squad.py",
         "research/DYNAMIC_BOT_PERSONALITIES.md",
-        "tests/test_dynamic_squad.py"
+        "tests/test_dynamic_squad.py",
+        "experimental/bot_controller.py"
       ]
     },
     "termux": {
@@ -73,7 +76,8 @@
         "tools/context_router.py",
         "tests/test_knowledge_routes.py",
         "tests/test_navigation_guard.py",
-        "tests/test_dynamic_squad.py"
+        "tests/test_dynamic_squad.py",
+        "tests/test_bot_controller.py"
       ]
     }
   }
