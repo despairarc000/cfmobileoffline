@@ -1,3 +1,5 @@
+**Command-only installation, downloading, recovery, and patching: [COMMAND_ONLY_START.md](COMMAND_ONLY_START.md).** This is the recommended step-by-step Termux procedure. The older instructions below provide additional technical context.
+
 # Reuse your existing CrossFire Mobile Offline APK (no Internet download)
 
 **Scope:** This kit reuses an APK already on your Android phone. Its native patch still changes only two verified-offset values (fire-timing increment 0.35 -> 0.15, random destination radius 30 -> 12). It does **not** install the Python camper/rusher/dynamic-squad prototype inside Unity.
