@@ -44,6 +44,14 @@ grAI.NewDestination (0xCC9CEC)
 5. Feed \`path_failed\` and filtered candidates to a single movement-command owner. Don't force a new SetDestination on every frame or while native calculations are pending.
 6. A host should supply diverse tactical candidate points/cover/flank labels based on actual geometry and complete-path checks. The Python policy cannot invent map-aware positions.
 
+## Portable navigation recovery proof-of-concept
+
+The independent `experimental/navigation_guard.py` module is now implemented and tested with synthetic `AgentTelemetry`. It tracks goal submissions by one external movement owner, waits through startup/pathPending, distinguishes intentionally stopped agents and arrival, detects rejected/partial/missing paths and displacement-based stalls, and temporarily quarantines repeatedly failing goals. This is **not wired into native grAI**. The host must provide real valid, complete-path candidates and decide when to dispatch one SetDestination call.
+
+Unity's scripting documentation states that `NavMeshAgent.remainingDistance` can be **infinite** if its value is unknown, not necessarily an error. The guard treats infinity as unknown/non-arrived and delays remaining-distance arrival checks until the path has had startup time. Source: https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/ai/navmeshagent/remainingdistance (behavior also documented in older API versions). A true device adapter also needs to verify path-status and whether a movement-command acceptance result belongs to the current goal.
+
+The new `tests/test_navigation_guard.py` verifies navigation states and a guarded fallback through the existing PlayerLikeBot `path_failed` interface. The Python model and the real game's engine path flags remain entirely separate until instrumented integration.
+
 ## Failure hypotheses and how to falsify them
 
 | Failure hypothesis | Confirm by | Alternative to rule out |
