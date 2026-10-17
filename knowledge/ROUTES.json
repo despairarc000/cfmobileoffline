@@ -23,7 +23,8 @@
         "analysis/grAI_definition.txt",
         "analysis/grAI_key_methods_arm.txt",
         "experimental/bot_controller.py",
-        "tests/test_bot_controller.py"
+        "tests/test_bot_controller.py",
+        "integration/NAVIGATION_BRIDGE_CONTRACT.md"
       ]
     },
     "native": {
@@ -35,7 +36,8 @@
         "analysis/grAI_definition.txt",
         "analysis/grAI_key_methods_arm.txt",
         "integration/NATIVE_POLICY_SLICE.md",
-        "patches/BOT_PATCH_NOTES.md"
+        "patches/BOT_PATCH_NOTES.md",
+        "integration/NAVIGATION_BRIDGE_CONTRACT.md"
       ]
     },
     "bots": {
