@@ -74,3 +74,8 @@ Use the existing `tools/frida_trace_grai_movement.js` only on an authorized test
 - Portable `experimental/navigation_guard.py` + `tests/test_navigation_guard.py`: graceful pending/arrival/rejected/stuck detection and cooldown. Explicitly marked **host-independent**.
 - Then validate it against a small, on-device trace before porting a build-specific native policy.
 - Next inspect who owns physical aim/fire coroutine state; dynamic bot personalities should not create competing movement or weapon command writers.
+
+
+## Research checkpoint: why this comes before better aim/personality
+
+The 2026-10-18 research study ranks native NavMesh reliability and ownership first, body/muzzle aim next, then directional cover/peek/weapon-specific and mixed personality logic. See [the full synthesis](../research/BOT_RESEARCH_2026-10-18.md). Unity warns that a large `SamplePosition` radius can be expensive and does **not** guarantee path connectivity; our analyzed `NewDestination` uses maxDist 100. This remains a testable hypothesis, not confirmed in gameplay. The `SetDestination` call return is only a request acceptance; eventual `pathStatus` must be measured. The old Frida script is incompatible with Frida 17 module lookup; the new `tools/frida_trace_grai_movement_v2.js` collects bounded activity only and still has no live verification.
