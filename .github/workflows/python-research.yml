@@ -1,0 +1,33 @@
+name: Python research and knowledge checks
+
+on:
+  push:
+    branches:
+      - 'feat/**'
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  policy-and-knowledge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout tracked research and prototype code
+        uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate knowledge routes and function graph
+        run: python3 tools/context_router.py --validate
+      - name: Run offline policy, navigation, patch and CLI tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check Termux shell scripts for syntax
+        run: |
+          bash -n termux/cfbot.sh
+          bash -n termux/recover_installed_apk.sh
+          bash -n termux/inject_grai_patch.sh
