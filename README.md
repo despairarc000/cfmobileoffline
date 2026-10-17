@@ -16,6 +16,16 @@ The initial experimental patch is documented in [`patches/BOT_PATCH_NOTES.md`](p
 
 All future binary edits should be performed on a copy, verify expected original bytes before patching, preserve the original hash, and record the resulting hash and exact offsets.
 
+## Research: player-like bot behavior and native feasibility
+
+The [2026-10-18 research synthesis](research/BOT_RESEARCH_2026-10-18.md), [tactical and personality architecture](research/BEHAVIOR_ARCHITECTURE.md), [native implementation options](research/NATIVE_IMPLEMENTATION_OPTIONS.md), and [A/B experiments](research/EXPERIMENT_AND_ACCEPTANCE.md) identify what we can and cannot infer about `grAI`. The [source evidence auditor](tools/research_evidence_audit.py) checks known addresses and flags missing native method bodies, while the [Frida 17-compatible read-only probe](tools/frida_trace_grai_movement_v2.js) prepares limited local activity counting. **Neither the Frida trace nor a new real-game native behavior patch has been validated or run on a device.**
+
+```sh
+python3 tools/context_router.py research
+python3 tools/research_evidence_audit.py --validate
+python3 -m unittest discover -s tests -v
+```
+
 ## Development knowledge and navigation foundation
 
 The active development branch adds a lightweight, **Git-native knowledge system**: [root AGENTS.md](AGENTS.md), [knowledge/CURRENT_STATE.md](knowledge/CURRENT_STATE.md), [knowledge/INDEX.md](knowledge/INDEX.md), [navigation evidence ledger](knowledge/NAVIGATION.md), [function graph](knowledge/GRAPH.json), and [topic route CLI](tools/context_router.py). It is ICM-inspired routing, **not** an installed external knowledge service. Verify with:

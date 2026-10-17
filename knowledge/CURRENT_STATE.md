@@ -1,6 +1,6 @@
 # CURRENT_STATE — cfmobileoffline
 
-Checkpoint: **2026-10-18, knowledge + navigation foundation, CI verified**. Branch: `feat/knowledge-navigation-foundation`. This file takes precedence over older research status paragraphs.
+Checkpoint: **2026-10-18, player-like bot behavior research + native feasibility audit**. Earlier navigation foundation is implemented and CI verified. Branch: `feat/knowledge-navigation-foundation`. This file takes precedence over older research status paragraphs.
 
 ## Verified repository condition
 - The repository is private; the current six original branch tips were cleaned of `analysis/il2cpp.h` (~11.8 MB) and `analysis/script.json` (~17.7 MB); `.gitignore` blocks reintroduction. **Older commits may still contain these objects**; no history rewrite was performed.
@@ -39,5 +39,14 @@ Checkpoint: **2026-10-18, knowledge + navigation foundation, CI verified**. Bran
 4. Tactically meaningful cover/flank positions extracted from live map geometry; separate agents need valid, map-based candidate lists.
 5. Compatible device/test environment for Frida and successful APK signing/installation.
 
+## Research update — source-constrained findings (2026-10-18)
+
+- New comprehensive synthesis: `research/BOT_RESEARCH_2026-10-18.md`, `research/BEHAVIOR_ARCHITECTURE.md`, `research/NATIVE_IMPLEMENTATION_OPTIONS.md`, `research/EXPERIMENT_AND_ACCEPTANCE.md`. They distinguish real grAI static evidence, cross-game ideas, unverified hypotheses and planned native work.
+- `tools/research_evidence_audit.py` checks metadata/partial ARM disassembly coverage and highlights missing `grAI.Start`/`Update` native bodies. A method's class metadata alone does NOT prove it executes during an offline match. `BP.AddAI` is a potential spawn-profile boundary, **not verified active**.
+- The old read-only trace used Frida's removed `Module.findBaseAddress`. New `tools/frida_trace_grai_movement_v2.js` uses Frida 17's module observer and bounded logging, but it **has not been executed on Android and does not decode float/Vector3 return ABI**.
+- Highest native-risk unknowns: existing movement command owner, real aim/muzzle ownership, coroutine interactions, native ABI and gameplay observation. No new bot personalities, no actual native integration, no APK rebuilt.
+- Source-based finding: random wander sampling uses a max NavMesh search distance of 100, which Unity warns can be expensive/skip obstruction checks; this is a **design risk**, not proven cause of bad bot movement.
+- The Python decision/navigation models remain synthetic. Additional audit tests and CI report only static/code correctness, never real bot gameplay.
+
 ## Immediate next action
-Keep route validation/tests green, then obtain small **read-only device traces** of `grAI.NewDestination`, `NavMeshAgent.SetDestination`, path pending, has path, remaining distance and velocity, using the original/previously patched APK locally. Only after observing failure mode should we design a build-specific native movement fix. No 1 GB download is needed while the user's existing APK remains accessible.
+Keep route validation/tests green, verify the local ELF and Frida version, then obtain small **read-only device traces** of `grAI.NewDestination`, `NavMeshAgent.SetDestination`, path pending, has path, remaining distance and velocity, using the original/previously patched APK locally. Only after observing failure mode should we design a build-specific native movement fix. No 1 GB download is needed while the user's existing APK remains accessible.

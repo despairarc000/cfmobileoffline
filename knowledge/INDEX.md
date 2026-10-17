@@ -7,6 +7,7 @@ This is a small, explicit routing system analogous in purpose to a Markdown vaul
 | Question / task | Read first | Supporting files |
 |---|---|---|
 | Current project state / checkpoint | [CURRENT_STATE.md](CURRENT_STATE.md) | [DECISIONS.md](DECISIONS.md) |
+| What is the ranked plan to improve bot behavior? | [2026-10-18 bot study](../research/BOT_RESEARCH_2026-10-18.md) | [personality architecture](../research/BEHAVIOR_ARCHITECTURE.md), [native integration options](../research/NATIVE_IMPLEMENTATION_OPTIONS.md), [experiment plan](../research/EXPERIMENT_AND_ACCEPTANCE.md) |
 | Why did a bot fail to move? | [NAVIGATION.md](NAVIGATION.md) | [function graph](GRAPH.json), [movement trace plan](../research/DYNAMIC_MOVEMENT_TRACE.md), [ARM evidence](../analysis/grAI_key_methods_arm.txt) |
 | What do the actual `grAI` methods do? | [BOT_BEHAVIOR_REVIEW.md](../BOT_BEHAVIOR_REVIEW.md) | [grAI class](../analysis/grAI_definition.txt), [function graph](GRAPH.json) |
 | How do bot personalities vary? | [dynamic bot prototype](../experimental/dynamic_squad.py) | [personality research](../research/DYNAMIC_BOT_PERSONALITIES.md), [behavior tests](../tests/test_dynamic_squad.py) |
@@ -17,6 +18,8 @@ This is a small, explicit routing system analogous in purpose to a Markdown vaul
 
 ```sh
 python3 tools/context_router.py --list
+python3 tools/context_router.py research
+python3 tools/research_evidence_audit.py --validate
 python3 tools/context_router.py navigation
 python3 tools/context_router.py --validate
 python3 -m unittest discover -s tests -v

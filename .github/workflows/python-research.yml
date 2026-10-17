@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - 'feat/**'
+      - 'research/**'
       - main
   pull_request:
   workflow_dispatch:
@@ -24,6 +25,10 @@ jobs:
           python-version: '3.11'
       - name: Validate knowledge routes and function graph
         run: python3 tools/context_router.py --validate
+      - name: Audit partial game evidence and explicit gaps
+        run: python3 tools/research_evidence_audit.py --validate
+      - name: Check Frida 17 probe JavaScript syntax
+        run: node --check tools/frida_trace_grai_movement_v2.js
       - name: Run offline policy, navigation, patch and CLI tests
         run: python3 -m unittest discover -s tests -v
       - name: Check Termux shell scripts for syntax
