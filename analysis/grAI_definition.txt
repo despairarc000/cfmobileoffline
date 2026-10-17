@@ -1,0 +1,201 @@
+	[DebuggerHiddenAttribute] // RVA: 0x26A530 Offset: 0x26A530 VA: 0x26A530
+	// RVA: 0xCEB5C8 Offset: 0xCEB5C8 VA: 0xCEB5C8 Slot: 7
+	private object System.Collections.IEnumerator.get_Current() { }
+}
+
+// Namespace: 
+[CompilerGeneratedAttribute] // RVA: 0x25F39C Offset: 0x25F39C VA: 0x25F39C
+private sealed class grAI.<kii1>d__40 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 4368
+{
+	// Fields
+	private int <>1__state; // 0x8
+	private object <>2__current; // 0xC
+	public grAI <>4__this; // 0x10
+
+	// Properties
+	private object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+	private object System.Collections.IEnumerator.Current { get; }
+
+	// Methods
+
+	[DebuggerHiddenAttribute] // RVA: 0x26A540 Offset: 0x26A540 VA: 0x26A540
+	// RVA: 0xCEAAA8 Offset: 0xCEAAA8 VA: 0xCEAAA8
+	public void .ctor(int <>1__state) { }
+
+	[DebuggerHiddenAttribute] // RVA: 0x26A550 Offset: 0x26A550 VA: 0x26A550
+	// RVA: 0xCEAAC8 Offset: 0xCEAAC8 VA: 0xCEAAC8 Slot: 5
+	private void System.IDisposable.Dispose() { }
+
+	// RVA: 0xCEAACC Offset: 0xCEAACC VA: 0xCEAACC Slot: 6
+	private bool MoveNext() { }
+
+	[DebuggerHiddenAttribute] // RVA: 0x26A560 Offset: 0x26A560 VA: 0x26A560
+	// RVA: 0xCEACF4 Offset: 0xCEACF4 VA: 0xCEACF4 Slot: 4
+	private object System.Collections.Generic.IEnumerator<System.Object>.get_Current() { }
+
+	[DebuggerHiddenAttribute] // RVA: 0x26A570 Offset: 0x26A570 VA: 0x26A570
+	// RVA: 0xCEACFC Offset: 0xCEACFC VA: 0xCEACFC Slot: 8
+	private void System.Collections.IEnumerator.Reset() { }
+
+	[DebuggerHiddenAttribute] // RVA: 0x26A580 Offset: 0x26A580 VA: 0x26A580
+	// RVA: 0xCEAD44 Offset: 0xCEAD44 VA: 0xCEAD44 Slot: 7
+	private object System.Collections.IEnumerator.get_Current() { }
+}
+
+// Namespace: 
+public class grAI : MonoBehaviour // TypeDefIndex: 4369
+{
+	// Fields
+	private NavMeshAgent agent; // 0xC
+	public Animator ss; // 0x10
+	private bool run; // 0x14
+	private bool dao; // 0x15
+	public float nextfire; // 0x18
+	public float nextfiremin; // 0x1C
+	public float nextfiremax; // 0x20
+	public bool act; // 0x24
+	public bool se; // 0x25
+	public bool over; // 0x26
+	public bool tou; // 0x27
+	public int id; // 0x28
+	public int amme; // 0x2C
+	public int item; // 0x30
+	public GameObject clone; // 0x34
+	public GameObject shou; // 0x38
+	private bool ammee; // 0x3C
+	public GameObject sde; // 0x40
+	public int hp; // 0x44
+	public int dehp; // 0x48
+	public float jus1; // 0x4C
+	public float jus2; // 0x50
+	public bool zhu; // 0x54
+	public bool was; // 0x55
+	private float speednextfire; // 0x58
+	public jiaodu jiaodu; // 0x5C
+	public GameObject enemy; // 0x60
+	public List<GameObject> enemys; // 0x64
+	public bool nan; // 0x68
+	public string type; // 0x6C
+	public List<GameObject> root; // 0x70
+	private BoxCollider boxCollider; // 0x74
+
+	// Methods
+
+	// RVA: 0xCC8B40 Offset: 0xCC8B40 VA: 0xCC8B40
+	private void Start() { }
+
+	// RVA: 0xCC90F0 Offset: 0xCC90F0 VA: 0xCC90F0
+	private void Update() { }
+
+	// RVA: 0xCCA680 Offset: 0xCCA680 VA: 0xCCA680
+	private void setAnim(float i) { }
+
+	// RVA: 0xCC9E00 Offset: 0xCC9E00 VA: 0xCC9E00
+	public void checkTargetDirForMe(Vector3 target) { }
+
+	[IteratorStateMachineAttribute] // RVA: 0x26A35C Offset: 0x26A35C VA: 0x26A35C
+	// RVA: 0xCCA6F4 Offset: 0xCCA6F4 VA: 0xCCA6F4
+	private IEnumerator oves() { }
+
+	// RVA: 0xCCA5C4 Offset: 0xCCA5C4 VA: 0xCCA5C4
+	private void kd() { }
+
+	[IteratorStateMachineAttribute] // RVA: 0x26A3C8 Offset: 0x26A3C8 VA: 0x26A3C8
+	// RVA: 0xCCA76C Offset: 0xCCA76C VA: 0xCCA76C
+	private IEnumerator rell() { }
+
+	// RVA: 0xCC9CEC Offset: 0xCC9CEC VA: 0xCC9CEC
+	private void NewDestination() { }
+
+	[IteratorStateMachineAttribute] // RVA: 0x26A434 Offset: 0x26A434 VA: 0x26A434
+	// RVA: 0xCCA7E4 Offset: 0xCCA7E4 VA: 0xCCA7E4
+	private IEnumerator kii1() { }
+
+	// RVA: 0xCCA85C Offset: 0xCCA85C VA: 0xCCA85C
+	private void kidd() { }
+
+	// RVA: 0xCCAF44 Offset: 0xCCAF44 VA: 0xCCAF44
+	public void shp(int shp, int type, bool d) { }
+
+	// RVA: 0xCC9848 Offset: 0xCC9848 VA: 0xCC9848
+	private void add() { }
+
+	// RVA: 0xCCA030 Offset: 0xCCA030 VA: 0xCCA030
+	private bool raw(GameObject obj) { }
+
+	// RVA: 0xCCAFC8 Offset: 0xCCAFC8 VA: 0xCCAFC8
+	public void .ctor() { }
+}
+
+// Namespace: 
+[CompilerGeneratedAttribute] // RVA: 0x25F3AC Offset: 0x25F3AC VA: 0x25F3AC
+private sealed class grhp.<fuse>d__8 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 4370
+{
+	// Fields
+	private int <>1__state; // 0x8
+	private object <>2__current; // 0xC
+	public int i; // 0x10
+	public grhp <>4__this; // 0x14
+
+	// Properties
+	private object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+	private object System.Collections.IEnumerator.Current { get; }
+
+	// Methods
+
+	[DebuggerHiddenAttribute] // RVA: 0x26A5FC Offset: 0x26A5FC VA: 0x26A5FC
+	// RVA: 0xCEB5D0 Offset: 0xCEB5D0 VA: 0xCEB5D0
+	public void .ctor(int <>1__state) { }
+
+	[DebuggerHiddenAttribute] // RVA: 0x26A60C Offset: 0x26A60C VA: 0x26A60C
+	// RVA: 0xCEB5F0 Offset: 0xCEB5F0 VA: 0xCEB5F0 Slot: 5
+	private void System.IDisposable.Dispose() { }
+
+	// RVA: 0xCEB5F4 Offset: 0xCEB5F4 VA: 0xCEB5F4 Slot: 6
+	private bool MoveNext() { }
+
+	[DebuggerHiddenAttribute] // RVA: 0x26A61C Offset: 0x26A61C VA: 0x26A61C
+	// RVA: 0xCEBBE8 Offset: 0xCEBBE8 VA: 0xCEBBE8 Slot: 4
+	private object System.Collections.Generic.IEnumerator<System.Object>.get_Current() { }
+
+	[DebuggerHiddenAttribute] // RVA: 0x26A62C Offset: 0x26A62C VA: 0x26A62C
+	// RVA: 0xCEBBF0 Offset: 0xCEBBF0 VA: 0xCEBBF0 Slot: 8
+	private void System.Collections.IEnumerator.Reset() { }
+
+	[DebuggerHiddenAttribute] // RVA: 0x26A63C Offset: 0x26A63C VA: 0x26A63C
+	// RVA: 0xCEBC38 Offset: 0xCEBC38 VA: 0xCEBC38 Slot: 7
+	private object System.Collections.IEnumerator.get_Current() { }
+}
+
+// Namespace: 
+public class grhp : MonoBehaviour // TypeDefIndex: 4371
+{
+	// Fields
+	public static grhp i; // 0x0
+	public int hp; // 0xC
+	public Text hps; // 0x10
+	public GameObject zhus; // 0x14
+	public fire fire; // 0x18
+	public GameObject wui; // 0x1C
+
+	// Methods
+
+	// RVA: 0xCCB1CC Offset: 0xCCB1CC VA: 0xCCB1CC
+	private void Awake() { }
+
+	// RVA: 0xCCB224 Offset: 0xCCB224 VA: 0xCCB224
+	private void Start() { }
+
+	[IteratorStateMachineAttribute] // RVA: 0x26A590 Offset: 0x26A590 VA: 0x26A590
+	// RVA: 0xCCB258 Offset: 0xCCB258 VA: 0xCCB258
+	private IEnumerator fuse(int i) { }
+
+	// RVA: 0xCCB2E8 Offset: 0xCCB2E8 VA: 0xCCB2E8
+	private void Update() { }
+
+	// RVA: 0xCCB3E8 Offset: 0xCCB3E8 VA: 0xCCB3E8
+	public void .ctor() { }
+}
+
+// Namespace: 
+public class grsethp : MonoBehaviour // TypeDefIndex: 4372

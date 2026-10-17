@@ -1,0 +1,61 @@
+// Namespace: 
+[RequireComponent] // RVA: 0x25DEE0 Offset: 0x25DEE0 VA: 0x25DEE0
+public class AIBehaviour : MonoBehaviour // TypeDefIndex: 3852
+{
+	// Fields
+	public int damage; // 0xC
+	public float moveSpeed; // 0x10
+	public float fireRate; // 0x14
+	public float minDistanceToShoot; // 0x18
+	private float _nextTimeToFire; // 0x1C
+	public float radius; // 0x20
+	public Transform gunTip; // 0x24
+	[SerializeField] // RVA: 0x25FB4C Offset: 0x25FB4C VA: 0x25FB4C
+	private List<GameObject> _targets; // 0x28
+	[SerializeField] // RVA: 0x25FB5C Offset: 0x25FB5C VA: 0x25FB5C
+	private List<GameObject> _newTargets; // 0x2C
+	[SerializeField] // RVA: 0x25FB6C Offset: 0x25FB6C VA: 0x25FB6C
+	private Transform _target; // 0x30
+	[SerializeField] // RVA: 0x25FB7C Offset: 0x25FB7C VA: 0x25FB7C
+	private Transform _newTarget; // 0x34
+	private NavMeshAgent _agent; // 0x38
+	private Animator _anim; // 0x3C
+	private bool _shooting; // 0x40
+
+	// Methods
+
+	// RVA: 0x77CBEC Offset: 0x77CBEC VA: 0x77CBEC
+	private void Awake() { }
+
+	// RVA: 0x77CC74 Offset: 0x77CC74 VA: 0x77CC74
+	private void Start() { }
+
+	// RVA: 0x77CFAC Offset: 0x77CFAC VA: 0x77CFAC
+	private void Update() { }
+
+	// RVA: 0x77CFB0 Offset: 0x77CFB0 VA: 0x77CFB0
+	private void FindTarget() { }
+
+	// RVA: 0x77D5A8 Offset: 0x77D5A8 VA: 0x77D5A8
+	private void Shoot() { }
+
+	// RVA: 0x77D724 Offset: 0x77D724 VA: 0x77D724
+	private bool NewTargetAppearsWhileMoving() { }
+
+	// RVA: 0x77CCBC Offset: 0x77CCBC VA: 0x77CCBC
+	private void GatheringTargetsInformation() { }
+
+	// RVA: 0x77D07C Offset: 0x77D07C VA: 0x77D07C
+	private void MoveandRotateAgent(Transform target) { }
+
+	// RVA: 0x77D354 Offset: 0x77D354 VA: 0x77D354
+	private bool InShootingRange() { }
+
+	// RVA: 0x77DBF8 Offset: 0x77DBF8 VA: 0x77DBF8
+	private void OnDrawGizmosSelected() { }
+
+	// RVA: 0x77DC4C Offset: 0x77DC4C VA: 0x77DC4C
+	public void .ctor() { }
+}
+
+// Namespace: 
