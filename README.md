@@ -18,6 +18,10 @@ The `feat/player-like-bot-policy-v1` development branch adds an isolated, determ
 
 No native behavior improvement is claimed until the real APK can be instrumented and tested.
 
+### Native policy slice v0.1
+
+The branch also includes a guarded first native integration slice in [`integration/NATIVE_POLICY_SLICE.md`](integration/NATIVE_POLICY_SLICE.md) and [`tools/apply_grAI_policy_patch.py`](tools/apply_grAI_policy_patch.py). It applies only the validated-build `grAI` fire-timing and destination-radius edits; it does not claim that the full Python policy is embedded in the APK.
+
 ### Adaptive personalities and squad tactics
 
 The experimental branch additionally includes [mixed-personality bots](experimental/dynamic_squad.py), [squad-level behavior tests](tests/test_dynamic_squad.py), and [research/integration documentation](research/DYNAMIC_BOT_PERSONALITIES.md). Five reproducibly different bots can dynamically hold, push, flank, reposition, search, retreat, and reload based on context. The optional SquadBrain varies allied tactic/destination choices without revealing hidden enemies. **This is Python proof-of-concept code, not native CrossFire Mobile gameplay integration.** Local tests: 28 passed as of October 17, 2026.
