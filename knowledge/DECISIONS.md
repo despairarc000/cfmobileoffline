@@ -3,7 +3,7 @@
 - **Game target:** user's personal/offline CrossFire Mobile Unity/IL2CPP build; avoid claims about CrossFire PC bot files being part of this Android game.
 - **Behavior objective:** five bots should have different, continuous trait mixtures. "Camper", "rusher", "sweaty" are *tendencies*, not permanent assigned classes. Every bot should adapt to danger, objectives, memory and allies.
 - **Navigation objective:** use existing NavMeshAgent; avoid writing a second independent movement owner. Failed paths should be verified and recovered, not just masked with a smaller wandering radius.
-- **Distribution:** all phone setup, downloading small scripts, inspection, diagnostic capture and patching should be **Termux commands**. Do not ask the user to re-download the ~1 GB original game when their local \`cf.apk\` and \`cf_botpatch.apk\` exist.
+- **Distribution:** all phone setup, downloading small scripts, inspection, diagnostic capture and patching should be **Termux commands**. Do not ask the user to re-download the ~1 GB original game when their local `cf.apk` and `cf_botpatch.apk` exist.
 - **Repository content:** keep source summaries, self-written code, minimal evidence and reproducible test fixtures. No third-party native game files, APKs, large generated IL2CPP outputs, keys, or tokens; Git-history risk noted separately.
 - **Development structure:** preserve main; use focused feature branches/draft PRs and verified tests. Do not conflate policy unit tests or successful packaging with real bot behavior in a running game.
 - **Evidence bar:** every address/offset is build-specific, describe confidence; no offset patch before expected-byte/full-build hash checks, native ABI proof and rollback path.

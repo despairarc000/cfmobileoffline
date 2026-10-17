@@ -8,27 +8,27 @@ This is a small, explicit routing system analogous in purpose to a Markdown vaul
 |---|---|---|
 | Current project state / checkpoint | [CURRENT_STATE.md](CURRENT_STATE.md) | [DECISIONS.md](DECISIONS.md) |
 | Why did a bot fail to move? | [NAVIGATION.md](NAVIGATION.md) | [function graph](GRAPH.json), [movement trace plan](../research/DYNAMIC_MOVEMENT_TRACE.md), [ARM evidence](../analysis/grAI_key_methods_arm.txt) |
-| What do the actual \`grAI\` methods do? | [BOT_BEHAVIOR_REVIEW.md](../BOT_BEHAVIOR_REVIEW.md) | [grAI class](../analysis/grAI_definition.txt), [function graph](GRAPH.json) |
+| What do the actual `grAI` methods do? | [BOT_BEHAVIOR_REVIEW.md](../BOT_BEHAVIOR_REVIEW.md) | [grAI class](../analysis/grAI_definition.txt), [function graph](GRAPH.json) |
 | How do bot personalities vary? | [dynamic bot prototype](../experimental/dynamic_squad.py) | [personality research](../research/DYNAMIC_BOT_PERSONALITIES.md), [behavior tests](../tests/test_dynamic_squad.py) |
 | How do I update the bot APK on Termux? | [command-only instructions](../termux/COMMAND_ONLY_START.md) | [local patcher](../termux/local_apk_patch.py), [native limits](../integration/NATIVE_POLICY_SLICE.md) |
 | What is verified vs hypothesized? | [NAVIGATION.md](NAVIGATION.md) | [BOT_BEHAVIOR_REVIEW.md](../BOT_BEHAVIOR_REVIEW.md) |
 
 ## Query / maintenance
 
-\`\`\`sh
+```sh
 python3 tools/context_router.py --list
 python3 tools/context_router.py navigation
 python3 tools/context_router.py --validate
 python3 -m unittest discover -s tests -v
-\`\`\`
+```
 
 The router only prints the smallest relevant set of tracked files; it does not automatically download large third-party binaries, consult private chats, run Frida or change the APK.
 
 ## Knowledge storage
 
-- \`CURRENT_STATE.md\`: single source of truth for milestone status.
-- \`DECISIONS.md\`: durable user choices and technical guardrails.
-- \`NAVIGATION.md\`: source-grounded navigation understanding, gaps, tests.
-- \`GRAPH.json\`: machine-checkable small function/component graph.
-- \`ROUTES.json\`: topic-to-file routing manifest.
-- \`AGENTS.md\`: evidence writing standards for this folder.
+- `CURRENT_STATE.md`: single source of truth for milestone status.
+- `DECISIONS.md`: durable user choices and technical guardrails.
+- `NAVIGATION.md`: source-grounded navigation understanding, gaps, tests.
+- `GRAPH.json`: machine-checkable small function/component graph.
+- `ROUTES.json`: topic-to-file routing manifest.
+- `AGENTS.md`: evidence writing standards for this folder.

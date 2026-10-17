@@ -31,9 +31,9 @@ Unity may give infinity for unknown remainingDistance; do not treat infinity as 
 
 ## Per-bot control handoff
 
-The Python spec composes \`DynamicBot\` + \`NavigationGuard\` in \`experimental/bot_controller.py\`.
+The Python spec composes `DynamicBot` + `NavigationGuard` in `experimental/bot_controller.py`.
 
-\`\`\`text
+```text
 Native grAI observations + actual NavMesh telemetry
     -> DynamicNavigationController.step(...)
         -> NavigationGuard.observe(...)
@@ -43,18 +43,18 @@ Native grAI observations + actual NavMesh telemetry
     -> output.set_destination
         -> [OPTIONAL] one existing game movement writer calls SetDestination
     -> on next tick: report actual accepted bool and path status back
-\`\`\`
+```
 
-The \`decision.action.destination\` is a **proposal**. Only \`output.set_destination\` is a new command. While native path calculation is pending, do not overwrite it each tick. The chosen tactic may change in this interval without immediately changing the native path. If movement is purposefully stopped for animation/reload, guard does not report a false stall. Reset a bot's guard on respawn.
+The `decision.action.destination` is a **proposal**. Only `output.set_destination` is a new command. While native path calculation is pending, do not overwrite it each tick. The chosen tactic may change in this interval without immediately changing the native path. If movement is purposefully stopped for animation/reload, guard does not report a false stall. Reset a bot's guard on respawn.
 
-**Important:** A Python class being testable does not mean the native APK can execute Python, or that anyone has confirmed safe IL2CPP hooking. A future native implementation must port this state/logic to an approved local test build and ensure the game's original \`grAI.Update\`, coroutines and any replacement policy do not issue conflicting movement, aim, or firing commands.
+**Important:** A Python class being testable does not mean the native APK can execute Python, or that anyone has confirmed safe IL2CPP hooking. A future native implementation must port this state/logic to an approved local test build and ensure the game's original `grAI.Update`, coroutines and any replacement policy do not issue conflicting movement, aim, or firing commands.
 
 ## Safe next experiment
 
-1. Obtain a read-only **on-device** trace using the repo's \`tools/frida_trace_grai_movement.js\` on a compatible authorized device. The current script has NOT been run successfully and may require root or a Frida Gadget instrumented test build. ADB alone does not make Frida attachable.
-2. Capture a blocked-destination case and log calls to \`NewDestination\`, \`SetDestination\` and path-state getters; verify ABI and accepted flag. Distinguish a real failed path from intentional stopping.
-3. Confirm original \`grAI.Update\` ownership of movement and whether some coroutine retries paths. Do not disable original behavior before this.
+1. Obtain a read-only **on-device** trace using the repo's `tools/frida_trace_grai_movement.js` on a compatible authorized device. The current script has NOT been run successfully and may require root or a Frida Gadget instrumented test build. ADB alone does not make Frida attachable.
+2. Capture a blocked-destination case and log calls to `NewDestination`, `SetDestination` and path-state getters; verify ABI and accepted flag. Distinguish a real failed path from intentional stopping.
+3. Confirm original `grAI.Update` ownership of movement and whether some coroutine retries paths. Do not disable original behavior before this.
 4. Create a tiny native read-only telemetry bridge first, gated by full native library SHA-256 and reversible per-build hooks.
 5. Only then implement the one-writer controller port, measure arrival/stuck outcomes and mobile frame budget with 2/5/8 bots, and enable new tactics one at a time.
 
-Everything in this repository's new knowledge/AI source is safe to download to Termux as small text via authenticated \`gh\`. **Do not re-download, publish, or upload the user's 1 GB APK or the proprietary native library.**
+Everything in this repository's new knowledge/AI source is safe to download to Termux as small text via authenticated `gh`. **Do not re-download, publish, or upload the user's 1 GB APK or the proprietary native library.**
