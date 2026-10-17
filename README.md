@@ -25,3 +25,10 @@ The branch also includes a guarded first native integration slice in [`integrati
 ### Adaptive personalities and squad tactics
 
 The experimental branch additionally includes [mixed-personality bots](experimental/dynamic_squad.py), [squad-level behavior tests](tests/test_dynamic_squad.py), and [research/integration documentation](research/DYNAMIC_BOT_PERSONALITIES.md). Five reproducibly different bots can dynamically hold, push, flank, reposition, search, retreat, and reload based on context. The optional SquadBrain varies allied tactic/destination choices without revealing hidden enemies. **This is Python proof-of-concept code, not native CrossFire Mobile gameplay integration.** Local tests: 28 passed as of October 17, 2026.
+
+
+## No-redownload local APK reuse (experimental)
+
+The [Termux local APK reuse guide](termux/LOCAL_APK_REUSE.md) explains how to inspect an APK you already have, or recover a single-file installed APK over authorized local ADB, **without downloading the game again**. [The new safe patcher](termux/local_apk_patch.py) checks exact original/native hashes, patches a local copy, ZIP-aligns before APK signing, and verifies results; unit tests include a mocked-signing APK repack. The old Termux entry point now delegates to it.
+
+**Important:** These packaging tools still apply only the old two constants (fire timing and wander radius). They do not install the dynamic camper/rusher/sweaty/squad Python personalities into the actual Unity IL2CPP game. That requires game-specific native hooks and device tests.
