@@ -62,10 +62,12 @@ class AgentTelemetry:
             raise ValueError("now must be finite")
         if not isfinite(self.speed) or self.speed < 0:
             raise ValueError("speed cannot be negative or nonfinite")
+        # Unity can report infinity when the remaining path distance is unknown.
+        # Only NaN/negative values are invalid. An infinite value is NOT arrival.
         if self.remaining_distance is not None and (
-            not isfinite(self.remaining_distance) or self.remaining_distance < 0
+            self.remaining_distance != self.remaining_distance or self.remaining_distance < 0
         ):
-            raise ValueError("remaining distance cannot be negative or nonfinite")
+            raise ValueError("remaining distance cannot be negative or NaN")
         if not all(isfinite(v) for v in (self.position.x, self.position.z)):
             raise ValueError("position must be finite")
 
@@ -153,8 +155,10 @@ class NavigationGuard:
         if self.goal is not None:
             if self.goal.distance(destination) <= self.config.goal_match_radius:
                 return False  # don't spam SetDestination each frame
-            if self.pending:
-                return False  # let pending query finish / time out first
+            if self.pending or (
+                self.goal_since is not None and now - self.goal_since < self.config.start_grace
+            ):
+                return False  # prevent racing a previous request before Unity has processed it
         self.goal = destination
         self.goal_since = now
         self.progress_since = now
