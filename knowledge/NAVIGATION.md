@@ -50,7 +50,7 @@ The independent `experimental/navigation_guard.py` module is now implemented and
 
 Unity's scripting documentation states that `NavMeshAgent.remainingDistance` can be **infinite** if its value is unknown, not necessarily an error. The guard treats infinity as unknown/non-arrived and delays remaining-distance arrival checks until the path has had startup time. Source: https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/ai/navmeshagent/remainingdistance (behavior also documented in older API versions). A true device adapter also needs to verify path-status and whether a movement-command acceptance result belongs to the current goal.
 
-The new `tests/test_navigation_guard.py` verifies navigation states and a guarded fallback through the existing PlayerLikeBot `path_failed` interface. The Python model and the real game's engine path flags remain entirely separate until instrumented integration.
+The new `tests/test_navigation_guard.py` verifies navigation states and a guarded fallback through the existing PlayerLikeBot `path_failed` interface. `experimental/bot_controller.py` composes `DynamicBot` with `NavigationGuard`, exposing a distinct `set_destination` command *only for a newly admissible goal*. Its 7 tests verify one-writer behavior, pending suppression, rejected-goal fallback, and telemetry identity/time consistency. Read `integration/NAVIGATION_BRIDGE_CONTRACT.md` before native porting. The Python model and the real game's engine path flags remain entirely separate until instrumented integration.
 
 ## Failure hypotheses and how to falsify them
 
