@@ -2,7 +2,7 @@
 
 [Command-only installation and low-data estimates](bridge/README.md) · [restricted worker source](bridge/termux_worker.py) · [mocked security tests](tests/test_termux_bridge.py).
 
-The worker polls a **private GitHub issue label** only while the user runs it in Termux. It has just four permitted read-only actions: health, APK native fingerprint, Phase 1 static call summary, and ADB/Frida availability. It never downloads the game, uploads private APK/ELF bytes, modifies app files, or accepts arbitrary commands from an issue. This is **not an SSH link or automatic 24/7 assistant**; first actual Termux round-trip remains pending.
+The worker polls a **private GitHub author-filtered issue queue** only while the user runs it in Termux. It has just four permitted read-only actions: health, APK native fingerprint, Phase 1 static call summary, and ADB/Frida availability. It never downloads the game, uploads private APK/ELF bytes, modifies app files, or accepts arbitrary commands from an issue. This is **not an SSH link or automatic 24/7 assistant**; first actual Termux round-trip remains pending.
 
 ## Phase 1 native bot diagnostics (existing APK)
 
