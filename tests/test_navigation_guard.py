@@ -135,6 +135,25 @@ class NavigationRecoveryTests(unittest.TestCase):
         self.assertFalse(self.guard.request(self.b, .2))
         self.assertEqual(self.guard.goal, self.a)
 
+    def test_unity_infinite_remaining_distance_is_not_arrival(self):
+        from math import inf
+        self.guard.request(self.a, 0)
+        result = self.guard.observe(self.t(.8, has_path=True, remaining_distance=inf))
+        self.assertEqual(result.phase, NavPhase.MOVING)
+        self.assertFalse(result.path_failed)
+
+    def test_second_request_in_startup_grace_is_deferred(self):
+        self.assertTrue(self.guard.request(self.a, 0))
+        self.assertFalse(self.guard.request(self.b, .1))
+        self.assertEqual(self.guard.goal, self.a)
+
+    def test_reported_velocity_without_progress_eventually_fails(self):
+        self.guard.observe(self.t(0))
+        self.guard.request(self.a, 0)
+        self.guard.observe(self.t(.6, has_path=True, speed=1.0))
+        result = self.guard.observe(self.t(3.1, has_path=True, speed=1.0))
+        self.assertTrue(result.path_failed)
+
     def test_two_bots_do_not_share_failed_goal_blacklist(self):
         second = NavigationGuard(self.guard.config)
         self.guard.request(self.a, 0)
