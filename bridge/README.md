@@ -6,7 +6,7 @@
 
 - Downloading the two **small text scripts** (worker and Phase 1 analyzer) is on the order of tens of KB plus HTTPS overhead. No 1 GB game download, native ELF upload, or APK replacement.
 - **On-demand:** run once when a GitHub task is queued. Between checks, it transfers **zero** data.
-- **Polling:** with `watch --minutes 30`, the worker makes about 48 small GitHub issue-list queries daily. With no pending tasks, the filtered response is nearly empty. Idle usage should usually be **well below a few MB/day**, but network headers, authentication overhead, carrier accounting, GitHub response changes and retries vary; this is **not a hard data guarantee**.
+- **Polling:** with `watch --minutes 30`, the worker makes about 48 small GitHub issue-list queries daily. When idle, the author-filtered response may still include unrelated issues or pull requests, so bandwidth can be higher than an empty response. Idle usage should usually be **well below a few MB/day**, but network headers, authentication overhead, carrier accounting, GitHub response changes and retries vary; this is **not a hard data guarantee**.
 - A task result is capped at roughly 5.5 KB of serialized diagnostic output, plus a short GitHub issue comment. `phase1_static` reads ~16.8 MB **locally** from the game APK; local storage reads are not mobile data.
 - One-time `pkg install` of missing Termux packages can download many MB; skip installation if `gh` and `python3` already exist (as on the user's current phone).
 - Termux's Android background process may be killed. The bridge does not promise 24/7 uptime or execution after closing Termux.
