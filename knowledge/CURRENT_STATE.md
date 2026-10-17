@@ -1,6 +1,6 @@
 # CURRENT_STATE — cfmobileoffline
 
-Checkpoint: **2026-10-18, Phase 1 native diagnostics prepared and CI tested**. Research and navigation foundation previously completed. Active branch: `feat/phase1-native-diagnostics`. This file takes precedence over older research status paragraphs.
+Checkpoint: **2026-10-18, restricted GitHub–Termux bridge prepared and CI tested**. Phase 1 diagnostics and prior bot research remain available. Active branch: `feat/termux-github-bridge`. This file takes precedence over older research status paragraphs.
 
 ## Verified repository condition
 - The repository is private; the current six original branch tips were cleaned of `analysis/il2cpp.h` (~11.8 MB) and `analysis/script.json` (~17.7 MB); `.gitignore` blocks reintroduction. **Older commits may still contain these objects**; no history rewrite was performed.
@@ -57,5 +57,14 @@ Checkpoint: **2026-10-18, Phase 1 native diagnostics prepared and CI tested**. R
 - Unit tests and CI cover synthetic ARM ELF address remapping, BL target arithmetic, unknown-hash refusal, APK immutability, and script generation. This is **not a gameplay result**.
 - Await the user's `inspect` and `doctor` command outputs to choose a feasible live instrumentation strategy, or continue static analysis locally when Frida is unavailable.
 
+## Low-mobile-data bridge checkpoint
+
+- A **restricted task worker**, not direct SSH, now exists in `bridge/termux_worker.py` with command-only setup in `bridge/README.md`.
+- It uses the user's already authenticated `gh` CLI and a dedicated `cfbridge` GitHub issue label; task title/body/author/action are validated. Allowed actions are `health`, `apk_status`, `phase1_static`, `runtime_precheck`. **No arbitrary shell, APK patching, software installation, secrets, file upload, game dump or process instrumentation.**
+- `once` fetches tasks only when invoked, while `watch --minutes 30` polls slowly **only while Termux runs**. The worker is **not yet installed or exercised on the user's phone**. Android may stop a background process. No ChatGPT autonomous execution is implied.
+- Security tests `tests/test_termux_bridge.py` mock GitHub and use a tiny synthetic ZIP; passing CI doesn't guarantee GitHub auth on the phone or task-roundtrip operation.
+- Avoid another game download: `cf.apk` and `cf_botpatch.apk` already exist in `~/storage/shared/cfmobileoffline`; `phase1_static` uses the locally installed analyzer and streams only the native library into memory.
+- Local observation/diagnostic results may be shared in small **private GitHub issue comments**, still readable to collaborators and retained in issue history. No exact device identifier should be returned.
+
 ## Immediate next action
-Run Phase 1 local SHA/ELF audit with the user's existing cf.apk and get doctor output first; only then attempt compatible authorized **read-only device traces** of `grAI.NewDestination`, `NavMeshAgent.SetDestination`, path pending, has path, remaining distance and velocity, using the original/previously patched APK locally. Only after observing failure mode should we design a build-specific native movement fix. No 1 GB download is needed while the user's existing APK remains accessible.
+Have user install/start approved read-only bridge via Termux commands, then create a health-check issue and inspect its sanitized result; thereafter run Phase 1 local SHA/ELF audit using the existing cf.apk and get runtime precheck output; only then attempt compatible authorized **read-only device traces** of `grAI.NewDestination`, `NavMeshAgent.SetDestination`, path pending, has path, remaining distance and velocity, using the original/previously patched APK locally. Only after observing failure mode should we design a build-specific native movement fix. No 1 GB download is needed while the user's existing APK remains accessible.
