@@ -169,6 +169,16 @@
         "tools/frida_trace_grai_movement.js"
       ],
       "confidence": "prepared-not-run"
+    },
+    {
+      "id": "Python.DynamicNavigationController",
+      "kind": "prototype",
+      "address": null,
+      "evidence": [
+        "experimental/bot_controller.py",
+        "tests/test_bot_controller.py"
+      ],
+      "confidence": "verified-source"
     }
   ],
   "edges": [
@@ -314,6 +324,35 @@
       "relation": "prototype handles infinite unknown and confirmed arrivals; native adapter pending",
       "evidence": [
         "experimental/navigation_guard.py",
+        "knowledge/NAVIGATION.md"
+      ],
+      "confidence": "planned"
+    },
+    {
+      "from": "Python.DynamicNavigationController",
+      "to": "Python.DynamicBot",
+      "relation": "calls per-bot tactical decision through host observation",
+      "evidence": [
+        "experimental/bot_controller.py"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "from": "Python.DynamicNavigationController",
+      "to": "Python.NavigationGuard",
+      "relation": "filters candidates and emits at most one new movement request",
+      "evidence": [
+        "experimental/bot_controller.py",
+        "tests/test_bot_controller.py"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "from": "Python.DynamicNavigationController",
+      "to": "NavMeshAgent.SetDestination",
+      "relation": "planned host bridge executes only newly gated commands; no native link yet",
+      "evidence": [
+        "experimental/bot_controller.py",
         "knowledge/NAVIGATION.md"
       ],
       "confidence": "planned"
