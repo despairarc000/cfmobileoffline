@@ -2,6 +2,9 @@
 import importlib.util
 from pathlib import Path
 import tempfile
+import hashlib
+import shutil
+from unittest import mock
 import unittest
 import zipfile
 
@@ -41,8 +44,7 @@ class LocalPatchTests(unittest.TestCase):
 
     def test_recognize_only_known_sha_and_extract_specific_zip_entry(self):
         original = self.library_bytes()
-        from hashlib import sha256
-        expected = sha256(original).hexdigest()
+        expected = hashlib.sha256(original).hexdigest()
         with tempfile.TemporaryDirectory() as td:
             file = Path(td) / 'old.apk'
             with zipfile.ZipFile(file, 'w') as archive:
@@ -77,6 +79,56 @@ class LocalPatchTests(unittest.TestCase):
             file = Path(td) / 'test.apk'
             with self.assertRaises(module.PatchError):
                 module.build(file, file, key_store=Path(td) / 'key', key_pass='temp-pass')
+
+    def test_mocked_end_to_end_repack_preserves_other_files(self):
+        # Real ZIP replacement, mocked Android signing/alignment executables.
+        # This tests packaging logic, NOT a valid Android signature.
+        original = self.library_bytes()
+        patched = bytearray(original)
+        for _, off, old, new in module.PATCHES:
+            patched[off:off + len(old)] = new
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / 'source.apk'
+            dst = Path(td) / 'patched.apk'
+            keystore = Path(td) / 'testkey'
+            keystore.write_bytes(b'FAKE KEY FOR UNIT TEST')
+            with zipfile.ZipFile(src, 'w') as archive:
+                archive.writestr('assets/levels.bin', b'UNCHANGED LEVEL DATA')
+                archive.writestr(module.LIBRARY, original, compress_type=zipfile.ZIP_STORED)
+            source_bytes = src.read_bytes()
+            actions = []
+            real_run = module.run
+
+            def mocked_android_tools(argv, cwd=None, acceptable=(0,)):
+                actions.append(argv[0] + ':' + ('check' if '-c' in argv else 'run'))
+                if argv[0] == 'zipalign':
+                    if '-c' not in argv:
+                        shutil.copy2(argv[-2], argv[-1])
+                elif argv[0] == 'apksigner':
+                    pass
+                else:
+                    return real_run(argv, cwd=cwd, acceptable=acceptable)
+
+            real_inspect = module.inspect_apk
+
+            def inspect_fixture(path, extracted_library=None):
+                return real_inspect(path, extracted_library,
+                                    known_original=hashlib.sha256(original).hexdigest(),
+                                    known_patched=hashlib.sha256(patched).hexdigest())
+
+            with mock.patch.object(module, 'PATCHED_SHA256', hashlib.sha256(patched).hexdigest()), \
+                 mock.patch.object(module, 'inspect_apk', inspect_fixture), \
+                 mock.patch.object(module, 'require_commands', lambda items: None), \
+                 mock.patch.object(module, 'run', mocked_android_tools):
+                result = module.build(src, dst, key_store=keystore, key_pass='fixture-only')
+            self.assertTrue(dst.exists())
+            self.assertEqual(src.read_bytes(), source_bytes)
+            with zipfile.ZipFile(dst) as archive:
+                self.assertEqual(archive.read('assets/levels.bin'), b'UNCHANGED LEVEL DATA')
+                self.assertEqual(archive.read(module.LIBRARY), patched)
+                self.assertEqual(archive.namelist().count(module.LIBRARY), 1)
+            self.assertLess(actions.index('zipalign:run'), actions.index('apksigner:run'))
+            self.assertEqual(result['patched_library_sha256'], hashlib.sha256(patched).hexdigest())
 
     def test_command_inspect_unknown_binary_does_not_modify(self):
         with tempfile.TemporaryDirectory() as td:
