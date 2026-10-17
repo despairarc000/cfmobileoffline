@@ -217,6 +217,26 @@
         "research/EXPERIMENT_AND_ACCEPTANCE.md"
       ],
       "confidence": "prepared-not-run"
+    },
+    {
+      "id": "Phase1.LocalNativeProbe",
+      "kind": "research",
+      "address": null,
+      "evidence": [
+        "termux/phase1_probe.py",
+        "research/PHASE1_COMMAND_ONLY.md"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "id": "Phase1.GuardedActivityCounter",
+      "kind": "diagnostic",
+      "address": null,
+      "evidence": [
+        "termux/phase1_activity_template.js",
+        "research/PHASE1_COMMAND_ONLY.md"
+      ],
+      "confidence": "prepared-not-run"
     }
   ],
   "edges": [
@@ -420,6 +440,42 @@
       "relation": "prepared bounded raw-register probe only, ABI undecoded",
       "evidence": [
         "tools/frida_trace_grai_movement_v2.js"
+      ],
+      "confidence": "prepared-not-run"
+    },
+    {
+      "from": "Phase1.LocalNativeProbe",
+      "to": "grAI.Update",
+      "relation": "maps native ELF PT_LOAD and scans bounded ARM BL window; static only",
+      "evidence": [
+        "termux/phase1_probe.py"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "from": "Phase1.LocalNativeProbe",
+      "to": "BP.AddAI",
+      "relation": "inspects candidate bot-spawn function entry and bounded calls; active use still unknown",
+      "evidence": [
+        "termux/phase1_probe.py"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "from": "Phase1.GuardedActivityCounter",
+      "to": "grAI.Update",
+      "relation": "prepared prologue-guarded observation hook, never run on a device",
+      "evidence": [
+        "termux/phase1_activity_template.js"
+      ],
+      "confidence": "prepared-not-run"
+    },
+    {
+      "from": "Phase1.GuardedActivityCounter",
+      "to": "BP.AddAI",
+      "relation": "prepared spawn candidate hook; no live hit verified",
+      "evidence": [
+        "termux/phase1_activity_template.js"
       ],
       "confidence": "prepared-not-run"
     }
