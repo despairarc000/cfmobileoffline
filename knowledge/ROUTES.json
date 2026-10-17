@@ -24,7 +24,11 @@
         "analysis/grAI_key_methods_arm.txt",
         "experimental/bot_controller.py",
         "tests/test_bot_controller.py",
-        "integration/NAVIGATION_BRIDGE_CONTRACT.md"
+        "integration/NAVIGATION_BRIDGE_CONTRACT.md",
+        "research/BOT_RESEARCH_2026-10-18.md",
+        "research/BEHAVIOR_ARCHITECTURE.md",
+        "research/EXPERIMENT_AND_ACCEPTANCE.md",
+        "tools/frida_trace_grai_movement_v2.js"
       ]
     },
     "native": {
@@ -37,7 +41,10 @@
         "analysis/grAI_key_methods_arm.txt",
         "integration/NATIVE_POLICY_SLICE.md",
         "patches/BOT_PATCH_NOTES.md",
-        "integration/NAVIGATION_BRIDGE_CONTRACT.md"
+        "integration/NAVIGATION_BRIDGE_CONTRACT.md",
+        "research/NATIVE_IMPLEMENTATION_OPTIONS.md",
+        "tools/research_evidence_audit.py",
+        "tools/frida_trace_grai_movement_v2.js"
       ]
     },
     "bots": {
@@ -49,7 +56,9 @@
         "experimental/dynamic_squad.py",
         "research/DYNAMIC_BOT_PERSONALITIES.md",
         "tests/test_dynamic_squad.py",
-        "experimental/bot_controller.py"
+        "experimental/bot_controller.py",
+        "research/BOT_RESEARCH_2026-10-18.md",
+        "research/BEHAVIOR_ARCHITECTURE.md"
       ]
     },
     "termux": {
@@ -79,7 +88,22 @@
         "tests/test_knowledge_routes.py",
         "tests/test_navigation_guard.py",
         "tests/test_dynamic_squad.py",
-        "tests/test_bot_controller.py"
+        "tests/test_bot_controller.py",
+        "tools/research_evidence_audit.py",
+        "tests/test_research_evidence.py"
+      ]
+    },
+    "research": {
+      "description": "Evidence-based FPS bot behavior research, feasibility, measurements and sources",
+      "files": [
+        "AGENTS.md",
+        "knowledge/CURRENT_STATE.md",
+        "research/BOT_RESEARCH_2026-10-18.md",
+        "research/BEHAVIOR_ARCHITECTURE.md",
+        "research/NATIVE_IMPLEMENTATION_OPTIONS.md",
+        "research/EXPERIMENT_AND_ACCEPTANCE.md",
+        "tools/research_evidence_audit.py",
+        "tests/test_research_evidence.py"
       ]
     }
   }
