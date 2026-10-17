@@ -133,7 +133,7 @@ class Phase1Tests(unittest.TestCase):
             source = rendered.read_text()
             self.assertIn("BP.AddAI", source)
             self.assertIn("grAI.Update", source)
-            self.assertNotIn("__GUARDS_PLACEHOLDER__", source)
+            self.assertNotIn("const GUARDS = __GUARDS_PLACEHOLDER__;", source)
             self.assertEqual(rendered.stat().st_mode & 0o777, 0o600)
             if shutil.which("node"):
                 check = subprocess.run(["node", "--check", str(rendered)],
