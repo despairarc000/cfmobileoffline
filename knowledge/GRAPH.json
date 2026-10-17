@@ -502,7 +502,7 @@
     {
       "from": "Bridge.GitHubIssueQueue",
       "to": "Bridge.TermuxWorker",
-      "relation": "private issue task label+owner+action allowlist; requires Termux explicitly running",
+      "relation": "GitHub creator-filtered issues with strict author/title/action parsing; Termux explicitly running",
       "evidence": [
         "bridge/termux_worker.py",
         "bridge/README.md"
