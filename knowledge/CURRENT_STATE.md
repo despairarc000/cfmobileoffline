@@ -1,0 +1,43 @@
+# CURRENT_STATE — cfmobileoffline
+
+Checkpoint: **2026-10-18, knowledge + navigation foundation, CI verified**. Branch: `feat/knowledge-navigation-foundation`. This file takes precedence over older research status paragraphs.
+
+## Verified repository condition
+- The repository is private; the current six original branch tips were cleaned of `analysis/il2cpp.h` (~11.8 MB) and `analysis/script.json` (~17.7 MB); `.gitignore` blocks reintroduction. **Older commits may still contain these objects**; no history rewrite was performed.
+- The small `grAI` class extract, ARM method disassembly, bot behavior review and patch notes remain available. These are source extracts, not proof of device behavior.
+- The user ran the local `local_apk_patch.py inspect`: the original `cf.apk` contains native SHA-256 `ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e`; `cf_botpatch.apk` contains `fc459343673783a836536b1f03400d0f62a0bc2a16e3379407c7b2cb7b5eabcd`. Both APKs are **already on the user's phone**. Hash confirmation does not imply actual gameplay validation.
+- Native patch v0.1 changes only a fire-timer literal and a random wander-radius constant; no mixed-personality integration.
+- Python `PlayerLikeBot` and `DynamicBot`/squad models exist, with prior reported local unit testing. These are offline policies, not native Unity controllers.
+
+## Development board
+
+| Stage | State | Gate / evidence |
+|---|---|---|
+| Root-first knowledge routing, graph, evidence rules | **Implemented and CI tested (portable)** | AGENTS.md, topic router, graph, evidence ledger, validation |
+| Map `grAI.NewDestination` / NavMesh calls | Static evidence present | `NAVIGATION.md` and ARM extract |
+| Navigation recovery guard in portable prototype | **Implemented and CI tested (portable only)** | 25 navigation tests: rejection, pending, stuck, cooldown, arrival, infinity, intentional stop, bot fallback |
+| Personality-to-navigation one-writer controller contract | **Implemented and CI tested (portable only)** | 7 adapter tests; real NavMesh adapter and runtime control not implemented |
+| Actual `grAI` navigation failure trace on Android | **Not done** | Validated local Frida/device trace |
+| NavMesh path-complete + cover candidate production in Unity | **Not done** | Verified Unity/IL2CPP hook and API behavior |
+| Native per-bot dynamic camper/rusher/mixed personalities | **Not done** | New native integration patch plus device gameplay |
+| APK native old two-value patch | Hash verified locally by user | Android gameplay and signing confirmation still required |
+
+## Automated verification
+
+- GitHub Actions workflow `.github/workflows/python-research.yml` runs route-graph validation, all Python unit tests, and Termux shell syntax checks. **Latest navigation change before checkpoint documentation passed** in the GitHub Actions run for commit `d2c72b2` (77 Python unit tests at that commit; later controller added 7 tests for a total of **84**; no game binary used). After each subsequent commit check the newest run, because a prior green run does not validate later changes.
+- The knowledge system is **versioned Git files and an executable CLI router**, not an always-running ICM daemon, Obsidian index, or Graphify service. It requires agents to follow `AGENTS.md` and maintain the graph/ledger as evidence changes.
+
+## Technical handoff
+
+- `experimental/bot_controller.py`: makes a *new* native movement request only through the external guard, not each tactical tick.
+- `integration/NAVIGATION_BRIDGE_CONTRACT.md`: source function addresses, host telemetry/ownership obligations, next device trace and native gate. No actual native hook or device run yet.
+
+## Critical unknowns
+1. Whether `grAI.Update` or a coroutine already checks `NavMeshAgent.pathStatus` / `hasPath` and recovers failed movement. **Do not claim it never does.**
+2. Correct live ABI, agent pointer ownership and real navigation telemetry on the exact APK build.
+3. True target-facing Transform/muzzle behavior vs Animator-only direction; combat coroutine overlap.
+4. Tactically meaningful cover/flank positions extracted from live map geometry; separate agents need valid, map-based candidate lists.
+5. Compatible device/test environment for Frida and successful APK signing/installation.
+
+## Immediate next action
+Keep route validation/tests green, then obtain small **read-only device traces** of `grAI.NewDestination`, `NavMeshAgent.SetDestination`, path pending, has path, remaining distance and velocity, using the original/previously patched APK locally. Only after observing failure mode should we design a build-specific native movement fix. No 1 GB download is needed while the user's existing APK remains accessible.

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "topics": {
+    "start": {
+      "description": "Current checkpoint and rules",
+      "files": [
+        "AGENTS.md",
+        "knowledge/CURRENT_STATE.md",
+        "knowledge/INDEX.md",
+        "knowledge/DECISIONS.md"
+      ]
+    },
+    "navigation": {
+      "description": "grAI pathfinding, nav hooks, and prototype recovery",
+      "files": [
+        "AGENTS.md",
+        "knowledge/CURRENT_STATE.md",
+        "knowledge/NAVIGATION.md",
+        "knowledge/GRAPH.json",
+        "research/DYNAMIC_MOVEMENT_TRACE.md",
+        "experimental/navigation_guard.py",
+        "tests/test_navigation_guard.py",
+        "analysis/grAI_definition.txt",
+        "analysis/grAI_key_methods_arm.txt",
+        "experimental/bot_controller.py",
+        "tests/test_bot_controller.py",
+        "integration/NAVIGATION_BRIDGE_CONTRACT.md"
+      ]
+    },
+    "native": {
+      "description": "Game classes, ARM disassembly and known binary edit limits",
+      "files": [
+        "AGENTS.md",
+        "knowledge/CURRENT_STATE.md",
+        "BOT_BEHAVIOR_REVIEW.md",
+        "analysis/grAI_definition.txt",
+        "analysis/grAI_key_methods_arm.txt",
+        "integration/NATIVE_POLICY_SLICE.md",
+        "patches/BOT_PATCH_NOTES.md",
+        "integration/NAVIGATION_BRIDGE_CONTRACT.md"
+      ]
+    },
+    "bots": {
+      "description": "Individual FPS bot traits and tactical decisions",
+      "files": [
+        "AGENTS.md",
+        "knowledge/CURRENT_STATE.md",
+        "experimental/player_like_bot.py",
+        "experimental/dynamic_squad.py",
+        "research/DYNAMIC_BOT_PERSONALITIES.md",
+        "tests/test_dynamic_squad.py",
+        "experimental/bot_controller.py"
+      ]
+    },
+    "termux": {
+      "description": "Commands only; local APK inspect/patch/recover",
+      "files": [
+        "AGENTS.md",
+        "knowledge/DECISIONS.md",
+        "termux/COMMAND_ONLY_START.md",
+        "termux/local_apk_patch.py",
+        "termux/recover_installed_apk.sh"
+      ]
+    },
+    "compliance": {
+      "description": "Safe repository contents and third-party extraction controls",
+      "files": [
+        "AGENTS.md",
+        ".gitignore",
+        "knowledge/CURRENT_STATE.md",
+        "knowledge/DECISIONS.md"
+      ]
+    },
+    "tests": {
+      "description": "Regression checks and code-only quality gates",
+      "files": [
+        "AGENTS.md",
+        "tools/context_router.py",
+        "tests/test_knowledge_routes.py",
+        "tests/test_navigation_guard.py",
+        "tests/test_dynamic_squad.py",
+        "tests/test_bot_controller.py"
+      ]
+    }
+  }
+}
