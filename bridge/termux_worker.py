@@ -6,7 +6,7 @@ Only the authorized repo owner can queue one of four read-only operations.
 Termux runs only when the user invokes 'once' or 'watch'.
 
 Issue title: [CFBRIDGE] descriptive title
-Issue label: cfbridge
+Issue label: optional (no permission needed to create one)
 Exact issue body:
 CFBRIDGE_TASK_V1
 {"action":"health"}
@@ -30,7 +30,7 @@ import zipfile
 
 REPO = "despairarc000/cfmobileoffline"
 OWNER = "despairarc000"
-LABEL = "cfbridge"
+LABEL = "cfbridge"  # historical optional label, NOT required for setup
 TITLE_PREFIX = "[CFBRIDGE] "
 MARKER = "CFBRIDGE_TASK_V1"
 ALLOWED = frozenset(("health", "apk_status", "phase1_static", "runtime_precheck"))
@@ -91,24 +91,6 @@ def check_auth():
         raise BridgeError("login_with_gh_auth_login")
 
 
-def ensure_label():
-    """Called only from 'setup', not on each mobile-data poll."""
-    try:
-        gh_api(f"labels/{LABEL}")
-        return
-    except BridgeError:
-        pass
-    try:
-        gh_api("labels", "POST", {"name": LABEL, "color": "6b7280",
-               "description": "Restricted read-only Termux tasks"})
-    except BridgeError:
-        # Another client may have created it during our POST.
-        try:
-            gh_api(f"labels/{LABEL}")
-        except BridgeError:
-            raise BridgeError("could_not_create_cfbridge_label")
-
-
 def parse_task(issue):
     if not isinstance(issue, dict) or issue.get("pull_request"):
         return None
@@ -119,10 +101,6 @@ def parse_task(issue):
     if not isinstance(issue.get("title"), str):
         return None
     if not issue["title"].startswith(TITLE_PREFIX):
-        return None
-    label_names = {x.get("name") for x in issue.get("labels", [])
-                   if isinstance(x, dict)}
-    if LABEL not in label_names:
         return None
     body = issue.get("body")
     if not isinstance(body, str) or len(body.encode("utf-8")) > 200:
@@ -273,7 +251,9 @@ def close_task(number):
 
 def poll_once():
     check_auth()
-    issues = gh_api(f"issues?state=open&labels={LABEL}&per_page=25")
+    # No label-management permission required. GitHub's creator filter keeps
+    # polls small; parse_task still requires exact owner, prefix and body.
+    issues = gh_api(f"issues?state=open&creator={OWNER}&per_page=25")
     if not isinstance(issues, list):
         raise BridgeError("invalid_issue_listing")
     ids = load_receipts()
@@ -328,8 +308,8 @@ def main(argv=None):
         elif opts.command == "setup":
             check_auth()
             ensure_workdir()
-            ensure_label()
-            print("Bridge label ready. Worker only runs when you call 'once' or 'watch'.")
+            print("Bridge is ready. No issue-label permission needed.")
+            print("Worker runs only when you call 'once' or 'watch'.")
         elif opts.command == "once":
             print(f"Completed {poll_once()} task(s).")
         elif opts.command == "watch":
