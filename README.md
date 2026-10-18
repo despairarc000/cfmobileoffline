@@ -1,8 +1,8 @@
-# CrossFire Mobile Offline — static bot analysis
+# CrossFire Mobile Offline — research-only evidence archive
 
-This private repository contains static-analysis notes and reversible patch documentation for an offline Unity/IL2CPP Android build. The focus is the `grAI` bot behavior: movement, target selection, aiming, firing, and coroutine state transitions.
+This branch, `version3/implementation3`, contains static-analysis notes and historical reversible-patch documentation for an offline Unity/IL2CPP Android build. The focus is the `grAI` bot behavior: movement, target selection, aiming, firing, and coroutine state transitions.
 
-The repository intentionally does **not** contain the original or patched APK, signing keystore, credentials, or private Google Drive material. The APK is approximately 1 GB and should be transferred privately when needed. Native binaries and full IL2CPP dumps are also kept out of this initial repository upload; the checked-in text extracts and ARM disassembly are the working analysis record.
+The repository does **not** contain the original or patched APK, signing keystore, credentials, or private Google Drive material. This Version 3 branch **does include four previously committed raw/recovered files** under `source-evidence/raw/`; see `README_VERSION3.md` for exact contents and provenance. The APK is approximately 1 GB and should be transferred privately when needed. No additional vendor binaries or large dumps should be committed. The checked-in class excerpts and ARM disassembly are the navigation and findings record.
 
 The initial experimental patch is documented in [`patches/BOT_PATCH_NOTES.md`](patches/BOT_PATCH_NOTES.md). It changes two values in a copy of `libil2cpp.so`: the fire-timing increment from `0.35` to `0.15`, and the random destination radius from `30.0` to `12.0`. These changes are unvalidated until tested on an Android device.
 
@@ -11,3 +11,5 @@ The initial experimental patch is documented in [`patches/BOT_PATCH_NOTES.md`](p
 `analysis/grAI_definition.txt` and `analysis/AIBehaviour_definition.txt` contain recovered IL2CPP type/method definitions. `analysis/bot_classes.txt` contains the broader bot-related class extracts. `analysis/grAI_key_methods_arm.txt` contains ARM32 disassembly around the key routines and their call sites.
 
 All future binary edits should be performed on a copy, verify expected original bytes before patching, preserve the original hash, and record the resulting hash and exact offsets.
+
+**Scope freeze:** Both `main` and this Version 3 branch are findings-and-files only. The old executable Termux injector was removed, and the read-only tracer was moved to `analysis/diagnostics/`. No working native AI controller exists here. See `AGENTS.md`.
