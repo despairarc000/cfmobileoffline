@@ -206,6 +206,114 @@ def angle_gate_evidence(words: dict[int, int]) -> dict:
     }
 
 
+
+# Candidate decision branches previously verified on the user's original ELF.
+GUARD_BRANCHES = (
+    ("grAI.Update", 0xCC9524, "ls", 0xCC9564),
+    ("grAI.Update", 0xCC9658, "le", 0xCC9668),
+    ("grAI.Update", 0xCC9670, "eq", 0xCC97F4),
+    ("grAI.Update", 0xCC967C, "eq", 0xCC96CC),
+)
+TEST_OPS = {8: "tst", 9: "teq", 10: "cmp", 11: "cmn"}
+FLAGS_OPS = {
+    0: "ands", 1: "eors", 2: "subs", 3: "rsbs",
+    4: "adds", 5: "adcs", 6: "sbcs", 7: "rscs",
+    12: "orrs", 13: "movs", 14: "bics", 15: "mvns",
+}
+
+
+def ror32(value: int, amount: int) -> int:
+    amount &= 31
+    return value if amount == 0 else (
+        (value >> amount) | (value << (32 - amount))
+    ) & 0xFFFFFFFF
+
+
+def decode_flags_producer(word: int, site: int) -> dict | None:
+    """Decode common A32 flag writers, not a complete CPSR/dataflow model."""
+    if word == 0xEEF1FA10:
+        return {"site": f"0x{site:08X}", "op": "vmrs",
+                "meaning": "VFP flags transferred to APSR; operands unknown"}
+    if ((word >> 26) & 3) != 0 or ((word >> 20) & 1) != 1:
+        return None
+    if ((word >> 25) & 1) == 0 and (word & 0x90) == 0x90:
+        return None
+    cond = (word >> 28) & 15
+    if cond == 15:
+        return None
+    op = (word >> 21) & 15
+    name = TEST_OPS.get(op) or FLAGS_OPS.get(op)
+    if name is None:
+        return None
+    rn = (word >> 16) & 15
+    if (word >> 25) & 1:
+        rotate = ((word >> 8) & 15) * 2
+        operand = "#" + str(ror32(word & 255, rotate))
+    else:
+        operand = "r" + str(word & 15)
+        if (word & 0xFF0) != 0:
+            operand += "(shifted)"
+    item = {"site": f"0x{site:08X}", "op": name,
+            "condition": CONDITIONS[cond], "rhs": operand}
+    if op not in (13, 15):
+        item["lhs"] = f"r{rn}"
+    return item
+
+
+def decode_immediate_load(word: int, site: int) -> dict | None:
+    """Only identify immediate A32 LDR/LDRB register+offset shapes."""
+    if ((word >> 26) & 3) != 1 or (word & (1 << 25)) or not (word & (1 << 20)):
+        return None
+    cond = (word >> 28) & 15
+    if cond == 15:
+        return None
+    rd = (word >> 12) & 15
+    rn = (word >> 16) & 15
+    disp = word & 4095
+    if not (word & (1 << 23)):
+        disp = -disp
+    return {
+        "site": f"0x{site:08X}",
+        "op": "ldrb" if word & (1 << 22) else "ldr",
+        "dst": f"r{rd}",
+        "base": f"r{rn}",
+        "byte_offset": disp,
+    }
+
+
+def guard_operand_hints(words: dict[int, int], site: int,
+                        expected_condition: str,
+                        expected_target: int) -> dict:
+    """Bounded preceding-word evidence, NOT proven dataflow/dominance."""
+    branch = decode_arm_branch(words[site], site)
+    if (not branch or branch["kind"] != "B"
+            or branch["condition"] != expected_condition
+            or branch["target"] != expected_target):
+        raise phase1_probe.ProbeError(
+            f"expected A32 branch changed at 0x{site:08X}")
+    earlier = [(pc, words[pc]) for pc in range(max(min(words), site - 32), site, 4)
+               if pc in words]
+    flags = [d for pc, word in earlier
+             if (d := decode_flags_producer(word, pc)) is not None]
+    loads = [d for pc, word in earlier
+             if (d := decode_immediate_load(word, pc)) is not None]
+    return {
+        "site": f"0x{site:08X}",
+        "condition": expected_condition,
+        "skip_target": f"0x{expected_target:08X}",
+        "nearest_linear_flag_source": flags[-1] if flags else None,
+        "nearby_immediate_loads": loads[-2:],
+        "scope": "previous 32 bytes, lexical only; NOT proven dataflow/branch dominance",
+    }
+
+
+def analyze_known_guards(words_by_method: dict[str, dict[int, int]]) -> list[dict]:
+    return [
+        guard_operand_hints(words_by_method[method], site, cond, target)
+        for method, site, cond, target in GUARD_BRANCHES
+    ]
+
+
 def analyze_native(image: bytes, sha: str) -> dict:
     if sha != phase1_probe.ORIGINAL_SHA:
         return {
@@ -230,6 +338,7 @@ def analyze_native(image: bytes, sha: str) -> dict:
         "native_sha256": sha,
         "method_summary": methods,
         "known_calls": sites,
+        "guard_operand_hints": analyze_known_guards(words_by_method) if "grAI.Update" in words_by_method else [],
         "raw_angle_gate": angle_gate_evidence(words_by_method["grAI.raw"]),
         "apk_modified": False,
         "live_game_traced": False,
@@ -249,14 +358,9 @@ def bridge_summary(report: dict) -> dict:
     return {
         "status": report["status"],
         "native_sha256": report["native_sha256"],
-        "method_summary": {
-            name: {
-                "reachable_words": data["syntactically_reachable_words"],
-                "conditional_sites": data["conditional_branch_sites_reachable"],
-            }
-            for name, data in report["method_summary"].items()
-        },
+        "analyzer_revision": "flag-sources-v2",
         "known_calls": report["known_calls"],
+        "guard_operand_hints": report["guard_operand_hints"],
         "raw_angle_gate": report["raw_angle_gate"],
         "live_game_traced": False,
         "limitations": report["limitations"],
