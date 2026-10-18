@@ -267,6 +267,27 @@
         "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md"
       ],
       "confidence": "mapped-static"
+    },
+    {
+      "id": "grAI.raw.AngleGate",
+      "kind": "game_logic",
+      "address": "0xCCA56C",
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt",
+        "research/PHASE2_STATIC_TARGET_GATES.md"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "Phase2.StaticA32Flow",
+      "kind": "diagnostic",
+      "address": null,
+      "evidence": [
+        "termux/phase2_flow.py",
+        "tests/test_phase2_flow.py",
+        "research/PHASE2_STATIC_TARGET_GATES.md"
+      ],
+      "confidence": "verified-source"
     }
   ],
   "edges": [
@@ -562,6 +583,36 @@
         "analysis/bot_classes.txt"
       ],
       "confidence": "mapped-static"
+    },
+    {
+      "from": "grAI.raw",
+      "to": "grAI.raw.AngleGate",
+      "relation": "A32 acosf and 57.295780 radians-to-degrees conversion plus 90.0 threshold and movhi false; angle semantics unverified",
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt",
+        "research/PHASE2_STATIC_TARGET_GATES.md"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "from": "Phase2.StaticA32Flow",
+      "to": "grAI.Update",
+      "relation": "SHA-gated syntactic A32 control-flow scan around known call sites; tool tested synthetically but not run on phone",
+      "evidence": [
+        "termux/phase2_flow.py",
+        "tests/test_phase2_flow.py"
+      ],
+      "confidence": "prepared-not-run"
+    },
+    {
+      "from": "Bridge.TermuxWorker",
+      "to": "Phase2.StaticA32Flow",
+      "relation": "explicit user-installed read-only phase2_flow GitHub issue action; no arbitrary shell, upload or APK write",
+      "evidence": [
+        "bridge/termux_worker.py",
+        "tests/test_termux_bridge.py"
+      ],
+      "confidence": "prepared-not-run"
     }
   ]
 }
