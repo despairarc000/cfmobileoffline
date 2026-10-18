@@ -1,34 +1,31 @@
 # Player-like policy architecture
 
-Status: **proposed design; not implemented in native gameplay**.
+Status: **proposed design; not implemented as full adaptive native gameplay**. The bounded E1 movement-recovery laboratory candidate is host-verified and separately documented; Android acceptance is pending.
 
-## Core decision
+## Current evidence boundary
 
-Preserve Unity's existing NavMeshAgent, Animator, weapon, health and death systems. Add one guarded per-bot policy owner only after the live controller and ABI are verified. The policy should choose among context-dependent actions; it must not become a second every-frame movement or damage system.
+The new `manusresearch/` analysis strengthens the seam: `grAI.Update` is the demonstrated static per-frame owner, it already calls `LookAt` for accepted combat targets, and it already performs timed non-arrival reselection. Therefore the next policy must augment this owner rather than compete with it. The old “missing physical rotation” and “Update body unavailable” narratives are superseded for static analysis.
 
 | Design claim | Confidence | Evidence label | Reasoning | Boundary / falsifier |
 |---|---|---|---|---|
-| Existing movement and weapon owners should be reused rather than replaced. | Medium | proposed | This minimizes ABI, lifecycle, animation and projectile conflicts in an IL2CPP patch. | If the original owner is proven unusable, compare a bounded bridge experimentally. |
-| Personality should be continuous trait bias plus transient state, not five permanent classes. | Low | proposed | Cross-game FPS bot references and the historical synthesis support variation responsive to context. | This is a design goal, not evidence about this game's source. Validate through matched five-bot runs. |
-| Perception must distinguish a possible enemy roster from physically visible contact. | Medium | proposed, grounded by confirmed-static `raw` | `raw` contains an occlusion gate, while roster membership alone cannot establish line of sight. | Trace the actual target acquisition and physics layers. |
-| Tactical destination selection should generate candidates cheaply, reject invalid/partial routes, then rank a small set. | Medium | proposed | Unity path semantics and standard tactical-position patterns support this staged cost model. | Device profiling may force simpler sampling; `CalculatePath` ABI and allocation are unverified. |
-| Squad communication should carry expiring, uncertain intent rather than omniscient enemy state. | Low | proposed | It preserves believable information constraints and avoids hidden-target synchronization. | Add only if team-state access is proven and measurable. |
+| Existing Update/agent/action/weapon owners should be reused. | High as design constraint | proposed, grounded by confirmed-static ownership | New control-flow evidence shows one owner already writes movement state, target state, LookAt and action dispatch. | A live trace could reveal another active co-owner. |
+| E1 is the appropriate first bounded experiment before personalities. | High as sequencing decision | proposed / host-verified experiment | It changes one non-arrival stationary gate, preserves original destination/action paths and has host controls. | Phone comparison can reject it for no effect, deliberate-stop mismatch or regression. |
+| Personality should remain continuous trait bias plus transient state, not five permanent classes. | Low | proposed | Historical FPS design references and the goal support responsive variation. | This remains future work after runtime state/lifecycle evidence. |
+| Perception must distinguish roster membership from visible contact. | Medium | proposed, grounded by confirmed-static `raw` | `raw` raycasts and checks hit identity plus hemisphere, but range/mask/caller semantics remain incomplete. | Prefab/collider and runtime target traces may alter the implementation. |
+| Candidate selection should later use bounded local path-valid queries. | Medium | proposed | `NewDestination` still ignores route completion; E1 deliberately does not solve that. | ABI/allocation/path-status and phone performance must be proven first. |
 
-## Proposed layers
+## Layer boundary
 
-1. **Identity:** verified runtime object plus respawn epoch; stable seeded traits.
-2. **Perception:** actual FOV/physics visibility and confirmed audio events only.
-3. **Working memory:** last seen position with expiry and increasing uncertainty; never read hidden target transforms into memory.
-4. **Tactical utility:** HOLD, PUSH, FLANK, PEEK, REPOSITION, SEARCH, RELOAD or RETREAT, subject to hard validity gates.
-5. **Position query:** small candidate set, local NavMesh projection, complete-path check, cover/shot tests only for top candidates.
-6. **Navigation guard:** one fresh `SetDestination` writer with request IDs, cooldowns and progress accounting.
-7. **Existing aim/fire owner:** bounded turning and original weapon/damage path, only after ownership is proven.
-8. **Feedback:** sanitized per-bot metrics and event outcomes.
+1. **Original owner:** `grAI.Update`, `add`, `raw`, `LookAt`, action coroutines, damage/death paths.
+2. **E1 recovery seam:** only when `hp`, action, reload, pending and off-mesh gates permit; reuse existing `dao`/`nextfire` scheduler.
+3. **Future perception:** verified visible contacts and expiry, never hidden transforms.
+4. **Future tactical utility:** HOLD/PUSH/FLANK/SEARCH/RETREAT only after a valid observation provider and path/command owner.
+5. **Future personality/squad layer:** low-frequency, per-bot state with explicit respawn/map resets and measured mobile cost.
 
-## Hard gates before scoring
+## Hard gates
 
-Dead, friendly, occluded or invalid targets cannot be fire targets. No ammo cannot authorize firing. Partial/invalid paths cannot be movement candidates. Intentional stops, reloads, attacks, death, respawn and off-mesh traversal must be excluded from “stuck” detection. A `SetDestination` Boolean means request acceptance, not route completion.
+Dead, friendly, occluded or invalid targets cannot be fire targets. No ammo cannot authorize firing. Partial/invalid paths cannot be movement candidates. Intentional stops, reloads, attacks, death, respawn and off-mesh traversal must be excluded from stuck detection. `SetDestination` acceptance is not route completion. Direct health writes are never a substitute for original firing.
 
 ## Implementation gate
 
-Do not port the Python prototypes or inject a new native controller until a live bot identity, lifecycle, method ABI, command owner, target visibility, path state and rollback-capable test build are proven. The first acceptable native experiment is one isolated behavior correction, not full personalities.
+Do not port the Python prototypes or add a second native controller until E1 has a matched phone result and the exact native ABI/storage/lifecycle is proven. The first accepted milestone is one isolated, reversible in-game action; full adaptive personalities remain future work.

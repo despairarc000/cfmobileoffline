@@ -1,3 +1,20 @@
+# STOP — use the modular knowledge system
+
+This is the historical master synthesis. **Stop reading this file as the primary research workspace.** Use the organized modules instead:
+
+- `knowledge-system/findings/GRAI_CONTROL_FLOW_AND_OWNERSHIP.md` — decoded `Start`, `Update`, `add`, coroutines, LookAt and E1 seam.
+- `knowledge-system/findings/REVERSE_ENGINEERING_FINDINGS.md` — claim-level static findings and corrections.
+- `knowledge-system/findings/COMBAT_DAMAGE_DEATH.md` — shot, reload, damage, death and respawn evidence.
+- `knowledge-system/findings/ANIMATION_AND_ASSET_EVIDENCE.md` — animation, prefab wiring and UnityFS integrity limits.
+- `knowledge-system/findings/OPEN_QUESTIONS.md` — remaining falsifiable runtime questions.
+- `knowledge-system/decisions/PLAYER_LIKE_POLICY_ARCHITECTURE.md` — proposed future architecture.
+- `knowledge-system/decisions/GRAI_RECOVERY_E1.md` and `knowledge-system/experiments/GRAI_RECOVERY_E1_RESULTS.md` — host-verified E1 and pending phone acceptance.
+- `knowledge-system/KNOWLEDGE_SCHEMA.md` — confidence/provenance rules.
+
+Do not append new research here. Update the relevant module, route, graph and provenance manifest. The exact pre-migration master is preserved at `knowledge-system/vault/legacy/MANUSRESEARCH_MASTER_REVERSE_ENGINEERING_REPORT_SOURCE.md`; see `knowledge-system/evidence/manifests/MANUSRESEARCH_IMPORT.json`.
+
+---
+
 # Master Reverse-Engineering Report: Adaptive Offline Bots
 
 **Repository:** `/tmp/cfmobileoffline-version3`  

@@ -10,6 +10,13 @@ Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `i
 - [Machine-readable ARM call audit](GRAI_STATIC_CALL_AUDIT.json)
 - [Evidence-gated technical plan](../../TECHNICAL_PLAN.md) — E1 laboratory candidate implemented; wider architecture and phone acceptance pending.
 
+## Reconciled manusresearch modules
+- [grAI control flow and ownership](../findings/GRAI_CONTROL_FLOW_AND_OWNERSHIP.md)
+- [Combat, damage, death, and respawn](../findings/COMBAT_DAMAGE_DEATH.md)
+- [Animation, prefab wiring, and asset limits](../findings/ANIMATION_AND_ASSET_EVIDENCE.md)
+- [Reconciled reverse-engineering findings](../findings/REVERSE_ENGINEERING_FINDINGS.md)
+- [manusresearch import provenance](../evidence/manifests/MANUSRESEARCH_IMPORT.json)
+
 ## Modularized research system
 - [Knowledge schema](../KNOWLEDGE_SCHEMA.md)
 - [Reverse-engineering findings](../findings/REVERSE_ENGINEERING_FINDINGS.md)

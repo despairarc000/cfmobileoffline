@@ -20,3 +20,5 @@ Before changing implementation, Codex should read the root `AGENTS.md`, this fil
 ## Migration rule for mixed research
 
 `vault/BOT_RESEARCH_2026-10-18.md` is a preserved historical synthesis. Its first section is an explicit stop instruction. Do not append new research there. Use the modular findings, decisions and experiment files listed in `icm/ROUTES.json`; update the relevant module and its provenance instead.
+
+The actual `manusresearch/00-MASTER_REVERSE_ENGINEERING_REPORT.md` is also marked **STOP** at its top. It is retained as a historical source; use `GRAI_CONTROL_FLOW_AND_OWNERSHIP.md`, `COMBAT_DAMAGE_DEATH.md`, `ANIMATION_AND_ASSET_EVIDENCE.md`, the E1 decision/results, and `OPEN_QUESTIONS.md` as the current routed system.

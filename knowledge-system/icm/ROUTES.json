@@ -108,6 +108,40 @@
         "knowledge-system/vault/legacy/BOT_RESEARCH_2026-10-18_SOURCE.md",
         "knowledge-system/evidence/manifests/MIXED_RESEARCH_IMPORT.json"
       ]
+    },
+    {
+      "topic": "manusresearch master reconciled control flow and ownership",
+      "files": [
+        "knowledge-system/findings/GRAI_CONTROL_FLOW_AND_OWNERSHIP.md",
+        "knowledge-system/findings/REVERSE_ENGINEERING_FINDINGS.md",
+        "knowledge-system/findings/GRAI_ORIGINAL_APK_CONTROL_FLOW.md",
+        "manusresearch/09-native-control-analysis.md"
+      ]
+    },
+    {
+      "topic": "shot reload damage death respawn combat lifecycle",
+      "files": [
+        "knowledge-system/findings/COMBAT_DAMAGE_DEATH.md",
+        "knowledge-system/findings/ANIMATION_AND_ASSET_EVIDENCE.md",
+        "knowledge-system/findings/GRAI_CONTROL_FLOW_AND_OWNERSHIP.md"
+      ]
+    },
+    {
+      "topic": "prefab wiring unityfs asset integrity animator navmesh settings",
+      "files": [
+        "knowledge-system/findings/ANIMATION_AND_ASSET_EVIDENCE.md",
+        "manusresearch/07-unity-assets-wiring.md",
+        "manusresearch/08-unity-assets-forensic-index.md",
+        "knowledge-system/evidence/manifests/MANUSRESEARCH_IMPORT.json"
+      ]
+    },
+    {
+      "topic": "manusresearch source migration stop instruction",
+      "files": [
+        "manusresearch/00-MASTER_REVERSE_ENGINEERING_REPORT.md",
+        "knowledge-system/vault/legacy/MANUSRESEARCH_MASTER_REVERSE_ENGINEERING_REPORT_SOURCE.md",
+        "knowledge-system/evidence/manifests/MANUSRESEARCH_IMPORT.json"
+      ]
     }
   ]
 }

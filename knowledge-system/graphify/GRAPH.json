@@ -220,6 +220,34 @@
       "label": "Local original APK reuse and complete signing workflow",
       "path": "implementation/termux/README.md",
       "evidence": "proposed"
+    },
+    {
+      "id": "grai-control-flow",
+      "kind": "finding",
+      "label": "grAI decoded control flow and ownership",
+      "path": "knowledge-system/findings/GRAI_CONTROL_FLOW_AND_OWNERSHIP.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "combat-damage-death",
+      "kind": "finding",
+      "label": "Shot reload damage death and respawn findings",
+      "path": "knowledge-system/findings/COMBAT_DAMAGE_DEATH.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "animation-asset-evidence",
+      "kind": "finding",
+      "label": "Animation prefab wiring and UnityFS evidence limits",
+      "path": "knowledge-system/findings/ANIMATION_AND_ASSET_EVIDENCE.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "manusresearch-import",
+      "kind": "manifest",
+      "label": "manusresearch master and specialist report provenance",
+      "path": "knowledge-system/evidence/manifests/MANUSRESEARCH_IMPORT.json",
+      "evidence": "confirmed-static"
     }
   ],
   "edges": [
@@ -397,6 +425,41 @@
       "from": "technical-plan",
       "to": "e1-decision",
       "relation": "limits-scope-of"
+    },
+    {
+      "from": "manusresearch-import",
+      "to": "grai-control-flow",
+      "relation": "organized-into"
+    },
+    {
+      "from": "manusresearch-import",
+      "to": "combat-damage-death",
+      "relation": "organized-into"
+    },
+    {
+      "from": "manusresearch-import",
+      "to": "animation-asset-evidence",
+      "relation": "organized-into"
+    },
+    {
+      "from": "grai-control-flow",
+      "to": "original-apk-control",
+      "relation": "reconciles"
+    },
+    {
+      "from": "grai-control-flow",
+      "to": "e1-decision",
+      "relation": "supports-seam-for"
+    },
+    {
+      "from": "combat-damage-death",
+      "to": "policy-architecture-modular",
+      "relation": "constrains"
+    },
+    {
+      "from": "animation-asset-evidence",
+      "to": "e1-evidence",
+      "relation": "records-asset-limits"
     }
   ]
 }

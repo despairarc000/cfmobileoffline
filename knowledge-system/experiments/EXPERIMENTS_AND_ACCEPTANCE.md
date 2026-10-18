@@ -1,34 +1,28 @@
 # Experiments and acceptance gates
 
-All items in this file are **planned** unless a dated result is added. Static analysis, Python tests, faster timing, or a rebuilt APK do not prove in-game adaptive behavior.
+All items are **planned** unless a dated result is explicitly labeled. Static analysis, Python tests, host ARM replay, or a rebuilt APK do not prove in-game adaptive behavior.
 
-## Baselines
+## E1 current status
 
-- **B0:** original unchanged APK, no instrumentation.
-- **B1:** same build with bounded read-only tracing, if an authorized compatible runtime exists.
-- **B2:** historical two-value patch, only if signing/data safety is known.
-- **B3+:** one verified behavior change per build.
+`GRAI_RECOVERY_E1` is a narrow host-verified laboratory candidate. It extends the original `grAI.Update` non-arrival stationary gate at `0xCC9528`, uses the existing scheduler and `NewDestination`, and excludes action/reload/pending/off-mesh/death states. Host scope includes eight ARM replay scenarios, eleven tests, guarded changed ranges, source/output hashes, complete APK assembly/signature smoke checks, native/metadata/bundle readback and CRC validation. **No Android installation, live grAI trace, gameplay improvement, frame-time measurement or device respawn test has passed.**
 
-Keep map, mode, weapon, bot count, spawn conditions and observation duration comparable. Preserve original APK/native hashes and never overwrite the source evidence.
+## Baselines and phone gate
 
-## Gate matrix
+- **B0:** original unchanged APK.
+- **B1:** original with bounded read-only tracing, if authorized and compatible.
+- **B2:** E1 complete signed APK using a signing-compatible, data-preserving installation path.
+- **B3+:** one further behavior change only after E1 phone acceptance.
 
-| Gate | Required observation | Confidence once passed | Failure action |
-|---|---|---|---|
-| Identity | Nonzero `grAI` lifecycle calls and distinct live instance pointers in an active offline match. | High for that build/mode only. | Stop; do not hook by class name. |
-| Movement ownership | Destination requests correlated with path pending/status, velocity, intentional stop and later retries. | High for observed scenario. | Map missing callers/coroutines before changing movement. |
-| Aim ownership | Body yaw, upper-body animation, muzzle direction and projectile/hit result correlated at shot time. | High for tested weapon/scenario. | Do not change angle gates or fire delay blindly. |
-| Minimal correction | One isolated fix improves a reproducible failure without flooding requests or affecting unrelated states. | High for tested scenario. | Roll back on crash, regression, stale state or performance loss. |
-| Personality | Five verified bot identities retain distinct bounded profiles and react to the same event differently without omniscience. | High only after repeated device runs. | Treat all policy results as prototype behavior. |
+Keep mode, map, weapon, difficulty, bot count, obstruction, position and duration comparable. Record negative controls and failures.
 
-## Minimum scenarios
+## Required phone acceptance
 
-Navigation smoke; disconnected/two-floor candidate; target seen then hidden; visible target ahead/side/behind; moving target; reload/empty ammo; injured bot; teammates sharing a lane; death/respawn; objective urgency. Record whether the target was physically visible, body and muzzle angles, action state, destination/path status, hits, stalls, crashes and performance.
+1. Record device/Android, mode/map, weapon, difficulty, bot count and original behavior.
+2. Repeat a non-combat stationary-far case with E1; verify a new destination request and useful movement rather than a merely accepted request.
+3. Check unobstructed movement, another bot, combat, reload, target loss, death/respawn and performance.
+4. Stop on crash, signature conflict, persistent stalls, request flooding, wrong-mode effects or regression.
+5. Record original/candidate APK/native hashes, result, confidence, rollback and all negative outcomes.
 
-## Result record
+## Later gates
 
-Every completed test should record: build ID and native SHA-256, device/Android context if available, mode/map/weapon, bot count and IDs, scenario, observation time, calls and path results, LOS at shots, body/muzzle alignment, shots/hits, reload/death events, performance, confidence, decision and rollback.
-
-## Current status
-
-The original APK is verified, and a bounded native E1 insertion plus host ARM/packaging results now exist. See [E1 results and phone protocol](GRAI_RECOVERY_E1_RESULTS.md). No Android installation, phone trace or in-game acceptance has been recorded. Architecture remains proposed until the matched device gate passes.
+Only after E1 phone acceptance: complete-path recovery; target-root/collider validation; last-seen memory; contextual tactics; personalities and squad intent. Every feature remains one experiment at a time.

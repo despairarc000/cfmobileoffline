@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "imported_at": "2026-10-18",
+  "source_directory": "manusresearch/",
+  "source_branch": "version3/implementation3",
+  "source_tip": "70f8b15d18e7286c5708b83133f05bb3b78415e7",
+  "master": {
+    "path": "manusresearch/00-MASTER_REVERSE_ENGINEERING_REPORT.md",
+    "sha256_before_stop_instruction": "071e6f2bbce133e4aee3cf30f9acf7a68cd6a3e7d9a5412b972bf409aed8aa71"
+  },
+  "specialist_reports": [
+    "01-movement-navigation.md",
+    "02-perception-targeting.md",
+    "03-combat-damage-death.md",
+    "04-animation-runtime-ownership.md",
+    "05-architecture-and-experiments.md",
+    "06-native-apk-evidence.md",
+    "07-unity-assets-wiring.md",
+    "08-unity-assets-forensic-index.md",
+    "09-native-control-analysis.md",
+    "09-grai-control-disassembly.txt"
+  ],
+  "organized_modules": [
+    "knowledge-system/findings/GRAI_CONTROL_FLOW_AND_OWNERSHIP.md",
+    "knowledge-system/findings/REVERSE_ENGINEERING_FINDINGS.md",
+    "knowledge-system/findings/COMBAT_DAMAGE_DEATH.md",
+    "knowledge-system/findings/ANIMATION_AND_ASSET_EVIDENCE.md",
+    "knowledge-system/decisions/PLAYER_LIKE_POLICY_ARCHITECTURE.md",
+    "knowledge-system/decisions/GRAI_RECOVERY_E1.md",
+    "knowledge-system/experiments/EXPERIMENTS_AND_ACCEPTANCE.md",
+    "knowledge-system/experiments/GRAI_RECOVERY_E1_RESULTS.md",
+    "knowledge-system/findings/OPEN_QUESTIONS.md"
+  ],
+  "method": "Read all manusresearch reports and disassembly; reconcile stale earlier claims against newer exact-APK static evidence and host-replay results; preserve original master before adding migration instruction.",
+  "status": "static and host-verified evidence organized; Android acceptance remains pending"
+}
