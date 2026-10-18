@@ -36,7 +36,8 @@
         "termux/phase2_flow.py",
         "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
         "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
-        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md"
+        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
       ]
     },
     "native": {
@@ -59,7 +60,8 @@
         "termux/phase2_flow.py",
         "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
         "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
-        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md"
+        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
       ]
     },
     "bots": {
@@ -135,7 +137,8 @@
         "termux/phase2_flow.py",
         "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
         "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
-        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md"
+        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
       ]
     },
     "phase1": {
@@ -169,7 +172,8 @@
         "research/PHASE2_STATIC_TARGET_GATES.md",
         "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
         "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
-        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md"
+        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
       ]
     },
     "phase2": {
@@ -187,7 +191,8 @@
         "bridge/termux_worker.py",
         "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
         "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
-        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md"
+        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
       ]
     }
   }
