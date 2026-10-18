@@ -19,7 +19,7 @@ Do not skip directly from a hypothesis to a patch. `TECHNICAL_PLAN.md` is intent
 - `knowledge-system/evidence/`: curated extracts, diagnostics, manifests, and provenance.
 - `knowledge-system/vault/`: research, reviews, decisions, test results, and model handoffs.
 - `implementation/`: editable working copies and implementation tooling created after the plan is approved.
-- `patches/` or the implementation patch area: experiment records, hashes, rollback, and device results.
+- `implementation/` and `knowledge-system/vault/`: experiment records, hashes, rollback, and device results.
 
 ## Rules
 
