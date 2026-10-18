@@ -1,16 +1,9 @@
-# Native integration area
+# Native implementation — intentionally empty
 
-This directory contains tools and specifications for the ARM32 IL2CPP build. The current JavaScript tracer is read-only and requires a compatible runtime target; it does not modify the game.
+**No native AI integration exists on `version3/implementation3`.** The original Unity/IL2CPP runtime methods are evidence to study, not reimplemented source code.
 
-Before adding a write patch, record:
+Read-only tracer (not validated on a device): `../../analysis/diagnostics/frida_trace_grai_movement.js`.
 
-- APK SHA-256 and embedded `libil2cpp.so` SHA-256.
-- ABI and Unity/IL2CPP build evidence.
-- Method name, RVA, file offset, and surrounding disassembly.
-- Original bytes and replacement bytes.
-- Register/stack ABI assumptions.
-- Unity API targets and object/field offsets.
-- A rollback or refusal condition.
-- A device test scenario and expected result.
+Known research topics include `grAI.Update`, `NewDestination`, `jiaodu`, `NavMeshAgent`, target ownership, physical orientation, shooting, Animator and action coroutines. Those are documented in `../../analysis/` and `../../knowledge-system/vault/`.
 
-For a full adaptive policy, prefer a small native bridge or a mapped control-flow insertion that calls existing methods. Do not replace the entire Unity AI blindly. First establish the live relationships among `grAI`, `NavMeshAgent`, `jiaodu`, Animator parameters, fire/reload coroutines, and health/death state.
+A future native controller must be explicitly approved on a different branch, built for the exact original SHA/ABI, avoid competing command writers and show a real device behavior change. Nothing of that sort is present here.
