@@ -10,3 +10,6 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 - [AIBehaviour declarations](../evidence/extracts/AIBehaviour_definition.txt)
 
 Version 3 has additional original recovered raw files, technical reports and source manifest. Neither branch contains a live adaptive controller.
+
+## Local Android iteration and signing
+- [Termux local APK reuse, signing and install limitations](TERMUX_APK_UPDATE_WORKFLOW.md)
