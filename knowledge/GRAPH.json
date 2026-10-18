@@ -272,11 +272,12 @@
     {
       "from": "grAI.Update",
       "to": "grAI.NewDestination",
-      "relation": "potential branch; exact caller to verify",
+      "relation": "candidate ARM BL from 0xCC9664 to 0xCC9CEC in SHA-matched original APK; runtime execution unverified",
       "evidence": [
-        "research/DYNAMIC_MOVEMENT_TRACE.md"
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "analysis/grAI_definition.txt"
       ],
-      "confidence": "hypothesis"
+      "confidence": "observed-static"
     },
     {
       "from": "grAI.NewDestination",
@@ -518,6 +519,39 @@
         "termux/phase1_probe.py"
       ],
       "confidence": "verified-source"
+    },
+    {
+      "from": "grAI.Update",
+      "to": "grAI.checkTargetDirForMe",
+      "relation": "candidate ARM BL 0xCC955C -> 0xCC9E00 in SHA-matched original ELF",
+      "evidence": [
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "analysis/grAI_definition.txt",
+        "analysis/bot_classes.txt"
+      ],
+      "confidence": "observed-static"
+    },
+    {
+      "from": "grAI.Update",
+      "to": "grAI.raw",
+      "relation": "candidate ARM BL 0xCC96A0 -> 0xCCA030 in SHA-matched original ELF",
+      "evidence": [
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "analysis/grAI_definition.txt",
+        "analysis/bot_classes.txt"
+      ],
+      "confidence": "observed-static"
+    },
+    {
+      "from": "BP.AddAI",
+      "to": "BP.grss",
+      "relation": "candidate ARM BL 0x780F44 -> 0x781154 in SHA-matched original ELF",
+      "evidence": [
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "analysis/grAI_definition.txt",
+        "analysis/bot_classes.txt"
+      ],
+      "confidence": "observed-static"
     }
   ]
 }
