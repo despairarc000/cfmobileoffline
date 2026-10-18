@@ -37,7 +37,10 @@
         "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
         "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
         "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
-        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md",
+        "research/ROAMING_RADIUS_EXPERIMENT_2026-10-18.md",
+        "termux/roam_experiment.py",
+        "tests/test_roam_experiment.py"
       ]
     },
     "native": {
@@ -62,7 +65,10 @@
         "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
         "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
         "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md",
-        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md",
+        "research/ROAMING_RADIUS_EXPERIMENT_2026-10-18.md",
+        "termux/roam_experiment.py",
+        "tests/test_roam_experiment.py"
       ]
     },
     "bots": {
@@ -77,7 +83,10 @@
         "experimental/bot_controller.py",
         "research/BOT_RESEARCH_2026-10-18.md",
         "research/BEHAVIOR_ARCHITECTURE.md",
-        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md",
+        "research/ROAMING_RADIUS_EXPERIMENT_2026-10-18.md",
+        "termux/roam_experiment.py",
+        "tests/test_roam_experiment.py"
       ]
     },
     "termux": {
@@ -92,7 +101,10 @@
         "termux/phase1_probe.py",
         "bridge/README.md",
         "bridge/termux_worker.py",
-        "termux/phase2_flow.py"
+        "termux/phase2_flow.py",
+        "research/ROAMING_RADIUS_EXPERIMENT_2026-10-18.md",
+        "termux/roam_experiment.py",
+        "tests/test_roam_experiment.py"
       ]
     },
     "compliance": {
@@ -117,7 +129,10 @@
         "tests/test_research_evidence.py",
         "tests/test_phase1_probe.py",
         "tests/test_termux_bridge.py",
-        "tests/test_phase2_flow.py"
+        "tests/test_phase2_flow.py",
+        "research/ROAMING_RADIUS_EXPERIMENT_2026-10-18.md",
+        "termux/roam_experiment.py",
+        "tests/test_roam_experiment.py"
       ]
     },
     "research": {
@@ -141,7 +156,10 @@
         "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
         "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
         "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md",
-        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md",
+        "research/ROAMING_RADIUS_EXPERIMENT_2026-10-18.md",
+        "termux/roam_experiment.py",
+        "tests/test_roam_experiment.py"
       ]
     },
     "phase1": {
@@ -198,6 +216,19 @@
         "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
         "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md",
         "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
+      ]
+    },
+    "roam": {
+      "description": "First reversible on-phone bot roaming experiment: restore 12-unit patched waypoint radius to original 30 without changing installed game",
+      "files": [
+        "AGENTS.md",
+        "knowledge/CURRENT_STATE.md",
+        "research/ROAMING_RADIUS_EXPERIMENT_2026-10-18.md",
+        "termux/roam_experiment.py",
+        "tests/test_roam_experiment.py",
+        "analysis/grAI_key_methods_arm.txt",
+        "termux/local_apk_patch.py",
+        "research/EXPERIMENT_AND_ACCEPTANCE.md"
       ]
     }
   }
