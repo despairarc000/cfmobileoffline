@@ -1,0 +1,67 @@
+{
+  "build_label": "CrossFire_Mobile_Offline_9.99_",
+  "purpose": "Authentic local evidence inventory for the analyzed ARM32 Unity IL2CPP build",
+  "repository_policy": "Do not commit APK, vendor binaries, Unity bundles, or keystores to normal Git history",
+  "artifacts": [
+    {
+      "id": "original_apk",
+      "local_path": "/home/ubuntu/apk_work/CrossFire_Mobile_Offline_9.99_.apk",
+      "sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+      "bytes": 1063256064,
+      "role": "Exact original input for archive inspection, extraction, and repackaging tests",
+      "git_status": "local-only"
+    },
+    {
+      "id": "original_native_library",
+      "local_path": "/home/ubuntu/apk_work/extracted/libil2cpp.so",
+      "sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+      "bytes": 16776768,
+      "role": "Authentic ARM32 IL2CPP native input for exact disassembly and patch validation",
+      "git_status": "tracked-in-private-version3-branch-under-source-evidence/raw",
+      "repository_path": "source-evidence/raw/libil2cpp.so"
+    },
+    {
+      "id": "original_il2cpp_metadata",
+      "local_path": "/home/ubuntu/apk_work/extracted/global-metadata.dat",
+      "sha256": "cfc2b0debd688f23ff5731039808c17bce6462f725314caa823724136e4d6c36",
+      "bytes": 3550160,
+      "role": "Authentic IL2CPP metadata input used to recover types, methods, and fields",
+      "git_status": "tracked-in-private-version3-branch-under-source-evidence/raw",
+      "repository_path": "source-evidence/raw/global-metadata.dat"
+    },
+    {
+      "id": "raw_dump",
+      "local_path": "/home/ubuntu/apk_work/tools/Il2CppDumper-release/run/output/dump.cs",
+      "sha256": "8c51f2d02ad6502646ee6e461c51bda3823cf54c354b2bb199eee7eff490a172",
+      "bytes": 7160449,
+      "role": "Raw recovered metadata output; not hand-translated source",
+      "git_status": "tracked-in-private-version3-branch-under-source-evidence/raw",
+      "repository_path": "source-evidence/raw/dump.cs"
+    },
+    {
+      "id": "raw_script_map",
+      "local_path": "/home/ubuntu/apk_work/tools/Il2CppDumper-release/run/output/script.json",
+      "sha256": "003a9328531c129813b71313bd5de49e1cf34d4fb4649a4f97b19e7b1f38dccf",
+      "bytes": 17723232,
+      "role": "Raw recovered method/address map used for native symbol resolution",
+      "git_status": "tracked-in-private-version3-branch-under-source-evidence/raw",
+      "repository_path": "source-evidence/raw/script.json"
+    },
+    {
+      "id": "curated_grAI_definition",
+      "local_path": "/home/ubuntu/apk_work/grAI_definition.txt",
+      "sha256": "f67e8005d7a4566e17786a9f2e9fe85ec5fd2977d0eb5f42e36fa864571a6040",
+      "bytes": 6529,
+      "role": "Curated navigation excerpt for the live bot class",
+      "git_status": "tracked-in-repository-as-analysis/grAI_definition.txt"
+    },
+    {
+      "id": "curated_arm_disassembly",
+      "local_path": "/home/ubuntu/apk_work/grAI_key_methods_arm.txt",
+      "sha256": "1a064d44f0b5f70d389cf553fc0057c2eca70f55991f9c6b017613a3b50e0e84",
+      "bytes": 56745,
+      "role": "Curated ARM disassembly excerpt for movement, targeting, and fire timing",
+      "git_status": "tracked-in-repository-as-analysis/grAI_key_methods_arm.txt"
+    }
+  ]
+}
