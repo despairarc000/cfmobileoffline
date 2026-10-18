@@ -1,9 +1,16 @@
-# Knowledge system
+# CrossFire Mobile Offline — native knowledge system (Version 3)
 
-Version branches store project memory in `knowledge-system/vault/`. Record source provenance, static findings, user observations, runtime test results, patch decisions, and unresolved questions. Use explicit labels such as `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, and `proposed`.
+**Research only; no bot AI implementation.** `main` and `version3/implementation3` are evidence archives. The historic branch name is not permission to add executable AI.
 
-Do not copy large proprietary payloads into Git. Link to local paths or record hashes and extraction commands instead. A claim that a native patch works must include the tested APK hash, native-library hash, device result, and any install/signing constraints.
+- `vault/`: Markdown research, hypotheses, historic patch notes, handoffs, architecture proposals.
+- `evidence/extracts/`: recovered class definitions and ARM disassembly.
+- `evidence/raw/`: four original/recovered artifacts already tracked in Version 3, moved **without changing their Git blobs**.
+- `evidence/manifests/`: original SHA-256 provenance and source identity.
+- `evidence/diagnostics/`: read-only Frida tracer, **not executed or validated on device**.
+- `evidence/tools/`: local source-evidence collection script; no APK writing/AI injection.
+- `graphify/GRAPH.json`: initial relationship graph of recovered code and findings.
+- `icm/ROUTES.json`: task-based context routing for Codex/Astra/Sol.
 
-## Current branch scope
+Start at root `AGENTS.md`, this README and `icm/ROUTES.json`; read only relevant vault/evidence, expanding through `graphify/GRAPH.json`. Update graph and routes whenever a finding changes. Never claim a plan or historical constant patch is implemented AI.
 
-`main` and `version3/implementation3` are **research-only**. Version 3's four previously committed raw/recovered files are already tracked under `source-evidence/raw/`; preserve their exact contents in this snapshot, but do **not** add new vendor payloads or assume a private Git repository resolves third-party redistribution rights. Bot personality plans, native-policy proposals and historical patch records are not executable AI or demonstrated gameplay changes. Current implementation scaffolding is documentation-only.
+**Rights caution:** `evidence/raw/` contains previously committed third-party/native files. Moving them within this private repository does not establish hosting or redistribution rights. Do not add new vendor payloads, move them to `main`, or rewrite history without separate approval.

@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "scope": "research-only",
+  "nodes": [
+    {
+      "id": "grai",
+      "kind": "class",
+      "label": "grAI",
+      "path": "knowledge-system/evidence/extracts/grAI_definition.txt",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "update",
+      "kind": "function",
+      "label": "grAI.Update",
+      "path": "knowledge-system/evidence/extracts/grAI_key_methods_arm.txt",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "newdestination",
+      "kind": "function",
+      "label": "grAI.NewDestination",
+      "path": "knowledge-system/evidence/extracts/grAI_key_methods_arm.txt",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "navmesh",
+      "kind": "dependency",
+      "label": "Unity NavMeshAgent",
+      "path": "knowledge-system/evidence/extracts/grAI_definition.txt",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "rawlib",
+      "kind": "raw-artifact",
+      "label": "Original ARM32 libil2cpp.so",
+      "path": "knowledge-system/evidence/raw/libil2cpp.so",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "metadata",
+      "kind": "raw-artifact",
+      "label": "IL2CPP global-metadata.dat",
+      "path": "knowledge-system/evidence/raw/global-metadata.dat",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "dump",
+      "kind": "raw-artifact",
+      "label": "IL2CPP dump.cs",
+      "path": "knowledge-system/evidence/raw/dump.cs",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "methodmap",
+      "kind": "raw-artifact",
+      "label": "IL2CPP script.json",
+      "path": "knowledge-system/evidence/raw/script.json",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "manifest",
+      "kind": "manifest",
+      "label": "Build identity and hashes",
+      "path": "knowledge-system/evidence/manifests/MANIFEST.json",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "movement",
+      "kind": "finding",
+      "label": "Dynamic movement review",
+      "path": "knowledge-system/vault/DYNAMIC_MOVEMENT_TRACE.md",
+      "evidence": "inferred"
+    },
+    {
+      "id": "damage",
+      "kind": "finding",
+      "label": "Damage and death review",
+      "path": "knowledge-system/vault/DAMAGE_DEATH_REVIEW.md",
+      "evidence": "inferred"
+    },
+    {
+      "id": "patchhistory",
+      "kind": "experiment",
+      "label": "Historical parameter patch",
+      "path": "knowledge-system/vault/BOT_PATCH_NOTES.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "policy",
+      "kind": "proposal",
+      "label": "Player-like bot proposal",
+      "path": "knowledge-system/vault/PLAYER_LIKE_BOT_PLAN.md",
+      "evidence": "proposed"
+    }
+  ],
+  "edges": [
+    {
+      "from": "grai",
+      "to": "update",
+      "relation": "declares"
+    },
+    {
+      "from": "grai",
+      "to": "newdestination",
+      "relation": "declares"
+    },
+    {
+      "from": "grai",
+      "to": "navmesh",
+      "relation": "has-reference"
+    },
+    {
+      "from": "newdestination",
+      "to": "navmesh",
+      "relation": "uses"
+    },
+    {
+      "from": "rawlib",
+      "to": "manifest",
+      "relation": "hash-identified-by"
+    },
+    {
+      "from": "metadata",
+      "to": "manifest",
+      "relation": "hash-identified-by"
+    },
+    {
+      "from": "dump",
+      "to": "metadata",
+      "relation": "derived-from"
+    },
+    {
+      "from": "methodmap",
+      "to": "rawlib",
+      "relation": "maps-native-methods"
+    },
+    {
+      "from": "movement",
+      "to": "newdestination",
+      "relation": "analyzes"
+    },
+    {
+      "from": "damage",
+      "to": "grai",
+      "relation": "analyzes"
+    },
+    {
+      "from": "patchhistory",
+      "to": "update",
+      "relation": "historical-patch-target"
+    },
+    {
+      "from": "patchhistory",
+      "to": "newdestination",
+      "relation": "historical-patch-target"
+    },
+    {
+      "from": "policy",
+      "to": "grai",
+      "relation": "proposed-future-design"
+    }
+  ]
+}
