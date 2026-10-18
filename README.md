@@ -2,7 +2,7 @@
 
 # CrossFire Mobile Offline — static bot analysis
 
-**Branch status:** `main` is an evidence-and-findings archive, not a bot implementation. The `version3/implementation3` branch is also currently research-only; it contains recovered source-evidence artifacts that are not on `main`. Neither branch should contain a new executable AI controller or APK-writing patch injector. See `AGENTS.md` and `TECHNICAL_PLAN.md`.
+**Branch status:** `main` is an evidence-and-findings archive, not a bot implementation. The `version3/implementation3` branch is Codex's active review-to-implementation workspace. It contains deeper recovered evidence and may add implementation only after Codex authors and supports `TECHNICAL_PLAN.md`. See `AGENTS.md` and `TECHNICAL_PLAN.md`.
 
 This private repository contains static-analysis notes and reversible patch documentation for an offline Unity/IL2CPP Android build. The focus is the `grAI` bot behavior: movement, target selection, aiming, firing, and coroutine state transitions.
 
