@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Phase 2: minimal static ARM32 control-flow checks for the exact original APK.
+
+Local-only, read-only, standard Python. This is NOT dynamic tracing, a full ARM
+disassembler, a decompiler, or an APK modifier. Only reports small summaries.
+
+Usage:
+    python3 phase2_flow.py ~/storage/shared/cfmobileoffline/cf.apk
+"""
+from __future__ import annotations
+
+from collections import deque
+import json
+from pathlib import Path
+import struct
+import sys
+
+import phase1_probe
+
+# Metadata method boundaries from analysis/grAI_definition.txt and
+# analysis/bot_classes.txt. These are not guessed window lengths.
+BOUNDS = {
+    "BP.AddAI": (0x780D20, 0x781154),
+    "grAI.Start": (0xCC8B40, 0xCC90F0),
+    "grAI.Update": (0xCC90F0, 0xCC9848),
+    "grAI.NewDestination": (0xCC9CEC, 0xCC9E00),
+    "grAI.checkTargetDirForMe": (0xCC9E00, 0xCCA030),
+    "grAI.raw": (0xCCA030, 0xCCA5C4),
+}
+KNOWN_CALLS = {
+    ("BP.AddAI", 0x780F44): ("BP.grss", 0x781154),
+    ("grAI.Update", 0xCC955C): ("grAI.checkTargetDirForMe", 0xCC9E00),
+    ("grAI.Update", 0xCC9664): ("grAI.NewDestination", 0xCC9CEC),
+    ("grAI.Update", 0xCC96A0): ("grAI.raw", 0xCCA030),
+}
+CONDITIONS = (
+    "eq", "ne", "cs", "cc", "mi", "pl", "vs", "vc",
+    "hi", "ls", "ge", "lt", "gt", "le", "al", "reserved",
+)
+EXPECTED_RAW_ANGLE_WORDS = {
+    # 0xCCA56C bl acosf@plt, 0xCCA574 / 0xCCA580 literal loads,
+    # 0xCCA584 vcmpe, 0xCCA588 vmrs, 0xCCA58C movhi r0,#0
+    # 0xCCA594 mov r0,#0 and 0xCCA598 function epilogue.
+    0xCCA56C: 0xEBD0EE1B,
+    0xCCA574: 0xED9F0A0B,
+    0xCCA580: 0xED9F1A09,
+    0xCCA584: 0xEEB40AC1,
+    0xCCA588: 0xEEF1FA10,
+    0xCCA58C: 0x83A00000,
+    0xCCA594: 0xE3A00000,
+}
+MAX_METHOD_SIZE = 0x1000
+
+
+def decode_arm_branch(word: int, site: int) -> dict | None:
+    """Decode A32 immediate B or BL, not BLX or register branches."""
+    cond = (word >> 28) & 15
+    if cond == 15 or ((word >> 25) & 7) != 5:
+        return None
+    imm = word & 0xFFFFFF
+    if imm & 0x800000:
+        imm -= 0x1000000
+    return {
+        "kind": "BL" if word & (1 << 24) else "B",
+        "condition": CONDITIONS[cond],
+        "target": (site + 8 + (imm << 2)) & 0xFFFFFFFF,
+    }
+
+
+def is_return(word: int) -> bool:
+    """Recognize common function returns, not an exhaustive ARM model."""
+    # bx lr (including condition codes)
+    if (word & 0x0FFFFFFF) == 0x012FFF1E:
+        return True
+    # ldmia sp!, {...,pc}, commonly encoded as POP {...,pc}
+    if (word & 0x0FFF8000) == 0x08BD8000:
+        return True
+    # mov pc,lr, a common tail return
+    if (word & 0x0FFFFFFF) == 0x01A0F00E:
+        return True
+    return False
+
+
+def load_words(image: bytes, segments: list, start: int, stop: int) -> dict[int, int]:
+    if (stop <= start or (stop - start) % 4 or start % 4
+            or stop - start > MAX_METHOD_SIZE):
+        raise phase1_probe.ProbeError("invalid bounded method interval")
+    raw = phase1_probe.map_virtual(image, segments, start, stop - start)
+    return {
+        start + offset: struct.unpack_from("<I", raw, offset)[0]
+        for offset in range(0, len(raw), 4)
+    }
+
+
+def reachable_arm_words(words: dict[int, int], start: int) -> set[int]:
+    """Very conservative *syntactic* A32 branch exploration, not a real CFG.
+
+    A32 indirect branches/IT/exception/Thumb changes are not modeled. A 'yes'
+    means reachable in this simplified model, NOT proven runtime execution.
+    """
+    seen = set()
+    todo = deque([start])
+    while todo:
+        pc = todo.popleft()
+        if pc in seen or pc not in words:
+            continue
+        seen.add(pc)
+        word = words[pc]
+        nxt = pc + 4
+        if is_return(word):
+            # A conditional return can fall through, but still don't claim
+            # perfect reachability; ARM cond is handled conservatively.
+            if ((word >> 28) & 15) != 14:
+                todo.append(nxt)
+            continue
+        branch = decode_arm_branch(word, pc)
+        if branch and branch["kind"] == "B":
+            todo.append(branch["target"])
+            if branch["condition"] != "al":
+                todo.append(nxt)
+            continue
+        # BL returns to the next instruction in this model; some real callees
+        # do not return or may throw.
+        todo.append(nxt)
+    return seen
+
+
+def summarize_method(words: dict[int, int], start: int) -> dict:
+    reachable = reachable_arm_words(words, start)
+    conditional = 0
+    direct_calls = 0
+    skipped_words = 0
+    for pc, word in words.items():
+        if pc not in reachable:
+            skipped_words += 1
+            continue
+        branch = decode_arm_branch(word, pc)
+        if branch:
+            if branch["condition"] != "al":
+                conditional += 1
+            if branch["kind"] == "BL":
+                direct_calls += 1
+    return {
+        "method_bytes": len(words) * 4,
+        "syntactically_reachable_words": len(reachable),
+        "potential_unreachable_words": skipped_words,
+        "direct_bl_sites_reachable": direct_calls,
+        "conditional_branch_sites_reachable": conditional,
+        "note": "A32 syntactic approximation; not live code coverage",
+    }
+
+
+def call_context(words: dict[int, int], reachable: set[int],
+                 site: int, expected: int, label: str) -> dict:
+    decoded = decode_arm_branch(words[site], site)
+    if decoded is None or decoded["kind"] != "BL" or decoded["target"] != expected:
+        raise phase1_probe.ProbeError(f"known call site mismatch: {label}")
+    # A conditional branch immediately preceding a call may guard execution.
+    # The branch does not necessarily dominate the call, so never assert a
+    # specific reason to choose that destination.
+    guards = []
+    for pc in range(max(min(words), site - 0x80), site, 4):
+        if pc not in reachable:
+            continue
+        branch = decode_arm_branch(words[pc], pc)
+        if not branch or branch["kind"] != "B":
+            continue
+        if branch["condition"] == "al" or branch["target"] <= site:
+            continue
+        guards.append({
+            "site": f"0x{pc:08X}",
+            "condition": branch["condition"],
+            "skip_destination": f"0x{branch['target']:08X}",
+        })
+    return {
+        "caller": label,
+        "site": f"0x{site:08X}",
+        "target": f"0x{expected:08X}",
+        "condition": decoded["condition"],
+        "reachable_in_simplified_A32_graph": site in reachable,
+        "nearby_forward_conditionals": guards[-3:],
+        "uncertainty": "Nearby branches need full predicate/dataflow analysis",
+    }
+
+
+def angle_gate_evidence(words: dict[int, int]) -> dict:
+    """Verify exact expected code pattern and literal values, not an aim claim."""
+    if any(words.get(pc) != word for pc, word in EXPECTED_RAW_ANGLE_WORDS.items()):
+        return {"verified": False, "reason": "guard_pattern_different"}
+    # VFP literal values at original method end, not ARM opcodes.
+    degree_scale = struct.unpack("<f", struct.pack("<I", words[0xCCA5A8]))[0]
+    angle_limit = struct.unpack("<f", struct.pack("<I", words[0xCCA5AC]))[0]
+    if not 57.29 < degree_scale < 57.30 or angle_limit != 90.0:
+        return {"verified": False, "reason": "literal_value_mismatch"}
+    acos_branch = decode_arm_branch(words[0xCCA56C], 0xCCA56C)
+    if not acos_branch or acos_branch["kind"] != "BL":
+        return {"verified": False, "reason": "acos_call_missing"}
+    return {
+        "verified": True,
+        "degree_conversion_constant": round(degree_scale, 6),
+        "candidate_angle_threshold_degrees": angle_limit,
+        "acos_call_site": "0x00CCA56C",
+        "comparison": "vcmpe.f32 followed by movhi r0,#0",
+        "interpretation": "one angle-based false condition (potential target cone)",
+        "limitations": "not proof of LOS, view-angle semantics, actual aiming, or live grAI usage",
+    }
+
+
+def analyze_native(image: bytes, sha: str) -> dict:
+    if sha != phase1_probe.ORIGINAL_SHA:
+        return {
+            "status": "refused_unknown_native_build",
+            "native_sha256": sha,
+            "note": "Phase 2 exclusively covers the exact previously verified original native build",
+        }
+    segments = phase1_probe.parse_elf32_arm(image)
+    methods = {}
+    words_by_method = {}
+    for label, (begin, end) in BOUNDS.items():
+        words = load_words(image, segments, begin, end)
+        words_by_method[label] = words
+        methods[label] = summarize_method(words, begin)
+    sites = []
+    for (caller, site), (target, address) in KNOWN_CALLS.items():
+        words = words_by_method[caller]
+        sites.append(call_context(words, reachable_arm_words(words, BOUNDS[caller][0]),
+                                  site, address, caller + " -> " + target))
+    return {
+        "status": "read_only_static_A32_control_flow_v1",
+        "native_sha256": sha,
+        "method_summary": methods,
+        "known_calls": sites,
+        "raw_angle_gate": angle_gate_evidence(words_by_method["grAI.raw"]),
+        "apk_modified": False,
+        "live_game_traced": False,
+        "limitations": "Bounded ARM32 code model, not exact CFG, full dataflow, dynamic bot activity or patch",
+    }
+
+
+def read_local_apk(apk: Path) -> dict:
+    image, sha = phase1_probe.read_library(apk)
+    return analyze_native(image, sha)
+
+
+def bridge_summary(report: dict) -> dict:
+    """Keep the GitHub issue reply small; never include native bytes/disassembly."""
+    if report["status"] != "read_only_static_A32_control_flow_v1":
+        return report
+    return {
+        "status": report["status"],
+        "native_sha256": report["native_sha256"],
+        "method_summary": {
+            name: {
+                "reachable_words": data["syntactically_reachable_words"],
+                "conditional_sites": data["conditional_branch_sites_reachable"],
+            }
+            for name, data in report["method_summary"].items()
+        },
+        "known_calls": report["known_calls"],
+        "raw_angle_gate": report["raw_angle_gate"],
+        "live_game_traced": False,
+        "limitations": report["limitations"],
+    }
+
+
+def main(argv=None) -> int:
+    apk = Path(argv[0]) if argv else Path.home() / "storage/shared/cfmobileoffline/cf.apk"
+    try:
+        print(json.dumps(bridge_summary(read_local_apk(apk)), indent=2))
+        return 0
+    except (OSError, ValueError, struct.error, phase1_probe.ProbeError):
+        print("Phase 2 stopped: local static audit failed", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
