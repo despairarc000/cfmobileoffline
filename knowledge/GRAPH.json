@@ -357,7 +357,7 @@
       "id": "Roaming.Radius30Test",
       "kind": "native_patch_experiment",
       "address": "0xCC9D64",
-      "confidence": "verified-original-opcodes, synthetic-test-only",
+      "confidence": "prepared-not-run",
       "evidence": [
         "analysis/grAI_key_methods_arm.txt",
         "termux/roam_experiment.py",
@@ -773,7 +773,7 @@
         "termux/roam_experiment.py",
         "research/ROAMING_RADIUS_EXPERIMENT_2026-10-18.md"
       ],
-      "confidence": "synthetic-tested-not-device-tested"
+      "confidence": "prepared-not-run"
     }
   ]
 }
