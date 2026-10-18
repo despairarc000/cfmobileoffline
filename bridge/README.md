@@ -65,7 +65,7 @@ gh api -H 'Accept: application/vnd.github.raw+json' 'repos/despairarc000/cfmobil
 python3 -m py_compile ~/cfbridge/phase2_flow.py
 ```
 
-Then when a new `phase2_flow` issue is queued and the user chooses to process it, run `python3 ~/cfbridge/worker.py once`. The Phase 2.1 result contained `analyzer_revision: flag-sources-v2` and is recorded in `research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md`. The newer `instance-register-v3` revision additionally reports whether A32 `r10` is plausibly copied from the instance parameter `r0` at entry, and lists the matching `grAI.act` / `grAI.zhu` field offsets. It is still not complete dataflow or gameplay proof. Only mnemonic-level decoded operands and small nearby offsets are posted; no native code bytes or game files.
+Then when a new `phase2_flow` issue is queued and the user chooses to process it, run `python3 ~/cfbridge/worker.py once`. The Phase 2.1 result contained `analyzer_revision: flag-sources-v2` and is recorded in `research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md`. The `instance-register-v3` revision completed on the user's original APK in Issue #15. It identified a candidate early `mov r10,r0` and offsets matching `grAI.act` / `grAI.zhu`. The new `field-access-v4` revision performs bounded, read-only A32 byte access checks within known bot methods, prioritizing writes to these candidate fields. **No game patch, runtime trace or full pointer/dataflow analysis.** The user only needs to refresh the existing `phase2_flow.py` for v4; the worker is already installed and authorized. Only mnemonic-level decoded operands and small nearby offsets are posted; no native code bytes or game files.
 
 ## Normal use
 
