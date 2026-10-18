@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Creates a local evidence directory. It intentionally does not git add, upload,
 # or modify the original APK. Usage:
-#   ./source-evidence/collect_static_evidence.sh /path/to/original.apk /path/to/output
+#   ./knowledge-system/evidence/tools/collect_static_evidence.sh /path/to/original.apk /path/to/output
 
 if [ "$#" -ne 2 ]; then
   echo "usage: $0 ORIGINAL.apk OUTPUT_DIR" >&2

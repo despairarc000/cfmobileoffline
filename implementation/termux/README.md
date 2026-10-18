@@ -13,4 +13,4 @@ These parameter changes do **not** implement patrol memory, target intelligence,
 
 The previous `jarsigner` workflow encountered a stale ZIP CRC for a large Unity asset; successful signature generation does not prove Android install compatibility. Preserve this as historical diagnostic knowledge only. Do not uninstall or overwrite an existing signed game to conduct an unapproved experiment.
 
-For future source verification refer to `../../source-evidence/MANIFEST.json`; actual modified-game experiments must use a separate explicitly authorized branch.
+For future source verification refer to `../../knowledge-system/evidence/manifests/MANIFEST.json`; actual modified-game experiments must use a separate explicitly authorized branch.
