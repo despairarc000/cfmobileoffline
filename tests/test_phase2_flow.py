@@ -141,6 +141,58 @@ class Phase2FlowTests(unittest.TestCase):
         with self.assertRaises(phase1_probe.ProbeError):
             phase2_flow.load_words(image, segments, 0x1011, 0x1019)
 
+    def test_immediate_cmp_flags_are_decoded_without_native_bytes(self):
+        result = phase2_flow.decode_flags_producer(0xE3500001, 0x1004)
+        self.assertEqual(result["op"], "cmp")
+        self.assertEqual(result["lhs"], "r0")
+        self.assertEqual(result["rhs"], "#1")
+        self.assertEqual(result["condition"], "al")
+        self.assertNotIn("opcode", result)
+
+    def test_vfp_flags_transfer_is_conservatively_identified(self):
+        flags = phase2_flow.decode_flags_producer(0xEEF1FA10, 0x1010)
+        self.assertEqual(flags["op"], "vmrs")
+        self.assertIn("unknown", flags["meaning"])
+
+    def test_decode_immediate_loads_not_other_instructions(self):
+        result = phase2_flow.decode_immediate_load(0xE5D43025, 0x1000)
+        self.assertEqual(result["op"], "ldrb")
+        self.assertEqual(result["base"], "r4")
+        self.assertEqual(result["dst"], "r3")
+        self.assertEqual(result["byte_offset"], 37)
+        self.assertIsNone(phase2_flow.decode_immediate_load(0xE3500000, 0x1004))
+
+    def test_guard_reports_lexical_flags_without_claiming_ownership(self):
+        words = {
+            0x100C: 0xE5940014,  # ldr r0, [r4,#20]
+            0x1010: 0xE3500000,  # cmp r0, #0
+            0x1014: 0x0A000001,  # beq 0x1020
+        }
+        hint = phase2_flow.guard_operand_hints(words, 0x1014, "eq", 0x1020)
+        self.assertEqual(hint["nearest_linear_flag_source"]["op"], "cmp")
+        self.assertEqual(hint["nearby_immediate_loads"][0]["byte_offset"], 20)
+        self.assertIn("NOT proven", hint["scope"])
+        self.assertNotIn("apk_bytes", str(hint))
+
+    def test_known_branch_mismatch_refuses_unsafe_inference(self):
+        words = {0x1014: 0x0A000001}
+        with self.assertRaises(phase1_probe.ProbeError):
+            phase2_flow.guard_operand_hints(words, 0x1014, "le", 0x1020)
+
+    def test_phase2_issue_summary_has_short_flag_hints(self):
+        report = {
+            "status": "read_only_static_A32_control_flow_v1",
+            "native_sha256": "sha-example",
+            "known_calls": [],
+            "guard_operand_hints": [{"site": "0x00001014", "nearest_linear_flag_source": None}],
+            "raw_angle_gate": {"verified": True},
+            "limitations": "syntactic only",
+        }
+        summary = phase2_flow.bridge_summary(report)
+        self.assertEqual(summary["analyzer_revision"], "flag-sources-v2")
+        self.assertEqual(summary["guard_operand_hints"][0]["site"], "0x00001014")
+        self.assertNotIn("method_summary", summary)
+
     def test_local_zip_remains_unchanged_after_analysis(self):
         image = tiny_elf()
         with tempfile.TemporaryDirectory() as td:
