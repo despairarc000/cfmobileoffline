@@ -26,3 +26,6 @@ Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `i
 - [ICM task routes](../icm/ROUTES.json)
 
 Historical docs may contain prior relative paths; follow the current ICM routes above. The original APK is not in Git.
+
+## Local Android iteration and signing
+- [Termux local APK reuse, signing and install limitations](TERMUX_APK_UPDATE_WORKFLOW.md)
