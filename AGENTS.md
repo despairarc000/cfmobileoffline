@@ -1,6 +1,16 @@
 # CrossFire Mobile Offline — Codex implementation-branch entry point
 
-`version3/implementation3` is Codex’s active working branch. Its workflow is deliberately staged:
+`version3/implementation3` is Codex’s active review-to-implementation branch for studying and improving adaptive offline bots through the original game’s systems. Codex owns this approach; its architecture is not authoritative for other approaches.
+
+`main` remains the protected documentation backup, return point, and clean source for new approaches. Do not push this branch’s implementation, working copies, technical plan, APK patchers, native modifications, or generated gameplay artifacts to `main`. New independent approaches branch from the current `main` tip with their own root instructions, an empty `TECHNICAL_PLAN.md`, and an absent or empty `implementation/`; do not automatically copy Version 3 assumptions.
+
+## Read before editing
+
+Read `IDEA_PLAN.md`, `knowledge-system/README.md`, `knowledge-system/icm/ROUTES.json`, and the relevant scoped `AGENTS.md` before editing. Follow the routes to relevant evidence and vault records. Before implementation changes, also read `TECHNICAL_PLAN.md`. Add scoped `AGENTS.md` files only for significant directories that actually exist.
+
+## Review-to-plan-to-implementation workflow
+
+The workflow is deliberately staged:
 
 1. Review the project and existing findings.
 2. Reverse-engineer the authentic IL2CPP/native evidence.
@@ -19,10 +29,19 @@ Do not skip directly from a hypothesis to a patch. `TECHNICAL_PLAN.md` is intent
 - `knowledge-system/evidence/`: curated extracts, diagnostics, manifests, and provenance.
 - `knowledge-system/vault/`: research, reviews, decisions, test results, and model handoffs.
 - `implementation/`: editable working copies and implementation tooling created after the plan is approved.
+- `TECHNICAL_PLAN.md`: editable branch-owned decision record; currently empty, pending evidence-supported design.
 - `implementation/` and `knowledge-system/vault/`: experiment records, hashes, rollback, and device results.
+
+Raw recovered inputs and the original APK are immutable evidence: never overwrite or patch them. Curated extracts must retain their source references, hashes, and evidence labels; corrections must preserve provenance and distinguish recovered facts from interpretation. The plan, research notes, tooling, and explicitly identified copies under `implementation/` are editable within their scoped instructions.
 
 ## Rules
 
 Treat recovered names as metadata, not original source. Separate confirmed-static, confirmed-runtime, user-observation, inferred, and proposed findings. Preserve the original APK and evidence. Never patch an unexpected build or overwrite the original APK. Any APK-writing or native patching tool must be guarded, reversible, build-pinned, and tested on the phone.
 
 Codex owns the technical plan, implementation branch, scripts, tests, and integration record. Astra/Sol may provide independent architecture reviews. The user validates complete signed APKs on the phone.
+
+## Push boundaries
+
+This branch may receive shared documentation, research and review records, the branch-owned technical plan, and—after the plan is supported or explicitly locked and implementation is authorized—reviewable implementation tooling and working-copy changes. Record source/build hashes, provenance, expected behavior, rollback, and test status for every implementation change. Keep untested changes explicitly labeled; static findings and simulations do not establish in-game success.
+
+Never commit keystores, credentials, or other secrets to this branch. Keep generated signed APKs and vendor payloads out of commits; retain artifact references and hashes in experiment records. Never push APKs, Unity bundles, modified vendor payloads, or branch-specific implementation artifacts to `main`. Shared documentation and knowledge-system updates may go to `main` only while preserving its clean backup role.
