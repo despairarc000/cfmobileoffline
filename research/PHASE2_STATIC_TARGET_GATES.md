@@ -1,0 +1,54 @@
+# Phase 2 — static bot decision gates (no runtime instrumentation)
+
+**Checkpoint:** 2026-10-18. Source: reviewed `analysis/grAI_key_methods_arm.txt` (native A32 disassembly of the SHA-matched original CrossFire Offline ARM32 IL2CPP library), `analysis/grAI_definition.txt`, private GitHub Issue #11, and the new SHA-gated `termux/phase2_flow.py` analyzer. The Phase 2 tool is **implemented and tested with synthetic samples**; the new tool has **not yet run on the phone**.
+
+## Stronger source finding: `grAI.raw(GameObject obj) : bool`
+
+The existing ARM extract contains an identifiable mathematical acceptance gate near the end of `grAI.raw` (method begins `0xCCA030`):
+
+1. At `0xCCA56C`, a direct call targets `acosf@plt` (inverse cosine). The code then multiplies the result by an embedded IEEE-754 single-precision literal.
+2. The literal at `0xCCA5A8` is `0x42652EE1` = **57.295780181884766**, matching radians-to-degrees.
+3. The literal at `0xCCA5AC` is `0x42B40000` = **90.0**.
+4. Instructions around `0xCCA584` perform `vcmpe.f32` of the converted angle against the threshold, followed by flags transfer. At `0xCCA58C`, `movhi r0,#0` forces false for the floating-point comparison's greater-than case.
+5. There are additional branch-to-false candidates from earlier validation stages: `0xCCA344`, `0xCCA390` and `0xCCA3F4` branch to the false return at `0xCCA594`. Their exact semantic predicates and called helper identities still require method/API mapping.
+
+**Conclusion (high-confidence static):** `grAI.raw` includes a candidate angular gate with a **90-degree threshold**, and earlier possible rejection/eligibility gates. The 90 degrees is the angle between vectors being compared, **not necessarily the camera's vertical/horizontal FOV, a guaranteed 90° cone width, or a line-of-sight result**. In particular, if it is a half-angle from a forward vector, the corresponding full angular span differs. We have not proved actual target selection or firing paths.
+
+The source also contains a VFP `5.0` scale near `0xCCA464` applied to a vector expression. This may be part of a geometric test; do not call it a ray length, maximum attack distance, or visibility distance without identifying the helper APIs at `0x41EF14` and the surrounding calls.
+
+## Known call relationships from the real local APK
+
+The user's Issue #11 has already verified SHA `ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e`:
+
+| Caller | Direct BL address | Destination | Source interpretation |
+|---|---|---|---|
+| `BP.AddAI` | `0x780F44` | `BP.grss` | Potential spawn/instance helper |
+| `grAI.Update` | `0xCC955C` | `grAI.checkTargetDirForMe` | Candidate visual or target facing call |
+| `grAI.Update` | `0xCC9664` | `grAI.NewDestination` | Candidate movement destination chooser |
+| `grAI.Update` | `0xCC96A0` | `grAI.raw` | Candidate angular-target gate call |
+
+`Update` and `AddAI` **method bodies were not available in the older checked-in disassembly**. The earlier Phase 1 tool measured only bounded raw BL instructions and known target names, not incoming branches and condition gates.
+
+## New Phase 2 local-only tool
+
+`termux/phase2_flow.py` opens the existing `cf.apk` from a local Termux path, verifies **exact native SHA-256**, maps ELF32 PT_LOAD to virtual offsets, and uses class-metadata method boundaries. It only does a **minimal A32 branch model**:
+
+- Decode 32-bit ARM immediate `B`/`BL` with signed PC+8 displacement and condition bits; reject BLX/condition 15 in this decoder.
+- Follow simple fallthrough, in-method branches and common returns from each method entry to estimate *syntactic* reachability. It does **not** model indirect branch targets, dataflow, all exception edges, Thumb switches, and compiler nonreturn calls.
+- Cross-check all four previously observed known direct call sites and list up to three immediately preceding forward conditional branches that can bypass each call, without claiming exact dominance or semantic meaning.
+- Verify exact angle-gate instruction words and decode radians-to-degrees/90-degree literals before reporting the candidate angular acceptance check.
+- Emit concise names, addresses, conditional branch hints and counts. **Never upload native code bytes, local account/device identifiers, APK, or proprietary dumps.** The source remains local and unmodified.
+
+The bridge adds the explicitly allowlisted `phase2_flow` action; a user must *deliberately* download updated worker and companion scripts before the new action works. It cannot pass arbitrary paths or shell commands through a task. This is not a method to bypass Android permission checks and does not depend on ADB or Frida.
+
+### Required validity gates before native personality integration
+
+1. Receive one real Phase 2 result from the original SHA-matched `cf.apk` and inspect near-call branch candidates. If the known instruction sites differ, **do not use the saved RVAs**.
+2. Separate paths that branch away from `NewDestination` versus paths that first establish navigation/firing state; don't patch a branch until its semantics and object ownership are corroborated.
+3. Build a trustworthy mapping for the target detection/physics helper calls in `raw`; vector-based angle check alone is not a credible complete visibility model.
+4. Plan personalities as tactical destination/priority choices fed into existing NavMeshAgent and firing systems, preserving one authoritative movement owner.
+5. If actual on-device runtime traces remain unavailable, keep changes labeled as static hypotheses or portable Python simulation, not proven improved bot gameplay.
+
+### Not done
+
+No live `grAI.Update` trace, no Frida, no game installation, no APK binary changes, no confirmed runtime LOS/aim ownership, no native advanced-bot behavior yet.
