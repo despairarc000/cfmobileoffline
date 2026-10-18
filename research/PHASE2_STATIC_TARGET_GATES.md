@@ -68,6 +68,12 @@ Private Issue #15 verified the A32 `mov r10,r0` at `0xCC9108` in `grAI.Update`, 
 
 The latest synthetic-test-validated `field-access-v4` analyzer adds a small read-only A32 `LDRB`/`STRB` scan around both metadata field offsets across known grAI methods and one known coroutine MoveNext. It only reports candidate method access sites, with unverified base-pointer provenance outside the already examined `grAI.Update`; its real-phone result is pending.
 
+## Phase 2.3 native read/write sites and Phase 2.4 writer values
+
+Issue #16 completed the `field-access-v4` real-device scan, identifying 11 syntactic A32 accesses to the `act`/`zhu` offsets: `grAI.add` 4 candidate writes, `Update` 3 writes/2 reads, `kidd` 1 write/1 read. The existing checked-in ARM disassembly independently confirms that `kidd` copies the grAI instance pointer from `r0` to `r6` at `0xCCA86C` and writes **zero** to `[r6,#0x24]` at `0xCCAD8C`. See `research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md`. This is a code path; its gameplay timing and semantic meaning still need proof.
+
+The newer SHA-guarded `write-context-v5` tool enumerates candidate writes and the immediately preceding A32 MOV immediate when present and reports conservative base-register provenance hints. It runs through the same explicitly invoked read-only `phase2_flow` bridge action. All provenance remains a bounded syntactic approximation; no APK write or native improvement is implemented.
+
 ### Not done
 
 No live `grAI.Update` trace, no Frida, no game installation, no APK binary changes, no confirmed runtime LOS/aim ownership, no native advanced-bot behavior yet.
