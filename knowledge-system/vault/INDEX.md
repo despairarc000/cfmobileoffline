@@ -1,3 +1,5 @@
+> **2026-10-18 branch freeze:** Both `main` and `version3/implementation3` contain research and original/source-evidence files only. No executable bot-AI controller, native integration, or APK injector exists on this branch. All policy/personality ideas in this vault are proposals or historical experiments from other branches. The original binary/metadata/dumps remain under `../../source-evidence/raw/`. Read-only diagnostics: `../../analysis/diagnostics/frida_trace_grai_movement.js` (not run).
+
 # Version 3 knowledge vault
 
 ## Evidence labels
@@ -10,8 +12,8 @@
 
 ## Current evidence set
 
-- `../analysis/grAI_definition.txt`: recovered grAI fields and method declarations.
-- `../analysis/grAI_key_methods_arm.txt`: ARM disassembly around movement and action routines.
+- `../../analysis/grAI_definition.txt`: recovered grAI fields and method declarations.
+- `../../analysis/grAI_key_methods_arm.txt`: ARM disassembly around movement and action routines.
 - `DYNAMIC_MOVEMENT_TRACE.md`: static movement map and read-only trace plan.
 - `DAMAGE_DEATH_REVIEW.md`: health, feedback, and death-path review.
 - `PLAYER_LIKE_BOT_PLAN.md`: proposed adaptive-policy direction.
