@@ -1,6 +1,6 @@
 # CFBridge — low-data GitHub ↔ Termux diagnostics
 
-**Status:** A restricted, user-initiated worker. **Not SSH**, not unrestricted remote command access, not a background ChatGPT process, not an Android game patch. The user controls when the Termux process runs and can stop it using Ctrl+C. The worker only runs four audited read-only operations on the known local CrossFire APK directory.
+**Status:** A restricted, user-initiated worker. **Not SSH**, not unrestricted remote command access, not a background ChatGPT process, not an Android game patch. The user controls when the Termux process runs and can stop it using Ctrl+C. The worker only runs five audited read-only operations on the known local CrossFire APK directory.
 
 ## Data usage, realistic expectations
 
@@ -23,8 +23,9 @@ mkdir -p ~/cfbridge
 chmod 700 ~/cfbridge
 gh api -H 'Accept: application/vnd.github.raw+json' 'repos/despairarc000/cfmobileoffline/contents/bridge/termux_worker.py?ref=feat%2Ftermux-github-bridge' > ~/cfbridge/worker.py
 gh api -H 'Accept: application/vnd.github.raw+json' 'repos/despairarc000/cfmobileoffline/contents/termux/phase1_probe.py?ref=feat%2Ftermux-github-bridge' > ~/cfbridge/phase1_probe.py
-python3 -m py_compile ~/cfbridge/worker.py ~/cfbridge/phase1_probe.py
-chmod 600 ~/cfbridge/worker.py ~/cfbridge/phase1_probe.py
+gh api -H 'Accept: application/vnd.github.raw+json' 'repos/despairarc000/cfmobileoffline/contents/termux/phase2_flow.py?ref=feat%2Ftermux-github-bridge' > ~/cfbridge/phase2_flow.py
+python3 -m py_compile ~/cfbridge/worker.py ~/cfbridge/phase1_probe.py ~/cfbridge/phase2_flow.py
+chmod 600 ~/cfbridge/worker.py ~/cfbridge/phase1_probe.py ~/cfbridge/phase2_flow.py
 python3 ~/cfbridge/worker.py setup
 ```
 
@@ -41,6 +42,19 @@ gh issue list -R despairarc000/cfmobileoffline --state closed --limit 5
 ```
 
 The worker runs the task and posts a sanitized result as a comment on the issue, then closes it. Verify the result in the GitHub issue history. The test action checks the worker only; it does not contact the game or upload any APK.
+
+## Upgrading an existing Phase 1 bridge to the optional Phase 2 static analyzer
+
+No new packages, ADB, Frida or APK downloads. Only these two small text files change:
+
+```sh
+gh api -H 'Accept: application/vnd.github.raw+json' 'repos/despairarc000/cfmobileoffline/contents/termux/phase2_flow.py?ref=feat%2Ftermux-github-bridge' > ~/cfbridge/phase2_flow.py
+gh api -H 'Accept: application/vnd.github.raw+json' 'repos/despairarc000/cfmobileoffline/contents/bridge/termux_worker.py?ref=feat%2Ftermux-github-bridge' > ~/cfbridge/worker.py
+python3 -m py_compile ~/cfbridge/phase2_flow.py ~/cfbridge/worker.py
+chmod 600 ~/cfbridge/phase2_flow.py ~/cfbridge/worker.py
+```
+
+An issue with the exact task body `CFBRIDGE_TASK_V1` followed on a new line by `{"action":"phase2_flow"}` can then be processed with `python3 ~/cfbridge/worker.py once`. Only when explicitly invoked; it is not executed automatically by ChatGPT.
 
 ## Normal use
 
@@ -80,6 +94,7 @@ Allowed actions, all read-only:
 - `health`: test the bridge is operational; no device identity reported.
 - `apk_status`: stream only `lib/armeabi-v7a/libil2cpp.so` from `cf.apk` and `cf_botpatch.apk`, report recognized native SHA-256/build. Never uploads file contents.
 - `phase1_static`: use the locally installed Python analyzer to summarize ARM32 probable direct-call edges for the previously verified original build. Reads game APK locally in memory, returns tiny source-derived function summaries only. No game process attach.
+- `phase2_flow`: read local original SHA-matched ELF and report bounded ARM branch/BL control-flow conditions and guarded 90-degree angular gate candidate from `grAI.raw`; no code bytes, APK or device identifiers uploaded. Requires a deliberate one-time update of `worker.py` and download of `phase2_flow.py`.
 - `runtime_precheck`: check only whether ADB/Frida command-line tools are installed and ADB authorized, **without** returning IP, serial, contacts, package list, or executing Frida.
 
 The strict parser ignores requests from any other author, pull requests, invalid titles, unknown actions, extra JSON fields, URLs/paths/shell arguments, multi-line injection attempts or oversized tasks. Only three approved tasks run per cycle; duplicate issues are guarded by private local receipts. Results are shared as **private GitHub issue comments**, not encrypted, so authorized collaborators can read summaries. No native game code or user files are uploaded.
