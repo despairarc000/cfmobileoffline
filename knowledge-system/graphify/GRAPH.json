@@ -248,6 +248,13 @@
       "label": "manusresearch master and specialist report provenance",
       "path": "knowledge-system/evidence/manifests/MANUSRESEARCH_IMPORT.json",
       "evidence": "confirmed-static"
+    },
+    {
+      "id": "e1d-visible-diagnostic",
+      "kind": "experiment",
+      "label": "E1D visible retry activation counter; host verified, phone pending",
+      "path": "knowledge-system/experiments/GRAI_RECOVERY_E1D_RESULTS.md",
+      "evidence": "confirmed-static plus host execution; runtime pending"
     }
   ],
   "edges": [
@@ -460,6 +467,11 @@
       "from": "animation-asset-evidence",
       "to": "e1-evidence",
       "relation": "records-asset-limits"
+    },
+    {
+      "from": "e1d-visible-diagnostic",
+      "to": "e1-decision",
+      "relation": "instruments-retry-request-not-success"
     }
   ]
 }

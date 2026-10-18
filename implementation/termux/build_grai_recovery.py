@@ -19,7 +19,7 @@ def sha(path):
         for chunk in iter(lambda:f.read(8*1024*1024), b''):h.update(chunk)
     return h.hexdigest()
 
-def build(src, dst, keystore=None, alias='cfmobileoffline'):
+def build(src, dst, keystore=None, alias='cfmobileoffline', diagnostic=False):
     src=src.resolve();dst=dst.resolve()
     if src==dst or dst.exists():raise ValueError('Output must be a new file distinct from the original APK')
     receipt_path=dst.with_suffix(dst.suffix+'.json')
@@ -32,7 +32,9 @@ def build(src, dst, keystore=None, alias='cfmobileoffline'):
         if len(names)!=len(set(names)):raise ValueError('Original APK has duplicate ZIP names')
         info=z.getinfo(NATIVE);bundle=z.getinfo(BUNDLE)
         if info.compress_type!=zipfile.ZIP_STORED or bundle.CRC!=BUNDLE_OLD_CRC:raise ValueError('Unexpected original ZIP metadata')
-        patched=transform(z.read(NATIVE),json.loads(SPEC.read_text()))
+        spec_path=SPEC.with_name('grai_recovery_e1d.json') if diagnostic else SPEC
+        patch_spec=json.loads(spec_path.read_text())
+        patched=transform(z.read(NATIVE),patch_spec)
         original_native_offset=info.header_offset
         original_entries={i.filename:copy.copy(i) for i in z.infolist()}
     dst.parent.mkdir(parents=True,exist_ok=True)
@@ -88,14 +90,14 @@ def build(src, dst, keystore=None, alias='cfmobileoffline'):
             out.flush()
             os.fsync(out.fileno())
         temp.unlink()
-        receipt={'experiment':'grai_recovery_e1','original_apk_sha256':APK_SHA,'output_apk_sha256':sha(dst),'patched_native_sha256':hashlib.sha256(patched).hexdigest(),'bytes':dst.stat().st_size,'signed_with_jarsigner':signed,'phone_tested':False,'bundle_crc_metadata_repaired':True,'bundle_payload_changed':False,'old_native_local_record_unreferenced':original_native_offset,'install_action':'none'}
+        receipt={'experiment':patch_spec['name'],'original_apk_sha256':APK_SHA,'output_apk_sha256':sha(dst),'patched_native_sha256':hashlib.sha256(patched).hexdigest(),'bytes':dst.stat().st_size,'signed_with_jarsigner':signed,'phone_tested':False,'bundle_crc_metadata_repaired':True,'bundle_payload_changed':False,'old_native_local_record_unreferenced':original_native_offset,'install_action':'none'}
         with receipt_path.open('x') as f:json.dump(receipt,f,indent=2);f.write('\n')
         return receipt
     finally:
         if temp.exists():temp.unlink()
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('original',type=Path);p.add_argument('output',type=Path);p.add_argument('--keystore',type=Path);p.add_argument('--alias',default='cfmobileoffline');a=p.parse_args();print(json.dumps(build(a.original,a.output,a.keystore,a.alias),indent=2))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('original',type=Path);p.add_argument('output',type=Path);p.add_argument('--keystore',type=Path);p.add_argument('--alias',default='cfmobileoffline');p.add_argument('--diagnostic',action='store_true',help='E1D: show green E1 activation/retry counter on GR score HUD');a=p.parse_args();print(json.dumps(build(a.original,a.output,a.keystore,a.alias,a.diagnostic),indent=2))
 if __name__=='__main__':
     try:main()
     except (ValueError,FileExistsError,subprocess.CalledProcessError) as e:raise SystemExit(str(e))

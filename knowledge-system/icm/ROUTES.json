@@ -10,6 +10,14 @@
   ],
   "routes": [
     {
+      "topic": "E1D visible green E1 ON retry counter diagnostic phone activation clue",
+      "files": [
+        "knowledge-system/experiments/GRAI_RECOVERY_E1D_RESULTS.md",
+        "implementation/termux/README.md",
+        "implementation/native/grai_recovery_e1d.json"
+      ]
+    },
+    {
       "topic": "E1 recovery exact-build native patch Termux complete APK signing original Drive artifact",
       "files": [
         "implementation/native/README.md",

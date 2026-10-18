@@ -27,3 +27,11 @@ python implementation/native/patch_grai_recovery.py rollback /path/to/libil2cpp_
 ```
 
 A loose library is not installable. Use the [complete APK builder](../termux/README.md). Read [decision](../../knowledge-system/decisions/GRAI_RECOVERY_E1.md) and [test record](../../knowledge-system/experiments/GRAI_RECOVERY_E1_RESULTS.md) before interpreting results.
+
+## E1D: visible activation and retry counter
+
+Optional diagnostic variant: add `--diagnostic` to the APK builder. It retains E1 movement logic and appends green `E1 ON` / `RETRY 000000` to the existing GR score label, preserving its numeric value. The counter increments only after E1 calls the original NewDestination; it does not count normal wander calls or prove path acceptance/recovery. Zero means E1's retry has not occurred. Counts last until the game process exits. No target-mode label is promised if GR.i/rls is absent; report your map/mode and a screenshot if nothing appears. Layout/visibility is unverified on Android.
+
+E1D uses a second hook at grAI.add (0xCC9848), payload through 0xF605E7, and 16 owned zero-initialized bytes after the original writable LOAD's BSS end (0x107F900), via p_memsz extension. There are five guarded changed ranges. No game object/managed reference is retained in that storage. GOT/type/static/manager/label null checks, unresolved metadata token check and Unity destroyed-object checks gate HUD calls. Display refresh is at most twice per scaled game second; score text enables rich text plus horizontal/vertical overflow in this diagnostic variant. Two temporary strings plus concatenation per refresh add unprofiled cost; E1 remains available for comparisons without instrumentation.
+
+E1D native SHA-256: `d36b55e46a429504846411f5946007082f5ab4ac4e9e1612e2b75fb09f104594`. Add `--diagnostic` for native inspect/apply/rollback too. Source is `grai_recovery_e1d.s` plus `grai_recovery_e1d_hud.s`; exact combined bytes/guards are in `grai_recovery_e1d.json`. Tests execute original and relocated ARM bytes with mocked Unity calls; see [E1D record](../../knowledge-system/experiments/GRAI_RECOVERY_E1D_RESULTS.md).

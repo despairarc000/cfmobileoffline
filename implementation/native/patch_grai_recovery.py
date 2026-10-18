@@ -17,8 +17,7 @@ def transform(data, spec, rollback=False):
         raise ValueError('Unsupported native SHA-256; refusing to modify bytes')
     result = bytearray(data)
     spans = []
-    for key in ('hook', 'payload', 'rx_sizes'):
-        patch = spec[key]
+    for patch in [spec[key] for key in ('hook', 'payload', 'rx_sizes')] + spec.get('extra_patches', []):
         before = bytes.fromhex(patch['replacement' if rollback else 'expected'])
         after = bytes.fromhex(patch['expected' if rollback else 'replacement'])
         start = patch['offset']
@@ -41,8 +40,9 @@ def main():
     parser.add_argument('action', choices=('inspect', 'apply', 'rollback'))
     parser.add_argument('input', type=Path)
     parser.add_argument('output', nargs='?', type=Path)
+    parser.add_argument('--diagnostic', action='store_true', help='Use the separate E1D diagnostic build specification')
     args = parser.parse_args()
-    spec = json.loads(SPEC.read_text())
+    spec = json.loads((SPEC.with_name('grai_recovery_e1d.json') if args.diagnostic else SPEC).read_text())
     data = args.input.read_bytes()
     if args.action == 'inspect':
         h = digest(data)
