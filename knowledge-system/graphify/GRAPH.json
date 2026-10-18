@@ -255,6 +255,20 @@
       "label": "E1D visible retry activation counter; host verified, phone pending",
       "path": "knowledge-system/experiments/GRAI_RECOVERY_E1D_RESULTS.md",
       "evidence": "confirmed-static plus host execution; runtime pending"
+    },
+    {
+      "id": "grai-e2",
+      "kind": "experiment",
+      "label": "E2 two-shot cover-seeking reposition; host verified, phone pending",
+      "path": "knowledge-system/experiments/GRAI_SHOOT_REPOSITION_E2_RESULTS.md",
+      "evidence": "confirmed-static plus host execution; no Android result"
+    },
+    {
+      "id": "grai-weapon-boundary",
+      "kind": "finding",
+      "label": "Firearm registry and unmapped melee integration",
+      "path": "knowledge-system/findings/GRAI_WEAPON_SWITCHING_BOUNDARY.md",
+      "evidence": "confirmed-static, bounded to decoded registry"
     }
   ],
   "edges": [
@@ -472,6 +486,16 @@
       "from": "e1d-visible-diagnostic",
       "to": "e1-decision",
       "relation": "instruments-retry-request-not-success"
+    },
+    {
+      "from": "grai-e2",
+      "to": "grai-weapon-boundary",
+      "relation": "does-not-implement-melee"
+    },
+    {
+      "from": "grai-e2",
+      "to": "combat-damage-death",
+      "relation": "preserves-original-shot-and-lifecycle-ownership"
     }
   ]
 }

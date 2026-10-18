@@ -10,6 +10,15 @@
   ],
   "routes": [
     {
+      "topic": "E2 shoot hide cover retreat reposition two shots melee weapon switching boundary",
+      "files": [
+        "knowledge-system/experiments/GRAI_SHOOT_REPOSITION_E2_RESULTS.md",
+        "knowledge-system/findings/GRAI_WEAPON_SWITCHING_BOUNDARY.md",
+        "knowledge-system/evidence/manifests/GRAI_E2_WEAPON_REGISTRY.json",
+        "implementation/termux/README.md"
+      ]
+    },
+    {
       "topic": "E1D visible green E1 ON retry counter diagnostic phone activation clue",
       "files": [
         "knowledge-system/experiments/GRAI_RECOVERY_E1D_RESULTS.md",

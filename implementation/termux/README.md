@@ -28,7 +28,7 @@ For an obvious activation clue, build from the same original APK with the option
 
 ```sh
 python3 implementation/termux/build_grai_recovery.py \
-  ~/storage/downloads/cf.apk ~/storage/downloads/cf_recovery_e1d.apk \
+  ~/storage/shared/cfmobileoffline/cf.apk ~/storage/shared/cfmobileoffline/cf_recovery_e1d.apk \
   --keystore ~/cfmobileoffline-test.keystore --alias cfmobileoffline --diagnostic
 ```
 
@@ -40,3 +40,31 @@ Record a short video when RETRY increases: does a nearby stationary bot then res
 
 E1D enables rich text/overflow on the score label and refreshes up to twice per scaled game second. Its extra UI/string work is diagnostic overhead; compare to plain E1 if performance changes. No phone debugging setup is required. Signature conflict: stop without uninstalling or deleting saves.
 
+
+## E2: visible shoot/reposition test
+
+This separate mode aims for an obvious two-shot burst, then a backward/sideways move toward a reachable cover candidate, then resumed firing. It is not combined with E1/E1D. If no occluded candidate exists, it can retreat along a complete path instead; hiding is not guaranteed. Melee switching and random stabs are not included because grAI's compatible knife model/animation/action path is not mapped. Host checks and full APK signing passed; phone behavior remains untested.
+
+The user-confirmed original location is **~/storage/shared/cfmobileoffline/cf.apk**, directly under shared storage, not Download/Downloads. Reuse it; download only the small scripts/specification. The existing gh login must be despairarc000.
+
+```bash
+(
+set -e
+gh auth switch --hostname github.com --user despairarc000
+patch_dir=$(mktemp -d "$HOME/cf-e2.XXXXXX")
+patch_ref=$(gh api 'repos/despairarc000/cfmobileoffline/branches/version3%2Fimplementation3' --jq .commit.sha)
+for file in implementation/native/patch_grai_recovery.py implementation/native/grai_recovery_e1.json implementation/native/grai_shoot_reposition_e2.json implementation/termux/build_grai_recovery.py
+do
+  mkdir -p "$patch_dir/$(dirname "$file")"
+  gh api -H 'Accept: application/vnd.github.raw+json' "repos/despairarc000/cfmobileoffline/contents/$file?ref=$patch_ref" > "$patch_dir/$file"
+done
+python3 "$patch_dir/implementation/termux/build_grai_recovery.py" \\
+  "$HOME/storage/shared/cfmobileoffline/cf.apk" \\
+  "$HOME/storage/shared/cfmobileoffline/cf_shoot_reposition_e2.apk" \\
+  --keystore "$HOME/cfmobileoffline-test.keystore" --alias cfmobileoffline --shoot-reposition
+)
+```
+
+Enter the existing keystore password at the signer prompt. Requires Python, jarsigner and around 2.2 GB free. Open only the new complete signed output manually to install. If it already exists, choose another new output filename; the builder refuses overwriting. Stop on signature conflict without uninstalling or deleting saves.
+
+Test 20–30 seconds of one bot fighting near an obstacle in a grAI mode. Look for a short burst, a roughly six-metre backward/sideways reposition (bounded to 2.5 s), then resumed shooting. Record whether it actually gets out of view; complete route admission does not guarantee cover. Check reload, death/respawn and ordinary movement too. If unchanged, report the exact map/mode so controller attachment can be checked. See [E2 evidence and limits](../../knowledge-system/experiments/GRAI_SHOOT_REPOSITION_E2_RESULTS.md).

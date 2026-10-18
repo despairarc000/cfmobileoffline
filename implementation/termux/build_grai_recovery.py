@@ -19,11 +19,13 @@ def sha(path):
         for chunk in iter(lambda:f.read(8*1024*1024), b''):h.update(chunk)
     return h.hexdigest()
 
-def build(src, dst, keystore=None, alias='cfmobileoffline', diagnostic=False):
+def build(src, dst, keystore=None, alias='cfmobileoffline', diagnostic=False, shoot_reposition=False):
     src=src.resolve();dst=dst.resolve()
+    if diagnostic and shoot_reposition:raise ValueError('Choose either E1D diagnostic or the separate E2 shoot/reposition test')
     if src==dst or dst.exists():raise ValueError('Output must be a new file distinct from the original APK')
     receipt_path=dst.with_suffix(dst.suffix+'.json')
     if receipt_path.exists():raise ValueError('Output receipt already exists')
+    if not src.is_file():raise ValueError('Original APK not found: '+str(src))
     if sha(src)!=APK_SHA:raise ValueError('Unsupported original APK SHA-256')
     if keystore and not shutil.which('jarsigner'):raise ValueError('jarsigner is unavailable; install OpenJDK before signing')
     if keystore and not keystore.is_file():raise ValueError('Existing local keystore not found')
@@ -32,7 +34,7 @@ def build(src, dst, keystore=None, alias='cfmobileoffline', diagnostic=False):
         if len(names)!=len(set(names)):raise ValueError('Original APK has duplicate ZIP names')
         info=z.getinfo(NATIVE);bundle=z.getinfo(BUNDLE)
         if info.compress_type!=zipfile.ZIP_STORED or bundle.CRC!=BUNDLE_OLD_CRC:raise ValueError('Unexpected original ZIP metadata')
-        spec_path=SPEC.with_name('grai_recovery_e1d.json') if diagnostic else SPEC
+        spec_path=SPEC.with_name('grai_shoot_reposition_e2.json') if shoot_reposition else (SPEC.with_name('grai_recovery_e1d.json') if diagnostic else SPEC)
         patch_spec=json.loads(spec_path.read_text())
         patched=transform(z.read(NATIVE),patch_spec)
         original_native_offset=info.header_offset
@@ -97,7 +99,13 @@ def build(src, dst, keystore=None, alias='cfmobileoffline', diagnostic=False):
         if temp.exists():temp.unlink()
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('original',type=Path);p.add_argument('output',type=Path);p.add_argument('--keystore',type=Path);p.add_argument('--alias',default='cfmobileoffline');p.add_argument('--diagnostic',action='store_true',help='E1D: show green E1 activation/retry counter on GR score HUD');a=p.parse_args();print(json.dumps(build(a.original,a.output,a.keystore,a.alias,a.diagnostic),indent=2))
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('original',type=Path);p.add_argument('output',type=Path)
+    p.add_argument('--keystore',type=Path);p.add_argument('--alias',default='cfmobileoffline')
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument('--diagnostic',action='store_true',help='E1D: green activation/retry counter')
+    mode.add_argument('--shoot-reposition',action='store_true',help='E2: separate two-shot/cover-seeking reposition test; no melee switching')
+    a=p.parse_args();print(json.dumps(build(a.original,a.output,a.keystore,a.alias,a.diagnostic,a.shoot_reposition),indent=2))
 if __name__=='__main__':
     try:main()
     except (ValueError,FileExistsError,subprocess.CalledProcessError) as e:raise SystemExit(str(e))

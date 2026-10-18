@@ -1,0 +1,496 @@
+{
+  "scope": "Successfully decoded original serialized ranges; no synthetic blocks; not runtime attachment proof",
+  "original_apk_sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+  "bundle_sha256": "3b6c075214542e7f7b2cd80beaf6f044bccd13d97f749ea30265bbec2a079530",
+  "registry_count": 37,
+  "registry_components": [
+    {
+      "file": "level48",
+      "component_path_id": 133808
+    },
+    {
+      "file": "level13",
+      "component_path_id": 132760
+    },
+    {
+      "file": "level23",
+      "component_path_id": 133307
+    },
+    {
+      "file": "level7",
+      "component_path_id": 134980
+    },
+    {
+      "file": "level8",
+      "component_path_id": 132890
+    },
+    {
+      "file": "level22",
+      "component_path_id": 134112
+    },
+    {
+      "file": "level17",
+      "component_path_id": 132901
+    },
+    {
+      "file": "level28",
+      "component_path_id": 132512
+    },
+    {
+      "file": "level19",
+      "component_path_id": 132764
+    },
+    {
+      "file": "level6",
+      "component_path_id": 135928
+    },
+    {
+      "file": "level21",
+      "component_path_id": 133100
+    },
+    {
+      "file": "level11",
+      "component_path_id": 133718
+    },
+    {
+      "file": "level9",
+      "component_path_id": 132494
+    },
+    {
+      "file": "level46",
+      "component_path_id": 132990
+    },
+    {
+      "file": "level20",
+      "component_path_id": 131941
+    },
+    {
+      "file": "level29",
+      "component_path_id": 133492
+    },
+    {
+      "file": "level4",
+      "component_path_id": 132950
+    },
+    {
+      "file": "level30",
+      "component_path_id": 132674
+    },
+    {
+      "file": "level47",
+      "component_path_id": 132690
+    },
+    {
+      "file": "level31",
+      "component_path_id": 133624
+    },
+    {
+      "file": "level10",
+      "component_path_id": 132155
+    },
+    {
+      "file": "level26",
+      "component_path_id": 132815
+    },
+    {
+      "file": "level44",
+      "component_path_id": 131236
+    },
+    {
+      "file": "level50",
+      "component_path_id": 133823
+    },
+    {
+      "file": "level42",
+      "component_path_id": 134743
+    },
+    {
+      "file": "level43",
+      "component_path_id": 133433
+    },
+    {
+      "file": "level49",
+      "component_path_id": 132406
+    },
+    {
+      "file": "level18",
+      "component_path_id": 132897
+    },
+    {
+      "file": "level14",
+      "component_path_id": 133794
+    },
+    {
+      "file": "level16",
+      "component_path_id": 132190
+    },
+    {
+      "file": "level3",
+      "component_path_id": 133372
+    },
+    {
+      "file": "level24",
+      "component_path_id": 134154
+    },
+    {
+      "file": "level27",
+      "component_path_id": 133611
+    },
+    {
+      "file": "level5",
+      "component_path_id": 135671
+    },
+    {
+      "file": "level25",
+      "component_path_id": 134364
+    },
+    {
+      "file": "level12",
+      "component_path_id": 131878
+    },
+    {
+      "file": "level15",
+      "component_path_id": 132904
+    }
+  ],
+  "controller_sets": {
+    "nananim": [
+      {
+        "file_id": 2,
+        "path_id": 8151,
+        "file": "sharedassets3.assets",
+        "type": "AnimatorOverrideController",
+        "name": "nanM4A1"
+      },
+      {
+        "file_id": 2,
+        "path_id": 8150,
+        "file": "sharedassets3.assets",
+        "type": "AnimatorOverrideController",
+        "name": "nanM136"
+      },
+      {
+        "file_id": 2,
+        "path_id": 8152,
+        "file": "sharedassets3.assets",
+        "type": "AnimatorOverrideController",
+        "name": "nanM700"
+      }
+    ],
+    "nvanim": [
+      {
+        "file_id": 2,
+        "path_id": 8145,
+        "file": "sharedassets3.assets",
+        "type": "AnimatorOverrideController",
+        "name": "m4a1"
+      },
+      {
+        "file_id": 2,
+        "path_id": 8144,
+        "file": "sharedassets3.assets",
+        "type": "AnimatorOverrideController",
+        "name": "m136"
+      },
+      {
+        "file_id": 2,
+        "path_id": 8146,
+        "file": "sharedassets3.assets",
+        "type": "AnimatorOverrideController",
+        "name": "m700"
+      }
+    ],
+    "tdanm": [
+      {
+        "file_id": 2,
+        "path_id": 8148,
+        "file": "sharedassets3.assets",
+        "type": "AnimatorOverrideController",
+        "name": "m4a1"
+      },
+      {
+        "file_id": 2,
+        "path_id": 8147,
+        "file": "sharedassets3.assets",
+        "type": "AnimatorOverrideController",
+        "name": "m136"
+      },
+      {
+        "file_id": 2,
+        "path_id": 8149,
+        "file": "sharedassets3.assets",
+        "type": "AnimatorOverrideController",
+        "name": "m700"
+      }
+    ],
+    "tdavm": [
+      {
+        "file_id": 2,
+        "path_id": 8142,
+        "file": "sharedassets3.assets",
+        "type": "AnimatorOverrideController",
+        "name": "TDM4"
+      },
+      {
+        "file_id": 2,
+        "path_id": 8141,
+        "file": "sharedassets3.assets",
+        "type": "AnimatorOverrideController",
+        "name": "TDM136"
+      },
+      {
+        "file_id": 2,
+        "path_id": 8143,
+        "file": "sharedassets3.assets",
+        "type": "AnimatorOverrideController",
+        "name": "TDM700"
+      }
+    ]
+  },
+  "weapon_categories": {
+    "nanwen1": [
+      {
+        "file_id": 2,
+        "path_id": 26751,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "ak12 (1)"
+      },
+      {
+        "file_id": 2,
+        "path_id": 26403,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "ak12 (2)"
+      },
+      {
+        "file_id": 2,
+        "path_id": 11366,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "ak12"
+      },
+      {
+        "file_id": 2,
+        "path_id": 25880,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "aks (1)"
+      },
+      {
+        "file_id": 2,
+        "path_id": 25161,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "aks (2)"
+      },
+      {
+        "file_id": 2,
+        "path_id": 26439,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "aks (3)"
+      },
+      {
+        "file_id": 2,
+        "path_id": 9861,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "aks (4)"
+      },
+      {
+        "file_id": 2,
+        "path_id": 10516,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "aks"
+      },
+      {
+        "file_id": 2,
+        "path_id": 20485,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "火麒麟"
+      },
+      {
+        "file_id": 2,
+        "path_id": 22776,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "火麒麟2 (1)"
+      },
+      {
+        "file_id": 2,
+        "path_id": 21146,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "火麒麟2 1"
+      },
+      {
+        "file_id": 2,
+        "path_id": 19457,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "火麒麟2"
+      },
+      {
+        "file_id": 2,
+        "path_id": 23981,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "3P_QBZ03_HeiQiShi-2.dec-12185893970201396245"
+      },
+      {
+        "file_id": 2,
+        "path_id": 18037,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "AK47-埃及神"
+      },
+      {
+        "file_id": 2,
+        "path_id": 23966,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "AK47-樱"
+      },
+      {
+        "file_id": 2,
+        "path_id": 10754,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "AK47-苍龙"
+      },
+      {
+        "file_id": 2,
+        "path_id": 11199,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "AK47-蓝龙"
+      },
+      {
+        "file_id": 2,
+        "path_id": 10048,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "AK47-黄金"
+      },
+      {
+        "file_id": 2,
+        "path_id": 24282,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "AN94-剑齿虎"
+      },
+      {
+        "file_id": 2,
+        "path_id": 22886,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "死神"
+      }
+    ],
+    "nanwen2": [
+      {
+        "file_id": 2,
+        "path_id": 27688,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "加特林炼狱"
+      },
+      {
+        "file_id": 2,
+        "path_id": 11214,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "加特林熔岩"
+      },
+      {
+        "file_id": 2,
+        "path_id": 27439,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "王者加特林炼狱"
+      },
+      {
+        "file_id": 2,
+        "path_id": 22686,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "秘银加特林"
+      }
+    ],
+    "nanwen3": [
+      {
+        "file_id": 2,
+        "path_id": 23813,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "m82j (1)"
+      },
+      {
+        "file_id": 2,
+        "path_id": 25467,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "m82j (2)"
+      },
+      {
+        "file_id": 2,
+        "path_id": 21271,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "m82j"
+      },
+      {
+        "file_id": 2,
+        "path_id": 19663,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "毁灭秘银 1 (1)"
+      },
+      {
+        "file_id": 2,
+        "path_id": 11133,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "毁灭秘银 1 (2)"
+      },
+      {
+        "file_id": 2,
+        "path_id": 25006,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "毁灭秘银 1 1"
+      },
+      {
+        "file_id": 2,
+        "path_id": 18537,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "毁灭秘银 1"
+      },
+      {
+        "file_id": 2,
+        "path_id": 9633,
+        "file": "sharedassets3.assets",
+        "type": "GameObject",
+        "name": "毁灭秘银"
+      }
+    ]
+  },
+  "same_controller_names_in_all_37": true,
+  "other_component_metadata": {
+    "qanimayor_records": [
+      {
+        "file": "sharedassets3.assets",
+        "component_path_id": 53517
+      },
+      {
+        "file": "sharedassets3.assets",
+        "component_path_id": 54825
+      }
+    ],
+    "boundary": "No native/serialized link from grAI to the qanimayor switching routine is established."
+  }
+}
