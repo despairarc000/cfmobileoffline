@@ -1,22 +1,28 @@
-# Version 3 implementation branch
+# Version 3 — original-source evidence and bot research only
 
-This branch is the bot-behavior implementation workspace modeled after the AtlasGBA versioned implementation branches.
+`version3/implementation3` is an **evidence archive**, despite its historical name. It is two initial commits ahead of the old clean `main` foundation and is intended to preserve investigation material for later Codex/Astra/Sol reviews. Neither this branch nor current `main` should contain runnable bot AI.
 
-## What is included
+## Included: source evidence
 
-- Existing recovered IL2CPP/ARM32 analysis.
-- Bot, movement, camera, damage, and death research.
-- A read-only Frida movement trace.
-- A guarded Termux patch injector using exact-byte checks.
-- A versioned knowledge vault and adaptive-bot implementation checklist.
+- `analysis/`: the recovered `grAI` and related class definitions, ARM32 method excerpts and **read-only** optional movement tracer under `analysis/diagnostics/`.
+- `source-evidence/raw/libil2cpp.so` — original ARM32 IL2CPP native library (16,776,768 bytes).
+- `source-evidence/raw/global-metadata.dat` — recovered IL2CPP metadata (3,550,160 bytes).
+- `source-evidence/raw/dump.cs` — generated class/method dump (7,160,449 bytes).
+- `source-evidence/raw/script.json` — generated address/method index (17,723,232 bytes).
+- `source-evidence/MANIFEST.json` — SHA-256 identities, local provenance and extraction details.
+- `knowledge-system/vault/`: movement, targeting, damage/death research, integration-readiness questions, and previous proposed AI architectures.
+- `patches/BOT_PATCH_NOTES.md`: **historical** two-constant test notes, not a new bot decision system.
 
-## What is not included
+The original ~1 GB APK, any locally rebuilt APKs and local signing keys are **not** committed on this branch.
 
-- No APK or vendor binary payload.
-- No private signing keystore.
-- No claim that an adaptive AI has already been integrated.
-- No blind patch for strafing, ducking, or NavMesh recovery.
+## Removed from the Version 3 tip
 
-## Near-term milestone
+The legacy APK writer `implementation/termux/inject_grai_patch.sh`, its `grai_patch.json` and the stale duplicate implementation-handoff README were removed. The read-only tracing file was relocated into `analysis/diagnostics/`. The `implementation/` directory now contains explanatory placeholder documentation only.
 
-Use a compatible device trace or carefully controlled test observations to identify one reliable movement failure. Then implement one bounded native change that reuses the original Unity APIs, test it against the same scenario, and record the result in the vault.
+**There was never a working adaptive bot AI controller in this branch.** Historical Python decision prototypes live on other development branches and have not been merged here.
+
+## Current branch rule
+
+Research and original-file preservation only. Do not write an AI controller or patch/inject the game here. Work toward a single testable native integration milestone only in a future **separate, explicitly authorized implementation branch**.
+
+**Caution:** the four raw files above are already in Git history despite a `.gitignore` that would block new additions; this is not a rights or hosting-policy clearance. No repository-history rewrite was performed.
