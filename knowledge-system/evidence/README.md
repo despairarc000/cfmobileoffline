@@ -1,3 +1,5 @@
+> **Correction:** Version 3's four authentic raw native/IL2CPP artifacts live at repository root `source-evidence/raw/` (unchanged blobs). They are immutable research inputs, not editable implementation copies. See `knowledge-system/NATIVE_IL2CPP_PROJECT_CONTRACT.md`.
+
 # Source evidence — Version 3
 
 - `raw/libil2cpp.so`: original ARM32 native game library (16,776,768 bytes)
