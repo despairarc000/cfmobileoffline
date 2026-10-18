@@ -274,7 +274,8 @@
       "address": "0xCCA56C",
       "evidence": [
         "analysis/grAI_key_methods_arm.txt",
-        "research/PHASE2_STATIC_TARGET_GATES.md"
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md"
       ],
       "confidence": "high-static"
     },
@@ -285,9 +286,10 @@
       "evidence": [
         "termux/phase2_flow.py",
         "tests/test_phase2_flow.py",
-        "research/PHASE2_STATIC_TARGET_GATES.md"
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md"
       ],
-      "confidence": "verified-source"
+      "confidence": "validated-on-device"
     }
   ],
   "edges": [
@@ -597,22 +599,23 @@
     {
       "from": "Phase2.StaticA32Flow",
       "to": "grAI.Update",
-      "relation": "SHA-gated syntactic A32 control-flow scan around known call sites; tool tested synthetically but not run on phone",
+      "relation": "original SHA-matched Issue #13: candidate branch guards at 0xCC9524, 0xCC9658, 0xCC9670 and 0xCC967C, syntax only",
       "evidence": [
         "termux/phase2_flow.py",
-        "tests/test_phase2_flow.py"
+        "tests/test_phase2_flow.py",
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md"
       ],
-      "confidence": "prepared-not-run"
+      "confidence": "mapped-static"
     },
     {
       "from": "Bridge.TermuxWorker",
       "to": "Phase2.StaticA32Flow",
-      "relation": "explicit user-installed read-only phase2_flow GitHub issue action; no arbitrary shell, upload or APK write",
+      "relation": "actual on-phone read-only Phase 2 task #13 completed; v2 compare hints pending",
       "evidence": [
         "bridge/termux_worker.py",
         "tests/test_termux_bridge.py"
       ],
-      "confidence": "prepared-not-run"
+      "confidence": "validated-on-device"
     }
   ]
 }
