@@ -1,6 +1,6 @@
 # CURRENT_STATE — cfmobileoffline
 
-Checkpoint: **2026-10-18, restricted GitHub–Termux bridge verified on user's phone; Phase 1 local static evidence obtained**. Phase 1 diagnostics and prior bot research remain available. Active branch: `feat/termux-github-bridge`. This file takes precedence over older research status paragraphs.
+Checkpoint: **2026-10-18, bridge on-phone verified; Phase 1 call sites verified; Phase 2 static control-flow analyzer prepared and CI tested**. Phase 1 diagnostics and prior bot research remain available. Active branch: `feat/termux-github-bridge`. This file takes precedence over older research status paragraphs.
 
 ## Verified repository condition
 - The repository is private; the current six original branch tips were cleaned of `analysis/il2cpp.h` (~11.8 MB) and `analysis/script.json` (~17.7 MB); `.gitignore` blocks reintroduction. **Older commits may still contain these objects**; no history rewrite was performed.
@@ -18,7 +18,8 @@ Checkpoint: **2026-10-18, restricted GitHub–Termux bridge verified on user's p
 | Navigation recovery guard in portable prototype | **Implemented and CI tested (portable only)** | 25 navigation tests: rejection, pending, stuck, cooldown, arrival, infinity, intentional stop, bot fallback |
 | Personality-to-navigation one-writer controller contract | **Implemented and CI tested (portable only)** | 7 adapter tests; real NavMesh adapter and runtime control not implemented |
 | Actual `grAI` navigation failure trace on Android | **Not done** | Verified game process + authorized Frida/device trace |
-| Phase 1 local-only APK/ELF evidence collection | **Verified on user's phone, source-only** | Exact original native SHA and ARM BL call candidates in Issue #11; runtime precheck still pending |
+| Phase 1 local-only APK/ELF evidence collection | **Verified on user's phone, static only** | Exact original native SHA and ARM BL call candidates in Issue #11; runtime precheck Issue #12 completed: ADB present but unauthorized, Frida absent |
+| Phase 2 bounded ARM32 branch conditions and `raw` angular gate | **Implemented/tested synthetically; pending on-phone task** | `termux/phase2_flow.py`, `tests/test_phase2_flow.py`; exact SHA required. No live trace. |
 | NavMesh path-complete + cover candidate production in Unity | **Not done** | Verified Unity/IL2CPP hook and API behavior |
 | Native per-bot dynamic camper/rusher/mixed personalities | **Not done** | New native integration patch plus device gameplay |
 | APK native old two-value patch | Hash verified locally by user | Android gameplay and signing confirmation still required |
@@ -61,7 +62,7 @@ Checkpoint: **2026-10-18, restricted GitHub–Termux bridge verified on user's p
 
 - A **restricted task worker**, not direct SSH, now exists in `bridge/termux_worker.py` with command-only setup in `bridge/README.md`.
 - It uses the user's already authenticated `gh` CLI and an owner-filtered GitHub issue queue; task title/body/author/action are validated (no issue-label creation permission required). Allowed actions are `health`, `apk_status`, `phase1_static`, `runtime_precheck`. **No arbitrary shell, APK patching, software installation, secrets, file upload, game dump or process instrumentation.**
-- `once` fetches tasks only when invoked, while `watch --minutes 30` polls slowly **only while Termux runs**. The worker is **not yet installed or exercised on the user's phone**. Android may stop a background process. No ChatGPT autonomous execution is implied.
+- `once` fetches tasks only when invoked, while `watch --minutes 30` polls slowly **only while Termux runs**. The worker has **successfully executed and returned three real tasks on the user's phone** (Issues #10–#12). Android may stop a background process. No ChatGPT autonomous execution is implied.
 - Security tests `tests/test_termux_bridge.py` mock GitHub and use a tiny synthetic ZIP; passing CI doesn't guarantee GitHub auth on the phone or task-roundtrip operation.
 - Avoid another game download: `cf.apk` and `cf_botpatch.apk` already exist in `~/storage/shared/cfmobileoffline`; `phase1_static` uses the locally installed analyzer and streams only the native library into memory.
 - Local observation/diagnostic results may be shared in small **private GitHub issue comments**, still readable to collaborators and retained in issue history. No exact device identifier should be returned.
@@ -73,5 +74,13 @@ Checkpoint: **2026-10-18, restricted GitHub–Termux bridge verified on user's p
 - **New confirmed static candidates in a matching build:** `grAI.Update` contains ARM BL candidates to `grAI.checkTargetDirForMe` at site `0xCC955C`, `grAI.NewDestination` at `0xCC9664`, and `grAI.raw` at `0xCC96A0`; `BP.AddAI` has a candidate call to `BP.grss` at site `0x780F44`. The functions are within the class-metadata method entry boundaries, strengthening their *static* plausibility. **This does not demonstrate live bot execution or decoded behavior.**
 - **Runtime diagnostics check verified:** read-only `runtime_precheck` Issue #12 completed and closed by the Termux worker (UTC 2026-10-18T00:17:50+00:00): `adb_installed=true`, `adb_authorized=false`, `frida_installed=false`, `game_instrumented=false`. The user's phone currently cannot provide the planned Frida runtime activity evidence. Wireless ADB pairing would provide ordinary Android debugging, not root or guaranteed injection. Prefer safe static method/branch research while preparing an authorized runtime testing path; no APK modification or file upload.
 
+## Phase 2 static handoff (without ADB or Frida)
+
+- The original reviewed ARM extract of `grAI.raw` includes `acosf` at `0xCCA56C`, the literal radians-to-degrees scalar **57.295780** at `0xCCA5A8`, **90.0** at `0xCCA5AC`, and `movhi r0,#0` after the VFP comparison near `0xCCA58C`. These support an **angle-based rejection threshold**, *not* guaranteed LOS, aim direction or gameplay FOV. See `research/PHASE2_STATIC_TARGET_GATES.md`.
+- `termux/phase2_flow.py` is a **new synthetic-test-verified** exact-SHA read-only ARM B/BL conditional graph helper. The bridge offers the new explicit `phase2_flow` action; updated `worker.py` and companion must be downloaded to the existing local `~/cfbridge` directory before any new task can use it.
+- The tool has **not run against the real on-phone APK**. It neither installs runtime debugging nor modifies or uploads the game. GitHub issue result may provide additional syntactic call guard candidates only; no runtime behavior.
+- User explicitly skipped wireless debugging; do **not** repeat ADB setup suggestions absent renewed interest.
+
 ## Immediate next action
-Have user install/start approved read-only bridge via Termux commands, then create a health-check issue and inspect its sanitized result; thereafter run Phase 1 local SHA/ELF audit using the existing cf.apk and get runtime precheck output; only then attempt compatible authorized **read-only device traces** of `grAI.NewDestination`, `NavMeshAgent.SetDestination`, path pending, has path, remaining distance and velocity, using the original/previously patched APK locally. Only after observing failure mode should we design a build-specific native movement fix. No 1 GB download is needed while the user's existing APK remains accessible.
+
+Ask the user to download only the two new small Python scripts (`phase2_flow.py` and updated `worker.py`) to `~/cfbridge`, run `python3 -m py_compile`, then run `python3 ~/cfbridge/worker.py once` on a newly queued private `phase2_flow` Issue #13. Inspect the sanitized result. If the known ARM call sites differ, stop. Thereafter analyze branches predicating `grAI.NewDestination` and `grAI.raw`, identify true method ownership and plan a guarded high-level bot policy port **without claiming gameplay improvements before native integration**.
