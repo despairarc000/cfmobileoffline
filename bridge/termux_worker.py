@@ -2,7 +2,7 @@
 """Restricted low-bandwidth GitHub Issues / Termux bridge.
 
 This is NOT SSH, remote shell access or an automatic APK patcher.
-Only the authorized repo owner can queue one of four read-only operations.
+Only the authorized repo owner can queue one of five read-only operations.
 Termux runs only when the user invokes 'once' or 'watch'.
 
 Issue title: [CFBRIDGE] descriptive title
@@ -11,7 +11,7 @@ Exact issue body:
 CFBRIDGE_TASK_V1
 {"action":"health"}
 
-Operations: health, apk_status, phase1_static, runtime_precheck.
+Operations: health, apk_status, phase1_static, phase2_flow, runtime_precheck.
 No task can supply a path, URL, command, code, or shell arguments.
 """
 from __future__ import annotations
@@ -33,7 +33,7 @@ OWNER = "despairarc000"
 LABEL = "cfbridge"  # historical optional label, NOT required for setup
 TITLE_PREFIX = "[CFBRIDGE] "
 MARKER = "CFBRIDGE_TASK_V1"
-ALLOWED = frozenset(("health", "apk_status", "phase1_static", "runtime_precheck"))
+ALLOWED = frozenset(("health", "apk_status", "phase1_static", "phase2_flow", "runtime_precheck"))
 WORKDIR = Path.home() / "cfbridge"
 APK_DIR = Path.home() / "storage" / "shared" / "cfmobileoffline"
 LOCAL_APKS = {
@@ -182,6 +182,22 @@ def phase1_static():
     }
 
 
+def phase2_flow():
+    """Read-only A32 bounded branch/angle summary from pinned local companion."""
+    helper = WORKDIR / "phase2_flow.py"
+    if not helper.is_file():
+        return {"status": "unavailable", "reason": "phase2_companion_missing"}
+    if not LOCAL_APKS["original"].is_file():
+        return {"status": "unavailable", "reason": "original_apk_missing"}
+    spec = importlib.util.spec_from_file_location("_bridge_phase2", helper)
+    if spec is None or spec.loader is None:
+        return {"status": "unavailable", "reason": "phase2_analyzer_not_loadable"}
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    report = module.read_local_apk(LOCAL_APKS["original"])
+    return module.bridge_summary(report)
+
+
 def runtime_precheck():
     result = {"adb_installed": shutil.which("adb") is not None,
               "frida_installed": shutil.which("frida") is not None,
@@ -204,7 +220,8 @@ def runtime_precheck():
 
 OPERATIONS = {
     "health": health, "apk_status": apk_status,
-    "phase1_static": phase1_static, "runtime_precheck": runtime_precheck,
+    "phase1_static": phase1_static, "phase2_flow": phase2_flow,
+    "runtime_precheck": runtime_precheck,
 }
 
 
@@ -293,7 +310,7 @@ def poll_once():
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("setup", help="create the low-bandwidth GitHub issue label")
+    commands.add_parser("setup", help="verify GitHub login and private local directory")
     commands.add_parser("once", help="check approved tasks one time")
     watch = commands.add_parser("watch", help="repeat checks while Termux stays running")
     watch.add_argument("--minutes", type=int, default=30,
