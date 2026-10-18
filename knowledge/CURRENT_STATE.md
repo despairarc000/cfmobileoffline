@@ -1,6 +1,6 @@
 # CURRENT_STATE — cfmobileoffline
 
-Checkpoint: **2026-10-18, bridge on-phone verified; Phase 1 call sites verified; Phase 2 static control-flow analyzer prepared and CI tested**. Phase 1 diagnostics and prior bot research remain available. Active branch: `feat/termux-github-bridge`. This file takes precedence over older research status paragraphs.
+Checkpoint: **2026-10-18, bridge Phase 2 validated on real APK (Issue #13); narrow comparator operand analyzer implemented, awaiting on-phone refresh**. Phase 1 diagnostics and prior bot research remain available. Active branch: `feat/termux-github-bridge`. This file takes precedence over older research status paragraphs.
 
 ## Verified repository condition
 - The repository is private; the current six original branch tips were cleaned of `analysis/il2cpp.h` (~11.8 MB) and `analysis/script.json` (~17.7 MB); `.gitignore` blocks reintroduction. **Older commits may still contain these objects**; no history rewrite was performed.
@@ -61,8 +61,8 @@ Checkpoint: **2026-10-18, bridge on-phone verified; Phase 1 call sites verified;
 ## Low-mobile-data bridge checkpoint
 
 - A **restricted task worker**, not direct SSH, now exists in `bridge/termux_worker.py` with command-only setup in `bridge/README.md`.
-- It uses the user's already authenticated `gh` CLI and an owner-filtered GitHub issue queue; task title/body/author/action are validated (no issue-label creation permission required). Allowed actions are `health`, `apk_status`, `phase1_static`, `runtime_precheck`. **No arbitrary shell, APK patching, software installation, secrets, file upload, game dump or process instrumentation.**
-- `once` fetches tasks only when invoked, while `watch --minutes 30` polls slowly **only while Termux runs**. The worker has **successfully executed and returned three real tasks on the user's phone** (Issues #10–#12). Android may stop a background process. No ChatGPT autonomous execution is implied.
+- It uses the user's already authenticated `gh` CLI and an owner-filtered GitHub issue queue; task title/body/author/action are validated (no issue-label creation permission required). Allowed actions are `health`, `apk_status`, `phase1_static`, `phase2_flow`, `runtime_precheck`. **No arbitrary shell, APK patching, software installation, secrets, file upload, game dump or process instrumentation.**
+- `once` fetches tasks only when invoked, while `watch --minutes 30` polls slowly **only while Termux runs**. The worker has **successfully executed and returned four real tasks on the user's phone** (Issues #10–#13). Android may stop a background process. No ChatGPT autonomous execution is implied.
 - Security tests `tests/test_termux_bridge.py` mock GitHub and use a tiny synthetic ZIP; passing CI doesn't guarantee GitHub auth on the phone or task-roundtrip operation.
 - Avoid another game download: `cf.apk` and `cf_botpatch.apk` already exist in `~/storage/shared/cfmobileoffline`; `phase1_static` uses the locally installed analyzer and streams only the native library into memory.
 - Local observation/diagnostic results may be shared in small **private GitHub issue comments**, still readable to collaborators and retained in issue history. No exact device identifier should be returned.
@@ -78,9 +78,11 @@ Checkpoint: **2026-10-18, bridge on-phone verified; Phase 1 call sites verified;
 
 - The original reviewed ARM extract of `grAI.raw` includes `acosf` at `0xCCA56C`, the literal radians-to-degrees scalar **57.295780** at `0xCCA5A8`, **90.0** at `0xCCA5AC`, and `movhi r0,#0` after the VFP comparison near `0xCCA58C`. These support an **angle-based rejection threshold**, *not* guaranteed LOS, aim direction or gameplay FOV. See `research/PHASE2_STATIC_TARGET_GATES.md`.
 - `termux/phase2_flow.py` is a **new synthetic-test-verified** exact-SHA read-only ARM B/BL conditional graph helper. The bridge offers the new explicit `phase2_flow` action; updated `worker.py` and companion must be downloaded to the existing local `~/cfbridge` directory before any new task can use it.
-- The tool has **not run against the real on-phone APK**. It neither installs runtime debugging nor modifies or uploads the game. GitHub issue result may provide additional syntactic call guard candidates only; no runtime behavior.
+- **Real Phase 2 result verified:** private Issue #13 completed at 2026-10-18T00:32:31Z with the original SHA, four known call-site checks, and conditional branches at `0xCC9524` (LS), `0xCC9658` (LE), `0xCC9670` (EQ) and `0xCC967C` (EQ). See `research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md`. The 90° `raw` angle comparison literal/instruction guard was also confirmed directly from the original APK. No live bot behavior confirmed.
+- **Next implementation:** the installed phone `phase2_flow.py` is the older source. The GitHub version now includes `flag-sources-v2`, a 32-byte lexical compare/load hint for four branch sites, with exact target/condition instruction guards. It is tested on synthetic instructions and is **not yet run on the user's device**. The existing worker supports the same `phase2_flow` action; only `phase2_flow.py` needs deliberate refresh. Any comparison/field-load interpretation remains a local lexical candidate, not proven dataflow.
+- Neither version installs debugging tools, modifies the APK or uploads native code.
 - User explicitly skipped wireless debugging; do **not** repeat ADB setup suggestions absent renewed interest.
 
 ## Immediate next action
 
-Ask the user to download only the two new small Python scripts (`phase2_flow.py` and updated `worker.py`) to `~/cfbridge`, run `python3 -m py_compile`, then run `python3 ~/cfbridge/worker.py once` on a newly queued private `phase2_flow` Issue #13. Inspect the sanitized result. If the known ARM call sites differ, stop. Thereafter analyze branches predicating `grAI.NewDestination` and `grAI.raw`, identify true method ownership and plan a guarded high-level bot policy port **without claiming gameplay improvements before native integration**.
+The four Phase 2 branch-guard sites are established *statically* by Issue #13. Have the user download only the updated small `termux/phase2_flow.py` into `~/cfbridge/phase2_flow.py`, check Python syntax, then explicitly execute a new `phase2_flow` issue (#14) with the already installed worker. Inspect v2 comparator/load hints. Do not attribute register or condition codes to gameplay state without confirming control/dataflow; do not claim native bot improvements before actual integration.
