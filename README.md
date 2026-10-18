@@ -1,5 +1,7 @@
 # CrossFire Mobile Offline — static bot analysis
 
+**Branch status:** `main` is an evidence-and-findings archive, not a bot implementation. The `version3/implementation3` branch is also currently research-only; it contains recovered source-evidence artifacts that are not on `main`. Neither branch should contain a new executable AI controller or APK-writing patch injector. See `AGENTS.md` and `TECHNICAL_PLAN.md`.
+
 This private repository contains static-analysis notes and reversible patch documentation for an offline Unity/IL2CPP Android build. The focus is the `grAI` bot behavior: movement, target selection, aiming, firing, and coroutine state transitions.
 
 The repository intentionally does **not** contain the original or patched APK, signing keystore, credentials, or private Google Drive material. The APK is approximately 1 GB and should be transferred privately when needed. Native binaries and full IL2CPP dumps are also kept out of this initial repository upload; the checked-in text extracts and ARM disassembly are the working analysis record.
