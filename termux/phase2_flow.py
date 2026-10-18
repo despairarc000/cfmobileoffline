@@ -480,6 +480,102 @@ def candidate_field_accesses(image: bytes, segments: list) -> dict:
     }
 
 
+
+def decode_mov_immediate(word: int, site: int, target_reg: str) -> dict | None:
+    """Decode one A32 MOV immediate (not constant propagation)."""
+    if not target_reg.startswith("r") or not target_reg[1:].isdigit():
+        return None
+    if ((word >> 28) & 15) == 15:
+        return None
+    if ((word >> 25) & 7) != 1:
+        return None
+    if ((word >> 21) & 15) != 13 or ((word >> 12) & 15) != int(target_reg[1:]):
+        return None
+    rotate = ((word >> 8) & 15) * 2
+    return {
+        "site": f"0x{site:08X}",
+        "immediate": ror32(word & 255, rotate),
+        "condition": CONDITIONS[(word >> 28) & 15],
+    }
+
+
+def register_writer_hint(word: int, site: int, target_reg: int) -> dict | None:
+    """Common A32 source-register writes only, no exhaustive register SSA."""
+    if not 0 <= target_reg <= 12 or ((word >> 28) & 15) == 15:
+        return None
+    op = (word >> 25) & 7
+    rd = (word >> 12) & 15
+    if op in (0, 1):
+        func = (word >> 21) & 15
+        if func in (8, 9, 10, 11) or rd != target_reg:
+            return None
+        if op == 0 and (word & 0x90) == 0x90:
+            return {"site": f"0x{site:08X}", "kind": "complex", "source": "unknown"}
+        if func == 13 and op == 0 and (word & 0xFF0) == 0:
+            return {"site": f"0x{site:08X}", "kind": "mov_register",
+                    "source": f"r{word & 15}"}
+        if func == 13 and op == 1:
+            return {"site": f"0x{site:08X}", "kind": "mov_immediate", "source": "constant"}
+        return {"site": f"0x{site:08X}", "kind": "other_processing", "source": "unknown"}
+    if op in (2, 3) and (word & (1 << 20)) and rd == target_reg:
+        return {"site": f"0x{site:08X}", "kind": "memory_load", "source": "unknown"}
+    if op == 4 and (word & (1 << 20)) and (word & (1 << target_reg)):
+        return {"site": f"0x{site:08X}", "kind": "load_multiple", "source": "unknown"}
+    return None
+
+
+def field_writes_with_context(image: bytes, segments: list) -> dict:
+    """Small report of candidate byte field writes. No native bytes/disassembly."""
+    writes = []
+    for method, (start, stop) in FIELD_SCAN_BOUNDS.items():
+        words = load_words(image, segments, start, stop)
+        reachable = reachable_arm_words(words, start)
+        for site, word in words.items():
+            if site not in reachable:
+                continue
+            access = decode_a32_byte_field_access(word, site)
+            if access is None or access["access"] != "write":
+                continue
+            value_register = access["value_register"]
+            register_number = int(access["base_register"][1:])
+            nearby_mov = None
+            if site - 4 in words and site - 4 in reachable:
+                nearby_mov = decode_mov_immediate(
+                    words[site - 4], site - 4, value_register)
+            writers = [
+                hint for pc in sorted(reachable)
+                if start <= pc < site
+                if (hint := register_writer_hint(words[pc], pc, register_number)) is not None
+            ]
+            first_copy = next((
+                hint for hint in writers
+                if hint["kind"] == "mov_register" and hint["source"] == "r0"
+                and int(hint["site"], 16) < start + 0x80
+            ), None)
+            base_hint = (
+                "candidate_instance_copy_stable_under_partial_decoder"
+                if first_copy is not None and writers[-1] == first_copy
+                else "base_identity_unverified"
+            )
+            writes.append({
+                "method": method,
+                "site": f"0x{site:08X}",
+                "field_if_instance": access["field_if_base_is_grAI"],
+                "condition": access["condition"],
+                "base": access["base_register"],
+                "value_from": value_register,
+                "immediately_preceding_mov_immediate": nearby_mov,
+                "early_base_copy_from_r0": first_copy,
+                "base_hint": base_hint,
+                "identified_base_writes_before_site": len(writers),
+            })
+    return {
+        "candidate_write_count": len(writes),
+        "writes": writes[:12],
+        "limitations": "Syntactic A32 only; incomplete register writers/CFG, no proof of other callers, coroutine ownership or live execution",
+    }
+
+
 def analyze_native(image: bytes, sha: str) -> dict:
     if sha != phase1_probe.ORIGINAL_SHA:
         return {
@@ -510,6 +606,7 @@ def analyze_native(image: bytes, sha: str) -> dict:
             if "grAI.Update" in words_by_method else None
         ),
         "field_access_map": candidate_field_accesses(image, segments),
+        "write_value_hints": field_writes_with_context(image, segments),
         "raw_angle_gate": angle_gate_evidence(words_by_method["grAI.raw"]),
         "apk_modified": False,
         "live_game_traced": False,
@@ -529,10 +626,8 @@ def bridge_summary(report: dict) -> dict:
     return {
         "status": report["status"],
         "native_sha256": report["native_sha256"],
-        "analyzer_revision": "field-access-v4",
-        "instance_register_hint": report["instance_register_hint"],
-        "field_access_map": report["field_access_map"],
-        "raw_angle_gate": report["raw_angle_gate"],
+        "analyzer_revision": "write-context-v5",
+        "write_value_hints": report["write_value_hints"],
         "live_game_traced": False,
         "limitations": report["limitations"],
     }
