@@ -56,6 +56,12 @@ The original native SHA matched and confirmed these candidate skip branches in `
 
 The newer analyzer revision `flag-sources-v2` introduces bounded read-only decoding of nearby A32 flag-setting operations and immediate loads, with exact prior branch-target guards. `tests/test_phase2_flow.py` covers synthetic CMP and load cases, VFP VMRS flags, negative target tests and bounded outputs. The existing `phase2_flow` bridge action suffices after a deliberate user download of the updated analyzer; on-phone result still pending.
 
+## Phase 2.1 on-device findings and Phase 2.2 scoped follow-up
+
+Real on-phone Issue #14 returned `flag-sources-v2` with `VMRS` flags near the direction and movement guard branches, plus `ldrb r0,[r10,#36]` / `cmp r0,#0` and `ldrb r0,[r10,#84]` / `cmp r0,#0` before the `grAI.raw` call. The two offsets match `grAI.act` at `0x24` and `grAI.zhu` at `0x54` **if r10 points to the current grAI instance**. This still needs verification. See `research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md`.
+
+The latest `termux/phase2_flow.py` `instance-register-v3` synthetically tests A32 prologue register-origin detection and later overwrite checks. It does not upload any native bytes, prove ABI, or claim that a specific bot action is caused by these flags. A deliberate one-file update and next real phone diagnostic are required.
+
 ### Not done
 
 No live `grAI.Update` trace, no Frida, no game installation, no APK binary changes, no confirmed runtime LOS/aim ownership, no native advanced-bot behavior yet.
