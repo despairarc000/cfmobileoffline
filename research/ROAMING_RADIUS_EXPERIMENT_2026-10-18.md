@@ -29,6 +29,14 @@ Unchanged: prior `0.15` fire-timing edit at `0xCC961C`. Bot `act`, `zhu`, `Updat
 
 This is a **modest, reversible parameter experiment**, not new adaptive patrol/path recovery or improved enemy tracking.
 
+## Real user-device preflight result
+
+The user ran `roam_experiment.py check` and the original previous-botpatch `libil2cpp.so` fingerprint **matched exactly**: `fc459343673783a836536b1f03400d0f62a0bc2a16e3379407c7b2cb7b5eabcd`. Reported paths: input `/storage/emulated/0/cfmobileoffline/cf_botpatch.apk`; output `cf_roam30.apk`. Existing fire edit 0.15 would remain unchanged. Reported scratch requirement **2188 MiB**, current free **2800 MiB**, no automatic install, original APK untouched.
+
+`ready_to_build=false` because **only** `zipalign` and `apksigner` are missing from PATH; they are available in official Termux packages (`apksigner` requires a Java runtime). User is instructed to install both using `pkg install -y zipalign apksigner`, then rerun the **read-only** `check`. Package installation may consume the approximately 612 MiB of spare headroom, so a new space check is mandatory before attempting `build`.
+
+No APK has yet been built, signed, installed, or tested in gameplay. A separately signed APK may not be installable over the original without the same signing certificate; the script does not uninstall, install, or alter saves.
+
 ## On-phone workflow (no ADB or 1 GB downloads)
 
 First, download just the script from the private repository and perform **read-only eligibility/build checks**. The default source and output paths match the project's already confirmed existing files:
