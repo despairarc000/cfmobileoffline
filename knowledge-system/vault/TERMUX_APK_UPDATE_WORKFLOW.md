@@ -1,34 +1,48 @@
-# Termux local APK update workflow — research / operating instructions
+# Termux — native Unity IL2CPP APK rebuild and phone test contract
 
-**Status:** Documented workflow only. No patcher, bot AI, keystore, or APK is committed in `main` or `version3/implementation3`. Commands below are illustrative; do not run against an installed game without checking the device's signature, Android version, target SDK, backup and free space.
+**This is an APK patching project, not a conventional source-code build or standalone .so installer.** The original Android Unity APK is approximately 1 GB and remains local. The IL2CPP-compiled ARM32 gameplay code is inside `lib/armeabi-v7a/libil2cpp.so`. We do not possess the original Unity C# project. Recovered `dump.cs` and `script.json` are generated evidence, **not original source**.
 
-## Goal
+## Inputs and strict separation
 
-Download only a small changed native library or binary patch from a future implementation branch, not the original ~1 GB APK every iteration. Keep the original APK local in Termux and reuse it as the immutable base for repacking. The working modified file lives in `implementation/` on an authorized development branch; `knowledge-system/evidence/` remains unmodified source evidence.
+- Immutable original local APK: `cf_original.apk`. Keep original APK and native SHA-256 recorded.
+- Version 3 authentic raw native/IL2CPP evidence: `source-evidence/raw/libil2cpp.so`, `global-metadata.dat`, `dump.cs`, `script.json`.
+- Curated analysis, original instruction bytes, RVAs, behavior hypotheses: `knowledge-system/`.
+- Native patch specifications: explicit build identity, ABI, RVA/file offset, expected original bytes, replacement bytes, and rationale. No unchecked offsets.
+- Local Termux rebuilding: operates on a **copy of the original APK** and temporary extracted native library; never alters immutable inputs.
+- Read-only runtime tracing and phone test reports: distinguish static findings from verified observations.
+- Adaptive AI architecture: **proposal only**, not implemented by existing parameter patches.
 
-## Conventional unrooted Android limitations
+## Exact local patch/rebuild procedure
 
-- A regular installed APK is signature-verified. **Copying a new `.so` into the installed app from Termux is generally not permitted without root/debug access or an app designed for hot updates.**
-- `jarsigner` signs a ZIP/APK with JAR/v1 signing. It **does not install** a library into an existing app and may be insufficient for Android 11+ when `targetSdkVersion >= 30`.
-- Prefer Android SDK `apksigner` with a compatible v2/v3 signing scheme where available. Check the installed Android version and APK target SDK before choosing a signing path.
-- A modified APK signed with a different certificate usually **cannot be installed as an update** over the original app. Do not uninstall an existing installation without backing up saves and confirming package identity.
-- Updating a signed APK generally requires rebuilding, signing, verifying and installing a new APK (even if only the `.so` changed). This is different from downloading the full original APK again.
+1. Preserve the original game as `cf_original.apk`; verify and record APK and native SHA-256.
+2. Confirm this is the exact supported APK/ARM32 `libil2cpp.so` build and metadata pairing.
+3. Map the relevant IL2CPP method, ARM32 instructions, RVA and file offset; record expected and replacement bytes, reason and predicted behavior.
+4. Use a guarded patch specification/script that **refuses any unexpected original bytes or hash**. Fail closed; do not patch unknown builds.
+5. In Termux copy `cf_original.apk` to a **new output APK filename**.
+6. Extract **only** `lib/armeabi-v7a/libil2cpp.so` from the copied APK to a temporary file.
+7. Verify the native library identity and exact original bytes.
+8. Modify only that temporary native library according to the guarded specification.
+9. Replace **only** the `lib/armeabi-v7a/libil2cpp.so` entry in the copied APK. Leave the large Unity asset payload and all other game data untouched.
+10. If `jarsigner` reports `invalid entry crc-32`, inspect and cautiously repair the **known stale ZIP CRC metadata** for the affected existing archive entry, without altering its uncompressed asset bytes. Verify archive integrity and document the correction.
+11. Remove old APK signature files from `META-INF/` as appropriate, without removing unrelated game content.
+12. Sign the **complete rebuilt APK** with Termux/OpenJDK `jarsigner` using the existing persistent local keystore `~/cfmobileoffline-test.keystore` and alias `cfmobileoffline`. Obtain the password interactively or from a secure local environment; **never store it in Git or logs**.
+13. Verify signing and Android compatibility. `jarsigner` provides JAR/v1 signing; Android 11+ may reject v1-only signing when `targetSdkVersion >= 30`. Do not claim installability until checked on the target device; use compatible signing tooling when necessary.
+14. **Manually install the complete signed APK**, never a standalone `.so`. Signature mismatch with an existing installation may block an in-place update; do not uninstall the original or lose saves without explicit user approval.
+15. Test the APK on the phone. Record APK hash, patched native hash, device/build identity, scenario, expected result, observed result, failures and rollback.
 
-## Repeatable local workflow (future authorized implementation branch)
+## Bandwidth and install clarification
 
-1. Retain an **unchanged** local copy of the original APK and its SHA-256 in Termux.
-2. Download only the changed `.so` (or verified small patch file) from the development branch to a separate staging directory. Verify exact original library hash and expected bytes.
-3. Make a **new** APK copy locally, replacing only the correct ABI path (for this build `lib/armeabi-v7a/libil2cpp.so`). Preserve original ZIP structure and verify that unmodified entries match the base APK.
-4. Sign with a **persistent** local signing key and a signature scheme supported by the target device and app; verify using Android build tools, e.g. `apksigner verify --verbose` if available. Avoid creating a new key each iteration.
-5. Install the rebuilt APK as an update **only if package ID, certificate, and platform compatibility match**. Keep user data and the original APK safe. Never assume `jarsigner` alone guarantees installability.
-6. Compare one-change-at-a-time gameplay behavior and keep hashes/logs. Roll back by restoring a known-good build using the same compatible signing identity, subject to Android version and downgrade restrictions.
+Termux can keep the original 1 GB APK **locally** and reuse it each iteration. Small **patch specifications or implementation scripts** can be transferred to Termux rather than downloading the whole APK. This does **not** imply copying a modified `.so` into an installed app, hot-swapping game code, or skipping complete signed APK installation for normal non-rooted Android. The signed APK is the installable output.
 
-## Historical observations
+## Historical parameter experiments — not adaptive AI
 
-Prior local experiments used OpenJDK `keytool`/`jarsigner` with a test key. A Unity asset ZIP CRC anomaly required cautious temporary archive metadata handling in that local workflow. A successful ZIP test or JAR signature does **not** establish Android install/update compatibility. No on-device hot-swap or verified delta update mechanism has been established for this game.
+- `grAI` fire re-engagement `0.35 -> 0.15`.
+- `grAI` wandering radius `30.0 -> 12.0`; restoring `30.0` is a comparison experiment.
 
-## Possible future optimization
+These are controlled parameter changes only. They do not implement NavMesh recovery, pursuit, strafing, crouching, memory, or tactical decision-making.
 
-If a rooted/test/debug environment is deliberately approved, a different runtime loader/hot-reload mechanism may be possible, but it is **not** currently present and must not be promised. A local APK cache avoids repeatedly downloading the 1 GB game; it does not by itself avoid rebuilding and installing the updated APK.
+## Agent responsibilities
 
-**Do not store signing credentials or original third-party game payloads in the knowledge repository.**
+Astra and Sol: native reverse-engineering architecture, confidence of function/field relationships, missing ABI/runtime evidence. Codex: guarded native patch specifications, repo updates, reproducible Termux scripts and tests **on a separately authorized implementation branch**. The user tests **complete signed APKs** on the phone.
+
+Do not commit APKs, modified APKs, Unity asset bundles, signing keystores, credentials, or unverified claims of runtime success. The raw files already present on Version 3 are historical evidence, not permission to add more vendor artifacts.
