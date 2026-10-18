@@ -1,5 +1,5 @@
-# Termux patch area
+# Termux folder — archived findings, no patch injector
 
-`grai_patch.json` contains exact-byte, build-specific parameter edits. `inject_grai_patch.sh` refuses unexpected original bytes, patches only `lib/armeabi-v7a/libil2cpp.so`, repairs the known archive metadata issue, and signs a new private test APK. `README.md` contains the phone workflow.
+The Version 3 branch no longer contains `inject_grai_patch.sh` or `grai_patch.json`. Their constant values, byte offsets, hash provenance and local-signing limitations remain in `../../patches/BOT_PATCH_NOTES.md` and `../../knowledge-system/vault/NATIVE_POLICY_SLICE.md`.
 
-Do not add strafing, ducking, camera, or path-recovery edits here until the relevant native method and original byte context are mapped. Keep each experiment independently switchable and do not overwrite the original APK.
+Do not add executable APK rebuilding, signing/injection scripts, or independent AI behavior modules here. Source artifact collection (not gameplay modification) is separately documented under `../../source-evidence/`.
