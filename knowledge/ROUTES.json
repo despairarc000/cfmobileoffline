@@ -34,7 +34,8 @@
         "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
         "research/PHASE2_STATIC_TARGET_GATES.md",
         "termux/phase2_flow.py",
-        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md"
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md"
       ]
     },
     "native": {
@@ -55,7 +56,8 @@
         "termux/phase1_probe.py",
         "research/PHASE2_STATIC_TARGET_GATES.md",
         "termux/phase2_flow.py",
-        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md"
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md"
       ]
     },
     "bots": {
@@ -129,7 +131,8 @@
         "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
         "research/PHASE2_STATIC_TARGET_GATES.md",
         "termux/phase2_flow.py",
-        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md"
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md"
       ]
     },
     "phase1": {
@@ -161,7 +164,8 @@
         "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
         "termux/phase2_flow.py",
         "research/PHASE2_STATIC_TARGET_GATES.md",
-        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md"
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md"
       ]
     },
     "phase2": {
@@ -177,7 +181,8 @@
         "termux/phase2_flow.py",
         "tests/test_phase2_flow.py",
         "bridge/termux_worker.py",
-        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md"
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md"
       ]
     }
   }
