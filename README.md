@@ -1,3 +1,7 @@
+## Phase 2: static native call decision gates
+
+The [Phase 2 research](research/PHASE2_STATIC_TARGET_GATES.md) identifies a candidate 90-degree angular gate in `grAI.raw` from inspected ARM disassembly. The new [local-only ARM branch tool](termux/phase2_flow.py) and [tests](tests/test_phase2_flow.py) provide method-entry syntactic reachability and conditional branch hints without ADB/Frida, downloads of game files, or native patches. The Phase 2 on-phone result remains pending.
+
 ## Low-data GitHub–Termux diagnostic bridge
 
 [Command-only installation and low-data estimates](bridge/README.md) · [restricted worker source](bridge/termux_worker.py) · [mocked security tests](tests/test_termux_bridge.py).
