@@ -1,5 +1,7 @@
 # CrossFire Mobile Offline — bot patch experiment
 
+> **Evidence/archive only (2026-10-18).** This describes an earlier two-constant APK experiment, **not an adaptive bot AI implementation**. Both `main` and `version3/implementation3` are currently source-evidence/findings-only. The legacy Version 3 injector and patch JSON were removed from the current branch tip; the original native evidence and previous parameter values are retained as research. No new gameplay change is made by this Markdown file. Previous local test artifacts are not part of these branches.
+
 This is a reversible first-pass native patch for the offline Unity/IL2CPP APK.
 
 ## Changes
