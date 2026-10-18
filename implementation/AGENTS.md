@@ -1,5 +1,7 @@
-# Implementation workspace
+# Reserved implementation directory — no bot code on main
 
-This directory is intentionally a scaffold on `main`. Do not place an APK, `libil2cpp.so`, `global-metadata.dat`, private keystore, or extracted vendor asset bundle here. Version-specific native source, patch specs, scripts, tests, and reports belong on a versioned implementation branch.
+`main/implementation/` is only a placeholder. **Do not add any bot-AI implementation, controller prototype, Python personality, APK injector, native behavior hook, or executable gameplay modification here.**
 
-Use separate subdirectories for `native`, `termux`, `tests`, and `research` when a branch needs them. Every patch must state the analyzed build identity, ABI, exact offset or method mapping, expected original bytes, replacement bytes, rollback behavior, and runtime limitations.
+`version3/implementation3` is also evidence-only, despite its historical branch name. Keep technical findings in `analysis/`, `patches/`, and `knowledge-system/`. A future implementation requires explicit authorization and a separate branch.
+
+Never commit APKs, extracted vendor binaries, original Unity bundles, signing keystores or credentials to `main`.
