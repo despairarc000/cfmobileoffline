@@ -94,6 +94,14 @@ Checkpoint: **2026-10-18, R1 roaming-radius restoration tool implemented on sepa
 - Required build tools and scratch space (~2× APK size plus margin) must be checked before an explicit build. The script **does not install** anything. Signed package may have a certificate conflict with an already installed version; never ask user to uninstall game or sacrifice saves to test.
 - Research: `research/ROAMING_RADIUS_EXPERIMENT_2026-10-18.md`. Synthetic tests: `tests/test_roam_experiment.py`. An Android runtime A/B test **has not occurred**, and no claim of improved bots is justified.
 
+## Actual phone preflight for R1 (user provided 2026-10-18)
+
+- User downloaded `termux/roam_experiment.py` from this branch and ran `python3 -m py_compile` then `check` successfully.
+- Exact existing local APK: `/storage/emulated/0/cfmobileoffline/cf_botpatch.apk`, source state `basic_patch`, native SHA **`fc459343673783a836536b1f03400d0f62a0bc2a16e3379407c7b2cb7b5eabcd`** matched. Output would be separate `cf_roam30.apk`, no automatic installation.
+- Requested change **12 → 30**, existing 0.15 firing edit unchanged. Native original and installed game untouched.
+- The script reports **`ready_to_build=false`** solely due to absent `zipalign` and `apksigner`. Required scratch **2188 MiB**, available **2800 MiB** before installing these tools; after package installation this space must be rechecked. These are available as Termux packages, with `apksigner` depending on Java/OpenJDK. No patch/build performed yet.
+- Next action: install only these missing packages via Termux `pkg install -y zipalign apksigner`, rerun `roam_experiment.py check`. If tools install fails or free space drops below required, do not build or bypass checks. **Do not uninstall game or jeopardize saves for test APK signature conflict.**
+
 ## Immediate next action
 
-User runs one small authenticated `gh api` download of `termux/roam_experiment.py` into existing `~/cfbridge`, a Python compile check, and a **read-only** `python3 ~/cfbridge/roam_experiment.py check` using their known `cf_botpatch.apk`. Inspect `source_state`, missing tools, free scratch and `ready_to_build`. If source is original or not exact known patch, do not bypass hash guards; instead inspect native `grAI.Update` goal scheduling and seek an alternative safe intervention. If eligible, only then build a distinct offline test package with explicit signing safety warnings and user-chosen local keystore; do not auto-install.
+User has already run the read-only R1 source verification, confirming exact basic-botpatch native hash and adequate storage **before** tool installation. Missing `zipalign` and `apksigner` are the only reported blockers. Install missing Termux packages, rerun check and confirm disk space remains sufficient. If source is original or not exact known patch, do not bypass hash guards; instead inspect native `grAI.Update` goal scheduling and seek an alternative safe intervention. If eligible, only then build a distinct offline test package with explicit signing safety warnings and user-chosen local keystore; do not auto-install.
