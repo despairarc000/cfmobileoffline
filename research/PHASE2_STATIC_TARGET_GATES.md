@@ -1,6 +1,6 @@
 # Phase 2 — static bot decision gates (no runtime instrumentation)
 
-**Checkpoint:** 2026-10-18. Source: reviewed `analysis/grAI_key_methods_arm.txt` (native A32 disassembly of the SHA-matched original CrossFire Offline ARM32 IL2CPP library), `analysis/grAI_definition.txt`, private GitHub Issue #11, and the new SHA-gated `termux/phase2_flow.py` analyzer. The Phase 2 tool is **implemented and tested with synthetic samples**; the new tool has **not yet run on the phone**.
+**Checkpoint:** 2026-10-18. Source: reviewed `analysis/grAI_key_methods_arm.txt` (native A32 disassembly of the SHA-matched original CrossFire Offline ARM32 IL2CPP library), `analysis/grAI_definition.txt`, private GitHub Issue #11, and the new SHA-gated `termux/phase2_flow.py` analyzer. The original Phase 2 tool passed the **real original-APK phone check** in Issue #13. Its four branch-site hints and the 90° gate are recorded in `research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md`. A new bounded lexical operand-hint revision is synthetically tested but **not yet run on the phone**.
 
 ## Stronger source finding: `grAI.raw(GameObject obj) : bool`
 
@@ -48,6 +48,13 @@ The bridge adds the explicitly allowlisted `phase2_flow` action; a user must *de
 3. Build a trustworthy mapping for the target detection/physics helper calls in `raw`; vector-based angle check alone is not a credible complete visibility model.
 4. Plan personalities as tactical destination/priority choices fed into existing NavMeshAgent and firing systems, preserving one authoritative movement owner.
 5. If actual on-device runtime traces remain unavailable, keep changes labeled as static hypotheses or portable Python simulation, not proven improved bot gameplay.
+
+## Phase 2 verified on-device and targeted follow-up
+
+The original native SHA matched and confirmed these candidate skip branches in `grAI.Update`:
+`0xCC9524 LS → 0xCC9564`, `0xCC9658 LE → 0xCC9668`, `0xCC9670 EQ → 0xCC97F4`, `0xCC967C EQ → 0xCC96CC`. The tool confirmed the `grAI.raw` 90° angle gate. **These are not dataflow, runtime execution or proof of why the bot changes actions.**
+
+The newer analyzer revision `flag-sources-v2` introduces bounded read-only decoding of nearby A32 flag-setting operations and immediate loads, with exact prior branch-target guards. `tests/test_phase2_flow.py` covers synthetic CMP and load cases, VFP VMRS flags, negative target tests and bounded outputs. The existing `phase2_flow` bridge action suffices after a deliberate user download of the updated analyzer; on-phone result still pending.
 
 ### Not done
 
