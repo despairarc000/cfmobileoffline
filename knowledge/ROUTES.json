@@ -30,7 +30,8 @@
         "research/EXPERIMENT_AND_ACCEPTANCE.md",
         "tools/frida_trace_grai_movement_v2.js",
         "research/PHASE1_COMMAND_ONLY.md",
-        "termux/phase1_probe.py"
+        "termux/phase1_probe.py",
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md"
       ]
     },
     "native": {
@@ -116,7 +117,8 @@
         "tests/test_research_evidence.py",
         "research/PHASE1_COMMAND_ONLY.md",
         "termux/phase1_probe.py",
-        "bridge/README.md"
+        "bridge/README.md",
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md"
       ]
     },
     "phase1": {
@@ -129,7 +131,8 @@
         "termux/phase1_start.sh",
         "termux/phase1_probe.py",
         "termux/phase1_activity_template.js",
-        "tests/test_phase1_probe.py"
+        "tests/test_phase1_probe.py",
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md"
       ]
     },
     "bridge": {
@@ -141,7 +144,8 @@
         "bridge/README.md",
         "bridge/termux_worker.py",
         "tests/test_termux_bridge.py",
-        "termux/phase1_probe.py"
+        "termux/phase1_probe.py",
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md"
       ]
     }
   }
