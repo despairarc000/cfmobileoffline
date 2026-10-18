@@ -1,6 +1,6 @@
 # CFBridge — low-data GitHub ↔ Termux diagnostics
 
-**Status:** A restricted, user-initiated worker. **Not SSH**, not unrestricted remote command access, not a background ChatGPT process, not an Android game patch. The user controls when the Termux process runs and can stop it using Ctrl+C. The worker only runs five audited read-only operations on the known local CrossFire APK directory.
+**Status:** A restricted, user-initiated worker, verified in four on-phone tasks (Issues #10–#13). **Not SSH**, not unrestricted remote command access, not a background ChatGPT process, not an Android game patch. The user controls when the Termux process runs and can stop it using Ctrl+C. The worker only runs five audited read-only operations on the known local CrossFire APK directory.
 
 ## Data usage, realistic expectations
 
@@ -55,6 +55,17 @@ chmod 600 ~/cfbridge/phase2_flow.py ~/cfbridge/worker.py
 ```
 
 An issue with the exact task body `CFBRIDGE_TASK_V1` followed on a new line by `{"action":"phase2_flow"}` can then be processed with `python3 ~/cfbridge/worker.py once`. Only when explicitly invoked; it is not executed automatically by ChatGPT.
+
+## Phase 2.1: Refresh the existing analyzer only
+
+The Phase 2 baseline was verified on the original on-phone APK in Issue #13. The upgraded source reports **lexical-only** comparisons and nearby field loads around four exact branch sites. The pre-installed bridge worker already recognizes `phase2_flow`; you do **not** need to re-download it. One small script refresh:
+
+```sh
+gh api -H 'Accept: application/vnd.github.raw+json' 'repos/despairarc000/cfmobileoffline/contents/termux/phase2_flow.py?ref=feat%2Ftermux-github-bridge' > ~/cfbridge/phase2_flow.py
+python3 -m py_compile ~/cfbridge/phase2_flow.py
+```
+
+Then when a new `phase2_flow` issue is queued and the user chooses to process it, run `python3 ~/cfbridge/worker.py once`. The result contains `analyzer_revision: flag-sources-v2`. Only mnemonic-level decoded operands and small nearby offsets are posted; no native code bytes or game files.
 
 ## Normal use
 
