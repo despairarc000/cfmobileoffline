@@ -6,7 +6,7 @@
 
 When starting a new AI approach, branch from `main`. The new branch inherits the documentation and knowledge system but begins with an empty `TECHNICAL_PLAN.md` and empty `implementation/` directory. The branch author then reviews the evidence, chooses an architecture, writes the plan, and creates editable working copies only after the design is justified.
 
-The current Codex branch is [`version3/implementation3`](../../tree/version3/implementation3). It is one approach, not a permanent definition of the project. Other agents or future approaches should use separate branches from `main` rather than modifying the backup point.
+The current Codex branch is [`version3/implementation3`](https://github.com/despairarc000/cfmobileoffline/tree/version3/implementation3). It is one approach, not a permanent definition of the project. Other agents or future approaches should use separate branches from `main` rather than modifying the backup point.
 
 This private repository contains static-analysis notes and reversible patch documentation for an offline Unity/IL2CPP Android build. The focus is the `grAI` bot behavior: movement, target selection, aiming, firing, and coroutine state transitions.
 
