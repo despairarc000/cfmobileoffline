@@ -464,12 +464,18 @@ def candidate_field_accesses(image: bytes, segments: list) -> dict:
                 "method": method,
                 "candidate_read_count": sum(e["access"] == "read" for e in hits),
                 "candidate_write_count": sum(e["access"] == "write" for e in hits),
-                "samples": hits[:4],
+                "samples": [entry for entry in (
+                    next((x for x in hits if x["access"] == "write"), None),
+                    next((x for x in hits if x["access"] == "read"), None),
+                ) if entry is not None],
             })
+    # Put writers first: read-only sites are numerous and can obscure the
+    # most useful state mutations in a fixed-size private Issue comment.
+    groups.sort(key=lambda x: (-x["candidate_write_count"], x["method"]))
     return {
         "checked_methods": len(FIELD_SCAN_BOUNDS),
         "candidate_hits": total_hits,
-        "methods_with_hits": groups[:10],
+        "methods_with_hits": groups[:8],
         "limitations": "Syntactic A32 only; base object, alternate paths and writes outside these methods unverified",
     }
 
