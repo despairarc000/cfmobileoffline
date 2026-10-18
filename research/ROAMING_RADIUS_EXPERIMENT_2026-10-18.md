@@ -53,7 +53,7 @@ When preflight is valid and after understanding signer compatibility, the user c
 python3 ~/cfbridge/roam_experiment.py build
 ```
 
-The build prompts privately for a local test-keystore password, uses local zip/zipalign/apksigner/keytool, requires around twice the original APK's size in free temporary space plus native extraction/headroom, and produces a distinct file `cf_roam30.apk`. The script does not launch, install, remove or modify any installed game or saves.
+The build prompts privately for the existing local test-keystore password, uses `zip` and `keytool` plus **either** (`zipalign` + `apksigner`) **or** `jarsigner`, requires around twice the source APK's size in free temporary space plus native extraction/headroom, and produces a distinct file `cf_roam30.apk`. The script does not launch, install, remove or modify any installed game or saves.
 
 **Critical Android installation limit:** a different APK *filename* is not a different package ID. Android normally refuses installation over an existing installation if its signing certificate differs. Do **not** uninstall or overwrite a working game or delete saves merely to try this patch. A safely isolated test environment or compatible existing local test signing key must be established first. Passing Python CI or signature verification does not guarantee game startup.
 
