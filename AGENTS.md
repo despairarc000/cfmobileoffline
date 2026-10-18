@@ -1,20 +1,26 @@
-# CrossFire Mobile Offline — agent entry point
+# CrossFire Mobile Offline — Version 3 research-only agent entry
 
-Start here, then read only the nearest directory-level `AGENTS.md` for the area you will change. Do not scan every file by default.
+Read `IDEA_PLAN.md` and `README_VERSION3.md`, then the nearest `AGENTS.md` and the knowledge vault index before exploring a subsystem. Do not scan large raw files by default.
 
-## Repository map
+## The current user-approved boundary
 
-- `README.md`, `IDEA_PLAN.md`, `TECHNICAL_PLAN.md`: shared project contract on `main`.
-- `analysis/`: compact recovered definitions and disassembly excerpts; start with `analysis/AGENTS.md`.
-- `patches/`: patch notes, hashes, and rollback records; start with `patches/AGENTS.md`.
-- `implementation/`: version-branch tools; start with `implementation/AGENTS.md`, then the relevant `native/` or `termux/` guide.
-- `knowledge-system/`: evidence, decisions, tests, and handoffs; start with `knowledge-system/AGENTS.md`, then `vault/AGENTS.md`.
-- `source-evidence/`: manifests and scripts for obtaining the original APK/native inputs locally; start with `source-evidence/AGENTS.md`.
+**Both `main` and `version3/implementation3` are EVIDENCE/FINDINGS ONLY.** This is a research snapshot, even though the branch name contains `implementation3`.
 
-## Agent roles
+Do not add a standalone Python bot brain or personality prototype, adaptive controller, combat/movement policy implementation, native gameplay detour, APK-writing patch injector, patched APK, automated gameplay modification, or misleading proof-of-concept presented as working AI. Keep recovered code definitions and previously documented patch offsets as evidence and hypotheses only.
 
-Codex owns repository changes, scripts, tests, and reproducible documentation. Astra/Sol should review the source-evidence manifest, raw recovery outputs, analysis excerpts, and vault handoff before proposing architecture. Device testing remains a separate activity and must record hashes and observations.
+- `main`: clean project vision, curated class extracts/disassembly and concise reports. No raw vendor payload.
+- `version3/implementation3`: curated analyses, the **previously committed** original ARM32 `libil2cpp.so`, IL2CPP metadata, recovered `dump.cs`, `script.json`, hashes, read-only diagnostic examples, and a knowledge vault. The original APK itself is **not** committed.
+- Read-only evidence collection and diagnostic scripts are allowed but are **not bot AI implementations**. The Frida movement trace lives under `analysis/diagnostics/`; it has not been validated on a live phone.
+- Any later executable bot AI or native patching belongs on an explicitly authorized **different feature branch**. Do not silently merge the separate `feat/*` research/experimental prototype branches into these two archives.
 
-## Non-negotiable boundaries
+## Evidence and provenance
 
-Do not commit APKs, modified APKs, Unity bundles, extracted vendor binaries, private keystores, credentials, or generated caches. Do not treat recovered names as authentic source names. Every native patch must be pinned to the exact build and refuse unexpected bytes. Keep health/death, camera, movement, rotation, strafing, crouch, traces, and bot policy as separate experiments.
+Follow `analysis/AGENTS.md`, `source-evidence/AGENTS.md`, `knowledge-system/vault/INDEX.md`, and `patches/AGENTS.md` where relevant.
+
+Separate `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, and `proposed`. Recovered method names are metadata, not original source code. State exact hashes and original build identity, distinguish original and patched versions, and never claim an untested feature works.
+
+## Source file / legal boundary
+
+`source-evidence/raw/` already contains four recovered vendor/generated artifacts committed in the earlier Version 3 history. Keep them untouched for this requested research snapshot; **do not commit any additional proprietary binaries, Unity bundles, APKs, private keys or credentials**. Existing Git objects will remain retrievable through history even if deleted from a branch tip; no history rewrite is authorized by this task. Review rights/hosting exposure separately before sharing this repository.
+
+Do not modify `main` from Version 3 scripts or execute any APK alteration as part of research-only work.
