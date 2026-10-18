@@ -317,6 +317,37 @@
       "address": null,
       "evidence": [
         "termux/phase2_flow.py",
+        "tests/test_phase2_flow.py",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
+      ],
+      "confidence": "validated-on-device"
+    },
+    {
+      "id": "grAI.kidd",
+      "kind": "game_method",
+      "address": "0xCCA85C",
+      "evidence": [
+        "analysis/grAI_definition.txt",
+        "analysis/grAI_key_methods_arm.txt"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "grAI.add",
+      "kind": "game_method",
+      "address": "0xCC9848",
+      "evidence": [
+        "analysis/grAI_definition.txt",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "id": "Phase24.WriteValueScanner",
+      "kind": "diagnostic",
+      "address": null,
+      "evidence": [
+        "termux/phase2_flow.py",
         "tests/test_phase2_flow.py"
       ],
       "confidence": "prepared-not-run"
@@ -670,22 +701,43 @@
     {
       "from": "Phase23.FlagFieldScan",
       "to": "grAI.act",
-      "relation": "SHA-pinned upcoming syntactic native A32 LDRB/STRB access scan; never run on real phone yet",
+      "relation": "Issue #16 original-SHA field-access-v4 identified candidate LDRB/STRB writes across 15 method windows; base identity mostly unresolved",
       "evidence": [
         "termux/phase2_flow.py",
-        "tests/test_phase2_flow.py"
+        "tests/test_phase2_flow.py",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
       ],
-      "confidence": "prepared-not-run"
+      "confidence": "mapped-static"
     },
     {
       "from": "Phase23.FlagFieldScan",
       "to": "grAI.zhu",
-      "relation": "SHA-pinned upcoming syntactic native A32 LDRB/STRB access scan; never run on real phone yet",
+      "relation": "Issue #16 original-SHA field-access-v4 identified candidate LDRB/STRB writes across 15 method windows; base identity mostly unresolved",
       "evidence": [
         "termux/phase2_flow.py",
-        "tests/test_phase2_flow.py"
+        "tests/test_phase2_flow.py",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
       ],
-      "confidence": "prepared-not-run"
+      "confidence": "mapped-static"
+    },
+    {
+      "from": "grAI.kidd",
+      "to": "grAI.act",
+      "relation": "existing original ARM disassembly: 0xCCA86C mov r6,r0; 0xCCAD88 mov r0,#0; 0xCCAD8C strb [r6,#0x24], one static path clears act",
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "from": "grAI.add",
+      "to": "grAI.zhu",
+      "relation": "candidate NE-conditional STRB 0xCC9C68 using r4; base register identity unverified",
+      "evidence": [
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
+      ],
+      "confidence": "hypothesis"
     }
   ]
 }
