@@ -1,6 +1,6 @@
 # CURRENT_STATE — cfmobileoffline
 
-Checkpoint: **2026-10-18, Phase 2.4 native grAI state-writer value evidence verified on phone (Issue #17); next priority first reproducible offline-match movement test rather than more blind flag scans**. Phase 1 diagnostics and prior bot research remain available. Active branch: `feat/termux-github-bridge`. This file takes precedence over older research status paragraphs.
+Checkpoint: **2026-10-18, R1 roaming-radius restoration tool implemented on separate experiment branch; synthetic CI tested; APK not built/installed or gameplay-proven**. Phase 1 diagnostics and prior bot research remain available. Active branch: `feat/roam-radius-recovery-experiment` (branched from `feat/termux-github-bridge`). This file takes precedence over older research status paragraphs.
 
 ## Verified repository condition
 - The repository is private; the current six original branch tips were cleaned of `analysis/il2cpp.h` (~11.8 MB) and `analysis/script.json` (~17.7 MB); `.gitignore` blocks reintroduction. **Older commits may still contain these objects**; no history rewrite was performed.
@@ -86,6 +86,14 @@ Checkpoint: **2026-10-18, Phase 2.4 native grAI state-writer value evidence veri
 - Neither version installs debugging tools, modifies the APK or uploads native code.
 - User explicitly skipped wireless debugging; do **not** repeat ADB setup suggestions absent renewed interest.
 
+## R1: user's specific-area roaming symptom — safe native test (2026-10-18)
+
+- User reports bots remain in specific areas for much of an offline match. The old basic `cf_botpatch.apk` changed the original `grAI.NewDestination` random roam radius **30 → 12** at original ARM library offset `0xCC9D64`. A smaller candidate radius could contribute to remaining local. **It has not been confirmed which APK the user is currently playing.**
+- On branch `feat/roam-radius-recovery-experiment`, added **`termux/roam_experiment.py`**: pins exact known old-botpatch native SHA, verifies A32 original and modified instruction bytes, preserves the existing 0.15 fire-timer experiment, and can produce a **separately named, test-signed** APK with **12 → 30** random candidate radius. No existing source file or installed app is touched; no native bytes uploaded.
+- This is an experimental change to a random destination candidate radius **only**, not a tactical exploration scheduler, path-failure recovery or guarantee bots will traverse other zones. If the user's game is the unpatched original, it already uses radius 30 and this R1 test **cannot fix** that behavior.
+- Required build tools and scratch space (~2× APK size plus margin) must be checked before an explicit build. The script **does not install** anything. Signed package may have a certificate conflict with an already installed version; never ask user to uninstall game or sacrifice saves to test.
+- Research: `research/ROAMING_RADIUS_EXPERIMENT_2026-10-18.md`. Synthetic tests: `tests/test_roam_experiment.py`. An Android runtime A/B test **has not occurred**, and no claim of improved bots is justified.
+
 ## Immediate next action
 
-Task #17 completed successfully and there is NO further phone bridge task queued. The state map is sufficient to stop guessing flag values. **Next practical milestone:** obtain an offline in-game baseline (one map, bot count, visible stuck/movement/aim behavior). If the user's existing two-constant `cf_botpatch.apk` is installed and functioning, compare its behavior only with due attention to Android signing/saves; do not recommend uninstalling or overwriting the original game. Use this observation to choose a reversible native movement-reliability intervention; maintain hash/expected-byte checks and original NavMeshAgent ownership. Only claim improved bots after a native A/B test. Python personalities remain a prototype not yet integrated.
+User runs one small authenticated `gh api` download of `termux/roam_experiment.py` into existing `~/cfbridge`, a Python compile check, and a **read-only** `python3 ~/cfbridge/roam_experiment.py check` using their known `cf_botpatch.apk`. Inspect `source_state`, missing tools, free scratch and `ready_to_build`. If source is original or not exact known patch, do not bypass hash guards; instead inspect native `grAI.Update` goal scheduling and seek an alternative safe intervention. If eligible, only then build a distinct offline test package with explicit signing safety warnings and user-chosen local keystore; do not auto-install.
