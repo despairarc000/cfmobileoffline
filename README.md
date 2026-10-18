@@ -1,3 +1,7 @@
+## First playable-bot roaming experiment (source-prepared, not installed)
+
+The user observed bots lingering in local regions. The existing basic botpatch used `Random.insideUnitSphere * 12`, narrower than the original radius 30. The independent [R1 roaming experiment](research/ROAMING_RADIUS_EXPERIMENT_2026-10-18.md) provides an exact-SHA-guarded, local-only [Termux check/build tool](termux/roam_experiment.py) that restores 12→30 **in a separate signed test APK**, preserving the existing fire-timing edit. It never modifies installed games or uploads game binaries. This is **not** a working advanced AI/personality integration and cannot improve the original unmodified radius-30 build. There is no on-device A/B result yet.
+
 ## Phase 2: static native call decision gates
 
 The [Phase 2 research](research/PHASE2_STATIC_TARGET_GATES.md) identifies a candidate 90-degree angular gate in `grAI.raw` from inspected ARM disassembly. The new [local-only ARM branch tool](termux/phase2_flow.py) and [tests](tests/test_phase2_flow.py) provide method-entry syntactic reachability and conditional branch hints without ADB/Frida, downloads of game files, or native patches. The Phase 2 on-phone result remains pending.
