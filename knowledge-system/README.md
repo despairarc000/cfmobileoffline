@@ -1,14 +1,12 @@
 # CrossFire Mobile Offline knowledge system
 
-**Stable foundation.** `main` contains the shared vision and evidence conventions. Codex develops the reviewed implementation on `version3/implementation3` after authoring `TECHNICAL_PLAN.md`.
+`main` is the documentation-only backup and return point. It holds the shared vision, curated evidence conventions, research navigation, and knowledge-system records. It does not hold an implementation plan or implementation files.
 
-- `vault/`: authoritative Markdown findings, hypotheses, historical patch reports, reviews and decisions.
-- `evidence/extracts/`: curated recovered class/ARM32 excerpts; **not original source code**.
-- `evidence/manifests/`: hashes, source provenance and raw artifact references.
-- `graphify/GRAPH.json`: evidence/function relationships with explicit node and edge IDs.
-- `icm/ROUTES.json`: topic-to-file context routing for Codex/Astra/Sol.
-- `icm/README.md`: root-first context retrieval procedure.
+A new AI or technical approach should branch from `main`. The approach branch inherits this knowledge system, starts with an empty `TECHNICAL_PLAN.md` and empty `implementation/`, and then records its own review, design decisions, working-copy provenance, tests, and results. `version3/implementation3` is the current Codex approach, not the only possible approach.
 
-On Version 3 only, `source-evidence/raw/` holds four **already tracked** recovered artifacts (original ARM32 library, IL2CPP metadata, dump.cs and script.json). Their relocation preserves exact Git blobs; no new vendor files are uploaded. Do not copy them to `main`.
+- `vault/`: findings, hypotheses, reviews, decisions, handoffs, and test results.
+- `evidence/`: curated extracts, diagnostics, manifests, and provenance.
+- `graphify/GRAPH.json`: evidence/function relationships.
+- `icm/ROUTES.json`: context routing for Codex/Astra/Sol.
 
-Before research: read root `AGENTS.md`, this file, `icm/ROUTES.json`, then relevant scoped instructions. After research: update vault finding, graph edges, routing entries, provenance and evidence level. Validate all paths and do not mistake a proposal for an implementation.
+Keep original evidence immutable, distinguish evidence levels, and keep APKs, keystores, and generated implementation payloads out of `main`.

@@ -1,9 +1,5 @@
-> **2026-10-18 project convention:** `IDEA_PLAN.md` contains the agreed nontechnical vision; `TECHNICAL_PLAN.md` is intentionally **empty** until a design is approved. `implementation/` is the designated workspace for **working copies of original game files that may later be modified**, strictly separate from immutable evidence in `knowledge-system/evidence/`. There is no implemented bot AI yet. A new technical plan must not be invented in agent instructions.
+# Main implementation placeholder
 
-# Reserved implementation directory — no bot code on main
+`main/implementation/` must remain empty except for the placeholder needed to preserve the directory. It is not a place for bot code, native patches, APK injectors, working copies, or technical prototypes.
 
-`main/implementation/` is only a placeholder. **Do not add any bot-AI implementation, controller prototype, Python personality, APK injector, native behavior hook, or executable gameplay modification here.**
-
-`version3/implementation3` is the active Codex implementation branch. Keep `main` as the stable foundation; Version 3 owns the review, technical plan, working copies, implementation tooling, and test records.
-
-Never commit APKs, extracted vendor binaries, original Unity bundles, signing keystores or credentials to `main`.
+To implement an approach, create a new branch from `main`. The approach branch may populate `implementation/` after its author writes and supports `TECHNICAL_PLAN.md`. The current Codex approach is `version3/implementation3`; other agents may use different branches and different plans.
