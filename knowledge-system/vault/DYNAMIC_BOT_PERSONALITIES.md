@@ -1,3 +1,5 @@
+> **Research-only status:** The synthetic policy files and tests below refer to older separate feature branches; they are **not tracked in `version3/implementation3`**. This report preserves findings/proposed architecture only. The current user instruction prohibits loose bot-AI implementations on both `main` and Version 3.
+
 # Dynamic individual bots — experimental V2
 
 **Status:** Deterministic Python behavior prototype on branch feat/player-like-bot-policy-v1. **Not integrated into CrossFire Mobile Offline's Unity/IL2CPP runtime. No APK was modified.**
