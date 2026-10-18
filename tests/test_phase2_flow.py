@@ -188,13 +188,15 @@ class Phase2FlowTests(unittest.TestCase):
             "guard_operand_hints": [{"site": "0x00001014", "nearest_linear_flag_source": None}],
             "instance_register_hint": {"candidate_r10_is_this": False},
             "field_access_map": {"checked_methods": 1, "candidate_hits": 0, "methods_with_hits": []},
+            "write_value_hints": {"candidate_write_count": 0, "writes": []},
             "raw_angle_gate": {"verified": True},
             "limitations": "syntactic only",
         }
         summary = phase2_flow.bridge_summary(report)
-        self.assertEqual(summary["analyzer_revision"], "field-access-v4")
-        self.assertEqual(summary["field_access_map"]["candidate_hits"], 0)
-        self.assertFalse(summary["instance_register_hint"]["candidate_r10_is_this"])
+        self.assertEqual(summary["analyzer_revision"], "write-context-v5")
+        self.assertEqual(summary["write_value_hints"]["candidate_write_count"], 0)
+        self.assertNotIn("field_access_map", summary)
+        self.assertNotIn("instance_register_hint", summary)
         self.assertNotIn("method_summary", summary)
 
     def test_r10_mov_from_instance_register_is_recognized(self):
@@ -272,6 +274,68 @@ class Phase2FlowTests(unittest.TestCase):
         report = phase2_flow.analyze_native(image, hashlib.sha256(image).hexdigest())
         self.assertEqual(report["status"], "refused_unknown_native_build")
         self.assertNotIn("field_access_map", report)
+
+    def test_mov_immediate_decode_exact_target_register(self):
+        value = phase2_flow.decode_mov_immediate(0xE3A00000, 0x1010, "r0")
+        self.assertEqual(value["immediate"], 0)
+        self.assertEqual(value["condition"], "al")
+        self.assertIsNone(phase2_flow.decode_mov_immediate(
+            0xE3A00000, 0x1010, "r4"))
+
+    def test_r6_this_instance_copy_decoder(self):
+        h = phase2_flow.register_writer_hint(0xE1A06000, 0x1010, 6)
+        self.assertEqual(h["kind"], "mov_register")
+        self.assertEqual(h["source"], "r0")
+        self.assertIsNone(
+            phase2_flow.register_writer_hint(0xE5C60024, 0x1014, 6))
+
+    def test_exact_false_write_in_kidd_pattern_synthetic(self):
+        source = tiny_elf({
+            0x1010: 0xE1A06000,  # mov r6,r0
+            0x1014: 0xE3A00000,  # mov r0,#0
+            0x1018: 0xE5C60024,  # strb r0,[r6,#0x24]
+            0x101C: 0xE8BD8010,  # pop {r4,pc}
+        })
+        with mock.patch.object(phase2_flow, "FIELD_SCAN_BOUNDS",
+                               {"grAI.kidd": (0x1010, 0x1050)}):
+            result = phase2_flow.field_writes_with_context(
+                source, phase1_probe.parse_elf32_arm(source))
+        self.assertEqual(result["candidate_write_count"], 1)
+        write = result["writes"][0]
+        self.assertEqual(write["field_if_instance"], "grAI.act")
+        self.assertEqual(write["immediately_preceding_mov_immediate"]["immediate"], 0)
+        self.assertEqual(write["early_base_copy_from_r0"]["source"], "r0")
+        self.assertEqual(write["base_hint"],
+                         "candidate_instance_copy_stable_under_partial_decoder")
+
+    def test_overwritten_pointer_remains_unverified_in_writer_result(self):
+        source = tiny_elf({
+            0x1010: 0xE1A06000,  # mov r6,r0
+            0x1014: 0xE5966010,  # ldr r6,[r6,#16] overwrites pointer
+            0x1018: 0xE3A00001,  # mov r0,#1
+            0x101C: 0xE5C60024,  # strb r0,[r6,#0x24]
+            0x1020: 0xE8BD8010,
+        })
+        with mock.patch.object(phase2_flow, "FIELD_SCAN_BOUNDS",
+                               {"grAI.kidd": (0x1010, 0x1050)}):
+            out = phase2_flow.field_writes_with_context(
+                source, phase1_probe.parse_elf32_arm(source))
+        self.assertEqual(out["writes"][0]["base_hint"], "base_identity_unverified")
+        self.assertEqual(out["writes"][0]["identified_base_writes_before_site"], 2)
+
+    def test_ordinary_arm_mnemonic_words_not_returned_from_issue_payload(self):
+        report = {"status": "read_only_static_A32_control_flow_v1",
+                  "native_sha256": "synthetic",
+                  "limitations": "static only",
+                  "write_value_hints": {
+                      "candidate_write_count": 1,
+                      "writes": [{"site": "0x00001018", "field_if_instance": "grAI.act"}],
+                  }}
+        summary = phase2_flow.bridge_summary(report)
+        self.assertEqual(summary["analyzer_revision"], "write-context-v5")
+        self.assertEqual(len(summary["write_value_hints"]["writes"]), 1)
+        self.assertNotIn("native_bytes", str(summary))
+        self.assertFalse(summary["live_game_traced"])
 
     def test_local_zip_remains_unchanged_after_analysis(self):
         image = tiny_elf()
