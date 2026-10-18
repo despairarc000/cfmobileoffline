@@ -257,6 +257,16 @@
         "bridge/termux_worker.py"
       ],
       "confidence": "verified-source"
+    },
+    {
+      "id": "grAI.raw",
+      "kind": "game_method",
+      "address": "0xCCA030",
+      "evidence": [
+        "analysis/grAI_definition.txt",
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md"
+      ],
+      "confidence": "mapped-static"
     }
   ],
   "edges": [
@@ -277,7 +287,7 @@
         "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
         "analysis/grAI_definition.txt"
       ],
-      "confidence": "observed-static"
+      "confidence": "mapped-static"
     },
     {
       "from": "grAI.NewDestination",
@@ -529,7 +539,7 @@
         "analysis/grAI_definition.txt",
         "analysis/bot_classes.txt"
       ],
-      "confidence": "observed-static"
+      "confidence": "mapped-static"
     },
     {
       "from": "grAI.Update",
@@ -540,7 +550,7 @@
         "analysis/grAI_definition.txt",
         "analysis/bot_classes.txt"
       ],
-      "confidence": "observed-static"
+      "confidence": "mapped-static"
     },
     {
       "from": "BP.AddAI",
@@ -551,7 +561,7 @@
         "analysis/grAI_definition.txt",
         "analysis/bot_classes.txt"
       ],
-      "confidence": "observed-static"
+      "confidence": "mapped-static"
     }
   ]
 }
