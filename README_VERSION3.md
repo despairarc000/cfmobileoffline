@@ -1,10 +1,12 @@
+> **Current layout (2026-10-18):** All findings, historical patch documentation, recovered extracts, source-evidence records, Graphify relationships and ICM routes are under `knowledge-system/`. `implementation/` is reserved and contains documentation only. Version 3 additionally retains its four unchanged raw recovered artifacts under `knowledge-system/evidence/raw/`. The top-level `knowledge-system/evidence/extracts/`, `knowledge-system/vault/`, and `knowledge-system/evidence/` directories were migrated. See `knowledge-system/README.md` for authoritative paths.
+
 # Version 3 — original-source evidence and bot research only
 
 `version3/implementation3` is an **evidence archive**, despite its historical name. It is two initial commits ahead of the old clean `main` foundation and is intended to preserve investigation material for later Codex/Astra/Sol reviews. Neither this branch nor current `main` should contain runnable bot AI.
 
 ## Included: source evidence
 
-- `analysis/`: the recovered `grAI` and related class definitions, ARM32 method excerpts and **read-only** optional movement tracer under `analysis/diagnostics/`.
+- `knowledge-system/evidence/extracts/`: the recovered `grAI` and related class definitions, ARM32 method excerpts and **read-only** optional movement tracer under `knowledge-system/evidence/diagnostics/`.
 - `source-evidence/raw/libil2cpp.so` — original ARM32 IL2CPP native library (16,776,768 bytes).
 - `source-evidence/raw/global-metadata.dat` — recovered IL2CPP metadata (3,550,160 bytes).
 - `source-evidence/raw/dump.cs` — generated class/method dump (7,160,449 bytes).
@@ -17,7 +19,7 @@ The original ~1 GB APK, any locally rebuilt APKs and local signing keys are **no
 
 ## Removed from the Version 3 tip
 
-The legacy APK writer `implementation/termux/inject_grai_patch.sh`, its `grai_patch.json` and the stale duplicate implementation-handoff README were removed. The read-only tracing file was relocated into `analysis/diagnostics/`. The `implementation/` directory now contains explanatory placeholder documentation only.
+The legacy APK writer `implementation/termux/inject_grai_patch.sh`, its `grai_patch.json` and the stale duplicate implementation-handoff README were removed. The read-only tracing file was relocated into `knowledge-system/evidence/diagnostics/`. The `implementation/` directory now contains explanatory placeholder documentation only.
 
 **There was never a working adaptive bot AI controller in this branch.** Historical Python decision prototypes live on other development branches and have not been merged here.
 
