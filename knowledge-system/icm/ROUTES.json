@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "entrypoint": "AGENTS.md",
+  "default": [
+    "IDEA_PLAN.md",
+    "TECHNICAL_PLAN.md",
+    "knowledge-system/README.md",
+    "knowledge-system/vault/INDEX.md"
+  ],
+  "routes": [
+    {
+      "topic": "bot movement navigation pathfinding roaming",
+      "files": [
+        "knowledge-system/evidence/extracts/grAI_definition.txt",
+        "knowledge-system/evidence/extracts/grAI_key_methods_arm.txt",
+        "knowledge-system/vault/BOT_BEHAVIOR_REVIEW.md"
+      ]
+    },
+    {
+      "topic": "bot targeting shooting fire timing",
+      "files": [
+        "knowledge-system/evidence/extracts/grAI_key_methods_arm.txt",
+        "knowledge-system/vault/BOT_PATCH_NOTES.md"
+      ]
+    },
+    {
+      "topic": "historical patches experiments",
+      "files": [
+        "knowledge-system/vault/BOT_PATCH_NOTES.md"
+      ]
+    },
+    {
+      "topic": "original evidence provenance",
+      "files": [
+        "knowledge-system/evidence/manifests/README.md",
+        "knowledge-system/evidence/extracts/grAI_definition.txt"
+      ]
+    },
+    {
+      "topic": "implementation readiness",
+      "files": [
+        "TECHNICAL_PLAN.md",
+        "knowledge-system/vault/INDEX.md"
+      ]
+    }
+  ]
+}

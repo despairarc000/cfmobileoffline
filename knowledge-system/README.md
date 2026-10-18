@@ -1,5 +1,14 @@
-# Knowledge system
+# CrossFire Mobile Offline knowledge system
 
-Version branches store project memory in `knowledge-system/vault/`. Record source provenance, static findings, user observations, runtime test results, patch decisions, and unresolved questions. Use explicit labels such as `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, and `proposed`.
+**Research only.** No adaptive bot AI controller, APK patcher or executable gameplay modification exists in `main` or `version3/implementation3`.
 
-Do not copy large proprietary payloads into Git. Link to local paths or record hashes and extraction commands instead. A claim that a native patch works must include the tested APK hash, native-library hash, device result, and any install/signing constraints.
+- `vault/`: authoritative Markdown findings, hypotheses, historical patch reports, reviews and decisions.
+- `evidence/extracts/`: curated recovered class/ARM32 excerpts; **not original source code**.
+- `evidence/manifests/`: hashes, source provenance and raw artifact references.
+- `graphify/GRAPH.json`: evidence/function relationships with explicit node and edge IDs.
+- `icm/ROUTES.json`: topic-to-file context routing for Codex/Astra/Sol.
+- `icm/README.md`: root-first context retrieval procedure.
+
+On Version 3 only, `evidence/raw/` holds four **already tracked** recovered artifacts (original ARM32 library, IL2CPP metadata, dump.cs and script.json). Their relocation preserves exact Git blobs; no new vendor files are uploaded. Do not copy them to `main`.
+
+Before research: read root `AGENTS.md`, this file, `icm/ROUTES.json`, then relevant scoped instructions. After research: update vault finding, graph edges, routing entries, provenance and evidence level. Validate all paths and do not mistake a proposal for an implementation.

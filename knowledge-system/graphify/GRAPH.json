@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "scope": "research-only",
+  "nodes": [
+    {
+      "id": "grai",
+      "kind": "class",
+      "label": "grAI",
+      "path": "knowledge-system/evidence/extracts/grAI_definition.txt",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "update",
+      "kind": "function",
+      "label": "grAI.Update",
+      "path": "knowledge-system/evidence/extracts/grAI_key_methods_arm.txt",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "newdestination",
+      "kind": "function",
+      "label": "grAI.NewDestination",
+      "path": "knowledge-system/evidence/extracts/grAI_key_methods_arm.txt",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "navmesh",
+      "kind": "dependency",
+      "label": "Unity NavMeshAgent",
+      "path": "knowledge-system/evidence/extracts/grAI_definition.txt",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "botreview",
+      "kind": "finding",
+      "label": "Bot behavior review",
+      "path": "knowledge-system/vault/BOT_BEHAVIOR_REVIEW.md",
+      "evidence": "inferred"
+    },
+    {
+      "id": "patchhistory",
+      "kind": "experiment",
+      "label": "Historical parameter patch",
+      "path": "knowledge-system/vault/BOT_PATCH_NOTES.md",
+      "evidence": "confirmed-static"
+    }
+  ],
+  "edges": [
+    {
+      "from": "grai",
+      "to": "update",
+      "relation": "declares"
+    },
+    {
+      "from": "grai",
+      "to": "newdestination",
+      "relation": "declares"
+    },
+    {
+      "from": "grai",
+      "to": "navmesh",
+      "relation": "has-reference"
+    },
+    {
+      "from": "newdestination",
+      "to": "navmesh",
+      "relation": "uses-in-disassembly"
+    },
+    {
+      "from": "patchhistory",
+      "to": "update",
+      "relation": "historical-patch-target"
+    },
+    {
+      "from": "patchhistory",
+      "to": "newdestination",
+      "relation": "historical-patch-target"
+    },
+    {
+      "from": "botreview",
+      "to": "grai",
+      "relation": "analyzes"
+    }
+  ]
+}
