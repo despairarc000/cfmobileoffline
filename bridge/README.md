@@ -124,3 +124,9 @@ python3 tools/context_router.py --validate
 ```
 
 Actual worker/GitHub issue loop needs real authenticated Termux; GitHub CI tests use mocked responses and a synthetic ZIP game library. No Android gameplay or unrestricted SSH control is implied.
+
+## Current 2026-10-18 milestone: Phase 2.4 verified
+
+[Issue #17](https://github.com/despairarc000/cfmobileoffline/issues/17) successfully returned the `write-context-v5` report against the original native SHA. One `grAI.add` path sets `zhu=1` and `act=1` together; one `grAI.Update` path clears both. The `grAI.kidd` write to offset 0x24 has **unverified base-object identity** due to multiple intervening r6 assignments. Evidence: `research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md`.
+
+**No further diagnostic task is currently queued.** The next improvement gate is a reproducible **in-game movement observation** rather than blindly patching these unknown state flags. This worker does not install, launch, instrument or alter the user's game.
