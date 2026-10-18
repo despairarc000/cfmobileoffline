@@ -1,5 +1,5 @@
-# Native implementation area
+# Native implementation directory — reserved, no executable bot behavior
 
-`frida_trace_grai_movement.js` is read-only diagnostic tooling. It records movement-related calls and must not be described as an AI integration. `README.md` defines the evidence required before writing native control-flow changes.
+This directory now holds only a research placeholder. The previous read-only tracer was relocated to `../../analysis/diagnostics/frida_trace_grai_movement.js` and does **not** implement AI.
 
-The next investigation target is the relationship among `grAI.Update`, `NewDestination`, NavMesh path getters, `jiaodu`, Animator parameters, and compiler-generated action coroutines. Keep ABI assumptions and build hashes beside any future patch.
+Do not add native detours, injected controllers, ABI guesses or gameplay modifications to Version 3. Document function RVAs, object fields and unresolved control ownership in `../../analysis/` or the knowledge vault instead.
