@@ -1,4 +1,4 @@
-# Astra/Sol technical handoff
+# Astra/Sol technical handoff — **research-only Version 3**
 
 ## Mission
 
@@ -6,7 +6,7 @@ Audit whether the recovered ARM32 Unity IL2CPP evidence is sufficient to integra
 
 ## Authentic inputs
 
-The original APK and extracted binary inputs are listed in `source-evidence/MANIFEST.json`. The original APK is approximately 1 GB and is intentionally local-only rather than committed to ordinary Git history. The exact original `libil2cpp.so` and `global-metadata.dat` are also local-only and hash-pinned. Use `source-evidence/collect_static_evidence.sh` to create a local package when exact binary inspection is required.
+The original APK and extracted binary inputs are listed in `source-evidence/MANIFEST.json`. The ~1 GB original APK is **not** committed. **On this exact Version 3 branch,** the original `libil2cpp.so`, `global-metadata.dat`, `dump.cs` and `script.json` are **already tracked** under `source-evidence/raw/` and hash-pinned. Do not claim they are only local, and do not move them to `main` or upload additional vendor files. Their presence in Git does not determine redistribution rights. Use `source-evidence/collect_static_evidence.sh` only for locally authorized extraction.
 
 For most architecture review, start with the repository’s raw/curated evidence in this order:
 
@@ -35,4 +35,4 @@ Separate each result into `confirmed-static`, `confirmed-runtime`, `user-observa
 
 ## Codex responsibility
 
-Codex should not repeat the architecture audit. Codex owns repository structure, scripts, guarded patch specifications, test harnesses, and integrating a narrowly scoped change after Astra/Sol identify the missing evidence. Codex should update the vault with what was actually tested and keep implementation branches separate from `main`.
+On `main` and `version3/implementation3`, Codex must preserve **research-only** scope: maintain evidence, provenance, analysis, and documentation, but **must not add** a Python bot policy, APK patch injector, or native AI integration. Any later executable implementation requires an explicitly authorized **separate branch**. Astra/Sol should independently audit evidence and identify exactly what is missing for a single actual adaptive bot.
