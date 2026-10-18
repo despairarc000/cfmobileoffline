@@ -106,6 +106,7 @@ class Phase2FlowTests(unittest.TestCase):
         calls = {("mock.Update", 0x1014): ("mock.Target", 0x1090)}
         with mock.patch.object(phase1_probe, "ORIGINAL_SHA", sha), \
              mock.patch.object(phase2_flow, "BOUNDS", bounds), \
+             mock.patch.object(phase2_flow, "FIELD_SCAN_BOUNDS", {"mock.Update": (0x1010, 0x1050)}), \
              mock.patch.object(phase2_flow, "KNOWN_CALLS", calls):
             report = phase2_flow.analyze_native(image, sha)
         self.assertEqual(report["status"], "read_only_static_A32_control_flow_v1")
@@ -186,12 +187,13 @@ class Phase2FlowTests(unittest.TestCase):
             "known_calls": [],
             "guard_operand_hints": [{"site": "0x00001014", "nearest_linear_flag_source": None}],
             "instance_register_hint": {"candidate_r10_is_this": False},
+            "field_access_map": {"checked_methods": 1, "candidate_hits": 0, "methods_with_hits": []},
             "raw_angle_gate": {"verified": True},
             "limitations": "syntactic only",
         }
         summary = phase2_flow.bridge_summary(report)
-        self.assertEqual(summary["analyzer_revision"], "instance-register-v3")
-        self.assertEqual(summary["guard_operand_hints"][0]["site"], "0x00001014")
+        self.assertEqual(summary["analyzer_revision"], "field-access-v4")
+        self.assertEqual(summary["field_access_map"]["candidate_hits"], 0)
         self.assertFalse(summary["instance_register_hint"]["candidate_r10_is_this"])
         self.assertNotIn("method_summary", summary)
 
@@ -232,6 +234,44 @@ class Phase2FlowTests(unittest.TestCase):
         hint = phase2_flow.grAI_instance_register_hint(contents)
         self.assertFalse(hint["candidate_r10_is_this"])
         self.assertIsNone(hint["early_move_from_r0"])
+
+    def test_byte_read_and_write_decode_for_two_exact_metadata_offsets(self):
+        hit = phase2_flow.decode_a32_byte_field_access(0xE5DA0024, 0x1010)
+        self.assertEqual(hit["access"], "read")
+        self.assertEqual(hit["field_if_base_is_grAI"], "grAI.act")
+        self.assertEqual(hit["base_register"], "r10")
+        write = phase2_flow.decode_a32_byte_field_access(0xE5CA0054, 0x1014)
+        self.assertEqual(write["access"], "write")
+        self.assertEqual(write["field_if_base_is_grAI"], "grAI.zhu")
+        self.assertEqual(write["value_register"], "r0")
+
+    def test_byte_access_refuses_str_word_or_different_field(self):
+        for word in (0xE58A0024, 0xE5CA0044, 0xE7CA0054, 0xE5AA0054):
+            self.assertIsNone(phase2_flow.decode_a32_byte_field_access(word, 0x1010))
+
+    def test_synthetic_field_scan_preserves_method_labels(self):
+        image = tiny_elf({
+            0x1010: 0xE5DA0024,  # ldrb r0,[r10,#0x24]
+            0x1014: 0xE5CA0054,  # strb r0,[r10,#0x54]
+            0x1018: 0xE8BD8010,  # return
+        })
+        with mock.patch.object(phase2_flow, "FIELD_SCAN_BOUNDS",
+                               {"grAI.Update": (0x1010, 0x1050)}):
+            result = phase2_flow.candidate_field_accesses(
+                image, phase1_probe.parse_elf32_arm(image))
+        self.assertEqual(result["candidate_hits"], 2)
+        self.assertEqual(result["methods_with_hits"][0]["candidate_write_count"], 1)
+        self.assertEqual(result["methods_with_hits"][0]["candidate_read_count"], 1)
+        self.assertEqual(
+            result["methods_with_hits"][0]["samples"][1]["instance_base"],
+            "consistent_with_phase22_r10_copy")
+        self.assertIn("unverified", result["limitations"])
+
+    def test_static_field_scan_rejects_unknown_sha_before_mapping(self):
+        image = tiny_elf()
+        report = phase2_flow.analyze_native(image, hashlib.sha256(image).hexdigest())
+        self.assertEqual(report["status"], "refused_unknown_native_build")
+        self.assertNotIn("field_access_map", report)
 
     def test_local_zip_remains_unchanged_after_analysis(self):
         image = tiny_elf()
