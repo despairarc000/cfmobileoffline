@@ -34,28 +34,28 @@
       "id": "rawlib",
       "kind": "raw-artifact",
       "label": "Original ARM32 libil2cpp.so",
-      "path": "knowledge-system/evidence/raw/libil2cpp.so",
+      "path": "source-evidence/raw/libil2cpp.so",
       "evidence": "confirmed-static"
     },
     {
       "id": "metadata",
       "kind": "raw-artifact",
       "label": "IL2CPP global-metadata.dat",
-      "path": "knowledge-system/evidence/raw/global-metadata.dat",
+      "path": "source-evidence/raw/global-metadata.dat",
       "evidence": "confirmed-static"
     },
     {
       "id": "dump",
       "kind": "raw-artifact",
       "label": "IL2CPP dump.cs",
-      "path": "knowledge-system/evidence/raw/dump.cs",
+      "path": "source-evidence/raw/dump.cs",
       "evidence": "confirmed-static"
     },
     {
       "id": "methodmap",
       "kind": "raw-artifact",
       "label": "IL2CPP script.json",
-      "path": "knowledge-system/evidence/raw/script.json",
+      "path": "source-evidence/raw/script.json",
       "evidence": "confirmed-static"
     },
     {
