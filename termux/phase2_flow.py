@@ -314,6 +314,77 @@ def analyze_known_guards(words_by_method: dict[str, dict[int, int]]) -> list[dic
     ]
 
 
+
+# This metadata map is only relevant IF grAI.Update's r10 can be traced to
+# the instance parameter (r0 at normal ARM32 IL2CPP instance method entry).
+CLASS_FIELD_CANDIDATES = (
+    {"offset": 36, "field": "grAI.act", "metadata_type": "bool"},
+    {"offset": 84, "field": "grAI.zhu", "metadata_type": "bool"},
+)
+
+
+def a32_r10_writer(word: int, site: int) -> dict | None:
+    """Find common integer instructions that can replace r10.
+
+    Conservative partial decoder, not a proof of absence of other writers.
+    """
+    cond = (word >> 28) & 15
+    if cond == 15:
+        return None
+    # ARM MOVW / MOVT immediate source writes r10.
+    if ((word >> 20) & 0xFF) in (0x30, 0x34) and (word >> 12) & 15 == 10:
+        return {"site": f"0x{site:08X}", "kind": "movw_or_movt", "source": "immediate"}
+    # A32 data processing; CMP/CMN/TST/TEQ write flags, not Rd.
+    if ((word >> 26) & 3) == 0:
+        op = (word >> 21) & 15
+        rd = (word >> 12) & 15
+        if op in (8, 9, 10, 11) or rd != 10:
+            return None
+        if ((word >> 25) & 1) == 0 and (word & 0x90) == 0x90:
+            return {"site": f"0x{site:08X}", "kind": "special_or_multiply",
+                    "source": "unresolved"}
+        if op == 13 and ((word >> 25) & 1) == 0 and (word & 0xFF0) == 0:
+            return {"site": f"0x{site:08X}", "kind": "mov_register",
+                    "source": f"r{word & 15}"}
+        return {"site": f"0x{site:08X}", "kind": "data_processing",
+                "source": "unresolved"}
+    # LDR-style single load into r10 (offset or register); not STR.
+    if ((word >> 26) & 3) == 1 and (word & (1 << 20)):
+        if ((word >> 12) & 15) == 10:
+            return {"site": f"0x{site:08X}", "kind": "memory_load",
+                    "source": "unresolved"}
+    # LDM-like multiple load with r10 in the register list.
+    if ((word >> 25) & 7) == 4 and (word & (1 << 20)) and (word & (1 << 10)):
+        return {"site": f"0x{site:08X}", "kind": "load_multiple",
+                "source": "unresolved"}
+    return None
+
+
+def grAI_instance_register_hint(words: dict[int, int]) -> dict:
+    """Check grAI.Update r10 writers up through candidate act/zhu byte loads."""
+    first = BOUNDS["grAI.Update"][0]
+    target = 0xCC9674  # second byte field read
+    reachable = reachable_arm_words(words, first)
+    writers = [
+        result for pc in sorted(words)
+        if first <= pc <= target and pc in reachable
+        if (result := a32_r10_writer(words[pc], pc)) is not None
+    ]
+    initial = [x for x in writers
+               if int(x["site"], 16) <= first + 0x100
+               and x["kind"] == "mov_register" and x["source"] == "r0"]
+    prior = bool(initial) and writers[0] == initial[0] and len(writers) == 1
+    return {
+        "candidate_instance_register": "r10",
+        "grAI_update_entry": f"0x{first:08X}",
+        "early_move_from_r0": initial[0] if initial else None,
+        "candidate_writes_until_second_byte_test": writers[:8],
+        "candidate_r10_is_this": prior,
+        "candidate_fields_if_this": CLASS_FIELD_CANDIDATES,
+        "limitations": "No full ARM/Thumb CFG or interprocedural proof; excludes exotic r10 writes, false decoded data and ABI variants",
+    }
+
+
 def analyze_native(image: bytes, sha: str) -> dict:
     if sha != phase1_probe.ORIGINAL_SHA:
         return {
@@ -339,6 +410,10 @@ def analyze_native(image: bytes, sha: str) -> dict:
         "method_summary": methods,
         "known_calls": sites,
         "guard_operand_hints": analyze_known_guards(words_by_method) if "grAI.Update" in words_by_method else [],
+        "instance_register_hint": (
+            grAI_instance_register_hint(words_by_method["grAI.Update"])
+            if "grAI.Update" in words_by_method else None
+        ),
         "raw_angle_gate": angle_gate_evidence(words_by_method["grAI.raw"]),
         "apk_modified": False,
         "live_game_traced": False,
@@ -358,9 +433,9 @@ def bridge_summary(report: dict) -> dict:
     return {
         "status": report["status"],
         "native_sha256": report["native_sha256"],
-        "analyzer_revision": "flag-sources-v2",
-        "known_calls": report["known_calls"],
+        "analyzer_revision": "instance-register-v3",
         "guard_operand_hints": report["guard_operand_hints"],
+        "instance_register_hint": report["instance_register_hint"],
         "raw_angle_gate": report["raw_angle_gate"],
         "live_game_traced": False,
         "limitations": report["limitations"],
