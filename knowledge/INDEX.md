@@ -7,6 +7,7 @@ This is a small, explicit routing system analogous in purpose to a Markdown vaul
 | Question / task | Read first | Supporting files |
 |---|---|---|
 | Current project state / checkpoint | [CURRENT_STATE.md](CURRENT_STATE.md) | [DECISIONS.md](DECISIONS.md) |
+| How can we test wider roaming without overwriting the installed game? | [R1 native radius experiment](../research/ROAMING_RADIUS_EXPERIMENT_2026-10-18.md) | [local fail-closed build/check script](../termux/roam_experiment.py), [unit tests](../tests/test_roam_experiment.py) |
 | What is the ranked plan to improve bot behavior? | [2026-10-18 bot study](../research/BOT_RESEARCH_2026-10-18.md) | [personality architecture](../research/BEHAVIOR_ARCHITECTURE.md), [native integration options](../research/NATIVE_IMPLEMENTATION_OPTIONS.md), [experiment plan](../research/EXPERIMENT_AND_ACCEPTANCE.md) |
 | How can ChatGPT exchange diagnostic tasks with Termux using minimal mobile data? | [Termux bridge guide](../bridge/README.md) | [restricted worker](../bridge/termux_worker.py), [bridge tests](../tests/test_termux_bridge.py) |
 | Which bot-state flags are set or cleared together? | [Real original APK paired state transitions](../research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md) | [Phase 2.3 write inventory](../research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md), [actual game improvement gates](../research/NATIVE_IMPLEMENTATION_OPTIONS.md) |
@@ -28,6 +29,7 @@ This is a small, explicit routing system analogous in purpose to a Markdown vaul
 ```sh
 python3 tools/context_router.py --list
 python3 tools/context_router.py bridge
+python3 tools/context_router.py roam
 python3 tools/context_router.py phase2
 python3 tools/context_router.py phase1
 python3 tools/context_router.py research
