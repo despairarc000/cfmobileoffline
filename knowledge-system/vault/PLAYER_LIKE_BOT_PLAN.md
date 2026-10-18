@@ -1,3 +1,5 @@
+> **Version 3 research snapshot:** References below to `experimental/*.py` and their tests describe prior work on *other* feature branches. Those Python files are **not present in Version 3**, and no policy is integrated into the Unity/IL2CPP APK. Both Version 3 and `main` are currently evidence-only; any implementation belongs on a separate authorized branch.
+
 # Player-like FPS bot research and integration plan
 
 Status: research and an executable Python decision prototype. NOT integrated into the Android APK.
