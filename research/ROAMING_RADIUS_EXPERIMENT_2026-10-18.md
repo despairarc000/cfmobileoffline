@@ -27,13 +27,13 @@ Unchanged: prior `0.15` fire-timing edit at `0xCC961C`. Bot `act`, `zhu`, `Updat
 
 `termux/roam_experiment.py` requires exact known source native SHA and expected opcodes; it refuses mismatched libraries and keeps the source APK untouched. It writes a separate test file `cf_roam30.apk`, never overwrites existing files, repacks only the changed ARM library, retains other APK entries, zipaligns, signs with a local test keystore and independently verifies the staged and final library SHA. **No native binary or APK is uploaded to GitHub.**
 
-This is a **modest, reversible parameter experiment**, not new adaptive patrol/path recovery or improved enemy tracking.
+This is a **modest, reversible parameter experiment**, not new adaptive patrol/path recovery or improved enemy tracking. The second signing path now supports the user's existing Java `keytool` and `jarsigner` instead of requiring `zipalign` and `apksigner`.
 
 ## Real user-device preflight result
 
 The user ran `roam_experiment.py check` and the original previous-botpatch `libil2cpp.so` fingerprint **matched exactly**: `fc459343673783a836536b1f03400d0f62a0bc2a16e3379407c7b2cb7b5eabcd`. Reported paths: input `/storage/emulated/0/cfmobileoffline/cf_botpatch.apk`; output `cf_roam30.apk`. Existing fire edit 0.15 would remain unchanged. Reported scratch requirement **2188 MiB**, current free **2800 MiB**, no automatic install, original APK untouched.
 
-`ready_to_build=false` because **only** `zipalign` and `apksigner` are missing from PATH; they are available in official Termux packages (`apksigner` requires a Java runtime). User is instructed to install both using `pkg install -y zipalign apksigner`, then rerun the **read-only** `check`. Package installation may consume the approximately 612 MiB of spare headroom, so a new space check is mandatory before attempting `build`.
+The original version of the test script returned `ready_to_build=false` because it required **both** `zipalign` and `apksigner`. However, the user clarified that a previous Termux APK patch had already used **OpenJDK 17** `keytool` + `jarsigner`, without either Android build tool. The repo now supports that fallback. With `zip`, `keytool`, and `jarsigner` present, the latest **read-only** `check` should report `signing_backend: jarsigner_v1_only` and no missing tools; actual result is pending a new phone check. Package installation may not be required. The earlier reported free storage remains 2800 MiB against 2188 MiB scratch, to be rechecked.
 
 No APK has yet been built, signed, installed, or tested in gameplay. A separately signed APK may not be installable over the original without the same signing certificate; the script does not uninstall, install, or alter saves.
 
@@ -56,6 +56,24 @@ python3 ~/cfbridge/roam_experiment.py build
 The build prompts privately for a local test-keystore password, uses local zip/zipalign/apksigner/keytool, requires around twice the original APK's size in free temporary space plus native extraction/headroom, and produces a distinct file `cf_roam30.apk`. The script does not launch, install, remove or modify any installed game or saves.
 
 **Critical Android installation limit:** a different APK *filename* is not a different package ID. Android normally refuses installation over an existing installation if its signing certificate differs. Do **not** uninstall or overwrite a working game or delete saves merely to try this patch. A safely isolated test environment or compatible existing local test signing key must be established first. Passing Python CI or signature verification does not guarantee game startup.
+
+## Reusing the earlier Termux `jarsigner` setup (validated in synthetic tests)
+
+The new `termux/roam_experiment.py` detects `zip` + `keytool` and chooses between:
+- **Preferred:** `zipalign` + `apksigner` if **both** Android SDK tools are available.
+- **Existing Java fallback:** `jarsigner` (JAR APK signature scheme **v1 only**) when the Android tools are unavailable. It uses the existing private `~/cfmobileoffline-test.keystore`, if present, and prompts for its password. No hardcoded password is stored in source, CLI flags or GitHub.
+
+The user's prior failure, `jarsigner: invalid entry crc-32`, arose from a stale CRC in a large Unity asset. In the fallback, the new script reads the compressed ZIP data in a streaming manner, calculates the true CRC and requires matching uncompressed size. It can repair **at most two** mismatched `assets/` entries, by rewriting the **central/local ZIP headers and any known data descriptor** of the **temporary unsigned APK only**; other entries, unexpected compression, bad sizes, encrypted entries or ambiguous descriptors are **refused**, not silently corrupted or mass-repaired. The actual Unity payload is not rewritten. Synthetic tests prove the CRC mismatch can be fixed before a mocked Java signer consumes the staged ZIP. This alone does **not** prove the Unity asset wasn't altered elsewhere before our patch.
+
+**Android compatibility warning:** `jarsigner` signs using **v1**, whereas Android 11+ refuses v1-only APKs whose `targetSdkVersion` is **30 or higher**. See [Android's official documentation](https://developer.android.com/about/versions/11/behavior-changes-11#minimum-target-sdk-version) and [APK signing reference](https://developer.android.com/about/versions/11/behavior-changes-11). Moreover, native shared-library alignment and certificate identity may still prevent installation. We have **not** verified this APK's `targetSdkVersion`, actual Java-signed installability or any A/B gameplay improvements. Do not uninstall the working app to test this.
+
+After pulling the updated script, **one read-only Termux check** is enough:
+
+```sh
+gh api -H 'Accept: application/vnd.github.raw+json' 'repos/despairarc000/cfmobileoffline/contents/termux/roam_experiment.py?ref=feat%2Froam-radius-recovery-experiment' > ~/cfbridge/roam_experiment.py && python3 -m py_compile ~/cfbridge/roam_experiment.py && python3 ~/cfbridge/roam_experiment.py check
+```
+
+Build later with `python3 ~/cfbridge/roam_experiment.py build` **only** if the phone preflight reports ready, and treat the v1 signed output as a test artifact until install compatibility is established.
 
 ## How to judge the experiment
 
