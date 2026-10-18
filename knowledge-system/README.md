@@ -1,3 +1,5 @@
+> **Correction:** Version 3's four authentic raw native/IL2CPP artifacts live at repository root `source-evidence/raw/` (unchanged blobs). They are immutable research inputs, not editable implementation copies. See `knowledge-system/NATIVE_IL2CPP_PROJECT_CONTRACT.md`.
+
 # CrossFire Mobile Offline — native knowledge system (Version 3)
 
 **Research only; no bot AI implementation.** `main` and `version3/implementation3` are evidence archives. The historic branch name is not permission to add executable AI.
