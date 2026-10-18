@@ -125,6 +125,121 @@ class RoamingVariantTests(unittest.TestCase):
             with self.assertRaisesRegex(roam.RoamError, "already exists"):
                 roam.preflight(source, target)
 
+    def test_java_signer_selected_with_no_android_sdk(self):
+        available = {"zip", "keytool", "jarsigner", "unzip", "python"}
+        with mock.patch.object(roam.shutil, "which",
+                               side_effect=lambda tool: f"/bin/{tool}" if tool in available else None):
+            backend, missing = roam.signing_choice()
+        self.assertEqual(backend, "jarsigner_v1_only")
+        self.assertEqual(missing, [])
+
+    def corrupt_crc(self, apk: Path, member: str):
+        """Change both central and local *metadata* while keeping data valid."""
+        import struct
+        with zipfile.ZipFile(apk) as z:
+            infos = z.infolist()
+            match = z.getinfo(member)
+            pos = z.start_dir
+            for i in infos:
+                if i.filename == member:
+                    break
+                with apk.open("rb") as stream:
+                    stream.seek(pos + 28)
+                    fn, ex, co = struct.unpack("<HHH", stream.read(6))
+                pos += 46 + fn + ex + co
+            fake_crc = match.CRC ^ 0xFFFFFFFF
+        with apk.open("r+b") as stream:
+            stream.seek(pos)
+            self.assertEqual(stream.read(4), b"PK\x01\x02")
+            stream.seek(pos + 16)
+            stream.write(struct.pack("<I", fake_crc))
+            stream.seek(match.header_offset + 14)
+            stream.write(struct.pack("<I", fake_crc))
+        return fake_crc
+
+    def test_repair_legacy_unity_asset_crc_before_jarsigner(self):
+        with tempfile.TemporaryDirectory() as td:
+            src, native = self.write_fixture(td)
+            data = src.read_bytes()
+            self.corrupt_crc(src, "assets/safe.asset")
+            with zipfile.ZipFile(src) as z:
+                with self.assertRaises(zipfile.BadZipFile):
+                    z.read("assets/safe.asset")
+            result = roam.repair_stale_unity_asset_crc(src)
+            self.assertEqual(result["repaired_entries"], 1)
+            self.assertTrue(result["metadata_only"])
+            with zipfile.ZipFile(src) as z:
+                self.assertEqual(z.read("assets/safe.asset"), b"KEEP_THIS")
+                self.assertEqual(z.read(roam.LIBRARY), native)
+            self.assertNotEqual(src.read_bytes(), data)
+
+    def test_repair_refuses_non_unity_crc_mismatch_without_change(self):
+        with tempfile.TemporaryDirectory() as td:
+            src, native = self.write_fixture(td)
+            self.corrupt_crc(src, roam.LIBRARY)
+            before = src.read_bytes()
+            with self.assertRaisesRegex(roam.RoamError, "outside Unity"):
+                roam.repair_stale_unity_asset_crc(src)
+            self.assertEqual(src.read_bytes(), before)
+
+    def test_repair_accepts_clean_zip_without_mutation(self):
+        with tempfile.TemporaryDirectory() as td:
+            src, native = self.write_fixture(td)
+            before = src.read_bytes()
+            result = roam.repair_stale_unity_asset_crc(src)
+            self.assertEqual(result["repaired_entries"], 0)
+            self.assertEqual(before, src.read_bytes())
+
+    def test_legacy_signer_build_reuses_existing_key_and_fixes_stale_crc(self):
+        with tempfile.TemporaryDirectory() as td:
+            src, native = self.write_fixture(td)
+            self.corrupt_crc(src, "assets/safe.asset")
+            before = src.read_bytes()
+            output = Path(td) / "wider.apk"
+            key = Path(td) / "old-signing-key"
+            key.write_bytes(b"fake key preexisting from original experiment")
+            command_names = []
+            original_sha = hashlib.sha256(native).hexdigest()
+            actual_run = subprocess.run
+
+            def emulate_signing(argv, cwd=None, env=None, accept=(0,)):
+                command_names.append(argv[0])
+                if argv[0] == "jarsigner":
+                    if "-signedjar" in argv:
+                        at = argv.index("-signedjar")
+                        # This copies the validated ZIP; mock is NOT a real signature.
+                        shutil.copy2(argv[at + 2], argv[at + 1])
+                    return
+                proc = actual_run(argv, cwd=cwd, env=env, capture_output=True, text=True)
+                if proc.returncode not in accept:
+                    raise roam.RoamError("mock ZIP step failed")
+
+            def exists_in_path(name):
+                return "/bin/"+name if name in {"zip", "jarsigner", "keytool"} else None
+
+            with mock.patch.object(roam, "BASIC_PATCH_SHA256", original_sha), \
+                 mock.patch.object(roam.shutil, "which", side_effect=exists_in_path), \
+                 mock.patch.object(roam, "run_local", emulate_signing):
+                check = roam.preflight(src, output)
+                self.assertEqual(check["signing_backend"], "jarsigner_v1_only")
+                self.assertEqual(check["missing_build_tools"], [])
+                result = roam.build(src, output, key, "fixture-only-password")
+
+            self.assertEqual(result["signing_backend"], "jarsigner_v1_only")
+            self.assertEqual(result["crc_repair"]["repaired_entries"], 1)
+            self.assertEqual(command_names.count("jarsigner"), 2)
+            self.assertNotIn("zipalign", command_names)
+            self.assertNotIn("apksigner", command_names)
+            self.assertEqual(src.read_bytes(), before)
+            with zipfile.ZipFile(output) as z:
+                self.assertEqual(z.read("assets/safe.asset"), b"KEEP_THIS")
+                patched = z.read(roam.LIBRARY)
+            self.assertEqual(
+                patched[roam.RADIUS_OFFSET:roam.RADIUS_OFFSET + 4],
+                roam.RADIUS_30_A32)
+            self.assertFalse(result["automatically_installed"])
+
+
     def test_weak_signing_password_refused(self):
         with self.assertRaisesRegex(roam.RoamError, "at least 6"):
             roam.require_signing_env("weak")
