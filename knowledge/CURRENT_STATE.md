@@ -1,6 +1,6 @@
 # CURRENT_STATE — cfmobileoffline
 
-Checkpoint: **2026-10-18, restricted GitHub–Termux bridge prepared and CI tested**. Phase 1 diagnostics and prior bot research remain available. Active branch: `feat/termux-github-bridge`. This file takes precedence over older research status paragraphs.
+Checkpoint: **2026-10-18, restricted GitHub–Termux bridge verified on user's phone; Phase 1 local static evidence obtained**. Phase 1 diagnostics and prior bot research remain available. Active branch: `feat/termux-github-bridge`. This file takes precedence over older research status paragraphs.
 
 ## Verified repository condition
 - The repository is private; the current six original branch tips were cleaned of `analysis/il2cpp.h` (~11.8 MB) and `analysis/script.json` (~17.7 MB); `.gitignore` blocks reintroduction. **Older commits may still contain these objects**; no history rewrite was performed.
@@ -18,7 +18,7 @@ Checkpoint: **2026-10-18, restricted GitHub–Termux bridge prepared and CI test
 | Navigation recovery guard in portable prototype | **Implemented and CI tested (portable only)** | 25 navigation tests: rejection, pending, stuck, cooldown, arrival, infinity, intentional stop, bot fallback |
 | Personality-to-navigation one-writer controller contract | **Implemented and CI tested (portable only)** | 7 adapter tests; real NavMesh adapter and runtime control not implemented |
 | Actual `grAI` navigation failure trace on Android | **Not done** | Verified game process + authorized Frida/device trace |
-| Phase 1 local-only APK/ELF evidence collection | **Implemented; pending user's phone output** | Exact native SHA, ELF PT_LOAD mapping, ARM BL hints, doctor, prologue-guarded trace script |
+| Phase 1 local-only APK/ELF evidence collection | **Verified on user's phone, source-only** | Exact original native SHA and ARM BL call candidates in Issue #11; runtime precheck still pending |
 | NavMesh path-complete + cover candidate production in Unity | **Not done** | Verified Unity/IL2CPP hook and API behavior |
 | Native per-bot dynamic camper/rusher/mixed personalities | **Not done** | New native integration patch plus device gameplay |
 | APK native old two-value patch | Hash verified locally by user | Android gameplay and signing confirmation still required |
@@ -65,6 +65,13 @@ Checkpoint: **2026-10-18, restricted GitHub–Termux bridge prepared and CI test
 - Security tests `tests/test_termux_bridge.py` mock GitHub and use a tiny synthetic ZIP; passing CI doesn't guarantee GitHub auth on the phone or task-roundtrip operation.
 - Avoid another game download: `cf.apk` and `cf_botpatch.apk` already exist in `~/storage/shared/cfmobileoffline`; `phase1_static` uses the locally installed analyzer and streams only the native library into memory.
 - Local observation/diagnostic results may be shared in small **private GitHub issue comments**, still readable to collaborators and retained in issue history. No exact device identifier should be returned.
+
+## Confirmed bridge/device findings (2026-10-18)
+
+- **Bridge verified end-to-end:** Termux ran `health` (private GitHub Issue #10), posted read-only result, and closed the issue. The user granted an Issues write-capable fine-grained GitHub token restricted to this private repo. A separate permission failure was corrected before the successful run. This is a task queue, **not direct SSH**.
+- **Real original native library analyzed:** Termux ran `phase1_static` (Issue #11), reported native SHA `ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e`, and closed the issue. The result is permanently summarized in `research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md`.
+- **New confirmed static candidates in a matching build:** `grAI.Update` contains ARM BL candidates to `grAI.checkTargetDirForMe` at site `0xCC955C`, `grAI.NewDestination` at `0xCC9664`, and `grAI.raw` at `0xCC96A0`; `BP.AddAI` has a candidate call to `BP.grss` at site `0x780F44`. The functions are within the class-metadata method entry boundaries, strengthening their *static* plausibility. **This does not demonstrate live bot execution or decoded behavior.**
+- **Next queued task:** read-only `runtime_precheck` in private GitHub Issue #12, awaiting the user's next `python3 ~/cfbridge/worker.py once`. No game file transfer, native patch or Frida execution.
 
 ## Immediate next action
 Have user install/start approved read-only bridge via Termux commands, then create a health-check issue and inspect its sanitized result; thereafter run Phase 1 local SHA/ELF audit using the existing cf.apk and get runtime precheck output; only then attempt compatible authorized **read-only device traces** of `grAI.NewDestination`, `NavMeshAgent.SetDestination`, path pending, has path, remaining distance and velocity, using the original/previously patched APK locally. Only after observing failure mode should we design a build-specific native movement fix. No 1 GB download is needed while the user's existing APK remains accessible.
