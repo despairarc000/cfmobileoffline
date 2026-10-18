@@ -1,3 +1,5 @@
+> **2026-10-18 project convention:** `IDEA_PLAN.md` contains the agreed nontechnical vision; `TECHNICAL_PLAN.md` is intentionally **empty** until a design is approved. `implementation/` is the designated workspace for **working copies of original game files that may later be modified**, strictly separate from immutable evidence in `knowledge-system/evidence/`. There is no implemented bot AI yet. A new technical plan must not be invented in agent instructions.
+
 > **Knowledge migration (2026-10-18):** The authoritative research root is `knowledge-system/`. Start with `knowledge-system/README.md`, then `knowledge-system/icm/ROUTES.json` and `knowledge-system/graphify/GRAPH.json`. Historical `analysis/`, `patches/`, and `source-evidence/` top-level content has been consolidated into `knowledge-system/evidence/` and `knowledge-system/vault/`. Both branches remain research-only; `implementation/` is a reserved placeholder.
 
 # CrossFire Mobile Offline — Version 3 research-only agent entry
