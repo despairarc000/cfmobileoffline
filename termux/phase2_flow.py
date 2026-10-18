@@ -385,6 +385,95 @@ def grAI_instance_register_hint(words: dict[int, int]) -> dict:
     }
 
 
+
+# All bounds are method-entry RVAs from the recovered grAI IL2CPP metadata.
+# Function ends are *following* known method entries and not proven exact.
+FIELD_SCAN_BOUNDS = {
+    "grAI.Start": (0xCC8B40, 0xCC90F0),
+    "grAI.Update": (0xCC90F0, 0xCC9848),
+    "grAI.add": (0xCC9848, 0xCC9CEC),
+    "grAI.NewDestination": (0xCC9CEC, 0xCC9E00),
+    "grAI.checkTargetDirForMe": (0xCC9E00, 0xCCA030),
+    "grAI.raw": (0xCCA030, 0xCCA5C4),
+    "grAI.kd": (0xCCA5C4, 0xCCA680),
+    "grAI.setAnim": (0xCCA680, 0xCCA6F4),
+    "grAI.oves": (0xCCA6F4, 0xCCA76C),
+    "grAI.rell": (0xCCA76C, 0xCCA7E4),
+    "grAI.kii1": (0xCCA7E4, 0xCCA85C),
+    "grAI.kidd": (0xCCA85C, 0xCCAF44),
+    "grAI.shp": (0xCCAF44, 0xCCAFC8),
+    "grAI.ctor": (0xCCAFC8, 0xCCB080),
+    "grAI.kii1_MoveNext": (0xCEAACC, 0xCEACF4),
+}
+FIELD_OFFSETS = {36: "grAI.act", 84: "grAI.zhu"}
+
+
+def decode_a32_byte_field_access(word: int, site: int) -> dict | None:
+    """Decode simple preindexed A32 immediate LDRB/STRB offset 0x24/0x54.
+
+    A match does not establish the base register as a grAI instance or
+    semantics for the value written. Thumb/indirect accesses are omitted.
+    """
+    cond = (word >> 28) & 15
+    if cond == 15:
+        return None
+    if (word >> 26) & 3 != 1:
+        return None
+    # Immediate offset, pre-index, add, byte access, NO writeback.
+    if (word & (1 << 25)) or not (word & (1 << 24)):
+        return None
+    if not (word & (1 << 23)) or not (word & (1 << 22)):
+        return None
+    if word & (1 << 21):
+        return None
+    offset = word & 0xFFF
+    if offset not in FIELD_OFFSETS:
+        return None
+    return {
+        "site": f"0x{site:08X}",
+        "field_if_base_is_grAI": FIELD_OFFSETS[offset],
+        "access": "read" if (word & (1 << 20)) else "write",
+        "base_register": f"r{(word >> 16) & 15}",
+        "value_register": f"r{(word >> 12) & 15}",
+        "condition": CONDITIONS[cond],
+    }
+
+
+def candidate_field_accesses(image: bytes, segments: list) -> dict:
+    """Summarize candidate grAI fields accessed in bounded known code methods."""
+    groups = []
+    total_hits = 0
+    for method, (start, stop) in FIELD_SCAN_BOUNDS.items():
+        words = load_words(image, segments, start, stop)
+        reachable = reachable_arm_words(words, start)
+        hits = []
+        for site, word in words.items():
+            if site not in reachable:
+                continue
+            entry = decode_a32_byte_field_access(word, site)
+            if entry is None:
+                continue
+            if method == "grAI.Update" and entry["base_register"] == "r10":
+                entry["instance_base"] = "consistent_with_phase22_r10_copy"
+            else:
+                entry["instance_base"] = "UNVERIFIED"
+            hits.append(entry)
+        if hits:
+            total_hits += len(hits)
+            groups.append({
+                "method": method,
+                "candidate_read_count": sum(e["access"] == "read" for e in hits),
+                "candidate_write_count": sum(e["access"] == "write" for e in hits),
+                "samples": hits[:4],
+            })
+    return {
+        "checked_methods": len(FIELD_SCAN_BOUNDS),
+        "candidate_hits": total_hits,
+        "methods_with_hits": groups[:10],
+        "limitations": "Syntactic A32 only; base object, alternate paths and writes outside these methods unverified",
+    }
+
+
 def analyze_native(image: bytes, sha: str) -> dict:
     if sha != phase1_probe.ORIGINAL_SHA:
         return {
@@ -414,6 +503,7 @@ def analyze_native(image: bytes, sha: str) -> dict:
             grAI_instance_register_hint(words_by_method["grAI.Update"])
             if "grAI.Update" in words_by_method else None
         ),
+        "field_access_map": candidate_field_accesses(image, segments),
         "raw_angle_gate": angle_gate_evidence(words_by_method["grAI.raw"]),
         "apk_modified": False,
         "live_game_traced": False,
@@ -433,9 +523,9 @@ def bridge_summary(report: dict) -> dict:
     return {
         "status": report["status"],
         "native_sha256": report["native_sha256"],
-        "analyzer_revision": "instance-register-v3",
-        "guard_operand_hints": report["guard_operand_hints"],
+        "analyzer_revision": "field-access-v4",
         "instance_register_hint": report["instance_register_hint"],
+        "field_access_map": report["field_access_map"],
         "raw_angle_gate": report["raw_angle_gate"],
         "live_game_traced": False,
         "limitations": report["limitations"],
