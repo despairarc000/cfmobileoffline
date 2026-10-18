@@ -1,13 +1,16 @@
-# Technical plan
+# Technical plan — evidence first, no active AI implementation
 
-`main` intentionally does not select one native integration strategy. The current target is a Unity IL2CPP ARM32 Android build, but each native patch must remain pinned to an analyzed APK identity and verified byte context.
+`main` and `version3/implementation3` are currently **research-only**. The objective remains genuinely adaptive offline bot AI, but neither branch should contain a standalone executable bot policy or native integration until the user explicitly authorizes a separate implementation branch.
 
-The implementation branch should progress in bounded stages:
+## Evidence work permitted in these branches
 
-1. Evidence inventory: APK identity, ABI, Unity/IL2CPP metadata, recovered classes, method RVAs, and disassembly.
-2. Read-only diagnostics: native symbol maps, optional device traces, and repeatable observation logs.
-3. Parameter experiments: guarded constant changes with original-byte checks.
-4. Control-flow integration: only after the relevant state machine, Unity API calls, object fields, and ABI are mapped.
-5. Device validation: original versus one-change test builds using the same map, bots, weapon, and scenario.
+1. Inventory the pinned APK, ARM32/IL2CPP library and metadata identity, recovered classes, methods, RVAs, field offsets and disassembly.
+2. Establish which bot methods are active or merely potential callers; document game systems including NavMeshAgent, target/aim, weapons, animation, coroutines and health/death.
+3. Record bounded, reproducible read-only observations with clear device/source/build identity. A read-only diagnostic helper may be retained as evidence tooling on the version branch.
+4. Preserve past parameter-patch **specifications and results as documentation** without rebuilding or shipping an injector here.
+5. Audit what is still missing for native control ownership and ABI before proposing a future adaptive-decision interface.
+6. Define falsifiable Android A/B tests and performance constraints without representing a proposed AI algorithm as integrated.
 
-The project must keep health/death behavior separate from bot movement experiments. Camera, hit response, tracer effects, movement recovery, rotation, strafe, and crouch should remain independently switchable where practical.
+**Out of scope on these two branches:** Python bot personality implementations, controllers, injected AI, native hooks that change behavior, APK-writing patch/injection tooling, executable combat behavior, or actual modification/build of the game. A future implementation should be pursued on a separate authorized feature branch and must be build- and byte-guarded, reversible, and tested against the original.
+
+Keep movement, aiming, firing, damage/death, camera and visual effects as separate research concerns. Findings are not working features.
