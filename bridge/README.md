@@ -65,7 +65,7 @@ gh api -H 'Accept: application/vnd.github.raw+json' 'repos/despairarc000/cfmobil
 python3 -m py_compile ~/cfbridge/phase2_flow.py
 ```
 
-Then when a new `phase2_flow` issue is queued and the user chooses to process it, run `python3 ~/cfbridge/worker.py once`. The result contains `analyzer_revision: flag-sources-v2`. Only mnemonic-level decoded operands and small nearby offsets are posted; no native code bytes or game files.
+Then when a new `phase2_flow` issue is queued and the user chooses to process it, run `python3 ~/cfbridge/worker.py once`. The Phase 2.1 result contained `analyzer_revision: flag-sources-v2` and is recorded in `research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md`. The newer `instance-register-v3` revision additionally reports whether A32 `r10` is plausibly copied from the instance parameter `r0` at entry, and lists the matching `grAI.act` / `grAI.zhu` field offsets. It is still not complete dataflow or gameplay proof. Only mnemonic-level decoded operands and small nearby offsets are posted; no native code bytes or game files.
 
 ## Normal use
 
