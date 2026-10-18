@@ -1,53 +1,16 @@
-# Termux patch kit
+# Historic Termux patch observations — research notes only
 
-This kit avoids extracting the approximately 1 GB APK for every edit. It patches only the stored `lib/armeabi-v7a/libil2cpp.so` entry, then signs a new test APK.
+This folder intentionally has **no APK injector or bot AI implementation** on `version3/implementation3`. The earlier script and patch JSON were removed from the current branch tip because the user wants findings and original recovered files only.
 
-## One-time setup
+The prior experimental edits are preserved in `../../patches/BOT_PATCH_NOTES.md`:
 
-```sh
-pkg update
-pkg install python unzip zip openjdk-17
-```
+- At `grAI.Update` offset `0xCC961C`, the native fire-timing float changed `0.35 → 0.15`.
+- At `grAI.NewDestination` offset `0xCC9D64`, the ARM32 `vmov.f32` radius changed `30 → 12`.
+- Original native SHA-256: `ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e`.
+- Existing two-constant patch native SHA-256: `fc459343673783a836536b1f03400d0f62a0bc2a16e3379407c7b2cb7b5eabcd`.
 
-Install `apksigner` using the Android build-tools package available for your Termux setup. Keep the resulting `apksigner` command on `PATH`.
+These parameter changes do **not** implement patrol memory, target intelligence, path-failure recovery or an adaptive decision loop.
 
-Copy these files into the same directory as your local APK:
+The previous `jarsigner` workflow encountered a stale ZIP CRC for a large Unity asset; successful signature generation does not prove Android install compatibility. Preserve this as historical diagnostic knowledge only. Do not uninstall or overwrite an existing signed game to conduct an unapproved experiment.
 
-- `grai_patch.json`
-- `inject_grai_patch.sh`
-
-Make the script executable:
-
-```sh
-chmod +x inject_grai_patch.sh
-```
-
-## Patch the local APK
-
-From the directory containing `cf.apk`:
-
-```sh
-./inject_grai_patch.sh cf.apk cf_botpatch.apk
-```
-
-The original `cf.apk` is never overwritten. The script:
-
-1. Extracts only `lib/armeabi-v7a/libil2cpp.so` to a temporary directory.
-2. Verifies both exact original byte sequences.
-3. Applies the two 4-byte changes in `grai_patch.json`.
-4. Updates only that APK ZIP entry.
-5. Repairs the known stale CRC metadata on `assets/bin/Data/data.unity3d` in-place; the 958 MB payload is not rewritten.
-6. Removes the old APK signature files.
-7. Signs and verifies `cf_botpatch.apk` with a local test key.
-
-A test keystore is created once at `~/cfmobileoffline-test.keystore`. Keep it if you want to update the same test installation later; otherwise Android may require uninstalling the previous test APK.
-
-## Install
-
-Open `cf_botpatch.apk` from the file manager, or use:
-
-```sh
-termux-open cf_botpatch.apk
-```
-
-If Android reports a signature conflict, uninstall the original package or an older test build first. This is for the offline/private test build only. The patch is build-specific and the script intentionally refuses unexpected bytes.
+For future source verification refer to `../../source-evidence/MANIFEST.json`; actual modified-game experiments must use a separate explicitly authorized branch.
