@@ -185,13 +185,53 @@ class Phase2FlowTests(unittest.TestCase):
             "native_sha256": "sha-example",
             "known_calls": [],
             "guard_operand_hints": [{"site": "0x00001014", "nearest_linear_flag_source": None}],
+            "instance_register_hint": {"candidate_r10_is_this": False},
             "raw_angle_gate": {"verified": True},
             "limitations": "syntactic only",
         }
         summary = phase2_flow.bridge_summary(report)
-        self.assertEqual(summary["analyzer_revision"], "flag-sources-v2")
+        self.assertEqual(summary["analyzer_revision"], "instance-register-v3")
         self.assertEqual(summary["guard_operand_hints"][0]["site"], "0x00001014")
+        self.assertFalse(summary["instance_register_hint"]["candidate_r10_is_this"])
         self.assertNotIn("method_summary", summary)
+
+    def test_r10_mov_from_instance_register_is_recognized(self):
+        hit = phase2_flow.a32_r10_writer(0xE1A0A000, 0x1014)
+        self.assertEqual(hit["kind"], "mov_register")
+        self.assertEqual(hit["source"], "r0")
+        self.assertIsNone(phase2_flow.a32_r10_writer(0xE5900024, 0x1018))
+
+    def test_r10_later_load_invalidates_unique_this_candidate(self):
+        first = phase2_flow.BOUNDS["grAI.Update"][0]
+        contents = {
+            first: 0xE1A0A000,       # mov r10, r0 (this)
+            first + 4: 0xE59FA024,  # ldr r10, [pc,#36] (overwrites)
+            first + 8: 0xE8BD8010,  # return
+        }
+        hint = phase2_flow.grAI_instance_register_hint(contents)
+        self.assertFalse(hint["candidate_r10_is_this"])
+        self.assertEqual(len(hint["candidate_writes_until_second_byte_test"]), 2)
+
+    def test_single_early_r10_copy_is_plausible_not_proven(self):
+        first = phase2_flow.BOUNDS["grAI.Update"][0]
+        contents = {
+            first: 0xE1A0A000,      # mov r10,r0 (entry this)
+            first + 4: 0xE5DA0024,  # ldrb r0,[r10,#36]
+            first + 8: 0xE8BD8010,
+        }
+        hint = phase2_flow.grAI_instance_register_hint(contents)
+        self.assertTrue(hint["candidate_r10_is_this"])
+        self.assertEqual(
+            [field["field"] for field in hint["candidate_fields_if_this"]],
+            ["grAI.act", "grAI.zhu"])
+        self.assertIn("No full", hint["limitations"])
+
+    def test_r10_provenance_no_entry_copy_remains_unknown(self):
+        first = phase2_flow.BOUNDS["grAI.Update"][0]
+        contents = {first: 0xE5DA0024, first + 4: 0xE8BD8010}
+        hint = phase2_flow.grAI_instance_register_hint(contents)
+        self.assertFalse(hint["candidate_r10_is_this"])
+        self.assertIsNone(hint["early_move_from_r0"])
 
     def test_local_zip_remains_unchanged_after_analysis(self):
         image = tiny_elf()
