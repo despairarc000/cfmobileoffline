@@ -1,9 +1,7 @@
-> **2026-10-18 project convention:** `IDEA_PLAN.md` contains the agreed nontechnical vision; `TECHNICAL_PLAN.md` is intentionally **empty** until a design is approved. `implementation/` is the designated workspace for **working copies of original game files that may later be modified**, strictly separate from immutable evidence in `knowledge-system/evidence/`. There is no implemented bot AI yet. A new technical plan must not be invented in agent instructions.
+# Version3 implementation workspace
 
-# Reserved implementation area — evidence only in Version 3
+This is Codex’s editable workspace, separate from immutable evidence. Do not modify `source-evidence/raw/` in place. When the technical plan identifies a file or binary to change, copy the original into the appropriate implementation area and record its source path, hash, build identity, and intended transformation.
 
-The user has designated **both `main` and `version3/implementation3` as research-only**. This directory exists as a historical navigation placeholder; no bot decision implementation, injected/native gameplay hook, APK injector, standalone simulated AI or behavior-changing executable is permitted here.
+The expected sequence is review and reverse engineering first, then `TECHNICAL_PLAN.md`, then working-copy implementation. `native/` is for native/IL2CPP integration tools and mapped copies. `termux/` is for the APK rebuild/sign/install workflow once a patch is authorized. `tests/` is for refusal checks, host-side validation, and reproducible package tests.
 
-The old Termux injector and config were intentionally deleted. Consult `../knowledge-system/vault/BOT_PATCH_NOTES.md` for their **historical** byte-level findings. The read-only trace was moved to `../knowledge-system/evidence/diagnostics/frida_trace_grai_movement.js`, and remains unvalidated in-game.
-
-Future bot AI code belongs on a separately authorized branch, not under this directory on Version 3.
+Do not claim an adaptive AI exists until a complete test APK has been exercised on the phone and the result is recorded. Keep camera, damage/death, movement, rotation, strafing, crouch, tracer, and bot-policy experiments independently identifiable.

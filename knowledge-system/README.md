@@ -1,18 +1,13 @@
-> **Correction:** Version 3's four authentic raw native/IL2CPP artifacts live at repository root `source-evidence/raw/` (unchanged blobs). They are immutable research inputs, not editable implementation copies. See `knowledge-system/NATIVE_IL2CPP_PROJECT_CONTRACT.md`.
+# CrossFire Mobile Offline knowledge system
 
-# CrossFire Mobile Offline — native knowledge system (Version 3)
+`main` is the stable vision/evidence foundation. `version3/implementation3` is Codex’s active review-to-implementation branch. Both use this knowledge system, but Version 3 may add implementation decisions, working-copy provenance, tests, and patch results after `TECHNICAL_PLAN.md` is authored.
 
-**Research only; no bot AI implementation.** `main` and `version3/implementation3` are evidence archives. The historic branch name is not permission to add executable AI.
+- `vault/`: findings, hypotheses, reviews, decisions, handoffs, and test results.
+- `evidence/extracts/`: curated recovered class/ARM32 excerpts; not original source code.
+- `evidence/manifests/`: hashes, provenance, and raw artifact references.
+- `evidence/diagnostics/`: read-only tracing and evidence collection aids.
+- `graphify/GRAPH.json`: function/evidence relationships.
+- `icm/ROUTES.json`: context routing for Codex/Astra/Sol.
+- `source-evidence/raw/` on Version 3 only: immutable authentic recovered inputs.
 
-- `vault/`: Markdown research, hypotheses, historic patch notes, handoffs, architecture proposals.
-- `evidence/extracts/`: recovered class definitions and ARM disassembly.
-- `source-evidence/raw/`: four original/recovered artifacts already tracked in Version 3, moved **without changing their Git blobs**.
-- `evidence/manifests/`: original SHA-256 provenance and source identity.
-- `evidence/diagnostics/`: read-only Frida tracer, **not executed or validated on device**.
-- `evidence/tools/`: local source-evidence collection script; no APK writing/AI injection.
-- `graphify/GRAPH.json`: initial relationship graph of recovered code and findings.
-- `icm/ROUTES.json`: task-based context routing for Codex/Astra/Sol.
-
-Start at root `AGENTS.md`, this README and `icm/ROUTES.json`; read only relevant vault/evidence, expanding through `graphify/GRAPH.json`. Update graph and routes whenever a finding changes. Never claim a plan or historical constant patch is implemented AI.
-
-**Rights caution:** `source-evidence/raw/` contains previously committed third-party/native files. Moving them within this private repository does not establish hosting or redistribution rights. Do not add new vendor payloads, move them to `main`, or rewrite history without separate approval.
+Before changing implementation, Codex should read the root `AGENTS.md`, this file, ICM routes, the relevant scoped guidance, and `TECHNICAL_PLAN.md`. After a change, update the vault with evidence level, provenance, hashes, test status, and rollback information.

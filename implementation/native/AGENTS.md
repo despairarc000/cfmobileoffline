@@ -1,5 +1,5 @@
-# Native implementation directory — reserved, no executable bot behavior
+# Native implementation area
 
-This directory now holds only a research placeholder. The previous read-only tracer was relocated to `../../knowledge-system/evidence/diagnostics/frida_trace_grai_movement.js` and does **not** implement AI.
+This directory is for Codex’s eventual IL2CPP/ARM32 integration after the technical plan identifies a bounded target. Begin by mapping the method, call sites, object fields, ABI, and Unity API relationships from `source-evidence/raw/` and the evidence extracts.
 
-Do not add native detours, injected controllers, ABI guesses or gameplay modifications to Version 3. Document function RVAs, object fields and unresolved control ownership in `../../knowledge-system/evidence/extracts/` or the knowledge vault instead.
+When creating an editable native copy or patch, record the original hash, file offset/RVA, expected bytes, replacement or injected region, register/stack assumptions, rollback, and device test. The read-only movement tracer under `knowledge-system/evidence/diagnostics/` is a diagnostic aid, not proof of runtime behavior.
