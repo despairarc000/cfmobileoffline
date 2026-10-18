@@ -2,7 +2,7 @@
 
 This folder intentionally has **no APK injector or bot AI implementation** on `version3/implementation3`. The earlier script and patch JSON were removed from the current branch tip because the user wants findings and original recovered files only.
 
-The prior experimental edits are preserved in `../../patches/BOT_PATCH_NOTES.md`:
+The prior experimental edits are preserved in `../../knowledge-system/vault/BOT_PATCH_NOTES.md`:
 
 - At `grAI.Update` offset `0xCC961C`, the native fire-timing float changed `0.35 → 0.15`.
 - At `grAI.NewDestination` offset `0xCC9D64`, the ARM32 `vmov.f32` radius changed `30 → 12`.

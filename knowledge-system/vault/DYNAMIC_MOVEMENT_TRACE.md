@@ -1,4 +1,4 @@
-> **Archive status:** This is a read-only research plan, not proof that runtime instrumentation ran on the user's phone. The diagnostic JavaScript currently lives at `../../analysis/diagnostics/frida_trace_grai_movement.js` and is not an AI implementation. The user previously declined ADB/Frida setup; do not treat it as a prerequisite for continued documentation or instruct use without renewed consent.
+> **Archive status:** This is a read-only research plan, not proof that runtime instrumentation ran on the user's phone. The diagnostic JavaScript currently lives at `../../knowledge-system/evidence/diagnostics/frida_trace_grai_movement.js` and is not an AI implementation. The user previously declined ADB/Frida setup; do not treat it as a prerequisite for continued documentation or instruct use without renewed consent.
 
 # Dynamic movement tracing plan
 
@@ -38,7 +38,7 @@ The current routine visibly checks the result of the sampling helper, but the st
 
 ## Read-only Frida trace
 
-`analysis/diagnostics/frida_trace_grai_movement.js` hooks the above methods and logs:
+`knowledge-system/evidence/diagnostics/frida_trace_grai_movement.js` hooks the above methods and logs:
 
 - How often `grAI.Update` runs
 - When `NewDestination` is requested

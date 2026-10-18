@@ -6,7 +6,7 @@
 
 - `vault/`: Markdown research, hypotheses, historic patch notes, handoffs, architecture proposals.
 - `evidence/extracts/`: recovered class definitions and ARM disassembly.
-- `evidence/raw/`: four original/recovered artifacts already tracked in Version 3, moved **without changing their Git blobs**.
+- `source-evidence/raw/`: four original/recovered artifacts already tracked in Version 3, moved **without changing their Git blobs**.
 - `evidence/manifests/`: original SHA-256 provenance and source identity.
 - `evidence/diagnostics/`: read-only Frida tracer, **not executed or validated on device**.
 - `evidence/tools/`: local source-evidence collection script; no APK writing/AI injection.
@@ -15,4 +15,4 @@
 
 Start at root `AGENTS.md`, this README and `icm/ROUTES.json`; read only relevant vault/evidence, expanding through `graphify/GRAPH.json`. Update graph and routes whenever a finding changes. Never claim a plan or historical constant patch is implemented AI.
 
-**Rights caution:** `evidence/raw/` contains previously committed third-party/native files. Moving them within this private repository does not establish hosting or redistribution rights. Do not add new vendor payloads, move them to `main`, or rewrite history without separate approval.
+**Rights caution:** `source-evidence/raw/` contains previously committed third-party/native files. Moving them within this private repository does not establish hosting or redistribution rights. Do not add new vendor payloads, move them to `main`, or rewrite history without separate approval.

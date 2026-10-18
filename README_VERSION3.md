@@ -13,9 +13,9 @@
 - `source-evidence/raw/global-metadata.dat` — recovered IL2CPP metadata (3,550,160 bytes).
 - `source-evidence/raw/dump.cs` — generated class/method dump (7,160,449 bytes).
 - `source-evidence/raw/script.json` — generated address/method index (17,723,232 bytes).
-- `source-evidence/MANIFEST.json` — SHA-256 identities, local provenance and extraction details.
+- `knowledge-system/evidence/manifests/MANIFEST.json` — SHA-256 identities, local provenance and extraction details.
 - `knowledge-system/vault/`: movement, targeting, damage/death research, integration-readiness questions, and previous proposed AI architectures.
-- `patches/BOT_PATCH_NOTES.md`: **historical** two-constant test notes, not a new bot decision system.
+- `knowledge-system/vault/BOT_PATCH_NOTES.md`: **historical** two-constant test notes, not a new bot decision system.
 
 The original ~1 GB APK, any locally rebuilt APKs and local signing keys are **not** committed on this branch.
 

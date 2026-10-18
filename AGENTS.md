@@ -2,7 +2,7 @@
 
 > **2026-10-18 project convention:** `IDEA_PLAN.md` contains the agreed nontechnical vision; `TECHNICAL_PLAN.md` is intentionally **empty** until a design is approved. `implementation/` is the designated workspace for **working copies of original game files that may later be modified**, strictly separate from immutable evidence in `knowledge-system/evidence/`. There is no implemented bot AI yet. A new technical plan must not be invented in agent instructions.
 
-> **Knowledge migration (2026-10-18):** The authoritative research root is `knowledge-system/`. Start with `knowledge-system/README.md`, then `knowledge-system/icm/ROUTES.json` and `knowledge-system/graphify/GRAPH.json`. Historical `analysis/`, `patches/`, and `source-evidence/` top-level content has been consolidated into `knowledge-system/evidence/` and `knowledge-system/vault/`. Both branches remain research-only; `implementation/` is a reserved placeholder.
+> **Knowledge migration (2026-10-18):** The authoritative research root is `knowledge-system/`. Start with `knowledge-system/README.md`, then `knowledge-system/icm/ROUTES.json` and `knowledge-system/graphify/GRAPH.json`. Historical `knowledge-system/evidence/extracts/`, `knowledge-system/vault/`, and `source-evidence/` top-level content has been consolidated into `knowledge-system/evidence/` and `knowledge-system/vault/`. Both branches remain research-only; `implementation/` is a reserved placeholder.
 
 # CrossFire Mobile Offline — Version 3 research-only agent entry
 
@@ -16,12 +16,12 @@ Do not add a standalone Python bot brain or personality prototype, adaptive cont
 
 - `main`: clean project vision, curated class extracts/disassembly and concise reports. No raw vendor payload.
 - `version3/implementation3`: curated analyses, the **previously committed** original ARM32 `libil2cpp.so`, IL2CPP metadata, recovered `dump.cs`, `script.json`, hashes, read-only diagnostic examples, and a knowledge vault. The original APK itself is **not** committed.
-- Read-only evidence collection and diagnostic scripts are allowed but are **not bot AI implementations**. The Frida movement trace lives under `analysis/diagnostics/`; it has not been validated on a live phone.
+- Read-only evidence collection and diagnostic scripts are allowed but are **not bot AI implementations**. The Frida movement trace lives under `knowledge-system/evidence/diagnostics/`; it has not been validated on a live phone.
 - Any later executable bot AI or native patching belongs on an explicitly authorized **different feature branch**. Do not silently merge the separate `feat/*` research/experimental prototype branches into these two archives.
 
 ## Evidence and provenance
 
-Follow `analysis/AGENTS.md`, `source-evidence/AGENTS.md`, `knowledge-system/vault/INDEX.md`, and `patches/AGENTS.md` where relevant.
+Follow `knowledge-system/evidence/extracts/AGENTS.md`, `knowledge-system/evidence/AGENTS.md`, `knowledge-system/vault/INDEX.md`, and `knowledge-system/vault/AGENTS.md` where relevant.
 
 Separate `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, and `proposed`. Recovered method names are metadata, not original source code. State exact hashes and original build identity, distinguish original and patched versions, and never claim an untested feature works.
 

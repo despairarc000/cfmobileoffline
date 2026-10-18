@@ -6,13 +6,13 @@ Audit whether the recovered ARM32 Unity IL2CPP evidence is sufficient to integra
 
 ## Authentic inputs
 
-The original APK and extracted binary inputs are listed in `source-evidence/MANIFEST.json`. The ~1 GB original APK is **not** committed. **On this exact Version 3 branch,** the original `libil2cpp.so`, `global-metadata.dat`, `dump.cs` and `script.json` are **already tracked** under `source-evidence/raw/` and hash-pinned. Do not claim they are only local, and do not move them to `main` or upload additional vendor files. Their presence in Git does not determine redistribution rights. Use `source-evidence/collect_static_evidence.sh` only for locally authorized extraction.
+The original APK and extracted binary inputs are listed in `knowledge-system/evidence/manifests/MANIFEST.json`. The ~1 GB original APK is **not** committed. **On this exact Version 3 branch,** the original `libil2cpp.so`, `global-metadata.dat`, `dump.cs` and `script.json` are **already tracked** under `source-evidence/raw/` and hash-pinned. Do not claim they are only local, and do not move them to `main` or upload additional vendor files. Their presence in Git does not determine redistribution rights. Use `knowledge-system/evidence/tools/collect_static_evidence.sh` only for locally authorized extraction.
 
 For most architecture review, start with the repository’s raw/curated evidence in this order:
 
-1. `analysis/AGENTS.md` and `analysis/grAI_definition.txt`.
-2. `analysis/grAI_key_methods_arm.txt`.
-3. `analysis/bot_classes.txt`.
+1. `knowledge-system/evidence/extracts/AGENTS.md` and `knowledge-system/evidence/extracts/grAI_definition.txt`.
+2. `knowledge-system/evidence/extracts/grAI_key_methods_arm.txt`.
+3. `knowledge-system/evidence/extracts/bot_classes.txt`.
 4. `knowledge-system/vault/DYNAMIC_MOVEMENT_TRACE.md`.
 5. `knowledge-system/vault/ADAPTIVE_BOT_IMPLEMENTATION_CHECKLIST.md`.
 6. `knowledge-system/vault/DAMAGE_DEATH_REVIEW.md`.

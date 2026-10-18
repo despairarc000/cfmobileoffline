@@ -57,7 +57,7 @@ A patch must be tied to the exact analyzed build. If the expected original bytes
 
 ### 3. Define a guarded patch
 
-`implementation/termux/grai_patch.json` stores the exact byte edits:
+the historical `grai_patch.json` injector configuration stores the exact byte edits:
 
 ```json
 {

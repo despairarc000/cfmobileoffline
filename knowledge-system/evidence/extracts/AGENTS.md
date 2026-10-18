@@ -4,4 +4,4 @@ This directory contains curated, build-specific recovered outputs, not original 
 
 For raw IL2CPP recovery outputs and exact source hashes, see `../source-evidence/`. For conclusions and open questions, see `../knowledge-system/vault/`.
 
-Read-only diagnostics are under `analysis/diagnostics/` (including the relocated Frida movement tracer). They are research aids, **not native AI implementations**. No bot behavior-changing code belongs in Version 3.
+Read-only diagnostics are under `knowledge-system/evidence/diagnostics/` (including the relocated Frida movement tracer). They are research aids, **not native AI implementations**. No bot behavior-changing code belongs in Version 3.
