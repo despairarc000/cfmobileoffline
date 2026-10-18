@@ -1,5 +1,7 @@
-# Implementation workspace
+# Reserved implementation area — evidence only in Version 3
 
-Use this directory for reproducible tools and integration work on the version branch. `native/` contains runtime tracing and future ARM/IL2CPP integration tools. `termux/` contains the small APK injector and patch specification used on the phone. `tests/` is for host-side regression tests and patch refusal checks.
+The user has designated **both `main` and `version3/implementation3` as research-only**. This directory exists as a historical navigation placeholder; no bot decision implementation, injected/native gameplay hook, APK injector, standalone simulated AI or behavior-changing executable is permitted here.
 
-Do not place APKs or extracted vendor binaries here. Use `../source-evidence/collect_static_evidence.sh` to build a local evidence package from the original APK. Read the local `AGENTS.md` in `native/` or `termux/` before changing those areas.
+The old Termux injector and config were intentionally deleted. Consult `../patches/BOT_PATCH_NOTES.md` for their **historical** byte-level findings. The read-only trace was moved to `../analysis/diagnostics/frida_trace_grai_movement.js`, and remains unvalidated in-game.
+
+Future bot AI code belongs on a separately authorized branch, not under this directory on Version 3.
