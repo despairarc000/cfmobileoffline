@@ -62,6 +62,12 @@ Real on-phone Issue #14 returned `flag-sources-v2` with `VMRS` flags near the di
 
 The latest `termux/phase2_flow.py` `instance-register-v3` synthetically tests A32 prologue register-origin detection and later overwrite checks. It does not upload any native bytes, prove ABI, or claim that a specific bot action is caused by these flags. A deliberate one-file update and next real phone diagnostic are required.
 
+## Phase 2.2 on-device pointer check and Phase 2.3 pending field writes
+
+Private Issue #15 verified the A32 `mov r10,r0` at `0xCC9108` in `grAI.Update`, with no other recognized `r10` writes before the two `ldrb` zero tests at offsets `0x24` and `0x54`. This strongly corroborates `grAI.act` and `grAI.zhu` class-field identity, **not their runtime semantics**. Details: `research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md`.
+
+The latest synthetic-test-validated `field-access-v4` analyzer adds a small read-only A32 `LDRB`/`STRB` scan around both metadata field offsets across known grAI methods and one known coroutine MoveNext. It only reports candidate method access sites, with unverified base-pointer provenance outside the already examined `grAI.Update`; its real-phone result is pending.
+
 ### Not done
 
 No live `grAI.Update` trace, no Frida, no game installation, no APK binary changes, no confirmed runtime LOS/aim ownership, no native advanced-bot behavior yet.
