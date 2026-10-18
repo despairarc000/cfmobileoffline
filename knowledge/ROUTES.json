@@ -61,7 +61,8 @@
         "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
         "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
         "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
-        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md",
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
       ]
     },
     "bots": {
@@ -75,7 +76,8 @@
         "tests/test_dynamic_squad.py",
         "experimental/bot_controller.py",
         "research/BOT_RESEARCH_2026-10-18.md",
-        "research/BEHAVIOR_ARCHITECTURE.md"
+        "research/BEHAVIOR_ARCHITECTURE.md",
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
       ]
     },
     "termux": {
@@ -138,7 +140,8 @@
         "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
         "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
         "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
-        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md",
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
       ]
     },
     "phase1": {
@@ -173,7 +176,8 @@
         "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
         "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
         "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
-        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md",
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
       ]
     },
     "phase2": {
@@ -192,7 +196,8 @@
         "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
         "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
         "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
-        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md",
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
       ]
     }
   }
