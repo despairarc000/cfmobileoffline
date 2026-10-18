@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "imported_at": "2026-10-18",
+  "destination_branch": "version3/implementation3",
+  "destination_commit_before_import": "c1c4f9c603c4024a45ad983de652a8087076fe13",
+  "source_ref": "origin/research/bot-behavior-native-feasibility",
+  "source_commit": "7952bb4f0fdf38b4e1e27817056b7cc0a008ac0d",
+  "source_path": "research/BOT_RESEARCH_2026-10-18.md",
+  "source_sha256": "376dab0df8b8fdf6b2926d64d05bb6d28a5eb1e0d0252135e8422e574b39029b",
+  "source_status": "historical mixed synthesis; not runtime proof",
+  "preserved_copy": "knowledge-system/vault/legacy/BOT_RESEARCH_2026-10-18_SOURCE.md",
+  "migrated_copy": "knowledge-system/vault/BOT_RESEARCH_2026-10-18.md",
+  "modules": [
+    "knowledge-system/findings/REVERSE_ENGINEERING_FINDINGS.md",
+    "knowledge-system/decisions/PLAYER_LIKE_POLICY_ARCHITECTURE.md",
+    "knowledge-system/experiments/EXPERIMENTS_AND_ACCEPTANCE.md",
+    "knowledge-system/findings/OPEN_QUESTIONS.md"
+  ],
+  "method": "Manual claim extraction and epistemic labeling; source text retained for audit"
+}

@@ -7,6 +7,15 @@ Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `i
 - [Machine-readable ARM call audit](GRAI_STATIC_CALL_AUDIT.json)
 - [Evidence-gated technical plan](../../TECHNICAL_PLAN.md) — draft, not locked or implemented.
 
+## Modularized research system
+- [Knowledge schema](../KNOWLEDGE_SCHEMA.md)
+- [Reverse-engineering findings](../findings/REVERSE_ENGINEERING_FINDINGS.md)
+- [Open questions and falsifiable tests](../findings/OPEN_QUESTIONS.md)
+- [Player-like policy architecture — proposed](../decisions/PLAYER_LIKE_POLICY_ARCHITECTURE.md)
+- [Experiments and acceptance gates](../experiments/EXPERIMENTS_AND_ACCEPTANCE.md)
+- [Migrated mixed source — stop and use modules](BOT_RESEARCH_2026-10-18.md)
+- [Mixed-source import manifest](../evidence/manifests/MIXED_RESEARCH_IMPORT.json)
+
 ## Bot and movement
 - [Movement findings](DYNAMIC_MOVEMENT_TRACE.md)
 - [Bot behavior review](BOT_BEHAVIOR_REVIEW.md)

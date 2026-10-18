@@ -9,5 +9,14 @@
 - `graphify/GRAPH.json`: function/evidence relationships.
 - `icm/ROUTES.json`: context routing for Codex/Astra/Sol.
 - `source-evidence/raw/` on Version 3 only: immutable authentic recovered inputs.
+- `findings/`: claim-level reverse-engineering findings with confidence, provenance, boundaries and falsifiers.
+- `experiments/`: planned and completed tests; plans are never runtime results.
+- `decisions/`: proposed architecture and evidence gates; proposals are not implementations.
+- `vault/legacy/`: exact historical source copies retained for audit, not primary reading.
+- `KNOWLEDGE_SCHEMA.md`: required confidence/provenance record format.
 
 Before changing implementation, Codex should read the root `AGENTS.md`, this file, ICM routes, the relevant scoped guidance, and `TECHNICAL_PLAN.md`. After a change, update the vault with evidence level, provenance, hashes, test status, and rollback information.
+
+## Migration rule for mixed research
+
+`vault/BOT_RESEARCH_2026-10-18.md` is a preserved historical synthesis. Its first section is an explicit stop instruction. Do not append new research there. Use the modular findings, decisions and experiment files listed in `icm/ROUTES.json`; update the relevant module and its provenance instead.

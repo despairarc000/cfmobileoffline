@@ -5,6 +5,7 @@
     "IDEA_PLAN.md",
     "TECHNICAL_PLAN.md",
     "knowledge-system/README.md",
+    "knowledge-system/KNOWLEDGE_SCHEMA.md",
     "knowledge-system/vault/INDEX.md"
   ],
   "routes": [
@@ -65,6 +66,31 @@
         "knowledge-system/vault/PLAYER_LIKE_BOT_PLAN.md",
         "knowledge-system/vault/DYNAMIC_BOT_PERSONALITIES.md",
         "knowledge-system/vault/ASTRA_SOL_HANDOFF.md"
+      ]
+    },
+    {
+      "topic": "modularized reverse engineering findings confidence provenance falsifiers",
+      "files": [
+        "knowledge-system/findings/REVERSE_ENGINEERING_FINDINGS.md",
+        "knowledge-system/findings/OPEN_QUESTIONS.md",
+        "knowledge-system/KNOWLEDGE_SCHEMA.md",
+        "knowledge-system/evidence/manifests/MIXED_RESEARCH_IMPORT.json"
+      ]
+    },
+    {
+      "topic": "player-like policy architecture proposed not implemented",
+      "files": [
+        "knowledge-system/decisions/PLAYER_LIKE_POLICY_ARCHITECTURE.md",
+        "knowledge-system/experiments/EXPERIMENTS_AND_ACCEPTANCE.md",
+        "knowledge-system/findings/REVERSE_ENGINEERING_FINDINGS.md"
+      ]
+    },
+    {
+      "topic": "historical mixed research migration",
+      "files": [
+        "knowledge-system/vault/BOT_RESEARCH_2026-10-18.md",
+        "knowledge-system/vault/legacy/BOT_RESEARCH_2026-10-18_SOURCE.md",
+        "knowledge-system/evidence/manifests/MIXED_RESEARCH_IMPORT.json"
       ]
     }
   ]

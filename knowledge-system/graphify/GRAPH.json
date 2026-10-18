@@ -136,6 +136,48 @@
       "label": "Version 3 evidence-gated draft plan; not locked",
       "path": "TECHNICAL_PLAN.md",
       "evidence": "proposed"
+    },
+    {
+      "id": "knowledge-schema",
+      "kind": "schema",
+      "label": "Confidence and provenance record schema",
+      "path": "knowledge-system/KNOWLEDGE_SCHEMA.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "reverse-engineering-findings",
+      "kind": "finding",
+      "label": "Claim-level reverse-engineering findings",
+      "path": "knowledge-system/findings/REVERSE_ENGINEERING_FINDINGS.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "open-questions",
+      "kind": "finding",
+      "label": "Open questions and falsifiable next tests",
+      "path": "knowledge-system/findings/OPEN_QUESTIONS.md",
+      "evidence": "proposed"
+    },
+    {
+      "id": "policy-architecture-modular",
+      "kind": "proposal",
+      "label": "Player-like policy architecture, explicitly unimplemented",
+      "path": "knowledge-system/decisions/PLAYER_LIKE_POLICY_ARCHITECTURE.md",
+      "evidence": "proposed"
+    },
+    {
+      "id": "experiments-acceptance",
+      "kind": "experiment",
+      "label": "Experiment and acceptance gates",
+      "path": "knowledge-system/experiments/EXPERIMENTS_AND_ACCEPTANCE.md",
+      "evidence": "proposed"
+    },
+    {
+      "id": "mixed-research-import",
+      "kind": "manifest",
+      "label": "Historical mixed research import provenance",
+      "path": "knowledge-system/evidence/manifests/MIXED_RESEARCH_IMPORT.json",
+      "evidence": "confirmed-static"
     }
   ],
   "edges": [
@@ -243,6 +285,41 @@
       "from": "technical-plan",
       "to": "movement",
       "relation": "requires-further-evidence"
+    },
+    {
+      "from": "knowledge-schema",
+      "to": "reverse-engineering-findings",
+      "relation": "defines-record-format"
+    },
+    {
+      "from": "mixed-research-import",
+      "to": "reverse-engineering-findings",
+      "relation": "migrated-into"
+    },
+    {
+      "from": "mixed-research-import",
+      "to": "policy-architecture-modular",
+      "relation": "migrated-into"
+    },
+    {
+      "from": "mixed-research-import",
+      "to": "experiments-acceptance",
+      "relation": "migrated-into"
+    },
+    {
+      "from": "reverse-engineering-findings",
+      "to": "open-questions",
+      "relation": "drives-falsifiable-tests"
+    },
+    {
+      "from": "policy-architecture-modular",
+      "to": "experiments-acceptance",
+      "relation": "gated-by"
+    },
+    {
+      "from": "experiments-acceptance",
+      "to": "technical-plan",
+      "relation": "informs"
     }
   ]
 }
