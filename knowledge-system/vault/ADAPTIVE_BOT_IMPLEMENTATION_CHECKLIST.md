@@ -1,3 +1,5 @@
+> **Research-only design checklist (not implemented).** These unchecked items identify evidence gaps for a possible future implementation on a **different, explicitly authorized** branch. The Version 3 branch retains findings and original source-evidence files only. Do not add bot-AI code, gameplay injectors, or unsupported claims here.
+
 # Adaptive bot implementation checklist
 
 ## Phase A — establish the live control loop
