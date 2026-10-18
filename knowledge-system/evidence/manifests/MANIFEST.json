@@ -18,7 +18,7 @@
       "bytes": 16776768,
       "role": "Authentic ARM32 IL2CPP native input for exact disassembly and patch validation",
       "git_status": "tracked-in-private-version3-branch-under-knowledge-system/evidence/raw",
-      "repository_path": "knowledge-system/evidence/raw/libil2cpp.so"
+      "repository_path": "source-evidence/raw/libil2cpp.so"
     },
     {
       "id": "original_il2cpp_metadata",
@@ -27,7 +27,7 @@
       "bytes": 3550160,
       "role": "Authentic IL2CPP metadata input used to recover types, methods, and fields",
       "git_status": "tracked-in-private-version3-branch-under-knowledge-system/evidence/raw",
-      "repository_path": "knowledge-system/evidence/raw/global-metadata.dat"
+      "repository_path": "source-evidence/raw/global-metadata.dat"
     },
     {
       "id": "raw_dump",
@@ -36,7 +36,7 @@
       "bytes": 7160449,
       "role": "Raw recovered metadata output; not hand-translated source",
       "git_status": "tracked-in-private-version3-branch-under-knowledge-system/evidence/raw",
-      "repository_path": "knowledge-system/evidence/raw/dump.cs"
+      "repository_path": "source-evidence/raw/dump.cs"
     },
     {
       "id": "raw_script_map",
@@ -45,7 +45,7 @@
       "bytes": 17723232,
       "role": "Raw recovered method/address map used for native symbol resolution",
       "git_status": "tracked-in-private-version3-branch-under-knowledge-system/evidence/raw",
-      "repository_path": "knowledge-system/evidence/raw/script.json"
+      "repository_path": "source-evidence/raw/script.json"
     },
     {
       "id": "curated_grAI_definition",
