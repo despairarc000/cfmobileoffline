@@ -2,6 +2,11 @@
 
 Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`. No executable bot AI on this branch.
 
+## Current Codex investigation
+- [Native control audit and corrections (2026-10-18)](GRAI_NATIVE_CONTROL_AUDIT_2026-10-18.md)
+- [Machine-readable ARM call audit](GRAI_STATIC_CALL_AUDIT.json)
+- [Evidence-gated technical plan](../../TECHNICAL_PLAN.md) — draft, not locked or implemented.
+
 ## Bot and movement
 - [Movement findings](DYNAMIC_MOVEMENT_TRACE.md)
 - [Bot behavior review](BOT_BEHAVIOR_REVIEW.md)

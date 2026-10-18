@@ -1,0 +1,1314 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-18",
+  "branch": "version3/implementation3",
+  "reviewed_commit": "aa6da2e119216ef7dc820d46614fd1919c036ab5",
+  "evidence_label": "confirmed-static",
+  "scope": "Text-only ARM BL displacement and generated-metadata cross-reference audit; not raw ELF or runtime verification",
+  "sources": {
+    "arm_excerpt": {
+      "path": "knowledge-system/evidence/extracts/grAI_key_methods_arm.txt",
+      "git_blob": "989d31afc642adf10a99c3295123f7ff12edb3f0"
+    },
+    "generated_dump": {
+      "path": "source-evidence/raw/dump.cs",
+      "git_blob": "18e35c9841947b2a511c5f5e0bbf88292ed4a53b"
+    }
+  },
+  "algorithm": "target = instruction_address + 8 + sign_extend_24(word & 0xffffff) * 4; join decoded RVA to // RVA method declarations",
+  "direct_bl_count": 165,
+  "printed_target_mismatch_count": 0,
+  "calls": [
+    {
+      "site": "0xCC9D28",
+      "word": "ebe29915",
+      "target": "0x570184",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Component :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCC9D38",
+      "word": "ebd64f47",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCC9D48",
+      "word": "ebdda176",
+      "target": "0x432328",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Vector3 get_position() { }"
+      ]
+    },
+    {
+      "site": "0xCC9D60",
+      "word": "ebdd573d",
+      "target": "0x41FA5C",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Random :: public static Vector3 get_insideUnitSphere() { }"
+      ]
+    },
+    {
+      "site": "0xCC9DA4",
+      "word": "ebffedd2",
+      "target": "0xCC54F4",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.AI.NavMesh :: public static bool SamplePosition(Vector3 sourcePosition, out NavMeshHit hit, float maxDistance, int areaMask) { }"
+      ]
+    },
+    {
+      "site": "0xCC9DC4",
+      "word": "ebffef40",
+      "target": "0xCC5ACC",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.AI.NavMeshHit :: public Vector3 get_position() { }"
+      ]
+    },
+    {
+      "site": "0xCC9DD8",
+      "word": "ebd64f1f",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCC9DF0",
+      "word": "ebffedf7",
+      "target": "0xCC55D4",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.AI.NavMeshAgent :: public bool SetDestination(Vector3 target) { }"
+      ]
+    },
+    {
+      "site": "0xCC9E38",
+      "word": "ebe298d1",
+      "target": "0x570184",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Component :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCC9E48",
+      "word": "ebd64f03",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCC9E5C",
+      "word": "ebdda131",
+      "target": "0x432328",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Vector3 get_position() { }"
+      ]
+    },
+    {
+      "site": "0xCC9E98",
+      "word": "ebe298b9",
+      "target": "0x570184",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Component :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCC9EA8",
+      "word": "ebd64eeb",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCC9EB8",
+      "word": "ebdda37b",
+      "target": "0x432CAC",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Vector3 get_forward() { }"
+      ]
+    },
+    {
+      "site": "0xCC9ED0",
+      "word": "ebdd573a",
+      "target": "0x41FBC0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Vector3 :: public Vector3 get_normalized() { }"
+      ]
+    },
+    {
+      "site": "0xCC9EF0",
+      "word": "ebddb84a",
+      "target": "0x438020",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Vector3 :: public static Vector3 Cross(Vector3 lhs, Vector3 rhs) { }"
+      ]
+    },
+    {
+      "site": "0xCC9F00",
+      "word": "ebe2989f",
+      "target": "0x570184",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Component :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCC9F10",
+      "word": "ebd64ed1",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCC9F24",
+      "word": "ebdda2c3",
+      "target": "0x432A38",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Vector3 get_right() { }"
+      ]
+    },
+    {
+      "site": "0xCC9F3C",
+      "word": "ebdd571f",
+      "target": "0x41FBC0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Vector3 :: public Vector3 get_normalized() { }"
+      ]
+    },
+    {
+      "site": "0xCC9F5C",
+      "word": "ebddb82f",
+      "target": "0x438020",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Vector3 :: public static Vector3 Cross(Vector3 lhs, Vector3 rhs) { }"
+      ]
+    },
+    {
+      "site": "0xCC9FC0",
+      "word": "eb0001ae",
+      "target": "0xCCA680",
+      "target_matches_text": true,
+      "metadata": [
+        "grAI :: private void setAnim(float i) { }"
+      ]
+    },
+    {
+      "site": "0xCCA020",
+      "word": "eb000196",
+      "target": "0xCCA680",
+      "target_matches_text": true,
+      "metadata": [
+        "grAI :: private void setAnim(float i) { }"
+      ]
+    },
+    {
+      "site": "0xCCA068",
+      "word": "ebd64e44",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA074",
+      "word": "ebd64e41",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA0C4",
+      "word": "ebe2982e",
+      "target": "0x570184",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Component :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCCA0D4",
+      "word": "ebd64e60",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA0E4",
+      "word": "ebdda08f",
+      "target": "0x432328",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Vector3 get_position() { }"
+      ]
+    },
+    {
+      "site": "0xCCA0FC",
+      "word": "ebd64e56",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA10C",
+      "word": "ebe2a9eb",
+      "target": "0x5748C0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.GameObject :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCCA11C",
+      "word": "ebd64e4e",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA130",
+      "word": "ebdda07c",
+      "target": "0x432328",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Vector3 get_position() { }"
+      ]
+    },
+    {
+      "site": "0xCCA148",
+      "word": "ebe2980d",
+      "target": "0x570184",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Component :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCCA158",
+      "word": "ebd64e3f",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA16C",
+      "word": "ebdda06d",
+      "target": "0x432328",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Vector3 get_position() { }"
+      ]
+    },
+    {
+      "site": "0xCCA1C0",
+      "word": "ebdd5667",
+      "target": "0x41FB64",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Ray :: public void .ctor(Vector3 origin, Vector3 direction) { }"
+      ]
+    },
+    {
+      "site": "0xCCA1CC",
+      "word": "ebe297ec",
+      "target": "0x570184",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Component :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCCA1DC",
+      "word": "ebd64e1e",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA1EC",
+      "word": "ebdda04d",
+      "target": "0x432328",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Vector3 get_position() { }"
+      ]
+    },
+    {
+      "site": "0xCCA214",
+      "word": "ebd64e10",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA220",
+      "word": "ebe2a9a6",
+      "target": "0x5748C0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.GameObject :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCCA230",
+      "word": "ebd64e09",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA240",
+      "word": "ebdda038",
+      "target": "0x432328",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Vector3 get_position() { }"
+      ]
+    },
+    {
+      "site": "0xCCA25C",
+      "word": "ebe297c8",
+      "target": "0x570184",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Component :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCCA26C",
+      "word": "ebd64dfa",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA27C",
+      "word": "ebdda029",
+      "target": "0x432328",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Vector3 get_position() { }"
+      ]
+    },
+    {
+      "site": "0xCCA294",
+      "word": "ebe28f8f",
+      "target": "0x56E0D8",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Color :: public static Color get_blue() { }"
+      ]
+    },
+    {
+      "site": "0xCCA2E4",
+      "word": "ebd64dd3",
+      "target": "0x25DA38",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA314",
+      "word": "ebe29ec3",
+      "target": "0x571E28",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Debug :: public static void DrawRay(Vector3 start, Vector3 dir, Color color) { }"
+      ]
+    },
+    {
+      "site": "0xCCA338",
+      "word": "ebffabdd",
+      "target": "0xCB52B4",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Physics :: public static bool Raycast(Ray ray, out RaycastHit hitInfo) { }"
+      ]
+    },
+    {
+      "site": "0xCCA350",
+      "word": "ebffb328",
+      "target": "0xCB6FF8",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.RaycastHit :: public Collider get_collider() { }"
+      ]
+    },
+    {
+      "site": "0xCCA37C",
+      "word": "ebd64dad",
+      "target": "0x25DA38",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA388",
+      "word": "ebe2be34",
+      "target": "0x579C60",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Object :: public static bool op_Implicit(Object exists) { }"
+      ]
+    },
+    {
+      "site": "0xCCA39C",
+      "word": "ebffb315",
+      "target": "0xCB6FF8",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.RaycastHit :: public Collider get_collider() { }"
+      ]
+    },
+    {
+      "site": "0xCCA3AC",
+      "word": "ebd64daa",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA3B8",
+      "word": "ebe29785",
+      "target": "0x5701D4",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Component :: public GameObject get_gameObject() { }"
+      ]
+    },
+    {
+      "site": "0xCCA3DC",
+      "word": "ebd64d95",
+      "target": "0x25DA38",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA3EC",
+      "word": "ebe2966c",
+      "target": "0x56FDA4",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Object :: public static bool op_Equality(Object x, Object y) { }"
+      ]
+    },
+    {
+      "site": "0xCCA404",
+      "word": "ebe2975e",
+      "target": "0x570184",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Component :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCCA414",
+      "word": "ebd64d90",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA424",
+      "word": "ebdda0b1",
+      "target": "0x4326F0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Quaternion get_rotation() { }"
+      ]
+    },
+    {
+      "site": "0xCCA43C",
+      "word": "ebdda25c",
+      "target": "0x432DB4",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Vector3 :: public static Vector3 get_forward() { }"
+      ]
+    },
+    {
+      "site": "0xCCA460",
+      "word": "ebdd52ab",
+      "target": "0x41EF14",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Quaternion :: public static Vector3 op_Multiply(Quaternion rotation, Vector3 point) { }"
+      ]
+    },
+    {
+      "site": "0xCCA498",
+      "word": "ebd64d6f",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA4A4",
+      "word": "ebe2a905",
+      "target": "0x5748C0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.GameObject :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCCA4B4",
+      "word": "ebd64d68",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA4C4",
+      "word": "ebdd9f97",
+      "target": "0x432328",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Vector3 get_position() { }"
+      ]
+    },
+    {
+      "site": "0xCCA4DC",
+      "word": "ebe29728",
+      "target": "0x570184",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Component :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCCA4EC",
+      "word": "ebd64d5a",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA4FC",
+      "word": "ebdd9f89",
+      "target": "0x432328",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Vector3 get_position() { }"
+      ]
+    },
+    {
+      "site": "0xCCA530",
+      "word": "ebdd55a2",
+      "target": "0x41FBC0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Vector3 :: public Vector3 get_normalized() { }"
+      ]
+    },
+    {
+      "site": "0xCCA54C",
+      "word": "ebdd559b",
+      "target": "0x41FBC0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Vector3 :: public Vector3 get_normalized() { }"
+      ]
+    },
+    {
+      "site": "0xCCA56C",
+      "word": "ebd0ee1b",
+      "target": "0x105DE0",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA5EC",
+      "word": "ebd64ce3",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA5F8",
+      "word": "ebd64ce0",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA630",
+      "word": "ebe2e61a",
+      "target": "0x583EA0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.MonoBehaviour :: public Coroutine StartCoroutine(string methodName) { }"
+      ]
+    },
+    {
+      "site": "0xCCA6AC",
+      "word": "ebd64cb3",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA6C4",
+      "word": "ebd64ce4",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA71C",
+      "word": "ebd64c97",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA734",
+      "word": "ebd64cc6",
+      "target": "0x25DA54",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA744",
+      "word": "eb008180",
+      "target": "0xCEAD4C",
+      "target_matches_text": true,
+      "metadata": [
+        "grAI.<oves>d__36 :: public void .ctor(int <>1__state) { }"
+      ]
+    },
+    {
+      "site": "0xCCA750",
+      "word": "ebd64cc1",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA794",
+      "word": "ebd64c79",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA7AC",
+      "word": "ebd64ca8",
+      "target": "0x25DA54",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA7BC",
+      "word": "eb0082df",
+      "target": "0xCEB340",
+      "target_matches_text": true,
+      "metadata": [
+        "grAI.<rell>d__38 :: public void .ctor(int <>1__state) { }"
+      ]
+    },
+    {
+      "site": "0xCCA7C8",
+      "word": "ebd64ca3",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA80C",
+      "word": "ebd64c5b",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA824",
+      "word": "ebd64c8a",
+      "target": "0x25DA54",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA834",
+      "word": "eb00809b",
+      "target": "0xCEAAA8",
+      "target_matches_text": true,
+      "metadata": [
+        "grAI.<kii1>d__40 :: public void .ctor(int <>1__state) { }"
+      ]
+    },
+    {
+      "site": "0xCCA840",
+      "word": "ebd64c85",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA888",
+      "word": "ebd64c3c",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA894",
+      "word": "ebd64c39",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA8A0",
+      "word": "ebd64c36",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA8AC",
+      "word": "ebd64c33",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA8B8",
+      "word": "ebd64c30",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA8C4",
+      "word": "ebd64c2d",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA8D0",
+      "word": "ebd64c2a",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA8DC",
+      "word": "ebd64c27",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA8E8",
+      "word": "ebd64c24",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA910",
+      "word": "ebd64c51",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA920",
+      "word": "ebd64c4d",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA930",
+      "word": "ebd64c52",
+      "target": "0x25DA80",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA938",
+      "word": "ebd64c3c",
+      "target": "0x25DA30",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA950",
+      "word": "ebd64c41",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA964",
+      "word": "ebe77b6f",
+      "target": "0x6A9728",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA974",
+      "word": "ebd64c38",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA984",
+      "word": "ebd64c34",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA990",
+      "word": "ebe2a7ca",
+      "target": "0x5748C0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.GameObject :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCCA9A0",
+      "word": "ebd64c2d",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA9B0",
+      "word": "ebdd9e5c",
+      "target": "0x432328",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Vector3 get_position() { }"
+      ]
+    },
+    {
+      "site": "0xCCA9D0",
+      "word": "ebd64c21",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA9DC",
+      "word": "ebe77b51",
+      "target": "0x6A9728",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA9EC",
+      "word": "ebd64c1a",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCA9FC",
+      "word": "ebd64c16",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAA0C",
+      "word": "ebe2a7ab",
+      "target": "0x5748C0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.GameObject :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCCAA1C",
+      "word": "ebd64c0e",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAA2C",
+      "word": "ebdd9f2f",
+      "target": "0x4326F0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Quaternion get_rotation() { }"
+      ]
+    },
+    {
+      "site": "0xCCAA64",
+      "word": "ebd64bf3",
+      "target": "0x25DA38",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAA94",
+      "word": "ebe78b8f",
+      "target": "0x6AD8D8",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAAA4",
+      "word": "ebd64bec",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAAB0",
+      "word": "ebe2a782",
+      "target": "0x5748C0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.GameObject :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCCAAC0",
+      "word": "ebe295af",
+      "target": "0x570184",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Component :: public Transform get_transform() { }"
+      ]
+    },
+    {
+      "site": "0xCCAAD0",
+      "word": "ebd64be1",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAAE4",
+      "word": "ebdd9f01",
+      "target": "0x4326F0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public Quaternion get_rotation() { }"
+      ]
+    },
+    {
+      "site": "0xCCAB00",
+      "word": "ebd64bd5",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAB18",
+      "word": "ebdd9f2e",
+      "target": "0x4327D8",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Transform :: public void set_rotation(Quaternion value) { }"
+      ]
+    },
+    {
+      "site": "0xCCAB28",
+      "word": "ebe2ea38",
+      "target": "0x585410",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Object :: public static void Destroy(Object obj, float t) { }"
+      ]
+    },
+    {
+      "site": "0xCCAB40",
+      "word": "ebdd5387",
+      "target": "0x41F964",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Random :: public static int Range(int minInclusive, int maxExclusive) { }"
+      ]
+    },
+    {
+      "site": "0xCCAB70",
+      "word": "ebd64bb9",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAB9C",
+      "word": "ebd64bae",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAC04",
+      "word": "ebd64b8b",
+      "target": "0x25DA38",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAC14",
+      "word": "ebe27ced",
+      "target": "0x569FD0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Object :: public static bool op_Inequality(Object x, Object y) { }"
+      ]
+    },
+    {
+      "site": "0xCCAC2C",
+      "word": "ebd64b8a",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAC40",
+      "word": "ebe77ab8",
+      "target": "0x6A9728",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAC6C",
+      "word": "ebd64b71",
+      "target": "0x25DA38",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAC7C",
+      "word": "ebe27cd3",
+      "target": "0x569FD0",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Object :: public static bool op_Inequality(Object x, Object y) { }"
+      ]
+    },
+    {
+      "site": "0xCCACA4",
+      "word": "ebd64b6c",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCACC0",
+      "word": "ebd64b65",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCACD4",
+      "word": "ebe77a93",
+      "target": "0x6A9728",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCACE4",
+      "word": "ebd64b5c",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAD00",
+      "word": "ebd64b55",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAD0C",
+      "word": "ebe77a85",
+      "target": "0x6A9728",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAD20",
+      "word": "ebe2952b",
+      "target": "0x5701D4",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Component :: public GameObject get_gameObject() { }"
+      ]
+    },
+    {
+      "site": "0xCCAD34",
+      "word": "ebd64b48",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAD48",
+      "word": "eb000027",
+      "target": "0xCCADEC",
+      "target_matches_text": true,
+      "metadata": [
+        "grsethp :: public void shp(GameObject obj, int shp, int type, bool d) { }"
+      ]
+    },
+    {
+      "site": "0xCCAD50",
+      "word": "ebd64b41",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAD60",
+      "word": "ebd64b3d",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAE24",
+      "word": "ebd64ad5",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAE3C",
+      "word": "ebd64b06",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAE58",
+      "word": "ebd64aff",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAE70",
+      "word": "ebd64af9",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAE98",
+      "word": "ebd64aef",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAEA8",
+      "word": "ebd64aeb",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAEEC",
+      "word": "ebd64ada",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAF00",
+      "word": "ebd64ad5",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAF10",
+      "word": "ebd64ad1",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAF74",
+      "word": "ebd64a81",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAF90",
+      "word": "ebd64ab1",
+      "target": "0x25DA5C",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAFA8",
+      "word": "ebff8df4",
+      "target": "0xCAE780",
+      "target_matches_text": true,
+      "metadata": [
+        "UnityEngine.Animator :: public void SetTrigger(string name) { }"
+      ]
+    },
+    {
+      "site": "0xCCAFF0",
+      "word": "ebd64a62",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCAFFC",
+      "word": "ebd64a5f",
+      "target": "0x25D980",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCB024",
+      "word": "ebd64a8a",
+      "target": "0x25DA54",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCB038",
+      "word": "ebfc4408",
+      "target": "0xBDC060",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCB044",
+      "word": "ebd64a82",
+      "target": "0x25DA54",
+      "target_matches_text": true,
+      "metadata": []
+    },
+    {
+      "site": "0xCCB050",
+      "word": "ebfc4402",
+      "target": "0xBDC060",
+      "target_matches_text": true,
+      "metadata": []
+    }
+  ]
+}

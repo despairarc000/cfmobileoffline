@@ -92,6 +92,50 @@
       "label": "Player-like bot proposal",
       "path": "knowledge-system/vault/PLAYER_LIKE_BOT_PLAN.md",
       "evidence": "proposed"
+    },
+    {
+      "id": "raw-visibility",
+      "kind": "function",
+      "label": "grAI.raw: raycast, hit object equality and facing gate",
+      "path": "knowledge-system/evidence/extracts/grAI_key_methods_arm.txt",
+      "rva": "0xCCA030",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "kidd-damage",
+      "kind": "function",
+      "label": "grAI.kidd: conditional direct grsethp.shp call",
+      "path": "knowledge-system/evidence/extracts/grAI_key_methods_arm.txt",
+      "rva": "0xCCA85C",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "iterator-bodies",
+      "kind": "finding",
+      "label": "grAI iterator body addresses mapped; behavior unresolved",
+      "path": "knowledge-system/vault/GRAI_NATIVE_CONTROL_AUDIT_2026-10-18.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "control-audit-20261018",
+      "kind": "finding",
+      "label": "Codex native control audit: static corrections and gaps",
+      "path": "knowledge-system/vault/GRAI_NATIVE_CONTROL_AUDIT_2026-10-18.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "static-call-audit",
+      "kind": "finding",
+      "label": "165 ARM BL text targets decoded and cross-referenced",
+      "path": "knowledge-system/vault/GRAI_STATIC_CALL_AUDIT.json",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "technical-plan",
+      "kind": "proposal",
+      "label": "Version 3 evidence-gated draft plan; not locked",
+      "path": "TECHNICAL_PLAN.md",
+      "evidence": "proposed"
     }
   ],
   "edges": [
@@ -159,6 +203,46 @@
       "from": "policy",
       "to": "grai",
       "relation": "proposed-future-design"
+    },
+    {
+      "from": "grai",
+      "to": "raw-visibility",
+      "relation": "declares"
+    },
+    {
+      "from": "grai",
+      "to": "kidd-damage",
+      "relation": "declares"
+    },
+    {
+      "from": "control-audit-20261018",
+      "to": "raw-visibility",
+      "relation": "analyzes"
+    },
+    {
+      "from": "control-audit-20261018",
+      "to": "kidd-damage",
+      "relation": "analyzes"
+    },
+    {
+      "from": "control-audit-20261018",
+      "to": "iterator-bodies",
+      "relation": "maps-addresses"
+    },
+    {
+      "from": "static-call-audit",
+      "to": "dump",
+      "relation": "cross-references-metadata"
+    },
+    {
+      "from": "technical-plan",
+      "to": "control-audit-20261018",
+      "relation": "based-on"
+    },
+    {
+      "from": "technical-plan",
+      "to": "movement",
+      "relation": "requires-further-evidence"
     }
   ]
 }

@@ -9,8 +9,17 @@
   ],
   "routes": [
     {
+      "topic": "current Codex research native control ownership perception LOS raycast coroutine recovery technical plan",
+      "files": [
+        "TECHNICAL_PLAN.md",
+        "knowledge-system/vault/GRAI_NATIVE_CONTROL_AUDIT_2026-10-18.md",
+        "knowledge-system/vault/GRAI_STATIC_CALL_AUDIT.json"
+      ]
+    },
+    {
       "topic": "bot movement navigation roaming stuck pathfinding",
       "files": [
+        "knowledge-system/vault/GRAI_NATIVE_CONTROL_AUDIT_2026-10-18.md",
         "knowledge-system/evidence/extracts/grAI_definition.txt",
         "knowledge-system/evidence/extracts/grAI_key_methods_arm.txt",
         "knowledge-system/vault/DYNAMIC_MOVEMENT_TRACE.md"
@@ -19,6 +28,7 @@
     {
       "topic": "bot aiming shooting target selection",
       "files": [
+        "knowledge-system/vault/GRAI_NATIVE_CONTROL_AUDIT_2026-10-18.md",
         "knowledge-system/evidence/extracts/grAI_key_methods_arm.txt",
         "knowledge-system/vault/NATIVE_POLICY_SLICE.md",
         "knowledge-system/vault/BOT_PATCH_NOTES.md"
@@ -27,6 +37,7 @@
     {
       "topic": "damage death animation hit response",
       "files": [
+        "knowledge-system/vault/GRAI_NATIVE_CONTROL_AUDIT_2026-10-18.md",
         "knowledge-system/vault/DAMAGE_DEATH_REVIEW.md",
         "knowledge-system/evidence/extracts/bot_classes.txt"
       ]
@@ -49,6 +60,7 @@
     {
       "topic": "AI architecture readiness personalities",
       "files": [
+        "knowledge-system/vault/GRAI_NATIVE_CONTROL_AUDIT_2026-10-18.md",
         "knowledge-system/vault/ADAPTIVE_BOT_IMPLEMENTATION_CHECKLIST.md",
         "knowledge-system/vault/PLAYER_LIKE_BOT_PLAN.md",
         "knowledge-system/vault/DYNAMIC_BOT_PERSONALITIES.md",

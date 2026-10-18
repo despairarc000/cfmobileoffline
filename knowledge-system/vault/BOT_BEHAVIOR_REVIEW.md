@@ -1,3 +1,5 @@
+> **2026-10-18 review correction:** Read [the native control audit](GRAI_NATIVE_CONTROL_AUDIT_2026-10-18.md) and the root technical plan before using this historical review. The saved assembly proves raw() calls Physics.Raycast and checks hit-GameObject equality before its angle test. Missing rotation and controller-wide recovery defects remain hypotheses; Update, jiaodu and iterator bodies are absent from that excerpt. Coroutine factory/body addresses are now mapped, but their ownership is not yet decoded.
+
 # `grAI` static behavior review
 
 ## Scope and confidence

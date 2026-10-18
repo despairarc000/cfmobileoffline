@@ -1,3 +1,5 @@
+> **2026-10-18 current work:** Codex is researching Version 3 under root AGENTS.md and the new draft TECHNICAL_PLAN.md. See [native audit](GRAI_NATIVE_CONTROL_AUDIT_2026-10-18.md) for corrected perception findings, iterator RVAs and missing control-flow evidence. This checklist remains unimplemented; historical branch restrictions below do not replace the current root workflow.
+
 > **Research-only design checklist (not implemented).** These unchecked items identify evidence gaps for a possible future implementation on a **different, explicitly authorized** branch. The Version 3 branch retains findings and original source-evidence files only. Do not add bot-AI code, gameplay injectors, or unsupported claims here.
 
 # Adaptive bot implementation checklist
@@ -12,7 +14,7 @@
 
 ## Phase B — make movement reliable
 
-- [ ] Add bounded NavMesh sampling retries rather than an unbounded loop.
+- [ ] Assess bounded local NavMesh sampling retries after tracing controller-wide recovery. NewDestination itself currently makes one attempt; no unbounded loop is shown.
 - [ ] Add a fallback destination near the last valid point.
 - [ ] Detect `hasPath == false`, `pathPending` timeout, and near-zero velocity while the bot is supposed to move.
 - [ ] Clear or replace stale destinations when the target dies or disappears.

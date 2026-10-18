@@ -29,7 +29,7 @@ Do not skip directly from a hypothesis to a patch. `TECHNICAL_PLAN.md` is intent
 - `knowledge-system/evidence/`: curated extracts, diagnostics, manifests, and provenance.
 - `knowledge-system/vault/`: research, reviews, decisions, test results, and model handoffs.
 - `implementation/`: editable working copies and implementation tooling created after the plan is approved.
-- `TECHNICAL_PLAN.md`: editable branch-owned decision record; currently empty, pending evidence-supported design.
+- `TECHNICAL_PLAN.md`: editable branch-owned decision record; now an evidence-gated research draft, not locked for implementation.
 - `implementation/` and `knowledge-system/vault/`: experiment records, hashes, rollback, and device results.
 
 Raw recovered inputs and the original APK are immutable evidence: never overwrite or patch them. Curated extracts must retain their source references, hashes, and evidence labels; corrections must preserve provenance and distinguish recovered facts from interpretation. The plan, research notes, tooling, and explicitly identified copies under `implementation/` are editable within their scoped instructions.
