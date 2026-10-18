@@ -155,6 +155,26 @@ class BridgeSecurityTests(unittest.TestCase):
     def test_watch_rejects_too_frequent_checks(self):
         self.assertEqual(worker.main(["watch", "--minutes", "1"]), 2)
 
+    def test_phase2_does_not_download_code_or_read_arbitrary_paths(self):
+        self.assertEqual(worker.parse_task(issue(action="phase2_flow")), "phase2_flow")
+        with tempfile.TemporaryDirectory() as td, \
+             mock.patch.object(worker, "WORKDIR", Path(td)), \
+             mock.patch.object(worker, "gh_api", side_effect=AssertionError("network")):
+            self.assertEqual(
+                worker.phase2_flow(),
+                {"status": "unavailable", "reason": "phase2_companion_missing"},
+            )
+
+    def test_phase2_requires_original_apk_before_loading_code(self):
+        with tempfile.TemporaryDirectory() as td, \
+             mock.patch.object(worker, "WORKDIR", Path(td)), \
+             mock.patch.object(worker, "LOCAL_APKS", {"original": Path(td) / "missing.apk"}):
+            (Path(td) / "phase2_flow.py").write_text("raise AssertionError('must not load')")
+            self.assertEqual(
+                worker.phase2_flow(),
+                {"status": "unavailable", "reason": "original_apk_missing"},
+            )
+
     def test_status_does_not_access_github(self):
         with mock.patch.object(worker, "gh_api", side_effect=AssertionError("network")):
             self.assertEqual(worker.main(["status"]), 0)
