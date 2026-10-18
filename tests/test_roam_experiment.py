@@ -171,7 +171,9 @@ class RoamingVariantTests(unittest.TestCase):
             with zipfile.ZipFile(src) as z:
                 self.assertEqual(z.read("assets/safe.asset"), b"KEEP_THIS")
                 self.assertEqual(z.read(roam.LIBRARY), native)
-            self.assertNotEqual(src.read_bytes(), data)
+            # CRC-only repair restores the exact original ZIP metadata here.
+            self.assertEqual(hashlib.sha256(src.read_bytes()).hexdigest(),
+                             hashlib.sha256(data).hexdigest())
 
     def test_repair_refuses_non_unity_crc_mismatch_without_change(self):
         with tempfile.TemporaryDirectory() as td:
