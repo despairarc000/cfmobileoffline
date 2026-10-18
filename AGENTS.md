@@ -1,3 +1,5 @@
+> **Knowledge migration (2026-10-18):** The authoritative research root is `knowledge-system/`. Start with `knowledge-system/README.md`, then `knowledge-system/icm/ROUTES.json` and `knowledge-system/graphify/GRAPH.json`. Historical `analysis/`, `patches/`, and `source-evidence/` top-level content has been consolidated into `knowledge-system/evidence/` and `knowledge-system/vault/`. Both branches remain research-only; `implementation/` is a reserved placeholder.
+
 # CrossFire Mobile Offline — agent entry point
 
 Read `IDEA_PLAN.md`, `TECHNICAL_PLAN.md`, and this file before changing the project scope.
