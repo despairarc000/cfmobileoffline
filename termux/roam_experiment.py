@@ -225,7 +225,7 @@ def build(source_apk: Path, output_apk: Path, keystore: Path, password: str) -> 
         again = require_baseline(source_apk, native_file)
         if again["native_sha256"] != plan["native_sha256"]:
             raise RoamError("Source APK native fingerprint changed during build")
-        patch = change_radius_only(native_file)
+        patch = change_radius_only(native_file, expected_sha=plan["native_sha256"])
         unsigned = work / "unsigned.apk"
         aligned = work / "aligned.apk"
         shutil.copyfile(source_apk, unsigned)
