@@ -31,7 +31,9 @@
         "tools/frida_trace_grai_movement_v2.js",
         "research/PHASE1_COMMAND_ONLY.md",
         "termux/phase1_probe.py",
-        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md"
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "termux/phase2_flow.py"
       ]
     },
     "native": {
@@ -49,7 +51,9 @@
         "tools/research_evidence_audit.py",
         "tools/frida_trace_grai_movement_v2.js",
         "research/PHASE1_COMMAND_ONLY.md",
-        "termux/phase1_probe.py"
+        "termux/phase1_probe.py",
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "termux/phase2_flow.py"
       ]
     },
     "bots": {
@@ -77,7 +81,8 @@
         "termux/phase1_start.sh",
         "termux/phase1_probe.py",
         "bridge/README.md",
-        "bridge/termux_worker.py"
+        "bridge/termux_worker.py",
+        "termux/phase2_flow.py"
       ]
     },
     "compliance": {
@@ -101,7 +106,8 @@
         "tools/research_evidence_audit.py",
         "tests/test_research_evidence.py",
         "tests/test_phase1_probe.py",
-        "tests/test_termux_bridge.py"
+        "tests/test_termux_bridge.py",
+        "tests/test_phase2_flow.py"
       ]
     },
     "research": {
@@ -118,7 +124,9 @@
         "research/PHASE1_COMMAND_ONLY.md",
         "termux/phase1_probe.py",
         "bridge/README.md",
-        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md"
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "termux/phase2_flow.py"
       ]
     },
     "phase1": {
@@ -132,7 +140,9 @@
         "termux/phase1_probe.py",
         "termux/phase1_activity_template.js",
         "tests/test_phase1_probe.py",
-        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md"
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "termux/phase2_flow.py"
       ]
     },
     "bridge": {
@@ -145,7 +155,24 @@
         "bridge/termux_worker.py",
         "tests/test_termux_bridge.py",
         "termux/phase1_probe.py",
-        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md"
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "termux/phase2_flow.py",
+        "research/PHASE2_STATIC_TARGET_GATES.md"
+      ]
+    },
+    "phase2": {
+      "description": "Exact-sha native ARM32 bounded control-flow and candidate grAI.raw angle gate, no root or Frida",
+      "files": [
+        "AGENTS.md",
+        "knowledge/CURRENT_STATE.md",
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "analysis/grAI_definition.txt",
+        "analysis/grAI_key_methods_arm.txt",
+        "termux/phase1_probe.py",
+        "termux/phase2_flow.py",
+        "tests/test_phase2_flow.py",
+        "bridge/termux_worker.py"
       ]
     }
   }
