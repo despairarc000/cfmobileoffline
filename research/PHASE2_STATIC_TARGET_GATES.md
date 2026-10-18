@@ -74,6 +74,12 @@ Issue #16 completed the `field-access-v4` real-device scan, identifying 11 synta
 
 The newer SHA-guarded `write-context-v5` tool enumerates candidate writes and the immediately preceding A32 MOV immediate when present and reports conservative base-register provenance hints. It runs through the same explicitly invoked read-only `phase2_flow` bridge action. All provenance remains a bounded syntactic approximation; no APK write or native improvement is implemented.
 
+## Phase 2.4 original-APK paired state transitions
+
+Private Issue #17 returned `write-context-v5` confirming the original game's `grAI.add` can set both `act=1` and `zhu=1` in conditional instructions and `grAI.Update` can clear both to zero in a reachable code block. The exact meaning of these booleans remains unmapped. The `kidd` zero write cannot securely be attributed to the same grAI instance due to prior overwrites of its base register. See `research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md`.
+
+Stop adding uncontrolled flag patches. Next prioritize first original-versus-existing-experimental-APK offline gameplay observation and a narrow, reversible NavMesh reliability intervention only if a reproducible failure is observed.
+
 ### Not done
 
 No live `grAI.Update` trace, no Frida, no game installation, no APK binary changes, no confirmed runtime LOS/aim ownership, no native advanced-bot behavior yet.
