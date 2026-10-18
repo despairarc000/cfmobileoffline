@@ -1,3 +1,5 @@
+> **Current layout (2026-10-18):** All findings, historical patch documentation, recovered extracts, source-evidence records, Graphify relationships and ICM routes are under `knowledge-system/`. `implementation/` is reserved and contains documentation only. Version 3 additionally retains its four unchanged raw recovered artifacts under `knowledge-system/evidence/raw/`. The top-level `knowledge-system/evidence/extracts/`, `knowledge-system/vault/`, and `knowledge-system/evidence/` directories were migrated. See `knowledge-system/README.md` for authoritative paths.
+
 # Technical plan — evidence first, no active AI implementation
 
 `main` and `version3/implementation3` are currently **research-only**. The objective remains genuinely adaptive offline bot AI, but neither branch should contain a standalone executable bot policy or native integration until the user explicitly authorizes a separate implementation branch.
