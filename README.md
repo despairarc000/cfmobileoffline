@@ -1,3 +1,5 @@
+> **Current layout (2026-10-18):** All findings, historical patch documentation, recovered extracts, source-evidence records, Graphify relationships and ICM routes are under `knowledge-system/`. `implementation/` is reserved and contains documentation only. Version 3 additionally retains its four unchanged raw recovered artifacts under `knowledge-system/evidence/raw/`. The top-level `knowledge-system/evidence/extracts/`, `knowledge-system/vault/`, and `knowledge-system/evidence/` directories were migrated. See `knowledge-system/README.md` for authoritative paths.
+
 # CrossFire Mobile Offline — static bot analysis
 
 **Branch status:** `main` is an evidence-and-findings archive, not a bot implementation. The `version3/implementation3` branch is also currently research-only; it contains recovered source-evidence artifacts that are not on `main`. Neither branch should contain a new executable AI controller or APK-writing patch injector. See `AGENTS.md` and `TECHNICAL_PLAN.md`.
