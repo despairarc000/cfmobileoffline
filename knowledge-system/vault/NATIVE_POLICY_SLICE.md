@@ -1,3 +1,5 @@
+> **2026-10-18 original-APK correction:** Full matched native coverage shows the literal at `0xCC961C` is used by the running-effect timer, not the weapon firing cooldown. Preserve the edits below as historical bytes, but do not infer faster firing from that constant. See [verified ownership findings](../findings/GRAI_ORIGINAL_APK_CONTROL_FLOW.md) and [current E1 results](../experiments/GRAI_RECOVERY_E1_RESULTS.md).
+
 > **Historical research record only.** The `tools/apply_grAI_policy_patch.py` mentioned below is **not on this Version 3 branch**. An earlier experimental Python tool existed on a separate feature branch; the two 4-byte edits are not a functional adaptive policy. The Version 3 Termux injector and JSON were removed from the current tip at the user's request. This document preserves patch findings, not executable bot AI.
 
 # Native policy slice v0.1

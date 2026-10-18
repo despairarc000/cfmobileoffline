@@ -1,0 +1,1301 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-18",
+  "owner": "Codex",
+  "branch": "version3/implementation3",
+  "source_apk": {
+    "bytes": 1062994494,
+    "sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+    "elapsed_seconds": 22.0,
+    "drive_file_id": "1GrWS-oaGqfYeXegIfpntODVyDsmr9UBR"
+  },
+  "source_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "source_metadata_sha256": "cfc2b0debd688f23ff5731039808c17bce6462f725314caa823724136e4d6c36",
+  "source_sharedassets3_sha256": "7cebb06bec5f8d34c2eae4912cd3c578749a4901a452b28c8180c9265c08f4bc",
+  "unity_header": "2020.3.12f1c1",
+  "metadata_version": 27,
+  "android_package": "com.gz.cfm",
+  "min_sdk": 19,
+  "target_sdk": 29,
+  "elf_load_segments": [
+    {
+      "p_type": "PT_LOAD",
+      "p_offset": 0,
+      "p_vaddr": 0,
+      "p_paddr": 0,
+      "p_filesz": 16121904,
+      "p_memsz": 16121904,
+      "p_flags": 5,
+      "p_align": 4096
+    },
+    {
+      "p_type": "PT_LOAD",
+      "p_offset": 16125648,
+      "p_vaddr": 16129744,
+      "p_paddr": 16129744,
+      "p_filesz": 649244,
+      "p_memsz": 1169968,
+      "p_flags": 6,
+      "p_align": 4096
+    }
+  ],
+  "bundle": {
+    "entry": "assets/bin/Data/data.unity3d",
+    "bytes": 958070689,
+    "sha256": "3b6c075214542e7f7b2cd80beaf6f044bccd13d97f749ea30265bbec2a079530",
+    "central_crc32": "bdcc3e03",
+    "local_crc32": "bdcc3e03",
+    "actual_crc32": "57863c9a",
+    "archive_modified": false
+  },
+  "standard_lz4_decode": {
+    "block_count": 17388,
+    "failed_blocks": 2186,
+    "scope": "Only successfully decoded serialized ranges used; failure cause undetermined"
+  },
+  "critical_native_sites": {
+    "distance_gate": {
+      "rva": "0xcc9524",
+      "file_offset": "0xcc9524",
+      "bytes": "0e00009a"
+    },
+    "path_pending_call": {
+      "rva": "0xcc94cc",
+      "file_offset": "0xcc94cc",
+      "bytes": "f4f0ffeb"
+    },
+    "velocity_call": {
+      "rva": "0xcc95a8",
+      "file_offset": "0xcc95a8",
+      "bytes": "4bf0ffeb"
+    },
+    "new_destination_call": {
+      "rva": "0xcc9664",
+      "file_offset": "0xcc9664",
+      "bytes": "a00100eb"
+    },
+    "look_at_call": {
+      "rva": "0xcc97cc",
+      "file_offset": "0xcc97cc",
+      "bytes": "dfa9ddeb"
+    },
+    "run_effect_literal": {
+      "rva": "0xcc961c",
+      "file_offset": "0xcc961c",
+      "bytes": "3333b33e"
+    },
+    "run_effect_time_read": {
+      "rva": "0xcc92bc",
+      "file_offset": "0xcc92bc",
+      "bytes": "5ba0ddeb"
+    }
+  },
+  "coroutine_strings": [
+    {
+      "function": "kd",
+      "site": "0xcca5e8",
+      "got": "0xff2154",
+      "slot": "0xfdd880",
+      "token": "0xa0002b01",
+      "literal_index": 5504,
+      "text": "kii1"
+    },
+    {
+      "function": "kd",
+      "site": "0xcca5f4",
+      "got": "0xff2150",
+      "slot": "0xfddf44",
+      "token": "0xa0002e63",
+      "literal_index": 5937,
+      "text": "rell"
+    },
+    {
+      "function": "kd",
+      "site": "0xcca624",
+      "got": "0xff2154",
+      "slot": "0xfdd880",
+      "token": "0xa0002b01",
+      "literal_index": 5504,
+      "text": "kii1"
+    },
+    {
+      "function": "kd",
+      "site": "0xcca654",
+      "got": "0xff2150",
+      "slot": "0xfddf44",
+      "token": "0xa0002e63",
+      "literal_index": 5937,
+      "text": "rell"
+    },
+    {
+      "function": "update",
+      "site": "0xcc9144",
+      "got": "0xffe5d4",
+      "slot": "0xfddde8",
+      "token": "0xa0002db5",
+      "literal_index": 5850,
+      "text": "oves"
+    },
+    {
+      "function": "update",
+      "site": "0xcc945c",
+      "got": "0xffe5d4",
+      "slot": "0xfddde8",
+      "token": "0xa0002db5",
+      "literal_index": 5850,
+      "text": "oves"
+    }
+  ],
+  "serialized_grAI_prefabs": [
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 53586,
+      "game_object_path_id": 10769,
+      "agent_path_id": 51723,
+      "animator_path_id": 50060,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 5.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 500.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 8147
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 53597,
+      "game_object_path_id": 26233,
+      "agent_path_id": 51778,
+      "animator_path_id": 50317,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 53630,
+      "game_object_path_id": 22053,
+      "agent_path_id": 51756,
+      "animator_path_id": 50261,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 53645,
+      "game_object_path_id": 23060,
+      "agent_path_id": 51703,
+      "animator_path_id": 50088,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 53787,
+      "game_object_path_id": 26447,
+      "agent_path_id": 51686,
+      "animator_path_id": 50045,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54470,
+      "game_object_path_id": 27451,
+      "agent_path_id": 51718,
+      "animator_path_id": 50218,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 5.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 500.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 8147
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54486,
+      "game_object_path_id": 10759,
+      "agent_path_id": 51804,
+      "animator_path_id": 50210,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 5.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 500.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 8147
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54533,
+      "game_object_path_id": 20797,
+      "agent_path_id": 51751,
+      "animator_path_id": 50251,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54583,
+      "game_object_path_id": 17673,
+      "agent_path_id": 51777,
+      "animator_path_id": 50193,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 5.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 500.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54626,
+      "game_object_path_id": 21709,
+      "agent_path_id": 51745,
+      "animator_path_id": 50234,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 5.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 500.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54649,
+      "game_object_path_id": 18830,
+      "agent_path_id": 51761,
+      "animator_path_id": 50266,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54656,
+      "game_object_path_id": 25808,
+      "agent_path_id": 51708,
+      "animator_path_id": 50070,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54664,
+      "game_object_path_id": 21281,
+      "agent_path_id": 51728,
+      "animator_path_id": 50313,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 5.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 500.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 8147
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54682,
+      "game_object_path_id": 25608,
+      "agent_path_id": 51710,
+      "animator_path_id": 50086,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54798,
+      "game_object_path_id": 20468,
+      "agent_path_id": 51749,
+      "animator_path_id": 50244,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54845,
+      "game_object_path_id": 27635,
+      "agent_path_id": 51702,
+      "animator_path_id": 50061,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54850,
+      "game_object_path_id": 10040,
+      "agent_path_id": 51789,
+      "animator_path_id": 50323,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54853,
+      "game_object_path_id": 10776,
+      "agent_path_id": 51739,
+      "animator_path_id": 50245,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54874,
+      "game_object_path_id": 18550,
+      "agent_path_id": 51695,
+      "animator_path_id": 50253,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 5.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 500.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54899,
+      "game_object_path_id": 23913,
+      "agent_path_id": 51781,
+      "animator_path_id": 50002,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 5.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 500.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 8147
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54910,
+      "game_object_path_id": 18030,
+      "agent_path_id": 51787,
+      "animator_path_id": 50322,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 54984,
+      "game_object_path_id": 24278,
+      "agent_path_id": 51763,
+      "animator_path_id": 50274,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 5.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 500.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 8147
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 55005,
+      "game_object_path_id": 26500,
+      "agent_path_id": 51694,
+      "animator_path_id": 50047,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "grAI_path_id": 55008,
+      "game_object_path_id": 10643,
+      "agent_path_id": 51803,
+      "animator_path_id": 50343,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 3.5,
+        "m_Acceleration": 8.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 120.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 0,
+        "m_PathID": 7435
+      }
+    },
+    {
+      "file": "level43",
+      "grAI_path_id": 134916,
+      "game_object_path_id": 21247,
+      "agent_path_id": 130338,
+      "animator_path_id": 128377,
+      "agent_settings": {
+        "m_Enabled": 1,
+        "m_AgentTypeID": 0,
+        "m_Radius": 0.4000000059604645,
+        "m_Speed": 5.0,
+        "m_Acceleration": 100.0,
+        "avoidancePriority": 50,
+        "m_AngularSpeed": 500.0,
+        "m_StoppingDistance": 0.0,
+        "m_AutoTraverseOffMeshLink": true,
+        "m_AutoBraking": true,
+        "m_AutoRepath": true,
+        "m_Height": 1.850000023841858,
+        "m_BaseOffset": 1.0099999904632568,
+        "m_WalkableMask": 4294967295,
+        "m_ObstacleAvoidanceType": 1
+      },
+      "apply_root_motion": false,
+      "animator_controller": {
+        "m_FileID": 2,
+        "m_PathID": 7435
+      }
+    }
+  ],
+  "serialized_grAI_wait_bounds": [
+    {
+      "id": 53586,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 53597,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 53630,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 53645,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 53787,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54470,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54486,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54533,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54583,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54626,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54649,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54656,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54664,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54682,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54798,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54845,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54850,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54853,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54874,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54899,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54910,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 54984,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 55005,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 55008,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    },
+    {
+      "id": 134916,
+      "nextfiremin": 0.0,
+      "nextfiremax": 2.0
+    }
+  ],
+  "original_arm_replay": {
+    "native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+    "scope": "Original ARM branch replay with mocked Unity returns; no runtime gameplay claim",
+    "cases": {
+      "blocked_far": {
+        "frames": 120,
+        "retry_times": [],
+        "mock_duration_seconds": 1.9833333333333334,
+        "calls": {
+          "pathPending": 120,
+          "remainingDistance": 120,
+          "stoppingDistance": 120,
+          "pathEndPosition": 120,
+          "directionAnimation": 120
+        },
+        "final_run": true,
+        "final_dao": false
+      },
+      "moving_far": {
+        "frames": 120,
+        "retry_times": [],
+        "mock_duration_seconds": 1.9833333333333334,
+        "calls": {
+          "pathPending": 120,
+          "remainingDistance": 120,
+          "stoppingDistance": 120,
+          "pathEndPosition": 120,
+          "directionAnimation": 120
+        },
+        "final_run": true,
+        "final_dao": false
+      },
+      "no_path_far": {
+        "frames": 120,
+        "retry_times": [],
+        "mock_duration_seconds": 1.9833333333333334,
+        "calls": {
+          "pathPending": 120,
+          "remainingDistance": 120,
+          "stoppingDistance": 120,
+          "pathEndPosition": 120,
+          "directionAnimation": 120
+        },
+        "final_run": true,
+        "final_dao": false
+      },
+      "arrived_zero_velocity": {
+        "frames": 120,
+        "retry_times": [
+          0.016666666666666666,
+          0.05,
+          0.08333333333333333,
+          0.11666666666666667,
+          0.15,
+          0.18333333333333332,
+          0.21666666666666667,
+          0.25,
+          0.2833333333333333,
+          0.31666666666666665,
+          0.35,
+          0.38333333333333336,
+          0.4166666666666667,
+          0.45,
+          0.48333333333333334,
+          0.5166666666666667,
+          0.55,
+          0.5833333333333334,
+          0.6166666666666667,
+          0.65,
+          0.6833333333333333,
+          0.7166666666666667,
+          0.75,
+          0.7833333333333333,
+          0.8166666666666667,
+          0.85,
+          0.8833333333333333,
+          0.9166666666666666,
+          0.95,
+          0.9833333333333333,
+          1.0166666666666666,
+          1.05,
+          1.0833333333333333,
+          1.1166666666666667,
+          1.15,
+          1.1833333333333333,
+          1.2166666666666666,
+          1.25,
+          1.2833333333333334,
+          1.3166666666666667,
+          1.35,
+          1.3833333333333333,
+          1.4166666666666667,
+          1.45,
+          1.4833333333333334,
+          1.5166666666666666,
+          1.55,
+          1.5833333333333333,
+          1.6166666666666667,
+          1.65,
+          1.6833333333333333,
+          1.7166666666666666,
+          1.75,
+          1.7833333333333334,
+          1.8166666666666667,
+          1.85,
+          1.8833333333333333,
+          1.9166666666666667,
+          1.95,
+          1.9833333333333334
+        ],
+        "mock_duration_seconds": 1.9833333333333334,
+        "calls": {
+          "pathPending": 120,
+          "remainingDistance": 120,
+          "stoppingDistance": 120,
+          "hasPath": 120,
+          "velocity": 120,
+          "sqrMagnitude": 120,
+          "randomInt": 60,
+          "time": 180,
+          "newDestination": 60
+        },
+        "final_run": false,
+        "final_dao": false
+      },
+      "arrived_no_path": {
+        "frames": 120,
+        "retry_times": [
+          0.016666666666666666,
+          0.05,
+          0.08333333333333333,
+          0.11666666666666667,
+          0.15,
+          0.18333333333333332,
+          0.21666666666666667,
+          0.25,
+          0.2833333333333333,
+          0.31666666666666665,
+          0.35,
+          0.38333333333333336,
+          0.4166666666666667,
+          0.45,
+          0.48333333333333334,
+          0.5166666666666667,
+          0.55,
+          0.5833333333333334,
+          0.6166666666666667,
+          0.65,
+          0.6833333333333333,
+          0.7166666666666667,
+          0.75,
+          0.7833333333333333,
+          0.8166666666666667,
+          0.85,
+          0.8833333333333333,
+          0.9166666666666666,
+          0.95,
+          0.9833333333333333,
+          1.0166666666666666,
+          1.05,
+          1.0833333333333333,
+          1.1166666666666667,
+          1.15,
+          1.1833333333333333,
+          1.2166666666666666,
+          1.25,
+          1.2833333333333334,
+          1.3166666666666667,
+          1.35,
+          1.3833333333333333,
+          1.4166666666666667,
+          1.45,
+          1.4833333333333334,
+          1.5166666666666666,
+          1.55,
+          1.5833333333333333,
+          1.6166666666666667,
+          1.65,
+          1.6833333333333333,
+          1.7166666666666666,
+          1.75,
+          1.7833333333333334,
+          1.8166666666666667,
+          1.85,
+          1.8833333333333333,
+          1.9166666666666667,
+          1.95,
+          1.9833333333333334
+        ],
+        "mock_duration_seconds": 1.9833333333333334,
+        "calls": {
+          "pathPending": 120,
+          "remainingDistance": 120,
+          "stoppingDistance": 120,
+          "hasPath": 120,
+          "randomInt": 60,
+          "time": 180,
+          "newDestination": 60
+        },
+        "final_run": false,
+        "final_dao": false
+      },
+      "arrived_still_moving": {
+        "frames": 120,
+        "retry_times": [],
+        "mock_duration_seconds": 1.9833333333333334,
+        "calls": {
+          "pathPending": 120,
+          "remainingDistance": 120,
+          "stoppingDistance": 120,
+          "hasPath": 120,
+          "velocity": 120,
+          "sqrMagnitude": 120
+        },
+        "final_run": false,
+        "final_dao": false
+      },
+      "pending": {
+        "frames": 120,
+        "retry_times": [],
+        "mock_duration_seconds": 1.9833333333333334,
+        "calls": {
+          "pathPending": 120
+        },
+        "final_run": false,
+        "final_dao": false
+      },
+      "unknown_distance": {
+        "frames": 120,
+        "retry_times": [],
+        "mock_duration_seconds": 1.9833333333333334,
+        "calls": {
+          "pathPending": 120,
+          "remainingDistance": 120,
+          "stoppingDistance": 120,
+          "pathEndPosition": 120,
+          "directionAnimation": 120
+        },
+        "final_run": true,
+        "final_dao": false
+      }
+    },
+    "assertions": "passed"
+  },
+  "e1_mocked_stationary_far": {
+    "frames": 360,
+    "retry_times": [
+      2.0166666666666666,
+      4.016666666666667
+    ],
+    "mock_duration_seconds": 5.983333333333333,
+    "calls": {
+      "pathPending": 360,
+      "remainingDistance": 360,
+      "stoppingDistance": 360,
+      "offMeshLink": 360,
+      "velocity": 360,
+      "time": 360,
+      "pathEndPosition": 360,
+      "directionAnimation": 360,
+      "newDestination": 2
+    },
+    "final_run": true,
+    "final_dao": true
+  },
+  "e1_tests": {
+    "count": 11,
+    "result": "passed",
+    "scope": "Host tooling and original/patched ARM with mocked Unity calls; not Android gameplay"
+  },
+  "unsigned_apk_build": {
+    "experiment": "grai_recovery_e1",
+    "original_apk_sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+    "output_apk_sha256": "78ec49836f9a6d66bdf6436020ecce319117e478128ea90e4143bb89fa8a3b6a",
+    "patched_native_sha256": "446fca226cae97c1edd3303209bfcdbacbbb0bab6b8df21cc02b4c874d371bdc",
+    "bytes": 1079771103,
+    "signed_with_jarsigner": false,
+    "phone_tested": false,
+    "bundle_crc_metadata_repaired": true,
+    "bundle_payload_changed": false,
+    "old_native_local_record_unreferenced": 1016239676,
+    "install_action": "none"
+  },
+  "signed_apk_smoke_test": {
+    "experiment": "grai_recovery_e1",
+    "original_apk_sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+    "output_apk_sha256": "adaf59df7d88b72b531e2a9ebc407e07ece445af5e1245480bb2d0249f50226e",
+    "patched_native_sha256": "446fca226cae97c1edd3303209bfcdbacbbb0bab6b8df21cc02b4c874d371bdc",
+    "bytes": 1063002775,
+    "signed_with_jarsigner": true,
+    "phone_tested": false,
+    "bundle_crc_metadata_repaired": true,
+    "bundle_payload_changed": false,
+    "old_native_local_record_unreferenced": 1016239676,
+    "install_action": "none"
+  },
+  "signature_key_scope": "Local verification-only key; not committed or packaged; phone workflow uses existing local user key",
+  "phone_tested": false
+}

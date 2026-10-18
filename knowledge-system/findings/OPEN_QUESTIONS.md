@@ -1,3 +1,5 @@
+> **2026-10-18 progress:** The original APK/native/metadata hashes now match, the missing native windows have been decoded, and E1 has host ARM/packaging results. Read [current ownership findings](GRAI_ORIGINAL_APK_CONTROL_FLOW.md) and [E1 result/phone gate](../experiments/GRAI_RECOVERY_E1_RESULTS.md). Remaining P0 work is live-mode identity and Android validation; the older table below records why the initial research gates were opened.
+
 # Open questions and next falsifiable tests
 
 | Priority | Question | Current confidence | Why unresolved | Smallest useful test |

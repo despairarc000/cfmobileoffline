@@ -31,4 +31,4 @@ Every completed test should record: build ID and native SHA-256, device/Android 
 
 ## Current status
 
-No Android runtime result, phone trace, native insertion, or gameplay acceptance result is present in this branch. The correct next step is a read-only, build-pinned observation if the authorized original APK/device is available; otherwise continue static coverage and keep proposed changes unimplemented.
+The original APK is verified, and a bounded native E1 insertion plus host ARM/packaging results now exist. See [E1 results and phone protocol](GRAI_RECOVERY_E1_RESULTS.md). No Android installation, phone trace or in-game acceptance has been recorded. Architecture remains proposed until the matched device gate passes.

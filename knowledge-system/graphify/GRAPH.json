@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "research-only",
+  "scope": "research and experimental native implementation; no Android acceptance",
   "nodes": [
     {
       "id": "grai",
@@ -178,6 +178,48 @@
       "label": "Historical mixed research import provenance",
       "path": "knowledge-system/evidence/manifests/MIXED_RESEARCH_IMPORT.json",
       "evidence": "confirmed-static"
+    },
+    {
+      "id": "original-apk-control",
+      "kind": "finding",
+      "label": "Verified original APK control ownership and recovery gate",
+      "path": "knowledge-system/findings/GRAI_ORIGINAL_APK_CONTROL_FLOW.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "e1-decision",
+      "kind": "proposal",
+      "label": "E1 laboratory recovery design; architecture acceptance pending",
+      "path": "knowledge-system/decisions/GRAI_RECOVERY_E1.md",
+      "evidence": "proposed"
+    },
+    {
+      "id": "e1-native",
+      "kind": "experiment",
+      "label": "E1 exact-build ARM source and guarded native patch",
+      "path": "implementation/native/grai_recovery_e1.s",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "e1-host-results",
+      "kind": "experiment",
+      "label": "Eleven host checks and complete APK signing; not phone tested",
+      "path": "knowledge-system/experiments/GRAI_RECOVERY_E1_RESULTS.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "e1-evidence",
+      "kind": "manifest",
+      "label": "Original identity, native sites, prefab values and scoped host receipts",
+      "path": "knowledge-system/experiments/GRAI_RECOVERY_E1_EVIDENCE.json",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "e1-phone-workflow",
+      "kind": "experiment",
+      "label": "Local original APK reuse and complete signing workflow",
+      "path": "implementation/termux/README.md",
+      "evidence": "proposed"
     }
   ],
   "edges": [
@@ -320,6 +362,41 @@
       "from": "experiments-acceptance",
       "to": "technical-plan",
       "relation": "informs"
+    },
+    {
+      "from": "original-apk-control",
+      "to": "rawlib",
+      "relation": "analyzes-exact-hash"
+    },
+    {
+      "from": "e1-decision",
+      "to": "original-apk-control",
+      "relation": "based-on"
+    },
+    {
+      "from": "e1-native",
+      "to": "e1-decision",
+      "relation": "laboratory-candidate-for"
+    },
+    {
+      "from": "e1-host-results",
+      "to": "e1-native",
+      "relation": "tests-host-scope-only"
+    },
+    {
+      "from": "e1-evidence",
+      "to": "e1-host-results",
+      "relation": "records"
+    },
+    {
+      "from": "e1-phone-workflow",
+      "to": "e1-native",
+      "relation": "packages-for-pending-device-test"
+    },
+    {
+      "from": "technical-plan",
+      "to": "e1-decision",
+      "relation": "limits-scope-of"
     }
   ]
 }

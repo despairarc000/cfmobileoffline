@@ -1,3 +1,5 @@
+> **Later original-APK coverage (2026-10-18):** The matched original APK has now been downloaded. Update, add, iterator and jiaodu bodies are no longer missing from the investigation. Update already turns via LookAt and has arrival-gated recovery; the 0.35 literal is a running-effect timer. Read [current findings](../findings/GRAI_ORIGINAL_APK_CONTROL_FLOW.md). This earlier text-only audit remains a dated provenance record.
+
 # grAI native control audit — 2026-10-18
 
 ## Scope and result

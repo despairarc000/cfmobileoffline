@@ -1,116 +1,64 @@
-# Version 3 technical plan — evidence-gated draft
+# Version 3 technical plan
 
-Owner: Codex. Branch: `version3/implementation3`. Updated: 2026-10-18.
-Status: **research draft; implementation design not locked; no new native patch or runtime success**.
+Owner: Codex. Branch: version3/implementation3. Updated: 2026-10-18.
 
-The user has directed Codex to pursue the project on Version 3. Root AGENTS.md defines the current branch workflow; older research snapshots describing a different future branch are historical context. This document develops the approach from the evidence rather than treating those snapshots as a completed architecture.
+**E1 is an implemented, host-verified laboratory recovery candidate. The wider adaptive architecture remains proposed; Android installation and in-game acceptance are pending.** No host result is presented as confirmed runtime gameplay.
 
-## Outcome
+## Goal and current evidence
 
-Preserve the original offline game's movement, aiming, weapon, animation, health and death systems while improving context-dependent bot decisions. First demonstrate one real bot selecting and executing a new appropriate action in the actual game, with repeatable before/after evidence and no major regression.
+Improve decisions in the original offline game while preserving its movement, navigation, aiming, weapons, animation, damage and death. The first meaningful milestone remains one live bot executing a new context-dependent action through those original systems, with reproducible before/after evidence and no major regression.
 
-The first candidate is **bounded movement recovery**, followed by tactical repositioning and expiring last-seen search only after perception and ownership are understood. Recovery is a prerequisite, not a claim that personalities, cover, teamwork or the full adaptive architecture are implemented.
+The original APK has now been downloaded from the user's Drive. APK/native/metadata SHA-256 identities match the recorded build. The APK size is 1,062,994,494 bytes; the earlier manifest count was wrong. The package is com.gz.cfm, target SDK 29; bundle header identifies Unity 2020.3.12f1c1 and metadata version 27.
 
-## Evidence baseline
+Read [original-APK control ownership](knowledge-system/findings/GRAI_ORIGINAL_APK_CONTROL_FLOW.md), [E1 decision](knowledge-system/decisions/GRAI_RECOVERY_E1.md), and [completed host results plus phone protocol](knowledge-system/experiments/GRAI_RECOVERY_E1_RESULTS.md). They supersede earlier gaps and hypotheses where the new native coverage resolves them.
 
-Read [native control audit](knowledge-system/vault/GRAI_NATIVE_CONTROL_AUDIT_2026-10-18.md) and [call audit](knowledge-system/vault/GRAI_STATIC_CALL_AUDIT.json). Build identities are recorded in [MANIFEST.json](knowledge-system/evidence/manifests/MANIFEST.json). No original C# project exists: this is ARM32 Unity IL2CPP APK modification.
+Established static findings:
+- Update already checks path state and physically turns using LookAt after accepting a target.
+- Its hasPath/velocity recovery checks are gated behind remainingDistance <= stoppingDistance. Before arrival, even a stationary agent can bypass them.
+- All 25 examined grAI prefab agents serialize stoppingDistance=0, autoRepath=true and no Animator root motion. GR manager records reference these prefabs; live use in the selected phone mode still needs observation.
+- kii1 owns shot/cooldown, rell owns reload, and oves owns death/respawn. Their string dispatch and native state writes are mapped.
+- raw performs raycast/hit-object equality and a facing test; it is not angle-only.
+- The old 0.35 constant belongs to the running-effect branch. It is not the weapon firing interval.
 
-Established static facts:
-- grAI contains a NavMeshAgent, Animator, health/ammo/action fields and separate sde/enemy references.
-- NewDestination samples one random location, projects to NavMesh and submits it; it ignores SetDestination's result locally.
-- raw combines Physics.Raycast, exact hit-GameObject equality and a 90-degree facing test.
-- setAnim changes an Animator float; physical turning elsewhere is unresolved.
-- Three iterator factories and their MoveNext addresses are mapped, not behaviorally decoded.
-- kidd has a conditional direct grsethp.shp damage path. Do not substitute a new damage model or assume visible projectile effects own every hit.
+## E1: first bounded experiment
 
-Unknowns blocking a gameplay patch:
-- Actual scene/prefab use of grAI versus alternative controllers.
-- Movement, target, aiming, fire/reload and death ownership across Update, add and iterator bodies.
-- Actual agent/Animator/root-motion configuration and collider hierarchy.
-- Safe native insertion, per-bot storage/lifetime, callable ABI and managed allocation rules.
-- Exact original bytes and ELF segment/file mapping at any proposed modification site.
-- Reproducible phone baseline and the effect of any candidate change.
+The matched native branch replay supplies evidence for a concrete laboratory change; a proposal alone is not the basis for the patch. E1 extends the existing per-bot wander scheduler to a non-arrived bot with exactly zero velocity. It is deliberately limited to roaming outside the original action gates. It does not implement full path recovery, cover, memory, tactical choice, personalities or teamwork.
 
-## Gate A — finish static control ownership
+Predicate: existing pathPending=false, remainingDistance>stoppingDistance, act=false, se=false, ammee=true and not traversing an off-mesh link. Exactly zero velocity arms a two-second deadline; continued zero velocity beyond it calls the original NewDestination and sets a new deadline. Movement clears the watch. Arrival follows the original code. The existing dao/nextfire fields retain their role as the per-bot wander scheduler; no side table, managed allocation or new persistent field is added.
 
-Study original native windows identified in the audit:
-- Start 0xCC8B40–0xCC90F0, Update 0xCC90F0–0xCC9848, add 0xCC9848–0xCC9CEC.
-- kii1.MoveNext 0xCEAACC–0xCEACF4.
-- oves.MoveNext 0xCEAD70–0xCEB2E8.
-- rell.MoveNext 0xCEB364–0xCEB578.
-- jiaodu 0xCD16F8–0xCD1B58.
-- grsethp initialization/update 0xCCB3F0–0xCCB5A8.
+Two seconds is a provisional experiment parameter. The destination routine still samples once and does not prove path completeness. E1 bounds retry frequency, not the total number of attempts over a match. Pending timeouts, slow drift and deliberate combat positioning are outside this experiment.
 
-Create a state-writer table for agent destination/stopping, run, dao, act, over, amme, ammee, hp, sde, enemy, was and Animator parameters. Resolve coroutine string names and exact suspension/resume behavior. Trace the controller callers, serialized prefabs and relevant Animator parameters. Establish the source and lifetime of every observation.
+## Native integration contract
 
-Pass criterion: a backed-by-instructions transition map explains when a bot should move, deliberately stop, attack, reload, lose a target and die. Metadata names alone do not pass. If the original controller already recovers correctly, reject the proposed recovery patch and investigate a measured defect instead.
+Original native SHA-256: ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e.
+E1 native SHA-256: 446fca226cae97c1edd3303209bfcdbacbbb0bab6b8df21cc02b4c874d371bdc.
 
-## Gate B — establish behavioral baseline
+Only three ranges change: a four-byte branch at RVA/file offset 0xCC9528, a 240-byte ARM payload in verified zero padding at 0xF60040, and eight ELF-header bytes for executable LOAD sizes at 0x64/0x68. The executable range ends at 0xF60130 before the following LOAD. Source, expected/replacement bytes and hashes are in implementation/native/.
 
-Use the original complete APK, exact recorded hashes, one map, fixed bot count, weapon, difficulty and positions as far as possible. The original APK stays local as cf_original.apk.
+The payload uses existing wrappers and the observed soft-float ARM calling convention. It preserves general/VFP registers and stack alignment, replays the displaced load and resumes the original Update at 0xCC952C. Branches are relative within the same ELF; no runtime ASLR base is hard-coded. No unwind entry is added for the padding payload; exception/unwind and actual Unity runtime behavior remain unverified phone risks.
 
-Record separate original runs:
-1. No enemy: leave spawn and move normally.
-2. Repeated blocked path: distinguish geometry failure from intentional stop.
-3. Visible target ahead, at side and behind; then occluded target.
-4. Reload/empty ammo, target death, bot death and target loss.
-5. One target root versus a child collider, if the prefab inspection makes this relevant.
+Apply/rollback refuse unknown hashes, wrong bytes, repeated application, overlapping/out-of-bounds edits and existing outputs. Original evidence is never modified. Exact rollback restores the original native hash in a separate output.
 
-Video and written phone observations can provide the baseline. Do not assume ADB, Frida, root or an emulator; prior refusal of those tools remains respected. If optional instrumentation later becomes appropriate, agree on that separately. Ordinary phone observations must be labeled user-observation, not internal state telemetry.
+## Completed host gate
 
-Pass criterion: a repeatable failure and a control condition attributable to the same build and scenario. Lack of access to a phone is not replaced by Python simulation.
+Eleven tests passed, including original-versus-candidate ARM control flow, action/path/link controls, timer spacing/reset, source reassembly, register/stack preservation with clobbered mocked callees, exact changed ranges, ELF coverage, refusal and rollback. The eight original branch scenarios remain reproducible through the read-only diagnostic. These are real ARM-byte tests with mocked Unity calls, not a game simulation.
 
-## Gate C — select a minimal integration design
+A complete APK was rebuilt and signed/verified with a local verification-only key. Full ZIP integrity and independent signed-APK native, metadata and bundle-payload hashes passed. That key is not committed or in the phone package; use the user's existing persistent phone key for iteration.
 
-Proposed design: augment one verified original movement decision point and preserve the existing controller as the sole command owner. No parallel polling controller, new weapon/damage path or global target omniscience.
+The original bundle has demonstrated stale ZIP CRC metadata and some blocks that standard Unity LZ4 decoding rejects. The builder repairs only the exact known ZIP CRC metadata, preserving the original uncompressed bundle bytes. It does not claim to repair Unity data or infer facts from failed decode ranges.
 
-For a movement recovery candidate:
-- Maintain independent per-bot progress/destination/retry state, with reset on death, destruction, respawn and map changes.
-- Count lack of progress only while the original controller intends movement. Exclude verified deliberate stops, attack/reload states and off-mesh traversal.
-- Treat destination rejection, pending timeout and repeated low displacement as different conditions. Unknown/infinite remainingDistance alone is neither arrival nor stall.
-- Use a bounded number of local candidates, preserve intended area constraints, reject unreachable/partial routes and excessive vertical projection, and back off after failure. Do not repeatedly choose the same blocked point.
-- Submit a selected replacement through original NavMeshAgent.SetDestination. Check its return, wait appropriately for pending calculation and measure progress. Never teleport.
-- Do not write new state into padding, unrelated gameplay fields, or global shared lists. Identify a safe lifetime/allocation scheme first.
-- Reuse available original wrappers: NavMesh.CalculatePath at 0xCC5310 and NavMeshPath.get_status at 0xCC5E08 can support reachability; they need verified allocation/lifetime/ABI. Do not assume stripped NavMeshAgent methods exist.
-- Derive thresholds from observed movement and agent configuration. No fixed retry count, timing constant or displacement threshold is locked yet.
+## Phone acceptance gate — pending
 
-Native integration must specify the exact original method/RVA, instruction replacement or branch site, displaced instructions, ARM/Thumb state, register/stack preservation, floating-point convention, hidden MethodInfo parameters, relocation handling, executable storage and rollback. Do not call RVAs as C functions based solely on generated C# signatures. The observed small inline edit and a larger native extension have different requirements; select only after the control-flow study.
+Use the [small Termux workflow](implementation/termux/README.md) to reuse cf_original.apk locally, apply the guarded native change, sign the entire new APK and verify it. Do not install a loose .so, silently uninstall an existing app, or overwrite the original. If signature compatibility blocks installation, stop and preserve app data.
 
-Pass criterion: one concrete reviewable experiment specification with exact expected original bytes, replacement bytes/assembly, build hashes, per-bot lifecycle, expected behavior, rollback and falsifiable controls. Until then implementation remains unstarted. Source evidence remains immutable.
+Record the original baseline before testing the candidate: same mode/map, weapon, difficulty, bot count, comparable spawn/obstruction and observation duration. Focus first on one bot trying to roam while stationary short of its goal, outside active attack/reload/link traversal. Compare repeated runs and controls; a retry request without useful movement is not success.
 
-## Gate D — implement and verify the bounded experiment
+Acceptance requires observable recovery through original movement plus normal unobstructed movement, another independent bot, combat, reload, target loss and death/respawn, without a major performance regression. Record device/Android, APK/native hashes, scenario, observed results, failures and rollback. Ordinary video/notes are user-observation; internal timing/state claims require actual telemetry. ADB/Frida/root/emulator setup is not presumed or required.
 
-After Gates A–C support the design, place authorized working copies and guarded scripts under implementation/ according to scoped instructions. Never change source-evidence/raw/ in place or push vendor payloads, APKs, keys or passwords.
+Reject or revise E1 on crash, wrong-mode effects, no improvement, deliberate-stop interference, repeated invalid destinations, flooding, stale transition behavior or unacceptable performance. Architecture remains proposed until the matched device experiment passes. No phone acceptance has been recorded.
 
-Meaningful tooling checks must establish:
-- Unsupported native/APK builds and mismatched original bytes are refused.
-- Original inputs cannot be overwritten; conflicting or repeat application is rejected unless explicitly designed.
-- Only intended native ranges change, and output hashes are recorded.
-- Native entry replacement, control flow and rollback match the experiment specification.
-- APK replacement preserves all unrelated uncompressed game/asset payloads; signing and archive integrity are checked.
+## After a successful bounded experiment
 
-Follow [Termux rebuild contract](knowledge-system/vault/TERMUX_APK_UPDATE_WORKFLOW.md): copy the original APK, replace only the verified native entry, sign the complete APK and verify compatibility. Handle any demonstrated stale CRC metadata issue explicitly. Keep the persistent key private. Do not uninstall an existing differently signed installation or lose saved data without explicit approval.
+First prove complete reachable-path selection and reliable progress/transition handling. Then introduce expiring last-known target position and contextual pursue/search/reposition through one original command owner, using only legitimately perceived information. Map-specific cover, retreat/reload positioning, varied tendencies and teamwork follow after those relationships and mobile cost are measured.
 
-## Gate E — prove one real adaptive action
-
-A candidate passes only when repeated matched blocked-path runs show the selected live bot chooses a valid alternative through the existing movement system and resumes useful movement. Compare the original, candidate and no-block control over the same observation duration; record failures as well as successes.
-
-Also check that another bot's movement remains independent, normal firing/reload still works, death/respawn does not retain stale policy state, and there is no visible major performance regression at the baseline bot count. Record device/Android version, map/scenario, APK/native hashes, elapsed recovery observations, test counts, result and rollback.
-
-Phone confirmation establishes observed behavior only to the detail actually measured. A report, static test, faster fire cadence or radius change is not an in-game adaptive-bot milestone.
-
-## Later stages
-
-Once the bounded integration works:
-1. Verify visibility and target identity; add expiring last-known position without reading hidden current coordinates.
-2. Introduce contextual pursue/search/reposition choices through the same command owner.
-3. Add cover, retreat and reload-aware positioning after original damage/action states are mapped.
-4. Add varied tendencies, weapon constraints and teammate coordination with measured mobile cost.
-
-The full eventual policy architecture remains open. Compare alternatives against available integration, observability and device budget rather than adopting historical prototype assumptions.
-
-## Current execution record and next action
-
-Completed: reviewed routed project records, recovered full generated dump through GitHub, resolved native excerpt call targets, decoded all 165 direct BL targets with zero printed-target mismatches, mapped iterator bodies, identified LOS/direct-damage corrections, and researched Unity API constraints.
-
-Not completed: missing native body disassembly, prefab/Animator inspection, verified native insertion/storage, APK build/sign/install, phone baseline or runtime improvement. Binary access through the present UTF-8 connector was unavailable; the generated dump supplies signatures, not the missing instructions. Continue by obtaining read-only native coverage for Gate A through an appropriate binary-capable access path or authentic bounded disassembly, while retaining the user's direct-GitHub Version 3 workflow. Do not invent those bodies.
+Do not transplant historical Python prototypes or CrossFire PC formats as an assumed architecture. main remains the clean shared documentation backup; Version 3 owns this technical plan, candidate source and experiment records. No APKs, native/vendor payloads, keys, passwords or private device logs are pushed to Git.

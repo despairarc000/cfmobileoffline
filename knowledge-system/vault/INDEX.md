@@ -1,11 +1,14 @@
 # Version 3 native vault — research only
 
-Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`. No executable bot AI on this branch.
+Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`. The vault retains research records; a host-verified E1 native candidate now lives under `implementation/`. No in-game adaptive AI success is established.
 
 ## Current Codex investigation
+- [Verified original-APK control ownership](../findings/GRAI_ORIGINAL_APK_CONTROL_FLOW.md)
+- [E1 recovery decision](../decisions/GRAI_RECOVERY_E1.md)
+- [E1 completed host results and pending phone protocol](../experiments/GRAI_RECOVERY_E1_RESULTS.md)
 - [Native control audit and corrections (2026-10-18)](GRAI_NATIVE_CONTROL_AUDIT_2026-10-18.md)
 - [Machine-readable ARM call audit](GRAI_STATIC_CALL_AUDIT.json)
-- [Evidence-gated technical plan](../../TECHNICAL_PLAN.md) — draft, not locked or implemented.
+- [Evidence-gated technical plan](../../TECHNICAL_PLAN.md) — E1 laboratory candidate implemented; wider architecture and phone acceptance pending.
 
 ## Modularized research system
 - [Knowledge schema](../KNOWLEDGE_SCHEMA.md)

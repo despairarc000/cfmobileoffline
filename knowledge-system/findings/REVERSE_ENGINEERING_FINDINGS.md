@@ -1,3 +1,5 @@
+> **Current coverage (2026-10-18):** [Verified original-APK control ownership](GRAI_ORIGINAL_APK_CONTROL_FLOW.md) now resolves several missing-native-body questions in this imported first-pass module. Update, coroutines, LookAt, recovery gating, serialized prefabs and the mislabeled 0.35 constant have new evidence. Android behavior is still unverified.
+
 # Reverse-engineering findings
 
 Scope: CrossFire Mobile Offline Unity/IL2CPP ARM32 build represented by the Version 3 raw artifacts. This is static research unless explicitly marked otherwise.

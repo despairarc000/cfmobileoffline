@@ -7,9 +7,16 @@
       "id": "original_apk",
       "local_path": "/home/ubuntu/apk_work/CrossFire_Mobile_Offline_9.99_.apk",
       "sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
-      "bytes": 1063256064,
+      "bytes": 1062994494,
       "role": "Exact original input for archive inspection, extraction, and repackaging tests",
-      "git_status": "local-only"
+      "git_status": "local-only",
+      "verification": {
+        "date": "2026-10-18",
+        "source_drive_file_id": "1GrWS-oaGqfYeXegIfpntODVyDsmr9UBR",
+        "actual_downloaded_bytes": 1062994494,
+        "sha256_matches_recorded_original": true,
+        "note": "Corrects previous byte count; original APK hash is unchanged."
+      }
     },
     {
       "id": "original_native_library",
