@@ -6,7 +6,7 @@ This branch, `version3/implementation3`, contains static-analysis notes and hist
 
 The repository does **not** contain the original or patched APK, signing keystore, credentials, or private Google Drive material. This Version 3 branch **does include four previously committed raw/recovered files** under `source-evidence/raw/`; see `README_VERSION3.md` for exact contents and provenance. The APK is approximately 1 GB and should be transferred privately when needed. No additional vendor binaries or large dumps should be committed. The checked-in class excerpts and ARM disassembly are the navigation and findings record.
 
-The initial experimental patch is documented in [`knowledge-system/vault/BOT_PATCH_NOTES.md`](patches/BOT_PATCH_NOTES.md). It changes two values in a copy of `libil2cpp.so`: the fire-timing increment from `0.35` to `0.15`, and the random destination radius from `30.0` to `12.0`. These changes are unvalidated until tested on an Android device.
+The initial experimental patch is documented in [`knowledge-system/vault/BOT_PATCH_NOTES.md`](knowledge-system/vault/BOT_PATCH_NOTES.md). It changes two values in a copy of `libil2cpp.so`: the fire-timing increment from `0.35` to `0.15`, and the random destination radius from `30.0` to `12.0`. These changes are unvalidated until tested on an Android device.
 
 ## Analysis files
 
