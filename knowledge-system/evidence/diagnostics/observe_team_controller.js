@@ -1,5 +1,5 @@
 /*
- * Stage 1: exact-original-build, read-only telemetry for the user's team mode.
+ * Stage 1: exact-original-native, observation-only telemetry for the user's team mode.
  * Frida 17+ compatible. No game-state writes, no call replacements.
  * Runtime Frida attachment is a prerequisite and is NOT provided by this file.
  */
