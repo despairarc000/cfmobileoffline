@@ -50,6 +50,11 @@ class TestOriginalObjectGraph(unittest.TestCase):
         result=compare(create_graph(melee_avatar=999))
         self.assertFalse(result['comparison']['same_avatar_local_path_id'])
         self.assertEqual(result['status'],'STATIC_COMPARISON_ONLY_NO_EQUIP_APPROVAL')
+    def test_team_animator_catalog_identity_must_match(self):
+        g=create_graph()
+        g.index[200].fields['m_Controller']=p(8888)
+        with self.assertRaisesRegex(EvidenceError,'contradicts original catalog 7434'):
+            compare(g)
     def test_missing_component_ref_fails_closed(self):
         g=create_graph()
         g.index.pop(200)
