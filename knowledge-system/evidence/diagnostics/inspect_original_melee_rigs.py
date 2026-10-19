@@ -14,6 +14,8 @@ TD_PATH = 10463       # 樱-GR, team GRais
 MELEE_PATH = 24789    # 樱-GR, knife dai
 KNIFE_PATH = 25852    # 屠龙 model in dz.knif2
 MAX_OBJECTS = 5000
+TD_CONTROLLER_COMPONENT = 54961  # original GRais MonoBehaviour on GameObject 10463
+MELEE_CONTROLLER_COMPONENT = 54597  # original dai MonoBehaviour on GameObject 24789
 
 class EvidenceError(ValueError):
     pass
@@ -127,6 +129,7 @@ class ObjectGraph:
         avatar = a['fields'].get('m_Avatar')
         bones = self.hierarchy(go_id)
         renderers=[]
+        transform_paths={node['transform_id']: node['path'] for node in bones['nodes']}
         for node in bones['nodes']:
             _, parts = self.go_components(node['game_object_id'])
             for item in parts:
@@ -135,12 +138,56 @@ class ObjectGraph:
                 f=item['fields']
                 renderers.append({'component_id':item['id'], 'at_path':node['path'],
                                   'root_bone_transform_id':ptr_id(f.get('m_RootBone')),
+                                  'root_bone_path':transform_paths.get(ptr_id(f.get('m_RootBone'))),
                                   'bone_transform_ids':[ptr_id(v) for v in f.get('m_Bones',[])],
+                                  'ordered_bone_paths':[transform_paths.get(ptr_id(v)) for v in f.get('m_Bones',[])],
                                   'mesh_id':ptr_id(f.get('m_Mesh'))})
         return {'game_object_id':go_id, 'name':go['fields'].get('m_Name'),
                 'animator':{'id':a['id'], 'controller':ctrl, 'avatar':avatar,
                             'apply_root_motion':a['fields'].get('m_ApplyRootMotion')},
                 'hierarchy':bones, 'skinned_mesh_renderers':renderers}
+
+    def controller_mount(self, root_id, component_id, expected_kind):
+        """Inspect original public shou field; cannot infer a mount from the name."""
+        reader = self.index.get(component_id)
+        if reader is None or reader.type.name != 'MonoBehaviour':
+            raise EvidenceError(f'controller MonoBehaviour {component_id} is missing or wrong type')
+        try:
+            data = reader.read_typetree()
+        except Exception as exc:
+            return {'controller_component_id':component_id,
+                    'status':'MANAGED_TYPE_TREE_UNAVAILABLE', 'reason':str(exc)}
+        if not isinstance(data, dict):
+            raise EvidenceError(f'controller MonoBehaviour {component_id} has non-dict type tree')
+        owner = ptr_id(data.get('m_GameObject'))
+        if owner is not None and owner != root_id:
+            raise EvidenceError(f'controller {component_id} is attached to {owner}, not {root_id}')
+        if 'shou' not in data:
+            return {'controller_component_id':component_id,
+                    'status':'SHOU_FIELD_NOT_IN_TYPE_TREE'}
+        mount = ptr_id(data['shou'])
+        if mount is None:
+            return {'controller_component_id':component_id,
+                    'status':'SHOU_POINTER_NULL_OR_EXTERNAL'}
+        node = self.read(mount, (expected_kind,))
+        if expected_kind == 'GameObject':
+            _, transform, _ = self.transform(mount)
+            mount_transform_id = transform['id']
+            mount_go_id = mount
+        else:
+            mount_go_id = ptr_id(node['fields'].get('m_GameObject'))
+            if mount_go_id is None:
+                raise EvidenceError(f'controller mount Transform {mount} lacks GameObject')
+            mount_transform_id = mount
+        hierarchy = self.hierarchy(root_id)
+        hits = [item for item in hierarchy['nodes']
+                if item['transform_id'] == mount_transform_id and item['game_object_id'] == mount_go_id]
+        return {'controller_component_id':component_id, 'status':'LOCAL_SHOU_POINTER_RESOLVED',
+                'mount_field_kind':expected_kind, 'mount_object_id':mount,
+                'mount_game_object_id':mount_go_id,
+                'mount_transform_id':mount_transform_id,
+                'inside_character_hierarchy':bool(hits),
+                'mount_transform_path':hits[0]['path'] if hits else None}
 
     def knife(self, go_id):
         go, transform, components=self.transform(go_id)
@@ -156,6 +203,8 @@ def compare(graph):
     team=graph.character(TD_PATH)
     melee=graph.character(MELEE_PATH)
     knife=graph.knife(KNIFE_PATH)
+    team_mount=graph.controller_mount(TD_PATH, TD_CONTROLLER_COMPONENT, 'GameObject')
+    melee_mount=graph.controller_mount(MELEE_PATH, MELEE_CONTROLLER_COMPONENT, 'Transform')
     if team['name'] != '樱-GR' or melee['name'] != '樱-GR' or knife['name'] != '屠龙':
         raise EvidenceError('serialized name does not match manifest target')
     team_paths={x['path'].split('/',2)[-1] for x in team['hierarchy']['nodes']}
@@ -170,6 +219,7 @@ def compare(graph):
     # Avatar pointer equality is suggestive only; no visual equip claim.
     return {'evidence':'static original Unity serialized object graph; not phone/animation runtime',
             'team':team, 'melee':melee, 'knife':knife,
+            'team_weapon_hand':team_mount, 'melee_weapon_hand':melee_mount,
             'comparison':{'same_avatar_local_path_id':(ta==ma if ta is not None and ma is not None else None),
                           'team_avatar_id':ta,'melee_avatar_id':ma,
                           'team_animator_controller_id':tc,'melee_animator_controller_id':mc,
@@ -180,7 +230,8 @@ def compare(graph):
                           'hand_candidates_team':sorted(x['path'] for x in team['hierarchy']['nodes'] if 'hand' in x['name'].lower() or 'shou' in x['name'].lower()),
                           'hand_candidates_melee':sorted(x['path'] for x in melee['hierarchy']['nodes'] if 'hand' in x['name'].lower() or 'shou' in x['name'].lower()),
                           'weapon_group_animation_parameter_mapping':'UNVERIFIED',
-                          'GRais_shou_pointer_correspondence':'UNVERIFIED',
+                          'GRais_shou_pointer_correspondence':team_mount['status'],
+                          'dai_shou_pointer_correspondence':melee_mount['status'],
                           'actual_knife_while_roaming':'UNTESTED'},
             'status':'STATIC_COMPARISON_ONLY_NO_EQUIP_APPROVAL'}
 
