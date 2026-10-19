@@ -31,7 +31,9 @@
         "knowledge-system/evidence/manifests/GRAI_E2_WEAPON_REGISTRY.json",
         "implementation/termux/README.md",
         "knowledge-system/evidence/diagnostics/extract_original_unityfs_node.py",
-        "knowledge-system/evidence/diagnostics/test_extract_original_unityfs_node.py"
+        "knowledge-system/evidence/diagnostics/test_extract_original_unityfs_node.py",
+        "knowledge-system/evidence/diagnostics/inspect_original_melee_rigs.py",
+        "knowledge-system/evidence/diagnostics/test_inspect_original_melee_rigs.py"
       ]
     },
     {
