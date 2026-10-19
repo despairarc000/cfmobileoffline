@@ -54,7 +54,7 @@ function build(data){
     }))];
   }));
   const triggers=melee.anis;
-  if(!Array.isArray(triggers) || triggers.some(t=>typeof t!=='string'))throw new Error('Missing melee animation parameter names');
+  if(!Array.isArray(triggers) || triggers.length!==4 || triggers.some(t=>typeof t!=='string'))throw new Error('Missing melee animation parameter names');
   const focus=candidates.find(x=>x.character_name==='樱-GR'),knife=groups.knif2.find(x=>x.asset_name==='屠龙');
   if(!focus || !knife)throw new Error('Chosen research exemplar absent from original catalog');
   return {
