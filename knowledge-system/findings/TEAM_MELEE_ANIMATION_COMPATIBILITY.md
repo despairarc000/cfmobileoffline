@@ -49,3 +49,19 @@ node --test implementation/tests/test_team_melee_candidates.cjs
 ```
 
 The committed generated manifest at `knowledge-system/evidence/manifests/TEAM_MELEE_PREFAB_CANDIDATES.json` preserves all 14 pairs and each of the sixteen knife identities, with build hashes. The host research pass verified 37/37 scene refs, 20/27 registry members, fourteen paired prefabs, the 7434 controller, and four group sizes; no emulator, Android phone, Unity asset runtime or actual visual compatibility test is claimed. Original decompression failures mean this is intentionally a **partial**, not a universal, asset map. A full rig/animation verdict needs intact authentic relevant serialized object data or a read-only runtime observation. This PR does not include an APK, binary, generated synthetic Unity asset, patch or keystore.
+
+## Continuation: targeted original-asset acquisition (2026-10-20)
+
+The matching-name/knife-ID catalog above is reproducible, but it does **not** contain the actual Unity Animator Avatar references, bone/Transform hierarchies or clip bindings. To narrow this missing dependency, the Helper branch now includes [read-only selective UnityFS node extraction](../evidence/diagnostics/extract_original_unityfs_node.py) and [synthetic-only regression fixtures](../evidence/diagnostics/test_extract_original_unityfs_node.py).
+
+The extractor accepts only the exact original APK SHA-256 recorded above, reads the *stored* UnityFS ZIP entry directly (without treating the original stale ZIP CRC as reconstructed payload), parses the authentic UnityFS block table, and decompresses **only blocks intersecting `sharedassets3.assets`**. This avoids damaged unrelated blocks, if the target node is intact as the prior catalog indicates. Missing/corrupt required blocks fail closed; the tool never substitutes bytes or alters a ZIP, bundle or APK. It publishes only a new extracted local node file, never replaces an existing output, and outputs its SHA-256. Default node-size cap is 256 MiB.
+
+**Host tests:** 9/9 unit scenarios passed using *synthetic fixture-only* UnityFS/ZIP data: blocks-info at start/end, 16-byte alignment, selective extraction while an unrelated block is corrupt, deliberately stale central ZIP CRC, identity guard, output preservation, missing node and size cap. The **six committed Node candidate-audit tests also passed** when executed in a JavaScript isolate with Node builtins mocked; this is not the same as running Node's native test runner. None of these tests used the authentic 1 GB Drive APK or real serialized Animator data. Phone APK signing, runtime attachment and rig compatibility remain untested.
+
+For an authorized local original APK (e.g. the existing user-confirmed `~/storage/shared/cfmobileoffline/cf.apk`), with Python 3 and `lz4` installed, execute from a checkout of this Helper branch:
+
+```sh
+python3 knowledge-system/evidence/diagnostics/extract_original_unityfs_node.py /path/to/original/cf.apk /path/to/new/sharedassets3.original.assets
+```
+
+The tool verifies the exact original hash and refuses edited APKs. **Do not commit or redistribute the resulting original game asset**. The follow-up is to inspect original GameObjects `10463`, `24789`, `25852` in the extracted node using an asset reader that preserves their source object IDs and type trees, then map `Animator.m_Avatar`, `m_Controller`, parent/child Transform chains, `GRais.shou` / `dai.shou`, clip transitions and knife pivot. Until those are verified, a visual melee switch is unapproved and Steps 3–5 remain blocked by missing compatibility/runtime evidence.
