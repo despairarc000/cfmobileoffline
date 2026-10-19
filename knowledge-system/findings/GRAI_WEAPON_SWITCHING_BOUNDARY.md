@@ -17,3 +17,25 @@ The original serialized bundle contains undecodable ranges. Only successfully de
 
 The grAI-specific limits above remain valid. The [wider audit](OFFLINE_AI_CONTROLLER_ROUTING.md) now identifies distinct third-person knife bots under dz/dai with AIHPs, four knife model arrays and attack iterators; see [team/melee ownership](TEAM_BOT_BEHAVIOR.md). This does not establish a safe firearm-to-knife switch for GRais, which is the team family relevant to the user's reported test. ite3p.m0/m1/m2 only play audio. Do not equate separate knife support with an implemented travel/stab feature or with a compatible player qanimayor API.
 
+
+## Team roaming knife-switch dependency audit (Helper, 2026-10-20)
+
+**Question:** Why is there no gun -> knife while roaming without a visible enemy -> gun upon threat feature in the user's TD/team-respawn mode?
+
+**Confirmed-static, exact original build:** The current E1/E1D/E2 payloads hook **grAI**, while TD instantiates **GRais**. Moreover, GRais and the separate dz/dai melee class have incompatible managed instance layouts. The offsets below are generated IL2CPP metadata fields listed in [OFFLINE_AI_FUNCTION_CATALOG.json](../vault/OFFLINE_AI_FUNCTION_CATALOG.json), not interchangeable C++/C# objects:
+
+| Ownership | TD firearm GRais | Melee dai |
+|---|---|---|
+| Animator | ss at +0x18 | ss at +0x14 |
+| Hand attachment | shou GameObject at +0x60 | shou Transform at +0x48 |
+| Health | AIHP at +0x50 | AIHPs at +0x30 |
+| Weapon | clone GameObject at +0x5C; gose at +0x7C | knife equipment arrays fuse +0x38 / sha +0x50; dz at +0x24 |
+| Combat | goji1, kii1/kii2, rell, kidd/kiddai | killzhu/killai, goszhu/gosai, fuset |
+
+Calling dai methods on a GRais pointer or borrowing dai offsets is unsafe; e.g. the +0x14 field would be interpreted as an Animator despite GRais storing a GameObject there. Likewise, dai knife attacks expect a different health/equipment/lifecycle chain. This is **not** evidence that a properly adapted, separately implemented switch is impossible.
+
+**Alternative helper boundary:** qanimayor has exactly two recovered serialized components and **zero enabled** components in the intact decoded assets used by the catalog. Its qv at 0x964884 directly calls yins at 0x9647F4; Update at 0x964700 calls yins and Animator controller/trigger APIs. The GRais.Start direct-edge list does not include yins. This does not rule out runtime enabling, indirect calls, or attachments in undecoded UnityFS ranges; it specifically refutes assuming an already-active, GRais-compatible qanimayor switch.
+
+**Narrow next milestone, before melee damage or double stabs:** Verify the installed original build and active TD/GRais controller on the phone; identify a third-person knife model, matching avatar/AnimatorOverrideController and compatible GRais hand Transform; demonstrate a reversible **visual-only** rifle/knife/rifle equip state on one GRais bot in roaming. The switching policy should use fdis's *verified current target* state to distinguish target absence from a target merely outside view, and must not replace the original fire/reload/AIHP respawn owners. Restore rifle before any original shoot/reload action, cancel transient state on death/replacement, and then study actual melee attack/damage only as a separate follow-up. Whether such a compatible avatar/controller pair exists is **unverified**.
+
+**Evidence/validation:** 13 read-only consistency assertions passed against the checked-in 2026-10-19 method/field catalog and current GRais/dai/qanimayor records; this is catalog validation only, not re-disassembly, host game execution or Android gameplay proof. Source original native SHA-256 ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e. No APK, original evidence, binary, hook or Android install changed.
