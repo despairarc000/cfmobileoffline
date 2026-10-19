@@ -50,6 +50,5 @@ test('insufficient original melee equipment inventory stops manifest generation'
   const z=clone(catalog);z.manager_wiring.find(x=>x.manager==='dz').prefab_registries.knif2=[];
   assert.throws(()=>build(z),/Missing melee group knif2/);
   const y=clone(catalog);y.manager_wiring.find(x=>x.manager==='dz').prefab_registries.anis=[];
-  // A blank array itself is not accepted as an animation-label mapping.
-  assert.equal(build(y).melee_animation_parameter_names.length,0);
+  assert.throws(()=>build(y),/Missing melee animation parameter names/);
 });
