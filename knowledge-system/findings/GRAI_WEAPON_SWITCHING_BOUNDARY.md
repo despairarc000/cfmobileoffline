@@ -12,3 +12,8 @@ Date: 2026-10-18. Exact original APK SHA-256 96bbd6f3f1f1d53a7e4ee6543aa32f302bb
 The user requests melee travel with random double stabs. E2 does not implement it. It preserves the bot's original firearm and damage path; a rifle animation is not presented as stabbing. The remaining work is to map an actual compatible third-person knife model/animation/action path, restore the firearm before engaging, and validate travel/stab/damage/lifecycle ownership independently.
 
 The original serialized bundle contains undecodable ranges. Only successfully decoded original ranges were used; no zero-filled/synthetic asset or game payload was committed or packaged.
+
+## Wider-family correction (2026-10-19)
+
+The grAI-specific limits above remain valid. The [wider audit](OFFLINE_AI_CONTROLLER_ROUTING.md) now identifies distinct third-person knife bots under dz/dai with AIHPs, four knife model arrays and attack iterators; see [team/melee ownership](TEAM_BOT_BEHAVIOR.md). This does not establish a safe firearm-to-knife switch for GRais, which is the team family relevant to the user's reported test. ite3p.m0/m1/m2 only play audio. Do not equate separate knife support with an implemented travel/stab feature or with a compatible player qanimayor API.
+

@@ -1,0 +1,5661 @@
+{
+  "date": "2026-10-19",
+  "evidence": "confirmed-static serialized field decoding and native mode activation; not a live trace",
+  "bundle_sha256": "3b6c075214542e7f7b2cd80beaf6f044bccd13d97f749ea30265bbec2a079530",
+  "metadata_sha256": "cfc2b0debd688f23ff5731039808c17bce6462f725314caa823724136e4d6c36",
+  "field_decode_contract": "Generated public serialized fields in metadata order, 32-bit scalar alignment, PPtr file/path resolution; full-record byte consumption checked. Only intact decoded files used.",
+  "correction": "TD grf/blf are runtime-discovered spawn-point arrays (tags gr_l/bl_l). TD grs/bls are serialized character prefab arrays. Empty grf/blf defaults do not imply missing bots.",
+  "mode_activation_note": "Native stt.sa values; not PlayerPrefs type (which selects team). Activation entries are manually reviewed linear setter prefixes within each sa branch. This is not complete scene lifecycle execution.",
+  "mode_activations": [
+    {
+      "mode_sa": 0,
+      "site": "0x95e4e4",
+      "field": "sdf",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e504",
+      "field": "mos",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e524",
+      "field": "TZ",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e544",
+      "field": "shbgm",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e564",
+      "field": "td",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e584",
+      "field": "ttl",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e5a4",
+      "field": "tdhps",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e5c4",
+      "field": "ctte",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e5e4",
+      "field": "重生",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e604",
+      "field": "timui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e624",
+      "field": "ttlce",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e644",
+      "field": "vipui",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e664",
+      "field": "shoudian",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e684",
+      "field": "wes",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e6a4",
+      "field": "tiss",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e6c4",
+      "field": "dz",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e6e4",
+      "field": "timees",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e704",
+      "field": "tdui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e724",
+      "field": "zj",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e744",
+      "field": "ttls",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 0,
+      "site": "0x95e764",
+      "field": "tlss",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95e898",
+      "field": "mos",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95e8bc",
+      "field": "td",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95e8f0",
+      "field": "ttl",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95e910",
+      "field": "ctte",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95e930",
+      "field": "tdhps",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95e950",
+      "field": "重生",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95e970",
+      "field": "timui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95e990",
+      "field": "ttlce",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95e9b0",
+      "field": "vipui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95e9d0",
+      "field": "shoudian",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95e9f0",
+      "field": "wes",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95ea10",
+      "field": "tiss",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95ea30",
+      "field": "dz",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95ea50",
+      "field": "shbgm",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95ea70",
+      "field": "timees",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95ea90",
+      "field": "TZ",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95eab0",
+      "field": "tdui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95ead0",
+      "field": "zj",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95eaf0",
+      "field": "ttls",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 1,
+      "site": "0x95eb10",
+      "field": "tlss",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ec44",
+      "field": "mos",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ec64",
+      "field": "td",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ec84",
+      "field": "ttl",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95eca4",
+      "field": "ctte",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ecc4",
+      "field": "tdhps",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ece4",
+      "field": "timees",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ed04",
+      "field": "重生",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ed24",
+      "field": "timui",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ed44",
+      "field": "ttlce",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ed64",
+      "field": "vipui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ed84",
+      "field": "shoudian",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95eda4",
+      "field": "wes",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95edc4",
+      "field": "tiss",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ede4",
+      "field": "dz",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ee04",
+      "field": "shbgm",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ee24",
+      "field": "timees",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ee44",
+      "field": "TZ",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ee64",
+      "field": "tdui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95ee84",
+      "field": "zj",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95eea4",
+      "field": "ttls",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 2,
+      "site": "0x95eec4",
+      "field": "tlss",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f004",
+      "field": "mos",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f024",
+      "field": "td",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f044",
+      "field": "dz",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f064",
+      "field": "ttl",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f084",
+      "field": "ctte",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f0a4",
+      "field": "tdhps",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f0c4",
+      "field": "重生",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f0e4",
+      "field": "timui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f104",
+      "field": "ttlce",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f124",
+      "field": "vipui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f144",
+      "field": "shoudian",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f164",
+      "field": "wes",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f184",
+      "field": "tiss",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f1a4",
+      "field": "shbgm",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f1c4",
+      "field": "timees",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f1e4",
+      "field": "TZ",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f204",
+      "field": "tdui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f224",
+      "field": "zj",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f244",
+      "field": "ttls",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 4,
+      "site": "0x95f264",
+      "field": "tlss",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f398",
+      "field": "TZ",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f3b8",
+      "field": "mos",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f3d8",
+      "field": "td",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f3f8",
+      "field": "ttl",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f418",
+      "field": "ctte",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f438",
+      "field": "tdhps",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f458",
+      "field": "重生",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f478",
+      "field": "timui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f498",
+      "field": "ttlce",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f4b8",
+      "field": "vipui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f4d8",
+      "field": "shoudian",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f4f8",
+      "field": "wes",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f518",
+      "field": "tiss",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f538",
+      "field": "dz",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f558",
+      "field": "shbgm",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f578",
+      "field": "timees",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f598",
+      "field": "tdui",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f5b8",
+      "field": "tzhp",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f5d8",
+      "field": "zj",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f5f8",
+      "field": "ttls",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 5,
+      "site": "0x95f618",
+      "field": "tlss",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f760",
+      "field": "TZ",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f780",
+      "field": "mos",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f7a0",
+      "field": "td",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f7c0",
+      "field": "ttl",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f7e0",
+      "field": "ctte",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f800",
+      "field": "tdhps",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f820",
+      "field": "重生",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f840",
+      "field": "timui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f860",
+      "field": "ttlce",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f880",
+      "field": "vipui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f8a0",
+      "field": "shoudian",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f8c0",
+      "field": "wes",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f8e0",
+      "field": "tiss",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f900",
+      "field": "dz",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f920",
+      "field": "shbgm",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f940",
+      "field": "timees",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f960",
+      "field": "tdui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f980",
+      "field": "tzhp",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f9a0",
+      "field": "zj",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f9c0",
+      "field": "ttls",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 6,
+      "site": "0x95f9e0",
+      "field": "tlss",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fb20",
+      "field": "mos",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fb44",
+      "field": "td",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fb78",
+      "field": "ttl",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fb98",
+      "field": "ctte",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fbb8",
+      "field": "tdhps",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fbd8",
+      "field": "重生",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fbf8",
+      "field": "timui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fc18",
+      "field": "ttlce",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fc38",
+      "field": "vipui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fc58",
+      "field": "shoudian",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fc78",
+      "field": "wes",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fc98",
+      "field": "tiss",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fcb8",
+      "field": "dz",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fcd8",
+      "field": "shbgm",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fcf8",
+      "field": "timees",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fd18",
+      "field": "TZ",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fd38",
+      "field": "tdui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fd58",
+      "field": "zj",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fd78",
+      "field": "ttls",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 7,
+      "site": "0x95fd98",
+      "field": "tlss",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x95fecc",
+      "field": "grd",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x95feec",
+      "field": "grhp",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x95ff0c",
+      "field": "mos",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x95ff30",
+      "field": "td",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x95ff64",
+      "field": "ttl",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x95ff84",
+      "field": "ctte",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x95ffa4",
+      "field": "tdhps",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x95ffc4",
+      "field": "重生",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x95ffe4",
+      "field": "timui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x960004",
+      "field": "ttlce",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x960024",
+      "field": "vipui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x960044",
+      "field": "shoudian",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x960064",
+      "field": "wes",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x960084",
+      "field": "tiss",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x9600a4",
+      "field": "dz",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x9600c4",
+      "field": "shbgm",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x9600e4",
+      "field": "timees",
+      "operation": "active",
+      "value": "1"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x960104",
+      "field": "TZ",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x960124",
+      "field": "tdui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x960144",
+      "field": "zj",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x960164",
+      "field": "ttls",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 8,
+      "site": "0x960184",
+      "field": "tlss",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x9602d4",
+      "field": "mos",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x9602f8",
+      "field": "td",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x96032c",
+      "field": "ttl",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x96034c",
+      "field": "ctte",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x96036c",
+      "field": "tdhps",
+      "operation": "enabled",
+      "value": "1"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x96038c",
+      "field": "重生",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x9603ac",
+      "field": "timui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x9603cc",
+      "field": "ttlce",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x9603ec",
+      "field": "vipui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x96040c",
+      "field": "shoudian",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x96042c",
+      "field": "wes",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x96044c",
+      "field": "tiss",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x96046c",
+      "field": "dz",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x96048c",
+      "field": "shbgm",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x9604ac",
+      "field": "timees",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x9604cc",
+      "field": "TZ",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x9604ec",
+      "field": "tdui",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x96050c",
+      "field": "zj",
+      "operation": "enabled",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x96052c",
+      "field": "ttls",
+      "operation": "active",
+      "value": "0"
+    },
+    {
+      "mode_sa": 9,
+      "site": "0x96054c",
+      "field": "tlss",
+      "operation": "enabled",
+      "value": "0"
+    }
+  ],
+  "manager_wiring": [
+    {
+      "manager": "TD",
+      "scene_records": 37,
+      "scene_record_locations": [
+        {
+          "file": "level48",
+          "component_id": 134830,
+          "enabled": false
+        },
+        {
+          "file": "level13",
+          "component_id": 133896,
+          "enabled": false
+        },
+        {
+          "file": "level23",
+          "component_id": 135098,
+          "enabled": false
+        },
+        {
+          "file": "level7",
+          "component_id": 135753,
+          "enabled": false
+        },
+        {
+          "file": "level8",
+          "component_id": 133814,
+          "enabled": false
+        },
+        {
+          "file": "level22",
+          "component_id": 135888,
+          "enabled": false
+        },
+        {
+          "file": "level17",
+          "component_id": 134511,
+          "enabled": false
+        },
+        {
+          "file": "level28",
+          "component_id": 133248,
+          "enabled": false
+        },
+        {
+          "file": "level19",
+          "component_id": 133579,
+          "enabled": false
+        },
+        {
+          "file": "level6",
+          "component_id": 136519,
+          "enabled": false
+        },
+        {
+          "file": "level21",
+          "component_id": 134677,
+          "enabled": false
+        },
+        {
+          "file": "level11",
+          "component_id": 134463,
+          "enabled": false
+        },
+        {
+          "file": "level9",
+          "component_id": 133202,
+          "enabled": false
+        },
+        {
+          "file": "level46",
+          "component_id": 134600,
+          "enabled": false
+        },
+        {
+          "file": "level20",
+          "component_id": 133723,
+          "enabled": false
+        },
+        {
+          "file": "level29",
+          "component_id": 134425,
+          "enabled": false
+        },
+        {
+          "file": "level4",
+          "component_id": 134513,
+          "enabled": false
+        },
+        {
+          "file": "level30",
+          "component_id": 133901,
+          "enabled": false
+        },
+        {
+          "file": "level47",
+          "component_id": 133826,
+          "enabled": false
+        },
+        {
+          "file": "level31",
+          "component_id": 134314,
+          "enabled": false
+        },
+        {
+          "file": "level10",
+          "component_id": 133768,
+          "enabled": false
+        },
+        {
+          "file": "level26",
+          "component_id": 133987,
+          "enabled": false
+        },
+        {
+          "file": "level44",
+          "component_id": 132966,
+          "enabled": false
+        },
+        {
+          "file": "level50",
+          "component_id": 134431,
+          "enabled": false
+        },
+        {
+          "file": "level42",
+          "component_id": 135614,
+          "enabled": false
+        },
+        {
+          "file": "level43",
+          "component_id": 134730,
+          "enabled": false
+        },
+        {
+          "file": "level49",
+          "component_id": 133633,
+          "enabled": false
+        },
+        {
+          "file": "level18",
+          "component_id": 134507,
+          "enabled": false
+        },
+        {
+          "file": "level14",
+          "component_id": 134816,
+          "enabled": false
+        },
+        {
+          "file": "level16",
+          "component_id": 133764,
+          "enabled": false
+        },
+        {
+          "file": "level3",
+          "component_id": 132172,
+          "enabled": false
+        },
+        {
+          "file": "level24",
+          "component_id": 135070,
+          "enabled": false
+        },
+        {
+          "file": "level27",
+          "component_id": 135432,
+          "enabled": false
+        },
+        {
+          "file": "level5",
+          "component_id": 136262,
+          "enabled": false
+        },
+        {
+          "file": "level25",
+          "component_id": 134857,
+          "enabled": false
+        },
+        {
+          "file": "level12",
+          "component_id": 133643,
+          "enabled": false
+        },
+        {
+          "file": "level15",
+          "component_id": 134635,
+          "enabled": false
+        }
+      ],
+      "example_scene": "level48",
+      "prefab_registries": {
+        "grs": [
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 25055,
+            "name": "雷豹-GR",
+            "application_components": [
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 53134
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 53408
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 53409
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 53410
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 53411
+              },
+              {
+                "class": "sbot",
+                "enabled": false,
+                "component_id": 54925
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 20767,
+            "name": "飞虎队-GR(大炮)",
+            "application_components": [
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 53619
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 53632
+              },
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 53801
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54521
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54615
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 20200,
+            "name": "雷豹-GR (步枪)",
+            "application_components": [
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 53624
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 53625
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 53626
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 53627
+              },
+              {
+                "class": "sbot",
+                "enabled": false,
+                "component_id": 54469
+              },
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 54639
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 26127,
+            "name": "曼陀罗-GR",
+            "application_components": [
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54459
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 54460
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54461
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54462
+              },
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 54614
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 10463,
+            "name": "樱-GR",
+            "application_components": [
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 53138
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54959
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 54960
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54961
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54962
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 11516,
+            "name": "潘多拉-GR",
+            "application_components": [
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 54717
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54827
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54828
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 54829
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54830
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 22104,
+            "name": "灵狐者-GR",
+            "application_components": [
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 54681
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 54713
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54714
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54715
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54716
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 23740,
+            "name": "葵-GR",
+            "application_components": [
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 53141
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54631
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 54632
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54633
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54634
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 24006,
+            "name": "零-GR",
+            "application_components": [
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54475
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 54476
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54477
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54478
+              },
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 54657
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 25482,
+            "name": "零-水下丽影-GR",
+            "application_components": [
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 53640
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 53641
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 53642
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 53643
+              },
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 54678
+              }
+            ]
+          }
+        ],
+        "bls": [
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 26470,
+            "name": "雷豹-BL 1",
+            "application_components": [
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 53111
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 53573
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54569
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54884
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54898
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 11202,
+            "name": "飞虎队-BL",
+            "application_components": [
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 53638
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 53650
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54573
+              },
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 54599
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54647
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 24595,
+            "name": "飞虎队-BL(大炮)",
+            "application_components": [
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 54686
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54783
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54849
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54890
+              },
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 55002
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 10523,
+            "name": "曼陀罗-BL",
+            "application_components": [
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 53577
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54949
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54950
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54951
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 54952
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 10670,
+            "name": "樱-BL",
+            "application_components": [
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 53136
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 54991
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54992
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54993
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54994
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 18088,
+            "name": "潘多拉-BL",
+            "application_components": [
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 53109
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54437
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 54438
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54439
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54440
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 21631,
+            "name": "灵狐者-BL",
+            "application_components": [
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 53120
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54700
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54701
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 54702
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54703
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 21910,
+            "name": "葵-BL",
+            "application_components": [
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54735
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54736
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54737
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 54738
+              },
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 54895
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 20966,
+            "name": "零-BL",
+            "application_components": [
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 54674
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 54675
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 54676
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 54677
+              },
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 54683
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 26890,
+            "name": "零-水下丽影BL",
+            "application_components": [
+              {
+                "class": "pnst",
+                "enabled": true,
+                "component_id": 53581
+              },
+              {
+                "class": "AIHP",
+                "enabled": true,
+                "component_id": 53591
+              },
+              {
+                "class": "GRais",
+                "enabled": true,
+                "component_id": 53592
+              },
+              {
+                "class": "fdis",
+                "enabled": true,
+                "component_id": 53593
+              },
+              {
+                "class": "cess",
+                "enabled": true,
+                "component_id": 53594
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "manager": "GR",
+      "scene_records": 37,
+      "scene_record_locations": [
+        {
+          "file": "level48",
+          "component_id": 134461,
+          "enabled": false
+        },
+        {
+          "file": "level13",
+          "component_id": 132082,
+          "enabled": false
+        },
+        {
+          "file": "level23",
+          "component_id": 133987,
+          "enabled": false
+        },
+        {
+          "file": "level7",
+          "component_id": 134927,
+          "enabled": false
+        },
+        {
+          "file": "level8",
+          "component_id": 133369,
+          "enabled": false
+        },
+        {
+          "file": "level22",
+          "component_id": 134764,
+          "enabled": false
+        },
+        {
+          "file": "level17",
+          "component_id": 133183,
+          "enabled": false
+        },
+        {
+          "file": "level28",
+          "component_id": 132427,
+          "enabled": false
+        },
+        {
+          "file": "level19",
+          "component_id": 133031,
+          "enabled": false
+        },
+        {
+          "file": "level6",
+          "component_id": 135653,
+          "enabled": false
+        },
+        {
+          "file": "level21",
+          "component_id": 133358,
+          "enabled": false
+        },
+        {
+          "file": "level11",
+          "component_id": 133646,
+          "enabled": false
+        },
+        {
+          "file": "level9",
+          "component_id": 132953,
+          "enabled": false
+        },
+        {
+          "file": "level46",
+          "component_id": 133272,
+          "enabled": false
+        },
+        {
+          "file": "level20",
+          "component_id": 132612,
+          "enabled": false
+        },
+        {
+          "file": "level29",
+          "component_id": 133964,
+          "enabled": false
+        },
+        {
+          "file": "level4",
+          "component_id": 133214,
+          "enabled": false
+        },
+        {
+          "file": "level30",
+          "component_id": 132057,
+          "enabled": false
+        },
+        {
+          "file": "level47",
+          "component_id": 132012,
+          "enabled": false
+        },
+        {
+          "file": "level31",
+          "component_id": 133518,
+          "enabled": false
+        },
+        {
+          "file": "level10",
+          "component_id": 132618,
+          "enabled": false
+        },
+        {
+          "file": "level26",
+          "component_id": 132169,
+          "enabled": false
+        },
+        {
+          "file": "level44",
+          "component_id": 131880,
+          "enabled": false
+        },
+        {
+          "file": "level50",
+          "component_id": 133556,
+          "enabled": false
+        },
+        {
+          "file": "level42",
+          "component_id": 135041,
+          "enabled": false
+        },
+        {
+          "file": "level43",
+          "component_id": 132971,
+          "enabled": false
+        },
+        {
+          "file": "level49",
+          "component_id": 131789,
+          "enabled": false
+        },
+        {
+          "file": "level18",
+          "component_id": 133179,
+          "enabled": false
+        },
+        {
+          "file": "level14",
+          "component_id": 134447,
+          "enabled": false
+        },
+        {
+          "file": "level16",
+          "component_id": 132445,
+          "enabled": false
+        },
+        {
+          "file": "level3",
+          "component_id": 133856,
+          "enabled": false
+        },
+        {
+          "file": "level24",
+          "component_id": 134624,
+          "enabled": false
+        },
+        {
+          "file": "level27",
+          "component_id": 134299,
+          "enabled": false
+        },
+        {
+          "file": "level5",
+          "component_id": 135396,
+          "enabled": false
+        },
+        {
+          "file": "level25",
+          "component_id": 133724,
+          "enabled": false
+        },
+        {
+          "file": "level12",
+          "component_id": 132541,
+          "enabled": false
+        },
+        {
+          "file": "level15",
+          "component_id": 133548,
+          "enabled": false
+        }
+      ],
+      "example_scene": "level48",
+      "prefab_registries": {
+        "rl": [
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 10759,
+            "name": "奥摩BL",
+            "application_components": [
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 53129
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53611
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54486
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 54617
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 24278,
+            "name": "奥摩GR",
+            "application_components": [
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 53116
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 53569
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 54527
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54984
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 27451,
+            "name": "斯沃特BL",
+            "application_components": [
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53585
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54470
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 54725
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 54754
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 23913,
+            "name": "斯沃特GR",
+            "application_components": [
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 54466
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 54571
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 54816
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54899
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 20797,
+            "name": "曼陀罗-BL",
+            "application_components": [
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53391
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54533
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 54606
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 54706
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 22053,
+            "name": "曼陀罗-GR",
+            "application_components": [
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 53126
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 53630
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 54780
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 54940
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 27635,
+            "name": "樱-BL",
+            "application_components": [
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53114
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 53596
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54845
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 55003
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 20468,
+            "name": "樱-GR",
+            "application_components": [
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 53118
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 54572
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 54645
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54798
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 26233,
+            "name": "潘多拉-BL",
+            "application_components": [
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53119
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 53597
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 54512
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 54802
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 25608,
+            "name": "潘多拉-GR",
+            "application_components": [
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 53112
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53117
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 53128
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54682
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 10643,
+            "name": "灵狐者-BL",
+            "application_components": [
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 53132
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 53133
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53145
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 55008
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 26447,
+            "name": "灵狐者-GR",
+            "application_components": [
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 53110
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53113
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 53135
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 53787
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 10776,
+            "name": "空-BL",
+            "application_components": [
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 53122
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53143
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 54612
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54853
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 23060,
+            "name": "空-GR",
+            "application_components": [
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53121
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 53130
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 53645
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 54515
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 18550,
+            "name": "紫霞仙子-BL",
+            "application_components": [
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53115
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 54453
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 54601
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54874
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 21709,
+            "name": "紫霞仙子-GR",
+            "application_components": [
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53123
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54626
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 54627
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 54629
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 17673,
+            "name": "葵-BL",
+            "application_components": [
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 53127
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53137
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54583
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 54905
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 18030,
+            "name": "葵-GR",
+            "application_components": [
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 54511
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 54885
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54910
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 55009
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 21281,
+            "name": "赛斯BL",
+            "application_components": [
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 54524
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 54642
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54664
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 54836
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 10769,
+            "name": "赛斯GR",
+            "application_components": [
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 53140
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 53479
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 53586
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 54641
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 25808,
+            "name": "零-BL",
+            "application_components": [
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 53144
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 54473
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54656
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 54973
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 26500,
+            "name": "零-GR",
+            "application_components": [
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 53142
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53791
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 54870
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 55005
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 10040,
+            "name": "零-水下丽影-GR",
+            "application_components": [
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 53131
+              },
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53139
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 54487
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54850
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 18830,
+            "name": "零-水下丽影BL",
+            "application_components": [
+              {
+                "class": "jiaodu",
+                "enabled": true,
+                "component_id": 53125
+              },
+              {
+                "class": "grsethp",
+                "enabled": true,
+                "component_id": 53600
+              },
+              {
+                "class": "grAI",
+                "enabled": true,
+                "component_id": 54649
+              },
+              {
+                "class": "enemys_gr",
+                "enabled": true,
+                "component_id": 54767
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "manager": "dz",
+      "scene_records": 37,
+      "scene_record_locations": [
+        {
+          "file": "level48",
+          "component_id": 133154,
+          "enabled": false
+        },
+        {
+          "file": "level13",
+          "component_id": 133372,
+          "enabled": false
+        },
+        {
+          "file": "level23",
+          "component_id": 134057,
+          "enabled": false
+        },
+        {
+          "file": "level7",
+          "component_id": 134319,
+          "enabled": false
+        },
+        {
+          "file": "level8",
+          "component_id": 132240,
+          "enabled": false
+        },
+        {
+          "file": "level22",
+          "component_id": 134855,
+          "enabled": false
+        },
+        {
+          "file": "level17",
+          "component_id": 133622,
+          "enabled": false
+        },
+        {
+          "file": "level28",
+          "component_id": 131795,
+          "enabled": false
+        },
+        {
+          "file": "level19",
+          "component_id": 132052,
+          "enabled": false
+        },
+        {
+          "file": "level6",
+          "component_id": 135207,
+          "enabled": false
+        },
+        {
+          "file": "level21",
+          "component_id": 133773,
+          "enabled": false
+        },
+        {
+          "file": "level11",
+          "component_id": 133020,
+          "enabled": false
+        },
+        {
+          "file": "level9",
+          "component_id": 131850,
+          "enabled": false
+        },
+        {
+          "file": "level46",
+          "component_id": 133711,
+          "enabled": false
+        },
+        {
+          "file": "level20",
+          "component_id": 132691,
+          "enabled": false
+        },
+        {
+          "file": "level29",
+          "component_id": 132879,
+          "enabled": false
+        },
+        {
+          "file": "level4",
+          "component_id": 133642,
+          "enabled": false
+        },
+        {
+          "file": "level30",
+          "component_id": 133359,
+          "enabled": false
+        },
+        {
+          "file": "level47",
+          "component_id": 133302,
+          "enabled": false
+        },
+        {
+          "file": "level31",
+          "component_id": 132886,
+          "enabled": false
+        },
+        {
+          "file": "level10",
+          "component_id": 132856,
+          "enabled": false
+        },
+        {
+          "file": "level26",
+          "component_id": 133477,
+          "enabled": false
+        },
+        {
+          "file": "level44",
+          "component_id": 131937,
+          "enabled": false
+        },
+        {
+          "file": "level50",
+          "component_id": 133151,
+          "enabled": false
+        },
+        {
+          "file": "level42",
+          "component_id": 134117,
+          "enabled": false
+        },
+        {
+          "file": "level43",
+          "component_id": 134069,
+          "enabled": false
+        },
+        {
+          "file": "level49",
+          "component_id": 133091,
+          "enabled": false
+        },
+        {
+          "file": "level18",
+          "component_id": 133618,
+          "enabled": false
+        },
+        {
+          "file": "level14",
+          "component_id": 133140,
+          "enabled": false
+        },
+        {
+          "file": "level16",
+          "component_id": 132866,
+          "enabled": false
+        },
+        {
+          "file": "level3",
+          "component_id": 132775,
+          "enabled": false
+        },
+        {
+          "file": "level24",
+          "component_id": 133511,
+          "enabled": false
+        },
+        {
+          "file": "level27",
+          "component_id": 134375,
+          "enabled": false
+        },
+        {
+          "file": "level5",
+          "component_id": 134956,
+          "enabled": false
+        },
+        {
+          "file": "level25",
+          "component_id": 133666,
+          "enabled": false
+        },
+        {
+          "file": "level12",
+          "component_id": 132596,
+          "enabled": false
+        },
+        {
+          "file": "level15",
+          "component_id": 133605,
+          "enabled": false
+        }
+      ],
+      "example_scene": "level48",
+      "prefab_registries": {
+        "grs": [
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 17781,
+            "name": "奥摩GR",
+            "application_components": [
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54607
+              },
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54608
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 10663,
+            "name": "斯沃特GR",
+            "application_components": [
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54712
+              },
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54999
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 21314,
+            "name": "赛斯GR",
+            "application_components": [
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54623
+              },
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54868
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 26353,
+            "name": "飞虎队GR",
+            "application_components": [
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 53785
+              },
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54929
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 22110,
+            "name": "雷豹GR",
+            "application_components": [
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54494
+              },
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54856
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 11155,
+            "name": "海豹突击队GR",
+            "application_components": [
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54586
+              },
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54832
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 20823,
+            "name": "曼陀罗-GR",
+            "application_components": [
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54546
+              },
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54605
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 24789,
+            "name": "樱-GR",
+            "application_components": [
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54597
+              },
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54872
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 19479,
+            "name": "潘多拉-GR",
+            "application_components": [
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 53493
+              },
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 53786
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 19430,
+            "name": "灵狐者-GR",
+            "application_components": [
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54517
+              },
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54723
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 10865,
+            "name": "葵-GR",
+            "application_components": [
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 53587
+              },
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54508
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 11211,
+            "name": "零-GR",
+            "application_components": [
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54500
+              },
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54854
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 20414,
+            "name": "零-水下丽影-GR",
+            "application_components": [
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54666
+              },
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54806
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 18832,
+            "name": "奥特曼GR",
+            "application_components": [
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 53635
+              },
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54932
+              }
+            ]
+          }
+        ],
+        "bls": [
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 26021,
+            "name": "奥摩BL",
+            "application_components": [
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54775
+              },
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54776
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 25751,
+            "name": "斯沃特BL",
+            "application_components": [
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 53614
+              },
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54509
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 26114,
+            "name": "赛斯BL",
+            "application_components": [
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 53673
+              },
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54795
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 21626,
+            "name": "飞虎队BL",
+            "application_components": [
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 53792
+              },
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54688
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 12931,
+            "name": "雷豹BL",
+            "application_components": [
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 53576
+              },
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54833
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 26791,
+            "name": "海豹突击队BL",
+            "application_components": [
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 53794
+              },
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54670
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 19334,
+            "name": "曼陀罗-BL",
+            "application_components": [
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54559
+              },
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54893
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 23982,
+            "name": "零-水下丽影BL",
+            "application_components": [
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 53639
+              },
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54886
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 22355,
+            "name": "樱-BL",
+            "application_components": [
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 53496
+              },
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54933
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 26748,
+            "name": "潘多拉-BL",
+            "application_components": [
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 53602
+              },
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54784
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 20241,
+            "name": "灵狐者-BL",
+            "application_components": [
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 53784
+              },
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54766
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 9987,
+            "name": "葵-BL",
+            "application_components": [
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54538
+              },
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54843
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 10908,
+            "name": "零-BL",
+            "application_components": [
+              {
+                "class": "dai",
+                "enabled": true,
+                "component_id": 54755
+              },
+              {
+                "class": "AIHPs",
+                "enabled": true,
+                "component_id": 54979
+              }
+            ]
+          }
+        ],
+        "knif1": [
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 20938,
+            "name": "shovel",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 54904
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 22904,
+            "name": "shovel 1",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 53648
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 19720,
+            "name": "shovel (4)",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 54943
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 24931,
+            "name": "shovel (3)",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 53582
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 26137,
+            "name": "shovel (2)",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 54584
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 26323,
+            "name": "shovel (1)",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 54594
+              }
+            ]
+          }
+        ],
+        "knif2": [
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 25852,
+            "name": "屠龙",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 54504
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 11367,
+            "name": "屠龙2",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 54746
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 10229,
+            "name": "屠龙3",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 54672
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 23507,
+            "name": "屠龙4",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 53623
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 22084,
+            "name": "红水晶尼泊尔",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 53778
+              }
+            ]
+          }
+        ],
+        "knif3": [
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 23990,
+            "name": "擎天",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 54745
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 24934,
+            "name": "擎天秘银",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 54803
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 24411,
+            "name": "擎王者",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 54779
+              }
+            ]
+          }
+        ],
+        "knif4": [
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 27052,
+            "name": "axeup",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 54630
+              }
+            ]
+          },
+          {
+            "file": "sharedassets3.assets",
+            "path_id": 22072,
+            "name": "axe",
+            "application_components": [
+              {
+                "class": "ite3p",
+                "enabled": true,
+                "component_id": 54495
+              }
+            ]
+          }
+        ],
+        "anis": [
+          "k3",
+          "k2",
+          "k4",
+          "k6"
+        ]
+      }
+    }
+  ],
+  "controller_defaults": [
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53408,
+      "class": "GRais",
+      "name": "雷豹-GR",
+      "enabled": true,
+      "defaults": {
+        "stag": "BL",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": true,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53592,
+      "class": "GRais",
+      "name": "零-水下丽影BL",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": false,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53624,
+      "class": "GRais",
+      "name": "雷豹-GR (步枪)",
+      "enabled": true,
+      "defaults": {
+        "stag": "BL",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": true,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53638,
+      "class": "GRais",
+      "name": "飞虎队-BL",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": true,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53640,
+      "class": "GRais",
+      "name": "零-水下丽影-GR",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": false,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54439,
+      "class": "GRais",
+      "name": "潘多拉-BL",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": false,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54462,
+      "class": "GRais",
+      "name": "曼陀罗-GR",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": false,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54475,
+      "class": "GRais",
+      "name": "零-GR",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": false,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54521,
+      "class": "GRais",
+      "name": "飞虎队-GR(大炮)",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": true,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54634,
+      "class": "GRais",
+      "name": "葵-GR",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": false,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54674,
+      "class": "GRais",
+      "name": "零-BL",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": false,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54703,
+      "class": "GRais",
+      "name": "灵狐者-BL",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": false,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54715,
+      "class": "GRais",
+      "name": "灵狐者-GR",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": false,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54736,
+      "class": "GRais",
+      "name": "葵-BL",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": false,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54783,
+      "class": "GRais",
+      "name": "飞虎队-BL(大炮)",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": true,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54830,
+      "class": "GRais",
+      "name": "潘多拉-GR",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": false,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54884,
+      "class": "GRais",
+      "name": "雷豹-BL 1",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": true,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54950,
+      "class": "GRais",
+      "name": "曼陀罗-BL",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": false,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54961,
+      "class": "GRais",
+      "name": "樱-GR",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": false,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54992,
+      "class": "GRais",
+      "name": "樱-BL",
+      "enabled": true,
+      "defaults": {
+        "stag": "GR",
+        "type": 0,
+        "speed": 6.0,
+        "fus": false,
+        "nan": false,
+        "id": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53586,
+      "class": "grAI",
+      "name": "赛斯GR",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": true,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53597,
+      "class": "grAI",
+      "name": "潘多拉-BL",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53630,
+      "class": "grAI",
+      "name": "曼陀罗-GR",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53645,
+      "class": "grAI",
+      "name": "空-GR",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53787,
+      "class": "grAI",
+      "name": "灵狐者-GR",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54470,
+      "class": "grAI",
+      "name": "斯沃特BL",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": true,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54486,
+      "class": "grAI",
+      "name": "奥摩BL",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": true,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54533,
+      "class": "grAI",
+      "name": "曼陀罗-BL",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54583,
+      "class": "grAI",
+      "name": "葵-BL",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54626,
+      "class": "grAI",
+      "name": "紫霞仙子-GR",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54649,
+      "class": "grAI",
+      "name": "零-水下丽影BL",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54656,
+      "class": "grAI",
+      "name": "零-BL",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54664,
+      "class": "grAI",
+      "name": "赛斯BL",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": true,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54682,
+      "class": "grAI",
+      "name": "潘多拉-GR",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54798,
+      "class": "grAI",
+      "name": "樱-GR",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54845,
+      "class": "grAI",
+      "name": "樱-BL",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54850,
+      "class": "grAI",
+      "name": "零-水下丽影-GR",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54853,
+      "class": "grAI",
+      "name": "空-BL",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54874,
+      "class": "grAI",
+      "name": "紫霞仙子-BL",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54899,
+      "class": "grAI",
+      "name": "斯沃特GR",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": true,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54910,
+      "class": "grAI",
+      "name": "葵-GR",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54984,
+      "class": "grAI",
+      "name": "奥摩GR",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": true,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 55005,
+      "class": "grAI",
+      "name": "零-GR",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 55008,
+      "class": "grAI",
+      "name": "灵狐者-BL",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "level43",
+      "component_id": 134916,
+      "class": "grAI",
+      "name": "葵-BL",
+      "enabled": true,
+      "defaults": {
+        "se": false,
+        "id": 0,
+        "item": 0,
+        "nan": false,
+        "type": "0"
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53496,
+      "class": "dai",
+      "name": "樱-BL",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53587,
+      "class": "dai",
+      "name": "葵-GR",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53635,
+      "class": "dai",
+      "name": "奥特曼GR",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53639,
+      "class": "dai",
+      "name": "零-水下丽影BL",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53673,
+      "class": "dai",
+      "name": "赛斯BL",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53786,
+      "class": "dai",
+      "name": "潘多拉-GR",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53792,
+      "class": "dai",
+      "name": "飞虎队BL",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53794,
+      "class": "dai",
+      "name": "海豹突击队BL",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54509,
+      "class": "dai",
+      "name": "斯沃特BL",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54538,
+      "class": "dai",
+      "name": "葵-BL",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54559,
+      "class": "dai",
+      "name": "曼陀罗-BL",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54597,
+      "class": "dai",
+      "name": "樱-GR",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54605,
+      "class": "dai",
+      "name": "曼陀罗-GR",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54607,
+      "class": "dai",
+      "name": "奥摩GR",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54623,
+      "class": "dai",
+      "name": "赛斯GR",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54723,
+      "class": "dai",
+      "name": "灵狐者-GR",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54755,
+      "class": "dai",
+      "name": "零-BL",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54766,
+      "class": "dai",
+      "name": "灵狐者-BL",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54776,
+      "class": "dai",
+      "name": "奥摩BL",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54784,
+      "class": "dai",
+      "name": "潘多拉-BL",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54806,
+      "class": "dai",
+      "name": "零-水下丽影-GR",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54832,
+      "class": "dai",
+      "name": "海豹突击队GR",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54833,
+      "class": "dai",
+      "name": "雷豹BL",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54854,
+      "class": "dai",
+      "name": "零-GR",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54856,
+      "class": "dai",
+      "name": "雷豹GR",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54929,
+      "class": "dai",
+      "name": "飞虎队GR",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54999,
+      "class": "dai",
+      "name": "斯沃特GR",
+      "enabled": true,
+      "defaults": {
+        "wetype": 0,
+        "ttag": "BLd",
+        "fus": false,
+        "item": 0
+      }
+    }
+  ],
+  "team_agent_and_animator_settings": [
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53408,
+      "game_object_name": "雷豹-GR",
+      "game_object_id": 25055,
+      "components": [
+        {
+          "id": 50087,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7443
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51786,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 20.0,
+            "m_AngularSpeed": 500.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 4
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53592,
+      "game_object_name": "零-水下丽影BL",
+      "game_object_id": 26890,
+      "components": [
+        {
+          "id": 50051,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7434
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51696,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53624,
+      "game_object_name": "雷豹-GR (步枪)",
+      "game_object_id": 20200,
+      "components": [
+        {
+          "id": 50278,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7444
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51722,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 20.0,
+            "m_AngularSpeed": 500.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 4
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53638,
+      "game_object_name": "飞虎队-BL",
+      "game_object_id": 11202,
+      "components": [
+        {
+          "id": 50345,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7444
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51798,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 4
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 53640,
+      "game_object_name": "零-水下丽影-GR",
+      "game_object_id": 25482,
+      "components": [
+        {
+          "id": 50064,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7434
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51705,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54439,
+      "game_object_name": "潘多拉-BL",
+      "game_object_id": 18088,
+      "components": [
+        {
+          "id": 50194,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7434
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51714,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54462,
+      "game_object_name": "曼陀罗-GR",
+      "game_object_id": 26127,
+      "components": [
+        {
+          "id": 50205,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7434
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51719,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54475,
+      "game_object_name": "零-GR",
+      "game_object_id": 24006,
+      "components": [
+        {
+          "id": 50206,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7434
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51724,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54521,
+      "game_object_name": "飞虎队-GR(大炮)",
+      "game_object_id": 20767,
+      "components": [
+        {
+          "id": 51800,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 4
+          }
+        },
+        {
+          "id": 50050,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7442
+            },
+            "m_ApplyRootMotion": false
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54634,
+      "game_object_name": "葵-GR",
+      "game_object_id": 23740,
+      "components": [
+        {
+          "id": 50236,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7434
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51747,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54674,
+      "game_object_name": "零-BL",
+      "game_object_id": 20966,
+      "components": [
+        {
+          "id": 50246,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7434
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51750,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54703,
+      "game_object_name": "灵狐者-BL",
+      "game_object_id": 21631,
+      "components": [
+        {
+          "id": 50255,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7434
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51753,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54715,
+      "game_object_name": "灵狐者-GR",
+      "game_object_id": 22104,
+      "components": [
+        {
+          "id": 50260,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7434
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51755,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54736,
+      "game_object_name": "葵-BL",
+      "game_object_id": 21910,
+      "components": [
+        {
+          "id": 50265,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7434
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51758,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54783,
+      "game_object_name": "飞虎队-BL(大炮)",
+      "game_object_id": 24595,
+      "components": [
+        {
+          "id": 50213,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7442
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51734,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 4
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54830,
+      "game_object_name": "潘多拉-GR",
+      "game_object_id": 11516,
+      "components": [
+        {
+          "id": 50287,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7434
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51769,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54884,
+      "game_object_name": "雷豹-BL 1",
+      "game_object_id": 26470,
+      "components": [
+        {
+          "id": 50283,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7443
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51780,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 4
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54950,
+      "game_object_name": "曼陀罗-BL",
+      "game_object_id": 10523,
+      "components": [
+        {
+          "id": 50329,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7434
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51794,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54961,
+      "game_object_name": "樱-GR",
+      "game_object_id": 10463,
+      "components": [
+        {
+          "id": 50332,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7434
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51795,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "sharedassets3.assets",
+      "component_id": 54992,
+      "game_object_name": "樱-BL",
+      "game_object_id": 10670,
+      "components": [
+        {
+          "id": 50340,
+          "type": "Animator",
+          "fields": {
+            "m_Enabled": 1,
+            "m_Controller": {
+              "m_FileID": 0,
+              "m_PathID": 7434
+            },
+            "m_ApplyRootMotion": false
+          }
+        },
+        {
+          "id": 51801,
+          "type": "NavMeshAgent",
+          "fields": {
+            "m_Enabled": 1,
+            "m_AgentTypeID": 0,
+            "m_Radius": 0.4000000059604645,
+            "m_Speed": 3.5,
+            "m_Acceleration": 8.0,
+            "m_AngularSpeed": 120.0,
+            "m_StoppingDistance": 0.0,
+            "m_AutoTraverseOffMeshLink": true,
+            "m_AutoBraking": true,
+            "m_AutoRepath": true,
+            "m_Height": 1.850000023841858,
+            "m_WalkableMask": 4294967295,
+            "m_ObstacleAvoidanceType": 1
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Shanxi has not been matched to an internal scene name.",
+    "No native/controller snapshot or installed APK hash from the phone.",
+    "Failed original bundle decode ranges include level32 through level41.",
+    "Sharedassets3.assets also has a TD component with empty prefab lists; the 37 scene TD records reference the same 10 GR + 10 BL character prefabs."
+  ]
+}

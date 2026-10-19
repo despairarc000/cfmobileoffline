@@ -1,0 +1,172 @@
+{
+  "native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "evidence": "host ARM execution with mocked Unity returns",
+  "boundary": "No Android, actual RNG, physics, NavMesh or installed-build verification",
+  "bot_damage_gate": {
+    "range": {
+      "min_inclusive": 0,
+      "max_exclusive": 1,
+      "returned": 0
+    },
+    "exit_pc": "0xd19640",
+    "entered_damage_body": false
+  },
+  "player_damage_controls": [
+    {
+      "range": {
+        "min_inclusive": 0,
+        "max_exclusive": 2,
+        "returned": 0
+      },
+      "exit_pc": "0xd19330",
+      "entered_damage_body": false
+    },
+    {
+      "range": {
+        "min_inclusive": 0,
+        "max_exclusive": 2,
+        "returned": 1
+      },
+      "exit_pc": "0xd192f4",
+      "entered_damage_body": true
+    }
+  ],
+  "GRais_frame_gate": [
+    {
+      "frame": 0,
+      "passes": true
+    },
+    {
+      "frame": 1,
+      "passes": false
+    },
+    {
+      "frame": 2,
+      "passes": false
+    },
+    {
+      "frame": 3,
+      "passes": false
+    },
+    {
+      "frame": 4,
+      "passes": false
+    },
+    {
+      "frame": 5,
+      "passes": true
+    },
+    {
+      "frame": 6,
+      "passes": false
+    },
+    {
+      "frame": 7,
+      "passes": false
+    },
+    {
+      "frame": 8,
+      "passes": false
+    },
+    {
+      "frame": 9,
+      "passes": false
+    },
+    {
+      "frame": 10,
+      "passes": true
+    },
+    {
+      "frame": 11,
+      "passes": false
+    },
+    {
+      "frame": 12,
+      "passes": false
+    },
+    {
+      "frame": 13,
+      "passes": false
+    },
+    {
+      "frame": 14,
+      "passes": false
+    },
+    {
+      "frame": 15,
+      "passes": true
+    },
+    {
+      "frame": 16,
+      "passes": false
+    },
+    {
+      "frame": 17,
+      "passes": false
+    },
+    {
+      "frame": 18,
+      "passes": false
+    },
+    {
+      "frame": 19,
+      "passes": false
+    }
+  ],
+  "mode_activation_prefixes": [
+    {
+      "stt_sa": 1,
+      "activation_calls": [
+        {
+          "component": "mos",
+          "enabled": 0
+        },
+        {
+          "component": "TD",
+          "enabled": 1
+        }
+      ],
+      "TD_jm": false,
+      "scope": "Native selection and activation prefix; scene lifecycle mocked"
+    },
+    {
+      "stt_sa": 7,
+      "activation_calls": [
+        {
+          "component": "mos",
+          "enabled": 0
+        },
+        {
+          "component": "TD",
+          "enabled": 1
+        }
+      ],
+      "TD_jm": true,
+      "scope": "Native selection and activation prefix; scene lifecycle mocked"
+    },
+    {
+      "stt_sa": 8,
+      "activation_calls": [
+        {
+          "component": "GR",
+          "enabled": 1
+        },
+        {
+          "component": "grhp",
+          "enabled": 1
+        },
+        {
+          "component": "mos",
+          "enabled": 0
+        },
+        {
+          "component": "TD",
+          "enabled": 0
+        }
+      ],
+      "TD_jm": false,
+      "scope": "Native selection and activation prefix; scene lifecycle mocked"
+    }
+  ],
+  "assertions": "passed"
+}

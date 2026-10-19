@@ -1,8 +1,16 @@
 # Version 3 technical plan
 
-Owner: Codex. Branch: version3/implementation3. Updated: 2026-10-18.
+Owner: Codex. Branch: version3/implementation3. Updated: 2026-10-19.
 
-**E1/E1D and E2 are implemented, host-verified laboratory candidates. The wider adaptive architecture remains proposed; Android installation and in-game acceptance are pending.** No host result is presented as confirmed runtime gameplay.
+**E1/E1D and E2 are host-verified grAI laboratory candidates. The user reports E2 did not work in Shanxi two-team respawn mode. The original team-mode chain instead uses TD/GRais, which these hooks do not cover. No gameplay acceptance is established. The wider adaptive architecture remains proposed.** No host result is presented as confirmed runtime gameplay.
+
+## Controller-scope revision (2026-10-19)
+
+Read [mode/controller routing](knowledge-system/findings/OFFLINE_AI_CONTROLLER_ROUTING.md), [team behavior](knowledge-system/findings/TEAM_BOT_BEHAVIOR.md), and [audit index](knowledge-system/vault/OFFLINE_AI_AUDIT_2026-10-19.md). The user identified Shanxi, two teams/team scores, respawn on death after reporting E2 unsuccessful. Static mode selection (`stt.sa=1`, TD enabled/jm=false), all 37 decoded scene TD registries and their twenty GRais/AIHP/fdis/cess/pnst prefabs strongly explain the mismatch. This is not an independently verified installed-build or live-controller trace, and the exact internal Shanxi scene remains unidentified.
+
+Preserve E1/E1D/E2 as grAI experiments; their successful host tests do not establish applicability to team play. Stop treating grAI behavior as universal offline AI. TD grf/blf are runtime spawn-point arrays; grs/bls are character registries. GRais uses InvokeRepeating plus a modulo-five frame gate, separate perception/aim/health owners and destroy/recreate respawn. Original kiddai has an unreachable Range(0,1)==1 damage gate under Unity integer semantics, verified by bounded original-byte replay with mocked returns. Separate dz/dai third-person melee exists, but rifle-bot gun/knife restoration remains unmapped.
+
+Next implementation scope is a build-pinned, visible activation diagnostic on the actual team owner followed by one bounded movement action through its original gates. Map the shared owners, scheduling, LOS target identity and replacement lifecycle first. Do not reuse grAI field offsets or its retained-instance assumptions. Original-byte activation/damage/frame replays passed; no gameplay change, damage fix or new APK is introduced by this research revision. Runtime identity, usable movement, melee compatibility and mobile costs remain acceptance work.
 
 ## Goal and current evidence
 
@@ -47,7 +55,7 @@ A complete APK was rebuilt and signed/verified with a local verification-only ke
 
 The original bundle has demonstrated stale ZIP CRC metadata and some blocks that standard Unity LZ4 decoding rejects. The builder repairs only the exact known ZIP CRC metadata, preserving the original uncompressed bundle bytes. It does not claim to repair Unity data or infer facts from failed decode ranges.
 
-## Phone acceptance gate — pending
+## Historical grAI phone acceptance gate — not passed
 
 Use the [small Termux workflow](implementation/termux/README.md) to reuse cf_original.apk locally, apply the guarded native change, sign the entire new APK and verify it. Do not install a loose .so, silently uninstall an existing app, or overwrite the original. If signature compatibility blocks installation, stop and preserve app data.
 
@@ -79,4 +87,5 @@ During a bounded 2.5-second reposition, suppress new original kd calls, set the 
 
 Host gate: exact hash/range/rollback/ELF geometry; original kd firing gates; original/relocated ARM execution; two-shot/cooldown/cover/complete-path/failure controls, independent bots/table capacity, no concealed target reads, lifecycle exclusions and ABI preservation. Then complete APK rebuild/signature/asset integrity with host-only key. Phone gameplay and cover effectiveness remain pending. Existing original APK is ~/storage/shared/cfmobileoffline/cf.apk; no new game download is required.
 
-E2 final layout: the compiled ARM policy/stubs fit in existing RX padding (3,315 bytes ending 0xF60D33), so no added segment is needed. Six ranges include the kd call, Update epilogue, Start reset hook, payload and RX/RW header sizes. Final native SHA-256 is 464f4293ad1f36b6377f18142e097c3d71fadd2f6a158d4014c8d0ea7953006c. All 34 host tests and complete APK signing/asset checks passed. E2 remains a phone-untested shoot/reposition experiment; no melee travel or guaranteed hiding is claimed. Read knowledge-system/experiments/GRAI_SHOOT_REPOSITION_E2_RESULTS.md.
+E2 final layout: the compiled ARM policy/stubs fit in existing RX padding (3,315 bytes ending 0xF60D33), so no added segment is needed. Six ranges include the kd call, Update epilogue, Start reset hook, payload and RX/RW header sizes. Final native SHA-256 is 464f4293ad1f36b6377f18142e097c3d71fadd2f6a158d4014c8d0ea7953006c. All 34 host tests and complete APK signing/asset checks passed. The user subsequently reported an unsuccessful test in two-team respawn mode (2026-10-19); static analysis maps that mode to TD/GRais outside E2's hooks. E2 has no accepted gameplay result; no melee travel or guaranteed hiding is claimed. Read knowledge-system/experiments/GRAI_SHOOT_REPOSITION_E2_RESULTS.md.
+

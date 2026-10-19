@@ -259,16 +259,93 @@
     {
       "id": "grai-e2",
       "kind": "experiment",
-      "label": "E2 two-shot cover-seeking reposition; host verified, phone pending",
+      "label": "E2 grAI-only experiment; host verified, team-mode user report unsuccessful",
       "path": "knowledge-system/experiments/GRAI_SHOOT_REPOSITION_E2_RESULTS.md",
       "evidence": "confirmed-static plus host execution; no Android result"
     },
     {
       "id": "grai-weapon-boundary",
       "kind": "finding",
-      "label": "Firearm registry and unmapped melee integration",
+      "label": "grAI firearm registry; distinct dz/dai melee, team switching unresolved",
       "path": "knowledge-system/findings/GRAI_WEAPON_SWITCHING_BOUNDARY.md",
       "evidence": "confirmed-static, bounded to decoded registry"
+    },
+    {
+      "id": "team-controller-routing",
+      "kind": "finding",
+      "label": "Original mode routing: TD/GRais versus GR/grAI",
+      "path": "knowledge-system/findings/OFFLINE_AI_CONTROLLER_ROUTING.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "team-gr-ais",
+      "kind": "class",
+      "label": "GRais team bot controller",
+      "path": "knowledge-system/findings/TEAM_BOT_BEHAVIOR.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "team-td",
+      "kind": "class",
+      "label": "TD team spawner, score and match owner",
+      "path": "knowledge-system/findings/TEAM_BOT_BEHAVIOR.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "team-fdis",
+      "kind": "class",
+      "label": "fdis target visibility and selection",
+      "path": "knowledge-system/findings/TEAM_BOT_BEHAVIOR.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "team-cess",
+      "kind": "class",
+      "label": "cess aim owner",
+      "path": "knowledge-system/findings/TEAM_BOT_BEHAVIOR.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "team-aihp",
+      "kind": "class",
+      "label": "AIHP death and replacement respawn",
+      "path": "knowledge-system/findings/TEAM_BOT_BEHAVIOR.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "team-knife-dai",
+      "kind": "class",
+      "label": "dz/dai distinct melee family",
+      "path": "knowledge-system/findings/TEAM_BOT_BEHAVIOR.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "offline-ai-catalog",
+      "kind": "finding",
+      "label": "Selected 176-type / 1194-method AI index",
+      "path": "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "offline-ai-wiring",
+      "kind": "finding",
+      "label": "Decoded mode/prefab and team agent wiring",
+      "path": "knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "team-gate-replay",
+      "kind": "experiment",
+      "label": "Original ARM gate replay with mocked Unity calls",
+      "path": "knowledge-system/experiments/TEAM_BOT_GATE_REPLAY.json",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "e2-user-report-team",
+      "kind": "experiment",
+      "label": "User reports E2 unsuccessful in Shanxi two-team respawn",
+      "path": "knowledge-system/experiments/GRAI_SHOOT_REPOSITION_E2_RESULTS.md",
+      "evidence": "user-observation"
     }
   ],
   "edges": [
@@ -496,6 +573,77 @@
       "from": "grai-e2",
       "to": "combat-damage-death",
       "relation": "preserves-original-shot-and-lifecycle-ownership"
+    },
+    {
+      "from": "team-controller-routing",
+      "to": "rawlib",
+      "relation": "derived-from-original-native"
+    },
+    {
+      "from": "team-controller-routing",
+      "to": "dump",
+      "relation": "corroborated-by-generated-metadata"
+    },
+    {
+      "from": "team-controller-routing",
+      "to": "offline-ai-wiring",
+      "relation": "corroborated-by-serialized-prefabs"
+    },
+    {
+      "from": "team-controller-routing",
+      "to": "team-td",
+      "relation": "routes-team-mode-to"
+    },
+    {
+      "from": "team-td",
+      "to": "team-gr-ais",
+      "relation": "instantiates-and-binds"
+    },
+    {
+      "from": "team-fdis",
+      "to": "team-gr-ais",
+      "relation": "supplies-visibility-flags-and-target"
+    },
+    {
+      "from": "team-gr-ais",
+      "to": "team-cess",
+      "relation": "delegates-aim"
+    },
+    {
+      "from": "team-aihp",
+      "to": "team-td",
+      "relation": "requests-replacement-on-non-elimination-death"
+    },
+    {
+      "from": "team-gr-ais",
+      "to": "team-aihp",
+      "relation": "reads-health-and-attempts-bot-damage"
+    },
+    {
+      "from": "team-gate-replay",
+      "to": "team-gr-ais",
+      "relation": "checks-original-frame-and-damage-gates"
+    },
+    {
+      "from": "e2-user-report-team",
+      "to": "team-controller-routing",
+      "relation": "motivates-controller-scope-correction"
+    },
+    {
+      "from": "grai-e2",
+      "to": "team-gr-ais",
+      "relation": "does-not-hook"
+    },
+    {
+      "from": "team-knife-dai",
+      "to": "team-gr-ais",
+      "relation": "no-safe-weapon-switch-contract-established"
+    },
+    {
+      "from": "offline-ai-catalog",
+      "to": "team-controller-routing",
+      "relation": "indexes-related-controllers-and-helpers"
     }
   ]
 }
+

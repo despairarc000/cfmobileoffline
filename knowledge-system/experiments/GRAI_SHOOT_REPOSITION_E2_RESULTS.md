@@ -1,6 +1,14 @@
 # E2: two-shot / cover-seeking reposition experiment
 
-Date: 2026-10-18. Branch: version3/implementation3. Owner: Codex. Status: implemented, host-verified, complete APK signing/integrity verified; Android behavior pending. User could not confidently distinguish E1 and asked for visible combat movement, shoot/hide, and melee travel/stabs. No successful E1/E1D phone result was supplied.
+Date: 2026-10-18. Branch: version3/implementation3. Owner: Codex. Status: host checks passed; user reports unsuccessful phone test in Shanxi two-team respawn mode. No gameplay acceptance. See the dated scope correction below. User could not confidently distinguish E1 and asked for visible combat movement, shoot/hide, and melee travel/stabs. No successful E1/E1D phone result was supplied.
+
+## Phone report and controller correction (2026-10-19)
+
+**User-observation:** the user says the change did not work, then identifies Shanxi, respawn after death, two teams/team scores. A specific crash, installed APK/native hash, internal scene name and live controller snapshot were not supplied; do not invent them. Existing host signing/byte-policy results below remain valid within their stated scope.
+
+**Confirmed-static / inferred diagnosis:** [the wider controller audit](../findings/OFFLINE_AI_CONTROLLER_ROUTING.md) maps original team respawn to TD and its twenty GRais character prefabs. E2 hooks only grAI.Start/Update. The team owner chain and distinct respawn explain why this candidate would not change those bots. This strongly supports controller-scope mismatch; it does not prove which exact APK was installed or exclude every other cause. The expected sequence below describes the grAI policy, not an observed phone result.
+
+Next work is a visible diagnostic tied to the actual team controller and its build, followed by a separately specified bounded experiment. This research update does not publish another APK. Melee infrastructure in dz/dai is now indexed, but switching the TD rifle bot safely remains unresolved.
 
 ## Observable behavior and scope
 
@@ -36,6 +44,7 @@ Complete unsigned APK rebuilding passed CRC/readback/unaltered-entry checks. The
 
 The user confirmed the local original is ~/storage/shared/cfmobileoffline/cf.apk. Download only patch/tooling files, build with --shoot-reposition into cf_shoot_reposition_e2.apk beside that original, using the existing persistent cfmobileoffline-test.keystore/alias. Manually install the complete signed APK. No game download, root, ADB or Frida is required. Stop on signature conflict without uninstalling or deleting saves.
 
-Use a mode actually running grAI. Record map/mode, weapon and bot count, and a 20–30 second video of one visible bot engaging you near an obstacle. Compare to the preserved original with similar conditions. Look for a short burst followed by a clear backward/sideways move, then resumed fire. A move into open space is fallback retreat, not verified hiding. If no movement changes, first establish active controller identity rather than assuming a policy failure. Check ordinary roaming, shooting/reload, a second bot, death/respawn, damage and frame responsiveness. No phone result has been recorded.
+Use a mode actually running grAI. Record map/mode, weapon and bot count, and a 20–30 second video of one visible bot engaging you near an obstacle. Compare to the preserved original with similar conditions. Look for a short burst followed by a clear backward/sideways move, then resumed fire. A move into open space is fallback retreat, not verified hiding. If no movement changes, first establish active controller identity rather than assuming a policy failure. Check ordinary roaming, shooting/reload, a second bot, death/respawn, damage and frame responsiveness. An unsuccessful user-reported two-team respawn test is now recorded above; no accepted grAI gameplay comparison exists.
 
 Reject/revise on crash, stuck cycling, altered damage/ammo/weapon ownership, unwanted stopping, firing during the intended movement phase, invalid route churn, missing respawn behavior or unacceptable performance. E2 allocates a path object at search time and performs bounded path/ray checks; mobile cost is unprofiled. Restore the preserved known-good complete APK through a signing-compatible data-preserving path. Native rollback --shoot-reposition restores exact original bytes into a separate output; a loose .so is not installable.
+

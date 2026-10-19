@@ -3,6 +3,11 @@
 Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`. The vault retains research records; a host-verified E1 native candidate now lives under `implementation/`. No in-game adaptive AI success is established.
 
 ## Current Codex investigation
+- [2026-10-19 wider AI audit and unsuccessful team-mode E2 report](OFFLINE_AI_AUDIT_2026-10-19.md)
+- [Mode/controller routing and family inventory](../findings/OFFLINE_AI_CONTROLLER_ROUTING.md)
+- [GRais team movement, combat, damage and replacement lifecycle](../findings/TEAM_BOT_BEHAVIOR.md)
+- [1,194-method selected AI function catalog](OFFLINE_AI_FUNCTION_CATALOG.json)
+- [Mode/prefab and agent wiring](OFFLINE_AI_MODE_WIRING.json)
 - [Verified original-APK control ownership](../findings/GRAI_ORIGINAL_APK_CONTROL_FLOW.md)
 - [E1 recovery decision](../decisions/GRAI_RECOVERY_E1.md)
 - [E1 completed host results and pending phone protocol](../experiments/GRAI_RECOVERY_E1_RESULTS.md)
@@ -53,3 +58,4 @@ Historical docs may contain prior relative paths; follow the current ICM routes 
 
 ## Local Android iteration and signing
 - [Termux local APK reuse, signing and install limitations](TERMUX_APK_UPDATE_WORKFLOW.md)
+
