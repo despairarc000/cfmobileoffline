@@ -165,6 +165,8 @@ def compare(graph):
     same=(team_paths==melee_paths)
     ta=ptr_id(team['animator']['avatar']); ma=ptr_id(melee['animator']['avatar'])
     tc=ptr_id(team['animator']['controller']); mc=ptr_id(melee['animator']['controller'])
+    if tc != 7434:
+        raise EvidenceError(f'team Animator controller {tc} contradicts original catalog 7434')
     # Avatar pointer equality is suggestive only; no visual equip claim.
     return {'evidence':'static original Unity serialized object graph; not phone/animation runtime',
             'team':team, 'melee':melee, 'knife':knife,
