@@ -65,3 +65,39 @@ python3 knowledge-system/evidence/diagnostics/extract_original_unityfs_node.py /
 ```
 
 The tool verifies the exact original hash and refuses edited APKs. **Do not commit or redistribute the resulting original game asset**. The follow-up is to inspect original GameObjects `10463`, `24789`, `25852` in the extracted node using an asset reader that preserves their source object IDs and type trees, then map `Animator.m_Avatar`, `m_Controller`, parent/child Transform chains, `GRais.shou` / `dai.shou`, clip transitions and knife pivot. Until those are verified, a visual melee switch is unapproved and Steps 3–5 remain blocked by missing compatibility/runtime evidence.
+
+## Continuation: original serialized rig comparator (2026-10-20)
+
+A second **read-only** tool now follows the selective UnityFS extractor: [inspect_original_melee_rigs.py](../evidence/diagnostics/inspect_original_melee_rigs.py) plus [its host-only tests](../evidence/diagnostics/test_inspect_original_melee_rigs.py).
+
+It accepts the extracted authentic `sharedassets3.assets` node (not the damaged UnityFS bundle), uses UnityPy to index serialized objects by their original PathIDs and type trees, and inspects exactly:
+
+- TD `樱-GR` GameObject `10463` and its required Animator/controller `7434`, Avatar pointer, root/child Transforms, bone names, and SkinnedMeshRenderer bone/root/mesh references.
+- Melee `樱-GR` GameObject `24789` and its Animator/controller/Avatar/hierarchy.
+- Third-person knife `屠龙` GameObject `25852`, root Transform, scale/pivot, child hierarchy and attached component type names.
+
+The comparator checks that referenced local objects exist, component types agree, child parents do not contradict their Transform links, there are no cycles or duplicate Transform paths, and all three expected source names match. It deliberately does **not** decode unknown IL2CPP MonoBehaviour type trees, assume same-name rigs are identical, or claim that equal Avatar IDs prove playable knife animation. Any required missing object/type-tree aborts instead of inventing references. It only prints a static JSON report or writes a **new**, never-overwritten report file; it never changes the assets.
+
+To reproduce after the **exact original APK** has been checked and selectively extracted (see extractor section above), on a compatible development machine:
+
+```sh
+python3 -m pip install lz4 UnityPy
+python3 knowledge-system/evidence/diagnostics/extract_original_unityfs_node.py \
+  /path/to/original/cf.apk /path/to/new/sharedassets3.original.assets
+python3 knowledge-system/evidence/diagnostics/inspect_original_melee_rigs.py \
+  /path/to/new/sharedassets3.original.assets \
+  --output /path/to/new/private-melee-rig-report.json
+```
+
+Never commit or upload the original extracted Unity asset; review the JSON for original game IDs and potentially sensitive internal names before sharing it. Run synthetic regression tests locally from `knowledge-system/evidence/diagnostics`:
+
+```sh
+python3 -m unittest discover -p 'test_*original*py' -v
+python3 -m unittest test_inspect_original_melee_rigs -v
+```
+
+**Host check:** 22/22 Python tests passed: 9 extractor ZIP/UnityFS synthetic scenarios and 13 synthetic serialized-object-graph scenarios (including mismatched Avatar, wrong TD Animator controller, unknown scripts, malformed links, missing objects, hierarchy cycles/parent mismatch and duplicate paths). These did **not** use the authentic APK and do not prove UnityPy can decode every required type tree or that the knife is compatible.
+
+**Authenticated asset limitation:** The original 1.063 GB APK is visible in the user's connected Drive, but its connected raw-file download has a 256 MiB provider limit and refused this file. The exact original data could not be obtained for this run; there is **no real Avatar, skeleton, hand, clip or equip test result**. The installed-phone Step 1 trace is separately pending.
+
+The first real comparison should report `same_avatar_local_path_id`, `identical_named_transform_paths`, both controller IDs, and candidate hand Transform paths. If the original controller has external references or required objects cannot be decoded, capture the precise refusal and seek an intact authorized source or runtime observation; do not replace data or promote heuristic similarity to verified compatibility. Even matching static rigs leave AnimatorOverrideController clips, `GRais.shou` attachment and in-game gun/knife restoration unverified. Step 3 is **not** implemented or automatically authorized by this analysis.
