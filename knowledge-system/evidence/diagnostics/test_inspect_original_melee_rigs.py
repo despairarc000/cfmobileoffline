@@ -1,7 +1,12 @@
 import copy
+import hashlib
+from unittest.mock import patch
+import sys
+import tempfile
+from pathlib import Path
 import unittest
 from types import SimpleNamespace
-from inspect_original_melee_rigs import ObjectGraph, EvidenceError, compare, ptr_id
+from inspect_original_melee_rigs import ObjectGraph, EvidenceError, compare, ptr_id, configure_original_il2cpp_generator
 
 class FakeReader:
     def __init__(self, path_id, kind, fields):
@@ -137,6 +142,52 @@ class TestOriginalObjectGraph(unittest.TestCase):
         g.index.pop(54597)
         with self.assertRaisesRegex(EvidenceError,'missing component 54597'):
             compare(g)
+    def test_optional_managed_type_tree_disabled_by_default(self):
+        env=SimpleNamespace(typetree_generator=None)
+        self.assertEqual(configure_original_il2cpp_generator(env,None,None)['status'],'NOT_CONFIGURED')
+        self.assertIsNone(env.typetree_generator)
+    def test_managed_type_tree_requires_both_evidence_paths(self):
+        env=SimpleNamespace(typetree_generator=None)
+        with self.assertRaisesRegex(EvidenceError,'both --native and --metadata'):
+            configure_original_il2cpp_generator(env,'native.so',None)
+        self.assertIsNone(env.typetree_generator)
+    def test_unknown_original_native_hash_fails_before_generator_invocation(self):
+        with tempfile.TemporaryDirectory() as root:
+            native=Path(root)/'native.so';meta=Path(root)/'metadata.dat'
+            native.write_bytes(b'fake');meta.write_bytes(b'fake-meta')
+            env=SimpleNamespace(typetree_generator=None)
+            with self.assertRaisesRegex(EvidenceError,'unexpected original native hash'):
+                configure_original_il2cpp_generator(env,native,meta)
+            self.assertIsNone(env.typetree_generator)
+    def test_known_hashes_initialize_only_read_only_generator(self):
+        with tempfile.TemporaryDirectory() as root:
+            native=Path(root)/'native.so';meta=Path(root)/'metadata.dat'
+            native.write_bytes(b'mocked-native');meta.write_bytes(b'mocked-meta')
+            class FakeGen:
+                def __init__(self,version):
+                    self.version=version
+                def load_il2cpp(self,original_native,original_metadata):
+                    self.native=original_native; self.metadata=original_metadata
+            import inspect_original_melee_rigs as i
+            import types
+            unitypy=types.ModuleType('UnityPy')
+            helpers=types.ModuleType('UnityPy.helpers')
+            generator=types.ModuleType('UnityPy.helpers.TypeTreeGenerator')
+            generator.TypeTreeGenerator=FakeGen
+            env=SimpleNamespace(typetree_generator=None)
+            with patch.object(i,'ORIGINAL_NATIVE_SHA256',hashlib.sha256(b'mocked-native').hexdigest()), \
+                 patch.object(i,'ORIGINAL_METADATA_SHA256',hashlib.sha256(b'mocked-meta').hexdigest()), \
+                 patch.dict(sys.modules,{'UnityPy':unitypy,'UnityPy.helpers':helpers,'UnityPy.helpers.TypeTreeGenerator':generator}):
+                info=configure_original_il2cpp_generator(env,native,meta)
+            self.assertEqual(info['status'],'CONFIGURED_UNVERIFIED_DECODING')
+            self.assertEqual(env.typetree_generator.native,b'mocked-native')
+            self.assertEqual(env.typetree_generator.metadata,b'mocked-meta')
+    def test_stripped_managed_field_cannot_be_mistaken_for_null_weapon_hand(self):
+        g=create_graph()
+        g.index[54961].fields.pop('shou')
+        report=compare(g)
+        self.assertEqual(report['team_weapon_hand']['status'],'SHOU_NOT_DECODED_OR_ABSENT')
+        self.assertNotEqual(report['team_weapon_hand']['status'],'LOCAL_SHOU_POINTER_RESOLVED')
     def test_repeated_path_id_rejected(self):
         x=FakeReader(10,'GameObject',{})
         with self.assertRaisesRegex(EvidenceError,'duplicate path ID'):
