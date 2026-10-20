@@ -10,14 +10,26 @@
   ],
   "routes": [
     {
+      "topic": "PR19 PR20 reviewed integration real knife rig shou right hand mount original node hash guard observer unload reset",
+      "files": [
+        "knowledge-system/vault/PR19_PR20_INTEGRATION_REVIEW_2026-10-20.md",
+        "knowledge-system/findings/TEAM_MELEE_ANIMATION_COMPATIBILITY_REAL_ASSET_REPORT.md",
+        "knowledge-system/findings/TEAM_MELEE_ANIMATION_COMPATIBILITY.md",
+        "knowledge-system/evidence/diagnostics/TEAM_CONTROLLER_RUNTIME_GATE.md"
+      ]
+    },
+    {
       "topic": "Shanxi two teams respawn E2 did not work wrong controller GRais TD fdis cess AIHP melee dai dz full offline AI function inventory",
       "files": [
         "knowledge-system/findings/OFFLINE_AI_CONTROLLER_ROUTING.md",
         "knowledge-system/findings/TEAM_BOT_BEHAVIOR.md",
+        "knowledge-system/findings/TEAM_MELEE_ANIMATION_COMPATIBILITY.md",
         "knowledge-system/vault/OFFLINE_AI_AUDIT_2026-10-19.md",
         "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json",
         "knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json",
-        "knowledge-system/experiments/TEAM_BOT_GATE_REPLAY.json"
+        "knowledge-system/experiments/TEAM_BOT_GATE_REPLAY.json",
+        "knowledge-system/evidence/diagnostics/TEAM_CONTROLLER_RUNTIME_GATE.md",
+        "knowledge-system/evidence/diagnostics/observe_team_controller.js"
       ]
     },
     {
@@ -25,8 +37,14 @@
       "files": [
         "knowledge-system/experiments/GRAI_SHOOT_REPOSITION_E2_RESULTS.md",
         "knowledge-system/findings/GRAI_WEAPON_SWITCHING_BOUNDARY.md",
+        "knowledge-system/evidence/manifests/TEAM_MELEE_PREFAB_CANDIDATES.json",
+        "knowledge-system/evidence/diagnostics/audit_team_melee_candidates.cjs",
         "knowledge-system/evidence/manifests/GRAI_E2_WEAPON_REGISTRY.json",
-        "implementation/termux/README.md"
+        "implementation/termux/README.md",
+        "knowledge-system/evidence/diagnostics/extract_original_unityfs_node.py",
+        "knowledge-system/evidence/diagnostics/test_extract_original_unityfs_node.py",
+        "knowledge-system/evidence/diagnostics/inspect_original_melee_rigs.py",
+        "knowledge-system/evidence/diagnostics/test_inspect_original_melee_rigs.py"
       ]
     },
     {
@@ -173,4 +191,3 @@
     }
   ]
 }
-

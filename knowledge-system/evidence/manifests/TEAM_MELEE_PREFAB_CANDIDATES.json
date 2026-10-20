@@ -1,0 +1,359 @@
+{
+  "scope": "original serialized UnityFS nodes that decoded without synthetic data; name match is not rig compatibility",
+  "source": "knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json",
+  "original_bundle_sha256": "3b6c075214542e7f7b2cd80beaf6f044bccd13d97f749ea30265bbec2a079530",
+  "original_metadata_sha256": "cfc2b0debd688f23ff5731039808c17bce6462f725314caa823724136e4d6c36",
+  "source_scene_registry_count": {
+    "team": 37,
+    "melee": 37
+  },
+  "team_character_count": 20,
+  "melee_character_count": 27,
+  "exact_name_matches": 14,
+  "candidates": [
+    {
+      "character_name": "曼陀罗-GR",
+      "asset_file": "sharedassets3.assets",
+      "team_prefab_path_id": 26127,
+      "melee_prefab_path_id": 20823,
+      "team_animator": {
+        "component_id": 50205,
+        "controller_file_id": 0,
+        "controller_path_id": 7434,
+        "apply_root_motion": false
+      },
+      "melee_animator": null,
+      "classification": "matching-name-distinct-prefabs-only",
+      "actual_avatar_and_hand_compatibility": "unverified"
+    },
+    {
+      "character_name": "樱-GR",
+      "asset_file": "sharedassets3.assets",
+      "team_prefab_path_id": 10463,
+      "melee_prefab_path_id": 24789,
+      "team_animator": {
+        "component_id": 50332,
+        "controller_file_id": 0,
+        "controller_path_id": 7434,
+        "apply_root_motion": false
+      },
+      "melee_animator": null,
+      "classification": "matching-name-distinct-prefabs-only",
+      "actual_avatar_and_hand_compatibility": "unverified"
+    },
+    {
+      "character_name": "潘多拉-GR",
+      "asset_file": "sharedassets3.assets",
+      "team_prefab_path_id": 11516,
+      "melee_prefab_path_id": 19479,
+      "team_animator": {
+        "component_id": 50287,
+        "controller_file_id": 0,
+        "controller_path_id": 7434,
+        "apply_root_motion": false
+      },
+      "melee_animator": null,
+      "classification": "matching-name-distinct-prefabs-only",
+      "actual_avatar_and_hand_compatibility": "unverified"
+    },
+    {
+      "character_name": "灵狐者-GR",
+      "asset_file": "sharedassets3.assets",
+      "team_prefab_path_id": 22104,
+      "melee_prefab_path_id": 19430,
+      "team_animator": {
+        "component_id": 50260,
+        "controller_file_id": 0,
+        "controller_path_id": 7434,
+        "apply_root_motion": false
+      },
+      "melee_animator": null,
+      "classification": "matching-name-distinct-prefabs-only",
+      "actual_avatar_and_hand_compatibility": "unverified"
+    },
+    {
+      "character_name": "葵-GR",
+      "asset_file": "sharedassets3.assets",
+      "team_prefab_path_id": 23740,
+      "melee_prefab_path_id": 10865,
+      "team_animator": {
+        "component_id": 50236,
+        "controller_file_id": 0,
+        "controller_path_id": 7434,
+        "apply_root_motion": false
+      },
+      "melee_animator": null,
+      "classification": "matching-name-distinct-prefabs-only",
+      "actual_avatar_and_hand_compatibility": "unverified"
+    },
+    {
+      "character_name": "零-GR",
+      "asset_file": "sharedassets3.assets",
+      "team_prefab_path_id": 24006,
+      "melee_prefab_path_id": 11211,
+      "team_animator": {
+        "component_id": 50206,
+        "controller_file_id": 0,
+        "controller_path_id": 7434,
+        "apply_root_motion": false
+      },
+      "melee_animator": null,
+      "classification": "matching-name-distinct-prefabs-only",
+      "actual_avatar_and_hand_compatibility": "unverified"
+    },
+    {
+      "character_name": "零-水下丽影-GR",
+      "asset_file": "sharedassets3.assets",
+      "team_prefab_path_id": 25482,
+      "melee_prefab_path_id": 20414,
+      "team_animator": {
+        "component_id": 50064,
+        "controller_file_id": 0,
+        "controller_path_id": 7434,
+        "apply_root_motion": false
+      },
+      "melee_animator": null,
+      "classification": "matching-name-distinct-prefabs-only",
+      "actual_avatar_and_hand_compatibility": "unverified"
+    },
+    {
+      "character_name": "曼陀罗-BL",
+      "asset_file": "sharedassets3.assets",
+      "team_prefab_path_id": 10523,
+      "melee_prefab_path_id": 19334,
+      "team_animator": {
+        "component_id": 50329,
+        "controller_file_id": 0,
+        "controller_path_id": 7434,
+        "apply_root_motion": false
+      },
+      "melee_animator": null,
+      "classification": "matching-name-distinct-prefabs-only",
+      "actual_avatar_and_hand_compatibility": "unverified"
+    },
+    {
+      "character_name": "樱-BL",
+      "asset_file": "sharedassets3.assets",
+      "team_prefab_path_id": 10670,
+      "melee_prefab_path_id": 22355,
+      "team_animator": {
+        "component_id": 50340,
+        "controller_file_id": 0,
+        "controller_path_id": 7434,
+        "apply_root_motion": false
+      },
+      "melee_animator": null,
+      "classification": "matching-name-distinct-prefabs-only",
+      "actual_avatar_and_hand_compatibility": "unverified"
+    },
+    {
+      "character_name": "潘多拉-BL",
+      "asset_file": "sharedassets3.assets",
+      "team_prefab_path_id": 18088,
+      "melee_prefab_path_id": 26748,
+      "team_animator": {
+        "component_id": 50194,
+        "controller_file_id": 0,
+        "controller_path_id": 7434,
+        "apply_root_motion": false
+      },
+      "melee_animator": null,
+      "classification": "matching-name-distinct-prefabs-only",
+      "actual_avatar_and_hand_compatibility": "unverified"
+    },
+    {
+      "character_name": "灵狐者-BL",
+      "asset_file": "sharedassets3.assets",
+      "team_prefab_path_id": 21631,
+      "melee_prefab_path_id": 20241,
+      "team_animator": {
+        "component_id": 50255,
+        "controller_file_id": 0,
+        "controller_path_id": 7434,
+        "apply_root_motion": false
+      },
+      "melee_animator": null,
+      "classification": "matching-name-distinct-prefabs-only",
+      "actual_avatar_and_hand_compatibility": "unverified"
+    },
+    {
+      "character_name": "葵-BL",
+      "asset_file": "sharedassets3.assets",
+      "team_prefab_path_id": 21910,
+      "melee_prefab_path_id": 9987,
+      "team_animator": {
+        "component_id": 50265,
+        "controller_file_id": 0,
+        "controller_path_id": 7434,
+        "apply_root_motion": false
+      },
+      "melee_animator": null,
+      "classification": "matching-name-distinct-prefabs-only",
+      "actual_avatar_and_hand_compatibility": "unverified"
+    },
+    {
+      "character_name": "零-BL",
+      "asset_file": "sharedassets3.assets",
+      "team_prefab_path_id": 20966,
+      "melee_prefab_path_id": 10908,
+      "team_animator": {
+        "component_id": 50246,
+        "controller_file_id": 0,
+        "controller_path_id": 7434,
+        "apply_root_motion": false
+      },
+      "melee_animator": null,
+      "classification": "matching-name-distinct-prefabs-only",
+      "actual_avatar_and_hand_compatibility": "unverified"
+    },
+    {
+      "character_name": "零-水下丽影BL",
+      "asset_file": "sharedassets3.assets",
+      "team_prefab_path_id": 26890,
+      "melee_prefab_path_id": 23982,
+      "team_animator": {
+        "component_id": 50051,
+        "controller_file_id": 0,
+        "controller_path_id": 7434,
+        "apply_root_motion": false
+      },
+      "melee_animator": null,
+      "classification": "matching-name-distinct-prefabs-only",
+      "actual_avatar_and_hand_compatibility": "unverified"
+    }
+  ],
+  "melee_weapon_groups": {
+    "knif1": [
+      {
+        "asset_name": "shovel",
+        "file": "sharedassets3.assets",
+        "path_id": 20938,
+        "ite3p_audio_component_id": 54904
+      },
+      {
+        "asset_name": "shovel 1",
+        "file": "sharedassets3.assets",
+        "path_id": 22904,
+        "ite3p_audio_component_id": 53648
+      },
+      {
+        "asset_name": "shovel (4)",
+        "file": "sharedassets3.assets",
+        "path_id": 19720,
+        "ite3p_audio_component_id": 54943
+      },
+      {
+        "asset_name": "shovel (3)",
+        "file": "sharedassets3.assets",
+        "path_id": 24931,
+        "ite3p_audio_component_id": 53582
+      },
+      {
+        "asset_name": "shovel (2)",
+        "file": "sharedassets3.assets",
+        "path_id": 26137,
+        "ite3p_audio_component_id": 54584
+      },
+      {
+        "asset_name": "shovel (1)",
+        "file": "sharedassets3.assets",
+        "path_id": 26323,
+        "ite3p_audio_component_id": 54594
+      }
+    ],
+    "knif2": [
+      {
+        "asset_name": "屠龙",
+        "file": "sharedassets3.assets",
+        "path_id": 25852,
+        "ite3p_audio_component_id": 54504
+      },
+      {
+        "asset_name": "屠龙2",
+        "file": "sharedassets3.assets",
+        "path_id": 11367,
+        "ite3p_audio_component_id": 54746
+      },
+      {
+        "asset_name": "屠龙3",
+        "file": "sharedassets3.assets",
+        "path_id": 10229,
+        "ite3p_audio_component_id": 54672
+      },
+      {
+        "asset_name": "屠龙4",
+        "file": "sharedassets3.assets",
+        "path_id": 23507,
+        "ite3p_audio_component_id": 53623
+      },
+      {
+        "asset_name": "红水晶尼泊尔",
+        "file": "sharedassets3.assets",
+        "path_id": 22084,
+        "ite3p_audio_component_id": 53778
+      }
+    ],
+    "knif3": [
+      {
+        "asset_name": "擎天",
+        "file": "sharedassets3.assets",
+        "path_id": 23990,
+        "ite3p_audio_component_id": 54745
+      },
+      {
+        "asset_name": "擎天秘银",
+        "file": "sharedassets3.assets",
+        "path_id": 24934,
+        "ite3p_audio_component_id": 54803
+      },
+      {
+        "asset_name": "擎王者",
+        "file": "sharedassets3.assets",
+        "path_id": 24411,
+        "ite3p_audio_component_id": 54779
+      }
+    ],
+    "knif4": [
+      {
+        "asset_name": "axeup",
+        "file": "sharedassets3.assets",
+        "path_id": 27052,
+        "ite3p_audio_component_id": 54630
+      },
+      {
+        "asset_name": "axe",
+        "file": "sharedassets3.assets",
+        "path_id": 22072,
+        "ite3p_audio_component_id": 54495
+      }
+    ]
+  },
+  "melee_animation_parameter_names": [
+    "k3",
+    "k2",
+    "k4",
+    "k6"
+  ],
+  "example_visual_only_research_pair": {
+    "character_name": "樱-GR",
+    "team_prefab_path_id": 10463,
+    "melee_prefab_path_id": 24789,
+    "team_controller_path_id": 7434,
+    "model_name": "屠龙",
+    "model_file": "sharedassets3.assets",
+    "model_path_id": 25852,
+    "parameter_to_knife_group_mapping": "unknown",
+    "compatible_avatar": "not tested",
+    "compatible_hand_attachment": "not tested",
+    "status": "candidate to inspect, not approved for runtime equip"
+  },
+  "missing_proof": [
+    "melee prefab Animator and Avatar component references",
+    "skeleton Transform hierarchy and bone binding equivalence for both prefab IDs",
+    "knife model pivot/parent scale and compatible GRais hand Transform",
+    "AnimatorOverrideController clips and parameter/transition compatibility",
+    "runtime spawn and reversible gun/knife/gun visual behavior"
+  ],
+  "caveat": "names k3/k2/k4/k6 are strings, not proof of animation clip or controller compatibility"
+}
+

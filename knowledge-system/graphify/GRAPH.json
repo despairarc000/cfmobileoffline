@@ -346,6 +346,34 @@
       "label": "User reports E2 unsuccessful in Shanxi two-team respawn",
       "path": "knowledge-system/experiments/GRAI_SHOOT_REPOSITION_E2_RESULTS.md",
       "evidence": "user-observation"
+    },
+    {
+      "id": "pr19-pr20-review",
+      "kind": "finding",
+      "label": "Reviewed PR19/PR20 integration with original asset corroboration",
+      "path": "knowledge-system/vault/PR19_PR20_INTEGRATION_REVIEW_2026-10-20.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "team-runtime-probe",
+      "kind": "experiment",
+      "label": "Conditional original-build TD/GRais Frida observer; host tested",
+      "path": "knowledge-system/evidence/diagnostics/TEAM_CONTROLLER_RUNTIME_GATE.md",
+      "evidence": "proposed"
+    },
+    {
+      "id": "team-melee-candidates",
+      "kind": "finding",
+      "label": "Original knife and animation candidates, rig comparison",
+      "path": "knowledge-system/findings/TEAM_MELEE_ANIMATION_COMPATIBILITY.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "team-melee-real-assets",
+      "kind": "finding",
+      "label": "Original node, controllers and clip reference comparison",
+      "path": "knowledge-system/findings/TEAM_MELEE_ANIMATION_COMPATIBILITY_REAL_ASSET_REPORT.md",
+      "evidence": "confirmed-static"
     }
   ],
   "edges": [
@@ -643,7 +671,36 @@
       "from": "offline-ai-catalog",
       "to": "team-controller-routing",
       "relation": "indexes-related-controllers-and-helpers"
+    },
+    {
+      "from": "pr19-pr20-review",
+      "to": "team-runtime-probe",
+      "relation": "integrates-with-unload-proof-reset"
+    },
+    {
+      "from": "pr19-pr20-review",
+      "to": "team-melee-candidates",
+      "relation": "checks-source-identities-and-reproduction"
+    },
+    {
+      "from": "pr19-pr20-review",
+      "to": "team-melee-real-assets",
+      "relation": "independently-reproduces-and-narrows-hand-gap"
+    },
+    {
+      "from": "team-melee-candidates",
+      "to": "offline-ai-wiring",
+      "relation": "derived-from-original-decoded-registries"
+    },
+    {
+      "from": "team-runtime-probe",
+      "to": "team-gr-ais",
+      "relation": "conditionally-observes-original-controller"
+    },
+    {
+      "from": "team-melee-real-assets",
+      "to": "team-knife-dai",
+      "relation": "maps-distinct-original-melee-rig"
     }
   ]
 }
-
