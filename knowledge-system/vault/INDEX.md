@@ -3,6 +3,7 @@
 Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`. The vault retains research records; a host-verified E1 native candidate now lives under `implementation/`. No in-game adaptive AI success is established.
 
 ## Current Codex investigation
+- [E3 GR-team knife/chase/hop diagnostic: 17 host tests, full APK signing, phone pending](../experiments/TEAM_MELEE_CHASE_E3_RESULTS.md)
 - [PR #19/#20 review, integration guards and original hand-mount decode (2026-10-20)](PR19_PR20_INTEGRATION_REVIEW_2026-10-20.md)
 - [Real knife/Animator/rig inspection](../findings/TEAM_MELEE_ANIMATION_COMPATIBILITY_REAL_ASSET_REPORT.md)
 - [2026-10-19 wider AI audit and unsuccessful team-mode E2 report](OFFLINE_AI_AUDIT_2026-10-19.md)
@@ -60,4 +61,5 @@ Historical docs may contain prior relative paths; follow the current ICM routes 
 
 ## Local Android iteration and signing
 - [Termux local APK reuse, signing and install limitations](TERMUX_APK_UPDATE_WORKFLOW.md)
+
 

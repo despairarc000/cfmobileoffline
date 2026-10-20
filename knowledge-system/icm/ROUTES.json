@@ -10,6 +10,16 @@
   ],
   "routes": [
     {
+      "topic": "E3 team knife equip jump hop chase GRais TD GR only Sakura Shanxi respawn visible counters Termux patch command",
+      "files": [
+        "knowledge-system/experiments/TEAM_MELEE_CHASE_E3_RESULTS.md",
+        "knowledge-system/experiments/TEAM_MELEE_CHASE_E3_PACKAGE.json",
+        "implementation/termux/README.md",
+        "implementation/native/team_melee_chase_e3.json",
+        "implementation/tests/test_team_melee_e3.py"
+      ]
+    },
+    {
       "topic": "PR19 PR20 reviewed integration real knife rig shou right hand mount original node hash guard observer unload reset",
       "files": [
         "knowledge-system/vault/PR19_PR20_INTEGRATION_REVIEW_2026-10-20.md",

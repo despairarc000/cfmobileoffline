@@ -31,7 +31,7 @@ Do not skip directly from a hypothesis to a patch. `TECHNICAL_PLAN.md` is intent
 - `knowledge-system/evidence/`: curated extracts, diagnostics, manifests, and provenance.
 - `knowledge-system/vault/`: research, reviews, decisions, test results, and model handoffs.
 - `implementation/`: editable working copies and implementation tooling created after the plan is approved.
-- `TECHNICAL_PLAN.md`: branch-owned decision record; E1/E1D and E2 are host-verified grAI laboratory experiments; the user's team-respawn test was unsuccessful. The 2026-10-19 audit maps that scenario to a separate TD/GRais family; Android acceptance and melee integration remain pending.
+- `TECHNICAL_PLAN.md`: branch-owned decision record; E1/E1D and E2 are host-verified grAI laboratory experiments; the user's team-respawn test was unsuccessful. The 2026-10-19 audit maps that scenario to a separate TD/GRais family; E3 now supplies a bounded GR-only knife/chase/height-offset-hop diagnostic with host verification; Android acceptance remains pending.
 - `implementation/` and `knowledge-system/vault/`: experiment records, hashes, rollback, and device results.
 
 Raw recovered inputs and the original APK are immutable evidence: never overwrite or patch them. Curated extracts must retain their source references, hashes, and evidence labels; corrections must preserve provenance and distinguish recovered facts from interpretation. The plan, research notes, tooling, and explicitly identified copies under `implementation/` are editable within their scoped instructions.
@@ -47,4 +47,5 @@ Codex owns the technical plan, implementation branch, scripts, tests, and integr
 This branch may receive shared documentation, research and review records, the branch-owned technical plan, and—after the plan is supported or explicitly locked and implementation is authorized—reviewable implementation tooling and working-copy changes. Record source/build hashes, provenance, expected behavior, rollback, and test status for every implementation change. Keep untested changes explicitly labeled; static findings and simulations do not establish in-game success.
 
 Never commit keystores, credentials, or other secrets to this branch. Keep generated signed APKs and vendor payloads out of commits; retain artifact references and hashes in experiment records. Never push APKs, Unity bundles, modified vendor payloads, or branch-specific implementation artifacts to `main`. Shared documentation and knowledge-system updates may go to `main` only while preserving its clean backup role.
+
 

@@ -1,0 +1,15 @@
+{
+  "experiment": "team_melee_chase_e3",
+  "original_apk_sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+  "output_apk_sha256": "7a45c9e05edbbe395ad301190d2c7fe58810341e452cb489b2e1e077dec02dab",
+  "patched_native_sha256": "3b3538676db3edf3eae6e3e625f1abe04b5c1716c942691b7d0ad4e49e84b92e",
+  "bytes": 1063011678,
+  "signed_with_jarsigner": true,
+  "phone_tested": false,
+  "bundle_crc_metadata_repaired": true,
+  "bundle_payload_changed": false,
+  "old_native_local_record_unreferenced": 1016239676,
+  "install_action": "none",
+  "independent_asset_hash_checks": true,
+  "host_signing_key": "ephemeral verification-only; deleted; not the phone signing key"
+}

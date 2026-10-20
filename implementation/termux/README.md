@@ -1,6 +1,33 @@
-# Build and sign the grAI phone experiments
+# Build and sign original-build phone experiments
 
-**Controller correction (2026-10-19):** E1/E1D/E2 affect grAI. The user reported E2 unsuccessful in Shanxi two-team respawn mode; the original team chain uses TD/GRais outside these hooks. These commands do not create a team-bot fix. Read [controller routing](../../knowledge-system/findings/OFFLINE_AI_CONTROLLER_ROUTING.md) before another test. A team diagnostic/replacement patch is not supplied by the research update.
+## E3: GR-team knife, visible chase and hops
+
+**Host verified; phone pending.** GR bots deliberately use the verified 樱-GR knife/controller setup; BL remains the original comparison. Visible hops are bounded agent-height offsets, not ballistic jumps or obstacle traversal. No melee damage/new attacks. A separate green `E3 TEAM KNIFE / GR ONLY` label displays ACTIVE/EQUIP/CHASE/HOP/ASSET/ERR. Test Shanxi two-team respawn; join BL if you want to see enemy GR bots. ASSET0001 and increasing EQUIP show setup execution; CHASE/HOP plus matching visible actions are the test. [Evidence, limitations and rollback](../../knowledge-system/experiments/TEAM_MELEE_CHASE_E3_RESULTS.md).
+
+This downloads **five small tooling files**, reuses the original local game and builds a **complete new signed APK**. It does not download the game or install automatically. Requires the existing gh/Python/jarsigner setup, persistent local signing key and about 2.2 GB free. This documentation resolves Version3 once; for a reproducible historical build use the exact published commit as patch_ref.
+
+```bash
+(
+set -e
+gh auth switch --hostname github.com --user despairarc000
+patch_dir=$(mktemp -d "$HOME/cf-e3.XXXXXX")
+patch_ref=$(gh api 'repos/despairarc000/cfmobileoffline/branches/version3%2Fimplementation3' --jq .commit.sha)
+for file in implementation/native/patch_grai_recovery.py implementation/native/patch_team_melee_e3.py implementation/native/team_melee_chase_e3.json implementation/termux/build_grai_recovery.py implementation/termux/build_team_melee_e3.py
+do
+  mkdir -p "$patch_dir/$(dirname "$file")"
+  gh api -H 'Accept: application/vnd.github.raw+json' "repos/despairarc000/cfmobileoffline/contents/$file?ref=$patch_ref" > "$patch_dir/$file"
+done
+output_apk="$HOME/storage/shared/cfmobileoffline/cf_team_melee_e3_$(date +%Y%m%d_%H%M%S).apk"
+python3 "$patch_dir/implementation/termux/build_team_melee_e3.py" \
+  "$HOME/storage/shared/cfmobileoffline/cf.apk" "$output_apk" \
+  --keystore "$HOME/cfmobileoffline-test.keystore" --alias cfmobileoffline
+printf '\nComplete signed APK: %s\nInstall this file manually to test E3.\n' "$output_apk"
+)
+```
+
+Enter the existing keystore password at the signer prompt. Build success/signature verification does not establish Android installation or gameplay. The original remains unchanged. If Android reports a signature conflict, stop without uninstalling or deleting saves. Record the E3 label/counters and 20–30 seconds of GR knife/chase/hop behavior, including one death/respawn and match restart. Zero/absent counters, visible faults or a crash are failures to report, not accepted behavior.
+
+**Controller correction (2026-10-19):** E1/E1D/E2 affect grAI. The user reported E2 unsuccessful in Shanxi two-team respawn mode; the original team chain uses TD/GRais outside these hooks. The older grAI commands do not create a team-bot fix. Read [controller routing](../../knowledge-system/findings/OFFLINE_AI_CONTROLLER_ROUTING.md) before another test. The separate E3 team diagnostic is supplied above; use E3 for this scenario.
 
 Status: complete APK rebuilding and JAR/v1 signing verified on the host; Android install and gameplay remain untested. Reuse the local original APK. Python 3 and OpenJDK's `jarsigner` are required for the signed path; Python alone can create an unsigned archive for inspection.
 
@@ -70,4 +97,5 @@ python3 "$patch_dir/implementation/termux/build_grai_recovery.py" \\
 Enter the existing keystore password at the signer prompt. Requires Python, jarsigner and around 2.2 GB free. Open only the new complete signed output manually to install. If it already exists, choose another new output filename; the builder refuses overwriting. Stop on signature conflict without uninstalling or deleting saves.
 
 Test 20–30 seconds of one bot fighting near an obstacle in a grAI mode. Look for a short burst, a roughly six-metre backward/sideways reposition (bounded to 2.5 s), then resumed shooting. Record whether it actually gets out of view; complete route admission does not guarantee cover. Check reload, death/respawn and ordinary movement too. If unchanged, report the exact map/mode so controller attachment can be checked. See [E2 evidence and limits](../../knowledge-system/experiments/GRAI_SHOOT_REPOSITION_E2_RESULTS.md).
+
 

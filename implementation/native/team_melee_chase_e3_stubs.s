@@ -1,0 +1,106 @@
+.syntax unified
+.arm
+.section .entry,"ax",%progbits
+.global e3_mode_pre_entry
+.type e3_mode_pre_entry,%function
+e3_mode_pre_entry:
+ push {r0-r12,lr}
+ vpush {d0-d7}
+ adr r1,e3_mode_pre_entry
+ movw r12,#0x0200
+ movt r12,#0x0109
+ sub r1,r1,r12
+ bl e3_mode_pre
+ vpop {d0-d7}
+ pop {r0-r12,lr}
+ push {r4,r5,r6,sl,fp,lr}
+ b e3_mode_pre_resume
+.global e3_mode_post_entry
+.type e3_mode_post_entry,%function
+e3_mode_post_entry:
+ push {r0-r12,lr}
+ vpush {d0-d7}
+ mov r0,r4
+ adr r1,e3_mode_pre_entry
+ movw r12,#0x0200
+ movt r12,#0x0109
+ sub r1,r1,r12
+ bl e3_mode_post
+ vpop {d0-d7}
+ pop {r0-r12,lr}
+ pop {r4,r5,r6,sl,fp,pc}
+.global e3_start_entry
+.type e3_start_entry,%function
+e3_start_entry:
+ push {r0-r12,lr}
+ vpush {d0-d7}
+ mov r0,r4
+ adr r1,e3_mode_pre_entry
+ movw r12,#0x0200
+ movt r12,#0x0109
+ sub r1,r1,r12
+ bl e3_start
+ vpop {d0-d7}
+ pop {r0-r12,lr}
+ sub sp,fp,#0x1c
+ b e3_start_resume
+.global e3_intercept_entry
+.type e3_intercept_entry,%function
+e3_intercept_entry:
+ push {r0-r12,lr}
+ vpush {d0-d7}
+ adr r1,e3_mode_pre_entry
+ movw r12,#0x0200
+ movt r12,#0x0109
+ sub r1,r1,r12
+ bl e3_intercept
+ cmp r0,#0
+ vpop {d0-d7}
+ pop {r0-r12,lr}
+ beq 1f
+ bx lr
+1:
+ push {r4,r5,r6,sl,fp,lr}
+ b e3_intercept_resume
+.global e3_frame_entry
+.type e3_frame_entry,%function
+e3_frame_entry:
+ push {r0-r12,lr}
+ vpush {d0-d7}
+ adr r1,e3_mode_pre_entry
+ movw r12,#0x0200
+ movt r12,#0x0109
+ sub r1,r1,r12
+ bl e3_frame
+ vpop {d0-d7}
+ pop {r0-r12,lr}
+ push {r4,r5,fp,lr}
+ b e3_frame_resume
+.global e3_hud_entry
+.type e3_hud_entry,%function
+e3_hud_entry:
+ push {r0-r12,lr}
+ vpush {d0-d7}
+ adr r1,e3_mode_pre_entry
+ movw r12,#0x0200
+ movt r12,#0x0109
+ sub r1,r1,r12
+ bl e3_hud
+ vpop {d0-d7}
+ pop {r0-r12,lr}
+ push {r4,r5,r6,r7,r8,sl,fp,lr}
+ b e3_hud_resume
+.global e3_pick_entry
+.type e3_pick_entry,%function
+e3_pick_entry:
+ push {r0-r12,lr}
+ vpush {d0-d7}
+ adr r3,e3_mode_pre_entry
+ movw r12,#0x0200
+ movt r12,#0x0109
+ sub r3,r3,r12
+ bl e3_pick
+ str r0,[sp,#64]
+ vpop {d0-d7}
+ pop {r0-r12,lr}
+ bx lr

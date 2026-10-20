@@ -374,6 +374,13 @@
       "label": "Original node, controllers and clip reference comparison",
       "path": "knowledge-system/findings/TEAM_MELEE_ANIMATION_COMPATIBILITY_REAL_ASSET_REPORT.md",
       "evidence": "confirmed-static"
+    },
+    {
+      "id": "team-melee-e3",
+      "kind": "experiment",
+      "label": "E3 GR-only knife/chase/height-offset hops; 17 host tests and packaging passed; Android pending",
+      "path": "knowledge-system/experiments/TEAM_MELEE_CHASE_E3_RESULTS.md",
+      "evidence": "confirmed-static plus host execution; no Android result"
     }
   ],
   "edges": [
@@ -701,6 +708,26 @@
       "from": "team-melee-real-assets",
       "to": "team-knife-dai",
       "relation": "maps-distinct-original-melee-rig"
+    },
+    {
+      "from": "team-melee-e3",
+      "to": "team-gr-ais",
+      "relation": "hooks-correct-team-family"
+    },
+    {
+      "from": "team-melee-e3",
+      "to": "team-melee-real-assets",
+      "relation": "uses-bounded-original-rig-candidate"
+    },
+    {
+      "from": "team-melee-e3",
+      "to": "team-aihp",
+      "relation": "preserves-death-and-replacement-owner"
+    },
+    {
+      "from": "team-melee-e3",
+      "to": "technical-plan",
+      "relation": "implements-bounded-diagnostic"
     }
   ]
 }

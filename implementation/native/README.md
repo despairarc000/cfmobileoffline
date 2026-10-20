@@ -39,3 +39,8 @@ E1D native SHA-256: `d36b55e46a429504846411f5946007082f5ab4ac4e9e1612e2b75fb09f1
 ## E2: independent two-shot / cover-seeking reposition candidate
 
 Use --shoot-reposition with the APK builder, or with native inspect/apply/rollback. This selects grai_shoot_reposition_e2.json instead of E1/E1D; these variants cannot be combined by the builder. C policy and ARM stubs are reproducible with build_grai_e2_spec.py and Zig 0.13.0. The six guarded ranges, owned 64-entry scalar state table, original movement/action APIs, cover fallback and host evidence are recorded in [E2 results](../../knowledge-system/experiments/GRAI_SHOOT_REPOSITION_E2_RESULTS.md). No melee switch/stab is implemented; no Android behavior is verified.
+
+
+## E3: TD/GRais GR-only knife/chase/hop diagnostic
+
+The separate `patch_team_melee_e3.py` + `team_melee_chase_e3.json` candidate targets the team family, selects verified GR 樱-GR, equips the authentic knife/controller and chases current visible enemies with height-offset hops. No melee damage. Appended mapped RX/PHDR and owned BSS; exact hash guards and truncating rollback. C/stubs/linker/compiler builder are reproducible; 17 host cases and complete APK signing passed. **Android untested**. See [E3 results](../../knowledge-system/experiments/TEAM_MELEE_CHASE_E3_RESULTS.md) and [phone workflow](../termux/README.md). E1/E1D/E2 and E3 are separate original-input experiments.
