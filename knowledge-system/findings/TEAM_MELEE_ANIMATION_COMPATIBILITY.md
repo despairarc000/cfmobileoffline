@@ -114,3 +114,27 @@ The earlier direct Drive file is indeed shared (readable metadata, APK `1,062,99
 **Executed host tests:** `python -m unittest -q test_extract_original_unityfs_node test_inspect_original_melee_rigs` from the scripts' directory — **27/27 passed**: original 9 synthetic selective extractor cases plus **18 synthetic object graph cases**, including new wrong controller owner, wrong shou PPtr type, unavailable managed type tree, external shou pointer, missing controller, and bone-path normalization. The authentic extracted asset, Unity runtime and phone are **not tested**.
 
 **Next exact dependency:** run the two read-only scripts on the preserved `~/storage/shared/cfmobileoffline/cf.apk` when a compatible Python/UnityPy execution environment with that original file is available; inspect the generated local report to decide whether `GRais.shou` and `dai.shou` reach equivalent hand-bone paths and whether the knife prefab can attach. Match AnimatorOverrideController/knife locomotion clips separately. Keep Step 3 gameplay changes blocked until verified static compatibility and Step 1 runtime mode proof.
+
+
+## Managed IL2CPP field recovery (2026-10-20)
+
+**New concrete limitation addressed:** Reading the two original `MonoBehaviour` components by path ID alone may produce only the Unity engine fields, because original IL2CPP application fields such as `GRais.shou` and `dai.shou` may require generated managed type trees. A missing `shou` field is now represented by `SHOU_NOT_DECODED_OR_ABSENT`, **not** a proved null pointer or lack of an attachment. UnityPy documents its optional `TypeTreeGeneratorAPI` path for this exact limitation: https://github.com/K0lb3/UnityPy#typetreegenerator ; https://github.com/K0lb3/UnityPy/blob/master/UnityPy/helpers/TypeTreeGenerator.py .
+
+The rig inspector accepts the optional, paired original `--native` and `--metadata` inputs, checks *both* SHA-256 hashes against the repo's original evidence manifest **before** invoking `TypeTreeGenerator`, and calls `load_il2cpp` on those original bytes. The generator is attached to the UnityPy environment only for optional in-memory type-tree reading; no vendor data is edited or exported by the generator. Missing/one-sided inputs, unknown hashes and generator failures fail closed.
+
+The useful local invocation, after getting the intact node via the selective extractor, is:
+
+```sh
+# Run on a local host with Python + UnityPy + TypeTreeGeneratorAPI installed
+python3 knowledge-system/evidence/diagnostics/inspect_original_melee_rigs.py \
+  /path/to/extracted/sharedassets3.original.assets \
+  --native /path/to/original/libil2cpp.so \
+  --metadata /path/to/original/global-metadata.dat \
+  --output /path/to/new/private-rig-report.json
+```
+
+With no optional native/metadata the script still collects GameObject/Animator/Transform evidence, but it may be unable to decode script-specific hand fields. `CONFIGURED_UNVERIFIED_DECODING` means the generator was initialized and **does not prove** `GRais.shou` or `dai.shou` decoded successfully. Some Unity version and package combinations may reject the original binary; record the rejection rather than guessing a matching rig.
+
+**Validation status:** 32/32 Python host tests passed at this checkpoint: 9 selective-UnityFS synthetic tests, 23 rig/managed-field synthetic tests including exact SHA-256 guard, optional generator initialization, unknown managed field handling, and original controller/mount checks. Actual package-level `TypeTreeGeneratorAPI` compatibility with this original game, real rig extraction, verified live controller execution and gameplay switching remain **untested**. Repository comparison was read-only; no game APK or device artifacts were changed.
+
+**External evidence (library behavior only):** UnityPy documents `env.objects`, `read_typetree`, and optional IL2CPP type-tree generation. This corroborates the tool's intended API surface, not its successful operation on this exact native build.
