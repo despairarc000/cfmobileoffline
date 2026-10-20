@@ -14,6 +14,9 @@ TD_PATH = 10463       # 樱-GR, team GRais
 MELEE_PATH = 24789    # 樱-GR, knife dai
 KNIFE_PATH = 25852    # 屠龙 model in dz.knif2
 MAX_OBJECTS = 5000
+ORIGINAL_NATIVE_SHA256 = 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+ORIGINAL_METADATA_SHA256 = 'cfc2b0debd688f23ff5731039808c17bce6462f725314caa823724136e4d6c36'
+ORIGINAL_UNITY_VERSION = '2020.3.12f1c1'
 TD_CONTROLLER_COMPONENT = 54961  # original GRais MonoBehaviour on GameObject 10463
 MELEE_CONTROLLER_COMPONENT = 54597  # original dai MonoBehaviour on GameObject 24789
 
@@ -164,7 +167,7 @@ class ObjectGraph:
             raise EvidenceError(f'controller {component_id} is attached to {owner}, not {root_id}')
         if 'shou' not in data:
             return {'controller_component_id':component_id,
-                    'status':'SHOU_FIELD_NOT_IN_TYPE_TREE'}
+                    'status':'SHOU_NOT_DECODED_OR_ABSENT'}
         mount = ptr_id(data['shou'])
         if mount is None:
             return {'controller_component_id':component_id,
@@ -242,10 +245,43 @@ def digest(path):
             h.update(data)
     return h.hexdigest()
 
+def configure_original_il2cpp_generator(env, native, metadata):
+    """Optionally recover missing managed MonoBehaviour type trees from exact raw evidence.
+
+    Does not modify serialized assets or the original binary inputs. Installing
+    TypeTreeGeneratorAPI is an explicit local opt-in and may still fail for a
+    particular Unity version or original metadata build.
+    """
+    if native is None and metadata is None:
+        return {'status':'NOT_CONFIGURED', 'managed_type_tree_evidence':'asset-native-only'}
+    if native is None or metadata is None:
+        raise EvidenceError('both --native and --metadata are required for managed type-tree recovery')
+    native, metadata = Path(native), Path(metadata)
+    if native.resolve() == metadata.resolve():
+        raise EvidenceError('native and metadata inputs must be distinct')
+    actual_native, actual_metadata = digest(native), digest(metadata)
+    if actual_native != ORIGINAL_NATIVE_SHA256:
+        raise EvidenceError('unexpected original native hash: '+actual_native)
+    if actual_metadata != ORIGINAL_METADATA_SHA256:
+        raise EvidenceError('unexpected original metadata hash: '+actual_metadata)
+    try:
+        from UnityPy.helpers.TypeTreeGenerator import TypeTreeGenerator
+        generator = TypeTreeGenerator(ORIGINAL_UNITY_VERSION)
+        generator.load_il2cpp(native.read_bytes(), metadata.read_bytes())
+    except Exception as exc:
+        raise EvidenceError('unable to load exact IL2CPP managed type tree: '+str(exc)) from exc
+    env.typetree_generator = generator
+    return {'status':'CONFIGURED_UNVERIFIED_DECODING',
+            'unity_version':ORIGINAL_UNITY_VERSION,
+            'native_sha256':actual_native, 'metadata_sha256':actual_metadata,
+            'managed_type_tree_evidence':'original-native-and-metadata'}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('original_sharedassets3',type=Path)
     p.add_argument('--output',type=Path,help='new report path, never overwritten')
+    p.add_argument('--native',type=Path,help='original libil2cpp.so for optional managed type tree recovery')
+    p.add_argument('--metadata',type=Path,help='paired original global-metadata.dat for managed type trees')
     args=p.parse_args()
     if args.output and (args.output.exists() or args.output.resolve()==args.original_sharedassets3.resolve()):
         p.error('output must be new and distinct from original assets')
@@ -255,8 +291,10 @@ def main():
         p.error('UnityPy is required only for this offline read-only object-graph inspection')
     try:
         env=UnityPy.load(str(args.original_sharedassets3))
+        tree_setup=configure_original_il2cpp_generator(env, args.native, args.metadata)
         graph=ObjectGraph(env.objects)
         report=compare(graph)
+        report['managed_type_tree_configuration']=tree_setup
         report['original_asset_file_sha256']=digest(args.original_sharedassets3)
         data=json.dumps(report,ensure_ascii=False,indent=2)+'\n'
         if args.output:
