@@ -11,7 +11,8 @@ from extract_original_unityfs_node import extract, BadSource
 ENTRY = 'assets/bin/Data/data.unity3d'
 
 
-def create_apk(apk, *, info_at_end=False, corrupted_unused=False, needs_padding=False):
+def create_apk(apk, *, info_at_end=False, corrupted_unused=False, needs_padding=False,
+               unflagged_aligned_info=False):
     target = (b'valid, real-looking unity serialized bytes\x00'*15)[:401]
     data = b'z'*251 + target + b'x'*1099
     blocks = [data[i:i+256] for i in range(0, len(data), 256)]
@@ -37,11 +38,12 @@ def create_apk(apk, *, info_at_end=False, corrupted_unused=False, needs_padding=
         header=prefix+struct.pack('>QIII',size,len(binfo),len(desc),flags)+b'\0'*pad
         content=header+b''.join(compressed)+binfo
     else:
-        n2=n+pad+len(binfo)
+        legacy_pad = ((-n) % 16) if unflagged_aligned_info and not needs_padding else 0
+        n2=n+pad+legacy_pad+len(binfo)
         pad2=(-n2)%16 if needs_padding else 0
         size=n2+pad2+sum(len(x) for x in compressed)
         header=prefix+struct.pack('>QIII',size,len(binfo),len(desc),flags)+b'\0'*pad
-        content=header+binfo+b'\0'*pad2+b''.join(compressed)
+        content=header+b'\0'*legacy_pad+binfo+b'\0'*pad2+b''.join(compressed)
     assert len(content)==size
     with zipfile.ZipFile(apk,'w') as z:
         z.writestr(ENTRY,content,compress_type=zipfile.ZIP_STORED)
@@ -77,6 +79,11 @@ class TargetedExtraction(unittest.TestCase):
 
     def test_padded_header_at_start(self):
         wanted=create_apk(self.apk,needs_padding=True)
+        self.call()
+        self.assertEqual(self.output.read_bytes(),wanted)
+
+    def test_unflagged_aligned_blocks_info(self):
+        wanted=create_apk(self.apk,unflagged_aligned_info=True)
         self.call()
         self.assertEqual(self.output.read_bytes(),wanted)
 

@@ -85,16 +85,33 @@ def parse_unityfs(f, origin, size, wanted, max_node=256 * 1024 * 1024):
     needs_padding = bool(flags & 0x200)
     if needs_padding:
         p = (p + 15) & ~15
+    # UnityFS files in the wild can carry an aligned blocks-info region even
+    # when the legacy padding flag is absent. Try the declared position first;
+    # only fall back to the next 16-byte boundary after a decode failure. This
+    # preserves strict failure behavior while handling the verified original
+    # 2020.3 bundle whose info starts at offset 64 rather than header offset 52.
     info_offset = size - compressed_size if info_at_end else p
-    raw_info = pull(f, origin + info_offset, compressed_size, origin + size)
+    info_offsets = [info_offset]
+    if not info_at_end and not needs_padding:
+        aligned = (p + 15) & ~15
+        if aligned != p:
+            info_offsets.append(aligned)
     packing = flags & 0x3f
     if packing == 0:
-        decoded = raw_info
+        decoded = pull(f, origin + info_offsets[0], compressed_size, origin + size)
+        info_offset = info_offsets[0]
     elif packing in (2, 3):
-        try:
-            decoded = lz4_block.decompress(raw_info, uncompressed_size=plain_size)
-        except Exception as e:
-            raise BadSource('blocks info cannot be decoded: '+str(e)) from e
+        decode_error = None
+        for candidate in info_offsets:
+            try:
+                raw_info = pull(f, origin + candidate, compressed_size, origin + size)
+                decoded = lz4_block.decompress(raw_info, uncompressed_size=plain_size)
+                info_offset = candidate
+                break
+            except Exception as e:
+                decode_error = e
+        else:
+            raise BadSource('blocks info cannot be decoded: '+str(decode_error)) from decode_error
     else:
         raise BadSource('unsupported block-info compressor')
     if len(decoded) != plain_size:
