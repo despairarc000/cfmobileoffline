@@ -106,3 +106,8 @@ Before phone delivery, require reproducible source compilation; original/patched
 
 
 E3 host result (2026-10-21): 17 tests and deterministic ARM rebuild passed; complete APK signing, full ZIP CRCs and independent native/metadata/bundle hashes passed. Final native SHA-256 3b3538676db3edf3eae6e3e625f1abe04b5c1716c942691b7d0ad4e49e84b92e. See knowledge-system/experiments/TEAM_MELEE_CHASE_E3_RESULTS.md. Phone acceptance remains pending.
+
+
+## Research correction: perception freshness and asynchronous owners (2026-10-21)
+
+The original fdis.cha replay now passes 32 bounded host cases, showing empty arrays preserve se/pl+sde and skip player checks. E3 uses cached flags, not independent fresh LOS; its existing binary/hash stays unchanged while phone controller/equipment acceptance is pending. Do not accept the earlier no-hidden-position wording as proven. Future policy must expire/clear empty/failed perception samples and store accepted position/time separately. Original s1 resumes by clearing cess aim and ove without checking the current decision state; a transition must account for pending coroutine writes. See knowledge-system/findings/TEAM_PERCEPTION_AND_ASYNC_OWNERS.md. This is research and a design constraint, not another gameplay patch.

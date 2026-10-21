@@ -58,3 +58,8 @@ All twenty decoded team agents have stoppingDistance=0, autoRepath=true, autoBra
 ## Remaining evidence gaps
 
 Live controller/build identity for Shanxi; exact scene alias and scene NavMesh coverage; real callback/frame-phase cadence; original bot-vs-bot damage behavior and any alternative writers; body/muzzle/LOS/collider agreement; attack coroutine cancellation ordering; runtime GC/ABI/state lifetime; map cover affordances; and mobile performance remain unproven. Other catalogued controller families need semantic audits before becoming patch targets. No new tactical controller, melee travel or successful hiding is claimed.
+
+
+## 2026-10-21 deeper perception and callback audit
+
+[Original-byte investigation and 32 host cases](TEAM_PERCEPTION_AND_ASYNC_OWNERS.md) refine this report: empty enemy arrays preserve old visibility flags and skip player detection; player checks interleave with bot checks; zero player hp can pass its field gate; s1 resumes with unconditional aim/wander resets; jus creates a temporary presentation object rather than commanding navigation. E3 trusts the original flags and therefore does not establish fresh LOS. Complete roaming-route/arrival consequences and live asynchronous overlap remain untested. No phone result or gameplay patch in this research update.

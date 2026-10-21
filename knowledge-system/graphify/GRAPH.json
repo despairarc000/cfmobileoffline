@@ -381,6 +381,13 @@
       "label": "E3 GR-only knife/chase/height-offset hops; 17 host tests and packaging passed; Android pending",
       "path": "knowledge-system/experiments/TEAM_MELEE_CHASE_E3_RESULTS.md",
       "evidence": "confirmed-static plus host execution; no Android result"
+    },
+    {
+      "id": "team-perception-async-20261021",
+      "kind": "finding",
+      "label": "Original perception stale-empty case and asynchronous owners; 32 host cases, no phone result",
+      "path": "knowledge-system/findings/TEAM_PERCEPTION_AND_ASYNC_OWNERS.md",
+      "evidence": "confirmed-static plus original ARM host execution with mocked Unity calls"
     }
   ],
   "edges": [
@@ -728,6 +735,21 @@
       "from": "team-melee-e3",
       "to": "technical-plan",
       "relation": "implements-bounded-diagnostic"
+    },
+    {
+      "from": "team-perception-async-20261021",
+      "to": "team-fdis",
+      "relation": "refines-freshness-and-selection-contract"
+    },
+    {
+      "from": "team-perception-async-20261021",
+      "to": "team-gr-ais",
+      "relation": "maps-pending-wait-and-presentation-writers"
+    },
+    {
+      "from": "team-perception-async-20261021",
+      "to": "team-melee-e3",
+      "relation": "narrows-visibility-claim-without-changing-candidate"
     }
   ]
 }

@@ -1,0 +1,314 @@
+{
+  "date": "2026-10-21",
+  "evidence": "original ARM execution with mocked Unity visibility and metadata/component APIs; not Android gameplay",
+  "original_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "case_count": 32,
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "empty_retains_bot_flags",
+      "load_bias": "0x0",
+      "flags": [
+        1,
+        0
+      ],
+      "visibility_queries": 0,
+      "pass": true
+    },
+    {
+      "case": "empty_retains_player_flags",
+      "load_bias": "0x0",
+      "flags": [
+        0,
+        1
+      ],
+      "visibility_queries": 0,
+      "pass": true
+    },
+    {
+      "case": "empty_preserves_clear",
+      "load_bias": "0x0",
+      "flags": [
+        0,
+        0
+      ],
+      "visibility_queries": 0,
+      "pass": true
+    },
+    {
+      "case": "miss_clears_flags_keeps_pointer",
+      "load_bias": "0x0",
+      "flags": [
+        0,
+        0
+      ],
+      "visibility_queries": 1,
+      "pass": true
+    },
+    {
+      "case": "first_visible_bot_wins",
+      "load_bias": "0x0",
+      "flags": [
+        1,
+        0
+      ],
+      "visibility_queries": 1,
+      "pass": true
+    },
+    {
+      "case": "later_visible_bot",
+      "load_bias": "0x0",
+      "flags": [
+        1,
+        0
+      ],
+      "visibility_queries": 2,
+      "pass": true
+    },
+    {
+      "case": "player_checked_after_bot_miss",
+      "load_bias": "0x0",
+      "flags": [
+        0,
+        1
+      ],
+      "visibility_queries": 2,
+      "pass": true
+    },
+    {
+      "case": "player_preempts_later_bot",
+      "load_bias": "0x0",
+      "flags": [
+        0,
+        1
+      ],
+      "visibility_queries": 2,
+      "pass": true
+    },
+    {
+      "case": "dead_visible_bot_does_not_win",
+      "load_bias": "0x0",
+      "flags": [
+        1,
+        0
+      ],
+      "visibility_queries": 2,
+      "pass": true
+    },
+    {
+      "case": "zero_player_hp_still_passes",
+      "load_bias": "0x0",
+      "flags": [
+        0,
+        1
+      ],
+      "visibility_queries": 2,
+      "pass": true
+    },
+    {
+      "case": "negative_player_hp_rejected",
+      "load_bias": "0x0",
+      "flags": [
+        0,
+        0
+      ],
+      "visibility_queries": 2,
+      "pass": true
+    },
+    {
+      "case": "player_over_rejected",
+      "load_bias": "0x0",
+      "flags": [
+        0,
+        0
+      ],
+      "visibility_queries": 2,
+      "pass": true
+    },
+    {
+      "case": "player_gate_disabled",
+      "load_bias": "0x0",
+      "flags": [
+        0,
+        0
+      ],
+      "visibility_queries": 1,
+      "pass": true
+    },
+    {
+      "case": "player_rechecked_per_failed_bot",
+      "load_bias": "0x0",
+      "flags": [
+        0,
+        0
+      ],
+      "visibility_queries": 4,
+      "pass": true
+    },
+    {
+      "case": "s1_resume_clears_wander_and_aim_without_health_or_mode_gate",
+      "load_bias": "0x0",
+      "pass": true
+    },
+    {
+      "case": "jus_resume_only_releases_effect_cooldown",
+      "load_bias": "0x0",
+      "pass": true
+    },
+    {
+      "case": "empty_retains_bot_flags",
+      "load_bias": "0x40000000",
+      "flags": [
+        1,
+        0
+      ],
+      "visibility_queries": 0,
+      "pass": true
+    },
+    {
+      "case": "empty_retains_player_flags",
+      "load_bias": "0x40000000",
+      "flags": [
+        0,
+        1
+      ],
+      "visibility_queries": 0,
+      "pass": true
+    },
+    {
+      "case": "empty_preserves_clear",
+      "load_bias": "0x40000000",
+      "flags": [
+        0,
+        0
+      ],
+      "visibility_queries": 0,
+      "pass": true
+    },
+    {
+      "case": "miss_clears_flags_keeps_pointer",
+      "load_bias": "0x40000000",
+      "flags": [
+        0,
+        0
+      ],
+      "visibility_queries": 1,
+      "pass": true
+    },
+    {
+      "case": "first_visible_bot_wins",
+      "load_bias": "0x40000000",
+      "flags": [
+        1,
+        0
+      ],
+      "visibility_queries": 1,
+      "pass": true
+    },
+    {
+      "case": "later_visible_bot",
+      "load_bias": "0x40000000",
+      "flags": [
+        1,
+        0
+      ],
+      "visibility_queries": 2,
+      "pass": true
+    },
+    {
+      "case": "player_checked_after_bot_miss",
+      "load_bias": "0x40000000",
+      "flags": [
+        0,
+        1
+      ],
+      "visibility_queries": 2,
+      "pass": true
+    },
+    {
+      "case": "player_preempts_later_bot",
+      "load_bias": "0x40000000",
+      "flags": [
+        0,
+        1
+      ],
+      "visibility_queries": 2,
+      "pass": true
+    },
+    {
+      "case": "dead_visible_bot_does_not_win",
+      "load_bias": "0x40000000",
+      "flags": [
+        1,
+        0
+      ],
+      "visibility_queries": 2,
+      "pass": true
+    },
+    {
+      "case": "zero_player_hp_still_passes",
+      "load_bias": "0x40000000",
+      "flags": [
+        0,
+        1
+      ],
+      "visibility_queries": 2,
+      "pass": true
+    },
+    {
+      "case": "negative_player_hp_rejected",
+      "load_bias": "0x40000000",
+      "flags": [
+        0,
+        0
+      ],
+      "visibility_queries": 2,
+      "pass": true
+    },
+    {
+      "case": "player_over_rejected",
+      "load_bias": "0x40000000",
+      "flags": [
+        0,
+        0
+      ],
+      "visibility_queries": 2,
+      "pass": true
+    },
+    {
+      "case": "player_gate_disabled",
+      "load_bias": "0x40000000",
+      "flags": [
+        0,
+        0
+      ],
+      "visibility_queries": 1,
+      "pass": true
+    },
+    {
+      "case": "player_rechecked_per_failed_bot",
+      "load_bias": "0x40000000",
+      "flags": [
+        0,
+        0
+      ],
+      "visibility_queries": 4,
+      "pass": true
+    },
+    {
+      "case": "s1_resume_clears_wander_and_aim_without_health_or_mode_gate",
+      "load_bias": "0x40000000",
+      "pass": true
+    },
+    {
+      "case": "jus_resume_only_releases_effect_cooldown",
+      "load_bias": "0x40000000",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "Original cha executed in full; CanSeePlayer1 mocked, so physics/raycast/occlusion behavior is not established.",
+    "Iterator resume tests start in state1; Unity scheduling, cancellation and scene lifetimes are not simulated.",
+    "No native or APK mutation; no phone test."
+  ]
+}

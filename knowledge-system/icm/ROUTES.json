@@ -10,6 +10,15 @@
   ],
   "routes": [
     {
+      "topic": "team fdis stale visibility empty enemy array player priority perception freshness pending coroutine s1 jus waypoint wait rejected destination",
+      "files": [
+        "knowledge-system/findings/TEAM_PERCEPTION_AND_ASYNC_OWNERS.md",
+        "knowledge-system/evidence/extracts/TEAM_PERCEPTION_LIFECYCLE_ARM.txt",
+        "knowledge-system/evidence/diagnostics/replay_team_perception_lifecycle.py",
+        "knowledge-system/experiments/TEAM_PERCEPTION_LIFECYCLE_REPLAY.json"
+      ]
+    },
+    {
       "topic": "E3 team knife equip jump hop chase GRais TD GR only Sakura Shanxi respawn visible counters Termux patch command",
       "files": [
         "knowledge-system/experiments/TEAM_MELEE_CHASE_E3_RESULTS.md",
