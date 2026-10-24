@@ -38,7 +38,7 @@ Inspect original-ELF CI results. If relocation pointers exist, trace their **act
 | Original evidence | Observed value |
 | --- | --- |
 | Candidate registration | `0xF92FD4` |
-| Direct `R_ARM_RELATIVE` pointer relocation site | **`0xFF E588`** (canonical `0xFFE588`) |
+| Direct `R_ARM_RELATIVE` pointer relocation site | **`0xFFE588`** |
 | Relocation format / section | `REL` / section 9 |
 | Symbol index / type | 0 / 23 (`R_ARM_RELATIVE`) |
 | Relocation implicit addend | `0xF92FD4` |
