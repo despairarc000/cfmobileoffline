@@ -10,6 +10,16 @@
   ],
   "routes": [
     {
+      "topic": "E4 fdis cha Updates original ARM completed scan return seams bot player no acceptance exact hash gate",
+      "files": [
+        "knowledge-system/experiments/TEAM_FDIS_E4_SEAMS.md",
+        "knowledge-system/evidence/diagnostics/audit_fdis_e4_seams.py",
+        "implementation/tests/test_fdis_e4_seams.py",
+        "knowledge-system/evidence/extracts/TEAM_PERCEPTION_LIFECYCLE_ARM.txt",
+        "knowledge-system/experiments/TEAM_SENSOR_FRESHNESS_E4_HOST.md"
+      ]
+    },
+    {
       "topic": "E4 native team sensor freshness current fdis scan event stale se pl sde cached visibility last-known position ARM32 host contract",
       "files": [
         "knowledge-system/experiments/TEAM_SENSOR_FRESHNESS_E4_HOST.md",
