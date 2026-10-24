@@ -12,7 +12,9 @@ on:
       - implementation/tests/test_grais_start_cache_e4.py
       - implementation/tests/test_grais_r4_provenance_e4.py
       - implementation/tests/test_grais_entry_r4_e4.py
+      - implementation/tests/test_grais_cache_args_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py
+      - knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_r4_provenance_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_start_cache_e4.py
       - knowledge-system/evidence/diagnostics/probe_grais_start_e4.py
@@ -34,7 +36,9 @@ on:
       - implementation/tests/test_grais_start_cache_e4.py
       - implementation/tests/test_grais_r4_provenance_e4.py
       - implementation/tests/test_grais_entry_r4_e4.py
+      - implementation/tests/test_grais_cache_args_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py
+      - knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_r4_provenance_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_start_cache_e4.py
       - knowledge-system/evidence/diagnostics/probe_grais_start_e4.py
@@ -165,6 +169,32 @@ jobs:
           assert not r['live_grais_this_verified'] and not r['android_gameplay_verified']
           assert not r['native_or_apk_modified']
           print('PASS: 6 original ARM prologue scenarios; entry argument transfer, not runtime this identity')
+          PY
+      - name: E4 GRais.Start typed argument sequence synthetic refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_cache_args_e4.py' -v
+      - name: Replay original GRais.Start typed argument loads, mocked lookup and stores
+        run: |
+          python knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/grais-cache-args-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-cache-args-e4.json').read_text())
+          assert r['source_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert r['all_passed'] and r['case_count'] == 6
+          assert len(r['literal_and_got_slot_rvas']) == 3
+          assert {c['load_bias'] for c in r['cases']} == {'0x0', '0x40000000'}
+          assert sorted(c['null_returns'] for c in r['cases']) == [0,0,1,1,3,3]
+          assert all(c['calls_observed'] == 3 and c['original_instructions_executed'] == 18
+                     and c['distinct_got_targets'] and c['only_expected_fields_written']
+                     and c['callee_saved_preserved'] for c in r['cases'])
+          assert not r['actual_type_identities_verified']
+          assert not r['lookup_method_identity_verified']
+          assert not r['full_grais_start_replayed']
+          assert not r['runtime_ownership_verified']
+          assert not r['android_gameplay_verified']
+          assert not r['native_or_apk_modified']
+          print('PASS: 6 exact-original 18-instruction argument/GOT fixture replays; no runtime identity claim')
           PY
       - name: Execute unmodified original ARM fdis scan scenarios
         run: |
