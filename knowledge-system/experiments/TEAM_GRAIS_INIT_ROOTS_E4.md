@@ -26,3 +26,21 @@ Previous exact-original CI [40107179881](https://github.com/despairarc000/cfmobi
 Inspect the new exact-original CI output. If the tool reports roots, select the root most plausibly leading to IL2CPP registration and decode a **bounded** ARM/Thumb control-flow slice from that root, respecting low-bit mode, instruction boundaries, branches and register clobbers; only then trace the slot `0xFFE588` to an actual registration call argument. If no dynamic roots are present, investigate `JNI_OnLoad` or other entry paths without inventing a callsite. If the ELF format differs, fix only the demonstrable parser assumption with fresh refusal tests; never bypass the exact native hash guard.
 
 Rollback: revert the new read-only tool, tests, CI wiring, report and knowledge/plan updates. Original evidence, E3 payload, APK packaging, vendor binaries and keys are untouched. E4 remains unlinked/uninjected. E3 has host packaging but **no phone gameplay acceptance**; signed full APK and explicit device observation remain required.
+
+## Verified exact-original GitHub Actions result — 2026-10-25
+
+[GitHub Actions run 40111785536](https://github.com/despairarc000/cfmobileoffline/actions/runs/40111785536), job `120924854668`, completed **SUCCESS** against the exact native SHA. The new **15/15** synthetic/refusal tests passed in CI. The original ELF has **no DT_INIT** and an initializer array of **9 entries**, slots `0xF95ED0..0xF95EF0`, all file-backed executable targets with `R_ARM_RELATIVE` (symbol 0) relocations. The array supplies seven ARM-mode and two Thumb-mode function-pointer hints:
+
+| Slot | Raw pointer | Decoded function RVA | Mode hint |
+| --- | --- | --- | --- |
+| 0xF95ED0 | 0x109064 | 0x109064 | ARM |
+| 0xF95ED4 | 0x109480 | 0x109480 | ARM |
+| 0xF95ED8 | 0x109520 | 0x109520 | ARM |
+| 0xF95EDC | 0x109B94 | 0x109B94 | ARM |
+| 0xF95EE0 | 0x109CD8 | 0x109CD8 | ARM |
+| 0xF95EE4 | 0x109DE8 | 0x109DE8 | ARM |
+| 0xF95EE8 | 0x109E88 | 0x109E88 | ARM |
+| 0xF95EEC | 0x109FD9 | 0x109FD8 | Thumb |
+| 0xF95EF0 | 0x10A011 | 0x10A010 | Thumb |
+
+**Confidence: confirmed-static/high** for these loader-declared pointers and relocation records; **unresolved** for which initializer registers IL2CPP, whether it reads `0xFFE588`, and any reachable path/callee. The Thumb low bit is a mode hint, not proof that all instructions in a downstream call graph use that mode. **Exact next task:** bounded disassembly from these nine roots, preserving A32/T32 boundaries and branch/call targets, then establish the original registration argument flow. No E4 native injection, APK or device test.
