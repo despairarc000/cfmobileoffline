@@ -148,3 +148,12 @@ Neither an R_ARM_RELATIVE relocation nor a native pointer-cell address proves th
 ### E4 exact MethodRef relocation result — 2026-10-24
 
 Original-native GitHub Actions [run 40086435881](https://github.com/despairarc000/cfmobileoffline/actions/runs/40086435881) passed. Each original GOT slot `0xFFEE70/74/78` has `R_ARM_RELATIVE` (symbol 0), pointing respectively to file-backed cells `0xFD42E4/0xFD43A4/0xFD43C0`. Their original words are `0xC0007699/0xC00076FB/0xC0007709`, which decode under metadata v27 as **unresolved MethodRef** indices `0x3B4C/0x3B7D/0x3B84` (usage tag 6, low bit 1), **not TypeInfo**. Earlier synthetic `TYPE_FIXTURES` names do not establish the actual r1 argument kind. A plausible generic MethodInfo/typed GetComponent pattern remains a hypothesis until these MethodRef indices and callee `0x6A3B5C` are resolved. Strict original-token CI checks were added. Do not inject E4 until method identity, spawn lifetime and callbacks are mapped; E3 remains Android-unaccepted.
+
+
+## E4 MethodRef/MethodSpec evidence gate (2026-10-24)
+
+The three `GRais.Start` component-cache arguments have original unresolved v27 `MethodRef` tokens with source indices `0x3B4C`, `0x3B7D`, `0x3B84`, confirmed by exact-original ELF relocation/word CI. Public IL2CPP lookup code indicates `MethodRef` indices address `Il2CppMetadataRegistration.methodSpecs` (`Il2CppMethodSpec` records), **not** the separate `genericMethodTable`. The game's actual metadata registration pointer, MethodSpec rows, managed method definitions and generic instantiation types remain **unverified**.
+
+A new exact-native-hash read-only structural scanner and synthetic tests live in `knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py` and `implementation/tests/test_grais_methodspec_e4.py`. Initial original-ELF CI found six **ambiguous, suspicious** structural candidates; do not use those RVAs for injection. A conservative count filter was added to reduce address-like false positives. Read `knowledge-system/experiments/TEAM_GRAIS_METHODSPEC_E4_CANDIDATES.md` for provenance and limits.
+
+**No E4 native hook until** the original metadata registration callsite is mapped, the MethodSpec indices are resolved against authentic metadata and generic instantiations, and TD/GRais/fdis sensor instance lifetime across death/respawn is verified. E3 host packaging does not substitute for a phone acceptance test.
