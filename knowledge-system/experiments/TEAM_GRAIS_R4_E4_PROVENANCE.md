@@ -31,7 +31,7 @@ The `r1` values originate in distinct original literal/GOT dereferences, but the
 ## Verification
 
 - Original-ELF GitHub Actions [run 40078355630](https://github.com/despairarc000/cfmobileoffline/actions/runs/40078355630), job 120826484955: **success**. Exact original hash and all original call/store pair guards passed; 14/14 new synthetic provenance tests and the read-only audit passed. Previous original ARM pair and sensor replay checks also passed.
-- Follow-up original-ELF GitHub Actions [run 40078476337](https://github.com/despairarc000/cfmobileoffline/actions/runs/40078476337), job 120826839162: original five-instruction entry replay step **passed**, including six scenarios (two load biases × three entry values); five synthetic entry-refusal tests also passed. Final workflow conclusion should be checked independently before treating the entire run as passed.
+- Follow-up original-ELF GitHub Actions [run 40078476337](https://github.com/despairarc000/cfmobileoffline/actions/runs/40078476337), job 120826839162: original five-instruction entry replay step **passed**, including six scenarios (two load biases × three entry values); five synthetic entry-refusal tests also passed. The complete workflow subsequently finished **successfully**; its original fdis replay and preceding E4 gates also passed.
 - These are host ARM instruction executions with controlled entry pointers and synthetic memory, not Android, Unity/IL2CPP live objects, or a complete `GRais.Start` replay. The earlier 18 pair-level mocked lookup cases remain separate evidence.
 
 ## Confidence, boundary, falsifier
