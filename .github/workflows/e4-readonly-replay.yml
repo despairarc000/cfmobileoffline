@@ -8,6 +8,8 @@ on:
       - .github/workflows/e4-readonly-replay.yml
       - implementation/tests/test_fdis_e4_*.py
       - implementation/tests/test_team_fdis_owner_e4.py
+      - implementation/tests/test_grais_start_e4.py
+      - knowledge-system/evidence/diagnostics/probe_grais_start_e4.py
       - knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py
       - knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json
       - knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json
@@ -22,6 +24,8 @@ on:
       - .github/workflows/e4-readonly-replay.yml
       - implementation/tests/test_fdis_e4_*.py
       - implementation/tests/test_team_fdis_owner_e4.py
+      - implementation/tests/test_grais_start_e4.py
+      - knowledge-system/evidence/diagnostics/probe_grais_start_e4.py
       - knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py
       - knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json
       - knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json
@@ -53,6 +57,8 @@ jobs:
           python knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py \
             knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json \
             knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json
+      - name: E4 original GRais.Start field-write probe synthetic regression tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_start_e4.py' -v
       - name: Verify original native identity before any execution
         run: |
           python - <<'PY'
@@ -66,6 +72,21 @@ jobs:
           if digest != expected:
               raise SystemExit('Original native SHA mismatch: refusing replay')
           print('Exact original ELF identity verified')
+          PY
+      - name: Probe original GRais.Start component-field write candidates
+        run: |
+          python knowledge-system/evidence/diagnostics/probe_grais_start_e4.py \
+            source-evidence/raw/libil2cpp.so \
+            knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json \
+            --output "$RUNNER_TEMP/grais-start-e4-sites.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-start-e4-sites.json').read_text())
+          assert report['fdis_candidate_count'] >= 1
+          assert report['runtime_pointer_equality_verified'] is False
+          assert report['native_or_apk_modified'] is False
+          print('PASS: hash-pinned original GRais.Start A32 store candidates, not runtime owner proof')
           PY
       - name: Execute unmodified original ARM fdis scan scenarios
         run: |
