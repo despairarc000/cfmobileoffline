@@ -172,3 +172,8 @@ The exact-original native MethodSpec structural candidate at `0xF92FD4` is still
 
 
 **Run 12 original-ELF result:** [CI 40098319051](https://github.com/despairarc000/cfmobileoffline/actions/runs/40098319051) **SUCCESS**: 13/13 new tests and exact-native audit. The ELF contains a single `R_ARM_RELATIVE` (symbol 0) slot at `0xFFE588` with original addend `0xF92FD4`; the same address is the only aligned raw-word match. This independently corroborates that the structural registration candidate is referenced by native relocation data, but does **not** prove the runtime registration call uses it. Next trace the original ARM initialization loads/callsite from this slot; do not patch E4 yet.
+
+
+## E4 original registration-slot A32 load-xref gate (2026-10-24)
+
+The exact-original native relocation `0xFFE588 -> 0xF92FD4` is confirmed-static from prior CI. A new read-only, SHA-pinned executable A32 adjacent literal/indexed-load scanner and 14 synthetic tests narrow possible consumers; **its original-ELF scan remains pending**. It does not establish a reachable registration initialization call or `il2cpp_codegen_register` argument provenance. See `knowledge-system/experiments/TEAM_GRAIS_REGISTRATION_LOADS_E4.md`. E4 remains unpatched, E3 unchanged and on-phone acceptance pending.

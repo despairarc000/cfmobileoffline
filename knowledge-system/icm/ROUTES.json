@@ -10,6 +10,16 @@
   ],
   "routes": [
     {
+      "topic": "E4 original ARM32 IL2CPP registration slot 0xFFE588 executable A32 literal indexed load xref read-only callsite candidates",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_REGISTRATION_LOADS_E4.md",
+        "knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py",
+        "implementation/tests/test_grais_registration_loads_e4.py",
+        "knowledge-system/experiments/TEAM_GRAIS_REGISTRATION_REFS_E4.md",
+        ".github/workflows/e4-readonly-replay.yml"
+      ]
+    },
+    {
       "topic": "E4 IL2CPP metadata registration pointer-reference relocation xref original ARM32 R_ARM_RELATIVE candidate 0xF92FD4 native init callsite",
       "files": [
         "knowledge-system/experiments/TEAM_GRAIS_REGISTRATION_REFS_E4.md",

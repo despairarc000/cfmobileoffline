@@ -16,8 +16,10 @@ on:
       - implementation/tests/test_grais_got_reloc_e4.py
       - implementation/tests/test_grais_methodspec_e4.py
       - implementation/tests/test_grais_registration_refs_e4.py
+      - implementation/tests/test_grais_registration_loads_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py
@@ -46,8 +48,10 @@ on:
       - implementation/tests/test_grais_got_reloc_e4.py
       - implementation/tests/test_grais_methodspec_e4.py
       - implementation/tests/test_grais_registration_refs_e4.py
+      - implementation/tests/test_grais_registration_loads_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py
@@ -329,4 +333,27 @@ jobs:
               assert len(entries) == 2
               assert all(c['scan_exit'] == 'no_acceptance' for c in entries)
           print('PASS: 28 original ARM scan paths, 4 iterator paths; two load biases')
+          PY
+
+      - name: E4 registration-slot A32 load-xref synthetic refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_registration_loads_e4.py' -v
+      - name: Scan original executable A32 for registration-slot literal/indexed loads
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/grais-registration-loads-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-registration-loads-e4.json').read_text())
+          assert r['original_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert r['verified_pointer_slot_rva'] == '0xffe588'
+          assert r['candidate_registration_rva'] == '0xf92fd4'
+          a = r['adjacent_a32_candidates']
+          assert a['candidate_count'] >= len(a['reported'])
+          assert a['truncated'] == (a['candidate_count'] > 64)
+          assert all(x['slot_rva'] == '0xffe588' for x in a['reported'])
+          assert not r['registration_initialization_callsite_confirmed']
+          assert not r['registration_argument_flow_confirmed']
+          assert not r['android_gameplay_verified'] and not r['native_or_apk_modified']
+          print('Adjacent A32 slot-load candidates (not verified callsites):', a)
           PY

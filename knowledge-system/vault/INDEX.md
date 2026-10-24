@@ -1,3 +1,4 @@
+- [2026-10-24 E4 exact-original registration pointer slot A32 executable load-xref gate; synthetic tests pass, original-ELF CI pending](../experiments/TEAM_GRAIS_REGISTRATION_LOADS_E4.md)
 # Version 3 native vault — research only
 
 Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`. The vault retains research records; a host-verified E1 native candidate now lives under `implementation/`. No in-game adaptive AI success is established.
