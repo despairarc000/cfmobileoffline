@@ -237,6 +237,121 @@
         "research/PHASE1_COMMAND_ONLY.md"
       ],
       "confidence": "prepared-not-run"
+    },
+    {
+      "id": "Bridge.TermuxWorker",
+      "kind": "tooling",
+      "address": null,
+      "evidence": [
+        "bridge/termux_worker.py",
+        "tests/test_termux_bridge.py"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "id": "Bridge.GitHubIssueQueue",
+      "kind": "workflow",
+      "address": null,
+      "evidence": [
+        "bridge/README.md",
+        "bridge/termux_worker.py"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "id": "grAI.raw",
+      "kind": "game_method",
+      "address": "0xCCA030",
+      "evidence": [
+        "analysis/grAI_definition.txt",
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "id": "grAI.raw.AngleGate",
+      "kind": "game_logic",
+      "address": "0xCCA56C",
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt",
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "Phase2.StaticA32Flow",
+      "kind": "diagnostic",
+      "address": null,
+      "evidence": [
+        "termux/phase2_flow.py",
+        "tests/test_phase2_flow.py",
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md"
+      ],
+      "confidence": "validated-on-device"
+    },
+    {
+      "id": "grAI.act",
+      "kind": "game_field",
+      "address": null,
+      "evidence": [
+        "analysis/grAI_definition.txt",
+        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "id": "grAI.zhu",
+      "kind": "game_field",
+      "address": null,
+      "evidence": [
+        "analysis/grAI_definition.txt",
+        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "id": "Phase23.FlagFieldScan",
+      "kind": "diagnostic",
+      "address": null,
+      "evidence": [
+        "termux/phase2_flow.py",
+        "tests/test_phase2_flow.py",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
+      ],
+      "confidence": "validated-on-device"
+    },
+    {
+      "id": "grAI.kidd",
+      "kind": "game_method",
+      "address": "0xCCA85C",
+      "evidence": [
+        "analysis/grAI_definition.txt",
+        "analysis/grAI_key_methods_arm.txt"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "id": "grAI.add",
+      "kind": "game_method",
+      "address": "0xCC9848",
+      "evidence": [
+        "analysis/grAI_definition.txt",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "id": "Phase24.WriteValueScanner",
+      "kind": "diagnostic",
+      "address": null,
+      "evidence": [
+        "termux/phase2_flow.py",
+        "tests/test_phase2_flow.py",
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
+      ],
+      "confidence": "validated-on-device"
     }
   ],
   "edges": [
@@ -252,11 +367,12 @@
     {
       "from": "grAI.Update",
       "to": "grAI.NewDestination",
-      "relation": "potential branch; exact caller to verify",
+      "relation": "candidate ARM BL from 0xCC9664 to 0xCC9CEC in SHA-matched original APK; runtime execution unverified",
       "evidence": [
-        "research/DYNAMIC_MOVEMENT_TRACE.md"
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "analysis/grAI_definition.txt"
       ],
-      "confidence": "hypothesis"
+      "confidence": "mapped-static"
     },
     {
       "from": "grAI.NewDestination",
@@ -478,6 +594,164 @@
         "termux/phase1_activity_template.js"
       ],
       "confidence": "prepared-not-run"
+    },
+    {
+      "from": "Bridge.GitHubIssueQueue",
+      "to": "Bridge.TermuxWorker",
+      "relation": "GitHub creator-filtered issues with strict author/title/action parsing; Termux explicitly running",
+      "evidence": [
+        "bridge/termux_worker.py",
+        "bridge/README.md"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "from": "Bridge.TermuxWorker",
+      "to": "Phase1.LocalNativeProbe",
+      "relation": "reuses locally installed analyzer for SHA-guarded source-only ARM call summaries; no native executable upload",
+      "evidence": [
+        "bridge/termux_worker.py",
+        "termux/phase1_probe.py"
+      ],
+      "confidence": "verified-source"
+    },
+    {
+      "from": "grAI.Update",
+      "to": "grAI.checkTargetDirForMe",
+      "relation": "candidate ARM BL 0xCC955C -> 0xCC9E00 in SHA-matched original ELF",
+      "evidence": [
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "analysis/grAI_definition.txt",
+        "analysis/bot_classes.txt"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "from": "grAI.Update",
+      "to": "grAI.raw",
+      "relation": "candidate ARM BL 0xCC96A0 -> 0xCCA030 in SHA-matched original ELF",
+      "evidence": [
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "analysis/grAI_definition.txt",
+        "analysis/bot_classes.txt"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "from": "BP.AddAI",
+      "to": "BP.grss",
+      "relation": "candidate ARM BL 0x780F44 -> 0x781154 in SHA-matched original ELF",
+      "evidence": [
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "analysis/grAI_definition.txt",
+        "analysis/bot_classes.txt"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "from": "grAI.raw",
+      "to": "grAI.raw.AngleGate",
+      "relation": "A32 acosf and 57.295780 radians-to-degrees conversion plus 90.0 threshold and movhi false; angle semantics unverified",
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt",
+        "research/PHASE2_STATIC_TARGET_GATES.md"
+      ],
+      "confidence": "high-static"
+    },
+    {
+      "from": "Phase2.StaticA32Flow",
+      "to": "grAI.Update",
+      "relation": "original SHA-matched Issue #13: candidate branch guards at 0xCC9524, 0xCC9658, 0xCC9670 and 0xCC967C, syntax only",
+      "evidence": [
+        "termux/phase2_flow.py",
+        "tests/test_phase2_flow.py",
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "from": "Bridge.TermuxWorker",
+      "to": "Phase2.StaticA32Flow",
+      "relation": "actual on-phone read-only Phase 2 task #13 completed; v2 compare hints pending",
+      "evidence": [
+        "bridge/termux_worker.py",
+        "tests/test_termux_bridge.py"
+      ],
+      "confidence": "validated-on-device"
+    },
+    {
+      "from": "grAI.Update",
+      "to": "grAI.act",
+      "relation": "grAI.Update entry mov r10,r0 (0xCC9108); byte load [r10,#0x24] and zero-test at 0xCC9668/0xCC966C; instance field identity high-static not live behavior",
+      "evidence": [
+        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
+        "analysis/grAI_definition.txt"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "from": "grAI.Update",
+      "to": "grAI.zhu",
+      "relation": "Issue #17: Update mov r0,#0 at 0xCC97DC followed by zhu=0 at 0xCC97E0 and act=0 at 0xCC97E4 on reached path; r10 from instance entry under partial A32 analysis",
+      "evidence": [
+        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
+        "analysis/grAI_definition.txt",
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "from": "Phase23.FlagFieldScan",
+      "to": "grAI.act",
+      "relation": "Issue #16 original-SHA field-access-v4 identified candidate LDRB/STRB writes across 15 method windows; base identity mostly unresolved",
+      "evidence": [
+        "termux/phase2_flow.py",
+        "tests/test_phase2_flow.py",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "from": "Phase23.FlagFieldScan",
+      "to": "grAI.zhu",
+      "relation": "Issue #16 original-SHA field-access-v4 identified candidate LDRB/STRB writes across 15 method windows; base identity mostly unresolved",
+      "evidence": [
+        "termux/phase2_flow.py",
+        "tests/test_phase2_flow.py",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "from": "grAI.kidd",
+      "to": "grAI.act",
+      "relation": "Issue #17: mov r0,#0 then strb to [r6,#0x24] at 0xCCAD88–0xCCAD8C, but r6 has seven recognized preceding writes; grAI object identity UNVERIFIED",
+      "evidence": [
+        "analysis/grAI_key_methods_arm.txt",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md",
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
+      ],
+      "confidence": "hypothesis"
+    },
+    {
+      "from": "grAI.add",
+      "to": "grAI.zhu",
+      "relation": "Issue #17: add movne r0,#1 and matching strbne [r4,#0x54] [r4,#0x24] to set zhu/act, plus another path writes zhu=0 at 0xCC9CB4; r4 copied from entry r0 under partial decoder",
+      "evidence": [
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md",
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
+      ],
+      "confidence": "mapped-static"
+    },
+    {
+      "from": "grAI.add",
+      "to": "grAI.act",
+      "relation": "Issue #17: movne r0,#1 then strbne to act offset 0x24 after zhu offset 0x54; on an NE code path both flags set; effect meaning unknown",
+      "evidence": [
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md",
+        "analysis/grAI_definition.txt"
+      ],
+      "confidence": "mapped-static"
     }
   ]
 }

@@ -32,7 +32,14 @@ class KnowledgeRoutingTests(unittest.TestCase):
         graph = ROUTER.load_graph()
         edges = {(e["from"], e["to"]): e for e in graph["edges"]}
         update_to_wander = edges[("grAI.Update", "grAI.NewDestination")]
-        self.assertEqual(update_to_wander["confidence"], "hypothesis")
+        # Termux Issue #11 supplied SHA-matched native ARM BL site evidence.
+        # This elevates the STATIC relationship but does not prove live execution.
+        self.assertEqual(update_to_wander["confidence"], "mapped-static")
+        self.assertIn(
+            "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+            update_to_wander["evidence"],
+        )
+        self.assertIn("runtime execution unverified", update_to_wander["relation"])
         self.assertEqual(
             edges[("grAI.NewDestination", "NavMeshAgent.SetDestination")]["confidence"],
             "high-static"

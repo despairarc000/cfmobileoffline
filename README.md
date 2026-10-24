@@ -1,3 +1,13 @@
+## Phase 2: static native call decision gates
+
+The [Phase 2 research](research/PHASE2_STATIC_TARGET_GATES.md) identifies a candidate 90-degree angular gate in `grAI.raw` from inspected ARM disassembly. The new [local-only ARM branch tool](termux/phase2_flow.py) and [tests](tests/test_phase2_flow.py) provide method-entry syntactic reachability and conditional branch hints without ADB/Frida, downloads of game files, or native patches. The Phase 2 on-phone result remains pending.
+
+## Low-data GitHub–Termux diagnostic bridge
+
+[Command-only installation and low-data estimates](bridge/README.md) · [restricted worker source](bridge/termux_worker.py) · [mocked security tests](tests/test_termux_bridge.py).
+
+The worker polls a **private GitHub author-filtered issue queue** only while the user runs it in Termux. It has just four permitted read-only actions: health, APK native fingerprint, Phase 1 static call summary, and ADB/Frida availability. It never downloads the game, uploads private APK/ELF bytes, modifies app files, or accepts arbitrary commands from an issue. This is **not an SSH link or automatic 24/7 assistant**; first actual Termux round-trip remains pending.
+
 ## Phase 1 native bot diagnostics (existing APK)
 
 **Start here:** [Phase 1 command-only Termux guide](research/PHASE1_COMMAND_ONLY.md). The [one-command bootstrap](termux/phase1_start.sh) downloads only two small research scripts, verifies the already-local `cf.apk` native library hash, maps selected ARM32 function calls through ELF PT_LOAD segments and reports authorized debugging capability. [The Python analyzer](termux/phase1_probe.py) produces a small **local** report and prepares an optional [Frida activity counter template](termux/phase1_activity_template.js). No large APK, native binary, keys or saved data are uploaded, and no game process is attached automatically.

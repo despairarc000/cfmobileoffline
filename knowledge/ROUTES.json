@@ -30,7 +30,14 @@
         "research/EXPERIMENT_AND_ACCEPTANCE.md",
         "tools/frida_trace_grai_movement_v2.js",
         "research/PHASE1_COMMAND_ONLY.md",
-        "termux/phase1_probe.py"
+        "termux/phase1_probe.py",
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "termux/phase2_flow.py",
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
+        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md"
       ]
     },
     "native": {
@@ -48,7 +55,14 @@
         "tools/research_evidence_audit.py",
         "tools/frida_trace_grai_movement_v2.js",
         "research/PHASE1_COMMAND_ONLY.md",
-        "termux/phase1_probe.py"
+        "termux/phase1_probe.py",
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "termux/phase2_flow.py",
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
+        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md",
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
       ]
     },
     "bots": {
@@ -62,7 +76,8 @@
         "tests/test_dynamic_squad.py",
         "experimental/bot_controller.py",
         "research/BOT_RESEARCH_2026-10-18.md",
-        "research/BEHAVIOR_ARCHITECTURE.md"
+        "research/BEHAVIOR_ARCHITECTURE.md",
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
       ]
     },
     "termux": {
@@ -74,7 +89,10 @@
         "termux/local_apk_patch.py",
         "termux/recover_installed_apk.sh",
         "termux/phase1_start.sh",
-        "termux/phase1_probe.py"
+        "termux/phase1_probe.py",
+        "bridge/README.md",
+        "bridge/termux_worker.py",
+        "termux/phase2_flow.py"
       ]
     },
     "compliance": {
@@ -97,7 +115,9 @@
         "tests/test_bot_controller.py",
         "tools/research_evidence_audit.py",
         "tests/test_research_evidence.py",
-        "tests/test_phase1_probe.py"
+        "tests/test_phase1_probe.py",
+        "tests/test_termux_bridge.py",
+        "tests/test_phase2_flow.py"
       ]
     },
     "research": {
@@ -112,7 +132,16 @@
         "tools/research_evidence_audit.py",
         "tests/test_research_evidence.py",
         "research/PHASE1_COMMAND_ONLY.md",
-        "termux/phase1_probe.py"
+        "termux/phase1_probe.py",
+        "bridge/README.md",
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "termux/phase2_flow.py",
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
+        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md",
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
       ]
     },
     "phase1": {
@@ -125,7 +154,50 @@
         "termux/phase1_start.sh",
         "termux/phase1_probe.py",
         "termux/phase1_activity_template.js",
-        "tests/test_phase1_probe.py"
+        "tests/test_phase1_probe.py",
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "termux/phase2_flow.py"
+      ]
+    },
+    "bridge": {
+      "description": "Low-bandwidth restricted Termux diagnostic worker and safe GitHub task queue",
+      "files": [
+        "AGENTS.md",
+        "knowledge/CURRENT_STATE.md",
+        "knowledge/DECISIONS.md",
+        "bridge/README.md",
+        "bridge/termux_worker.py",
+        "tests/test_termux_bridge.py",
+        "termux/phase1_probe.py",
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "termux/phase2_flow.py",
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
+        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md",
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
+      ]
+    },
+    "phase2": {
+      "description": "Exact-sha native ARM32 bounded control-flow and candidate grAI.raw angle gate, no root or Frida",
+      "files": [
+        "AGENTS.md",
+        "knowledge/CURRENT_STATE.md",
+        "research/PHASE1_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE2_STATIC_TARGET_GATES.md",
+        "analysis/grAI_definition.txt",
+        "analysis/grAI_key_methods_arm.txt",
+        "termux/phase1_probe.py",
+        "termux/phase2_flow.py",
+        "tests/test_phase2_flow.py",
+        "bridge/termux_worker.py",
+        "research/PHASE2_DEVICE_EVIDENCE_2026-10-18.md",
+        "research/PHASE21_DEVICE_OPERAND_EVIDENCE_2026-10-18.md",
+        "research/PHASE22_DEVICE_INSTANCE_EVIDENCE_2026-10-18.md",
+        "research/PHASE23_DEVICE_FIELD_WRITES_2026-10-18.md",
+        "research/PHASE24_DEVICE_FLAG_TRANSITIONS_2026-10-18.md"
       ]
     }
   }
