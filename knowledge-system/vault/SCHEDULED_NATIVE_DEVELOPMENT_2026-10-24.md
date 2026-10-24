@@ -49,3 +49,11 @@ Verification status of **this** commit: documentation-only; no native bytes, APK
 ## Run 1 checkpoint — 2026-10-24
 
 Added a standalone **native C E4 sensor freshness policy** and C/Python host tests. Host 2/2 unittest wrapper PASS; compiled freestanding ARM32 ELF object; separate ASan/UBSan C harness PASS. See `knowledge-system/experiments/TEAM_SENSOR_FRESHNESS_E4_HOST.md`. **Not yet an IL2CPP hook, native payload, signed APK or Android success.** Existing E3 bytes/spec untouched. Next bounded task: map a trustworthy per-completed-scan acceptance signal and lifecycle reset hook in original `fdis.cha/Updates` and TD/GRais, then create original-ARM host replay for those seams before attempting an E4 payload.
+
+## Run 2 checkpoint — 2026-10-24
+
+**New code:** `knowledge-system/evidence/diagnostics/audit_fdis_e4_seams.py` (read-only, original-byte SHA and ARM branch gate) and `implementation/tests/test_fdis_e4_seams.py` (six tamper/CFG/refusal tests). **New evidence:** `knowledge-system/experiments/TEAM_FDIS_E4_SEAMS.md`, indexed/routed.
+
+Exact original ARM excerpt identifies `fdis.cha` return RVAs `0x9FDA34` (no acceptance, including empty array), `0x9FDA70` (bot acceptance), `0x9FDA84` (player acceptance); `fdis.Updates` tail-calls `cha`. The empty-array path bypasses the per-failed-iteration flag clear at `0x9FDA10`. This supports a future path-based completion signal without trusting cached `se/pl/sde`, but **does not yet supply target position, epoch, timestamp, runtime identity, or a safe ABI hook**.
+
+Host validation: six Python tests passed on a locally reconstructed fixture with exact 316+440 original instruction bytes and matching recorded SHA-256; actual repository excerpt instruction structure/branches separately checked via connector. CI/original full-ELF replay, Android install and gameplay were **not** run this turn. E3 unchanged. Next bounded task: instrument the existing read-only original-ELF Unicorn `replay_team_perception_lifecycle.py` to record the three exit sites and verify one event per `cha` call for empty/miss/bot/player cases at both load biases, then establish GRais/fdis lifecycle and safe position capture before any E4 patch.
