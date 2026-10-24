@@ -13,8 +13,10 @@ on:
       - implementation/tests/test_grais_r4_provenance_e4.py
       - implementation/tests/test_grais_entry_r4_e4.py
       - implementation/tests/test_grais_cache_args_e4.py
+      - implementation/tests/test_grais_got_reloc_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_r4_provenance_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_start_cache_e4.py
       - knowledge-system/evidence/diagnostics/probe_grais_start_e4.py
@@ -37,8 +39,10 @@ on:
       - implementation/tests/test_grais_r4_provenance_e4.py
       - implementation/tests/test_grais_entry_r4_e4.py
       - implementation/tests/test_grais_cache_args_e4.py
+      - implementation/tests/test_grais_got_reloc_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_r4_provenance_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_start_cache_e4.py
       - knowledge-system/evidence/diagnostics/probe_grais_start_e4.py
@@ -195,6 +199,33 @@ jobs:
           assert not r['android_gameplay_verified']
           assert not r['native_or_apk_modified']
           print('PASS: 6 exact-original 18-instruction argument/GOT fixture replays; no runtime identity claim')
+          PY
+      - name: E4 GOT relocation and pointer-cell synthetic refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_got_reloc_e4.py' -v
+      - name: E4 original GOT relocation and shared callee-prefix audit
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/grais-got-reloc-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-got-reloc-e4.json').read_text())
+          assert r['original_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert [x['got_slot_rva'] for x in r['watched_slots']] == ['0xffee70', '0xffee74', '0xffee78']
+          assert len(r['lookup_first_12_a32_words']) == 12
+          assert r['lookup_rva'] == '0x6a3b5c'
+          assert not r['actual_managed_type_identity_verified']
+          assert not r['shared_callee_method_identity_verified']
+          assert not r['live_component_lookup_verified']
+          assert not r['android_gameplay_verified']
+          assert not r['native_or_apk_modified']
+          for slot in r['watched_slots']:
+              print('GOT evidence:', slot['field_candidate'], slot['got_slot_rva'],
+                    'reloc=', slot['relocation'], 'cell=', slot['target_cell_rva'],
+                    'storage=', slot['target_cell_storage'])
+          print('Direct relative/distinct:', r['all_three_direct_relative_and_distinct'])
+          print('Callee prefix SHA:', r['lookup_prefix_sha256'])
+          print('PASS: original hash-pinned relocation evidence, NOT managed type identification')
           PY
       - name: Execute unmodified original ARM fdis scan scenarios
         run: |
