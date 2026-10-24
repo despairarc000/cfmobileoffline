@@ -92,3 +92,14 @@ conservative guard only with verified decoder output. Trace a justified
 initializer edge to relocation slot `0xFFE588` only after verified decoding.
 Rollback: revert this scanner/test/CI/documentation commit. No E4 injection,
 signed APK, or E3 phone acceptance.
+
+
+## A32 conditional-call provenance gate — 2026-10-25
+
+**Scope and confidence:** confirmed source-code change; isolated host helper verification only. The prefix scanner previously recorded syntactically decoded A32 calls without an explicit indication that an ARM condition might suppress the call. This could invite a reader to interpret a `BLNE` edge as unconditional. `audit_grais_init_prefixes_e4.py` now emits `conditional_a32_execution` for each decoded call, using the Capstone condition code and an independently testable helper. The same helper is reused for conditional A32 PC-write fall-through classification. A conditional call remains only a *possible* callsite, not a proven runtime edge. Thumb IT blocks remain fail-closed.
+
+**Test provenance:** `test_grais_init_ci_contract_e4.py` adds one stdlib-only helper classification case covering ARM conditional, ARM always, invalid condition and Thumb modes; `test_grais_init_prefixes_e4.py` adds a Capstone-dependent A32 `BLNE` followed by unconditional `BL` regression. A locally reproduced isolated helper fixture passed **1/1** and Python compiled; this was not a full-repository test. Capstone 5.0.5 and the exact original native are unavailable in the local container; pip failed due to DNS resolution. New-head GitHub Actions [40139240819](https://github.com/despairarc000/cfmobileoffline/actions/runs/40139240819) failed before steps/runner allocation (job 121007246577, steps null), so **neither the new Capstone case nor the nine original initializer prefixes executed**. The runner refusal cause remains unconfirmed. No callsite or registration path has been newly proven.
+
+**Immutable provenance:** APK SHA-256 `96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209`; native SHA-256 `ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e`; metadata SHA-256 `cfc2b0debd688f23ff5731039808c17bce6462f725314caa823724136e4d6c36`. No original binary, E3 patch, APK or signing key was changed.
+
+**Falsifier / exact next task:** obtain a runnable pinned-Capstone environment and execute both the stdlib contract suite and the full A32/Thumb synthetic prefix suite, then the hash-pinned original nine-root disassembly. Confirm `BLNE` is decoded with the expected ARM condition and annotated correctly. If not, revise the classifier without weakening original hash checks. Only then follow an evidence-backed initializer edge toward `0xFFE588` and verify registration argument provenance. Rollback: revert this scanner/test change and its records. E4 not injected; E3 host-tested/packaged but not Android-accepted.
