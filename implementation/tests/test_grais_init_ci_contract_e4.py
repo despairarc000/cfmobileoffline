@@ -36,7 +36,7 @@ class TestE4InitPrefixCIContract(unittest.TestCase):
 
         workflow = WORKFLOW.read_text(encoding="utf-8")
         match = re.search(
-            r"assert all\\(x\\['stop_reason'\\] in \\((.*?)\\) for x in r\\['roots'\\]\\)",
+            r"assert all\(x\['stop_reason'\] in \((.*?)\) for x in r\['roots'\]\)",
             workflow, re.S,
         )
         self.assertIsNotNone(match, "CI original-root stop-reason gate missing")
