@@ -76,7 +76,25 @@ class TestInitPrefixes(unittest.TestCase):
             [True, False],
         )
         self.assertEqual(r['stop_reason'], 'return_or_indirect_transfer')
+        self.assertEqual(
+            [c['linear_fallthrough_guarded'] for c in r['direct_and_indirect_calls']],
+            [False, False],
+        )
 
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_conditional_branch_guards_later_a32_callsite(self):
+        data = bytearray(code_fixture())
+        # BNE +0; BL +0; BX LR. BL is unconditional as an instruction,
+        # but the straight-line path to it requires the branch not taken.
+        struct.pack_into('<III', data, 0x220, 0x1a000000, 0xeb000000, 0xe12fff1e)
+        loads, _ = headers(data)
+        r = disassemble_prefix(bytes(data), loads, 0x1020, 'ARM')
+        self.assertEqual(r['instruction_count'], 3)
+        self.assertEqual(len(r['direct_and_indirect_calls']), 1)
+        call = r['direct_and_indirect_calls'][0]
+        self.assertFalse(call['conditional_a32_execution'])
+        self.assertTrue(call['linear_fallthrough_guarded'])
+        self.assertEqual(r['stop_reason'], 'return_or_indirect_transfer')
 
     @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
     def test_t32_bl_and_return(self):
@@ -179,6 +197,7 @@ class TestInitPrefixes(unittest.TestCase):
         self.assertEqual(r['instruction_count'], 3)
         self.assertEqual(r['stop_reason'], 'return_or_indirect_transfer')
         self.assertEqual(len(r['direct_and_indirect_calls']), 1)
+        self.assertTrue(r['direct_and_indirect_calls'][0]['linear_fallthrough_guarded'])
         self.assertTrue(any(b['site_rva'] == '0x1020'
                             for b in r['branches_not_followed']))
 

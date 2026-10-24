@@ -13,7 +13,9 @@ ROOT = Path(__file__).resolve().parents[2]
 SCANNER = ROOT / "knowledge-system/evidence/diagnostics/audit_grais_init_prefixes_e4.py"
 WORKFLOW = ROOT / ".github/workflows/e4-readonly-replay.yml"
 sys.path.insert(0, str(ROOT / "knowledge-system/evidence/diagnostics"))
-from audit_grais_init_prefixes_e4 import thumb_it_unmodeled, a32_condition_is_predicated
+from audit_grais_init_prefixes_e4 import (
+    thumb_it_unmodeled, a32_condition_is_predicated, conditional_jump_fallthrough,
+)
 
 
 class TestE4InitPrefixCIContract(unittest.TestCase):
@@ -56,6 +58,25 @@ class TestE4InitPrefixCIContract(unittest.TestCase):
         self.assertFalse(a32_condition_is_predicated('ARM', invalid, always, invalid))
         self.assertFalse(a32_condition_is_predicated('Thumb', ne, always, invalid))
 
+
+    def test_conditional_jump_fallthrough_vocabulary_without_capstone(self):
+        # These are mnemonic/condition fixtures, not decoded ARM instructions.
+        cases = [
+            ('ARM', 'bne', 2, True, True),
+            ('ARM', 'b', 15, True, False),
+            ('ARM', 'blne', 2, False, False),
+            ('Thumb', 'bne.w', 0, True, True),
+            ('Thumb', 'cbz', 0, True, True),
+            ('Thumb', 'cbnz', 0, True, True),
+            ('Thumb', 'b.w', 0, True, False),
+            ('Thumb', 'bl', 0, False, False),
+            ('Thumb', 'it', 0, False, False),
+        ]
+        for mode, mnemonic, cc, is_jump, expected in cases:
+            with self.subTest(mode=mode, mnemonic=mnemonic):
+                self.assertEqual(
+                    conditional_jump_fallthrough(
+                        mode, mnemonic, cc, 15, 0, is_jump), expected)
 
     def test_thumb_it_vocabulary_refusal_without_capstone(self):
         for mnemonic in ("it", "itt", "ite", "ittt", "itet",

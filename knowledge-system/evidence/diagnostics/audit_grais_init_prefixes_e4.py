@@ -53,6 +53,23 @@ def a32_condition_is_predicated(mode, cc, always_code, invalid_code):
     return mode == 'ARM' and cc not in (always_code, invalid_code)
 
 
+def conditional_jump_fallthrough(mode, mnemonic, cc, always_code, invalid_code, is_jump):
+    """Conservatively mark a prefix continued past a conditional transfer.
+
+    This describes only the straight-line not-taken successor. It is not a
+    reachability proof or a reconstructed branch predicate/CFG.
+    """
+    if not is_jump:
+        return False
+    if mode == 'ARM':
+        return a32_condition_is_predicated(mode, cc, always_code, invalid_code)
+    token = mnemonic.lower().split('.')[0]
+    return mode == 'Thumb' and token in {
+        'beq', 'bne', 'bhs', 'blo', 'bmi', 'bpl', 'bvs', 'bvc',
+        'bhi', 'bls', 'bge', 'blt', 'bgt', 'ble', 'cbz', 'cbnz',
+    }
+
+
 def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
                        max_bytes=MAX_BYTES):
     """Decode only contiguous fall-through instructions in the given mode."""
@@ -73,6 +90,7 @@ def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
     calls, branches, first_instructions = [], [], []
     expected = address
     count = 0
+    fallthrough_guarded = False
     stop = 'decode_gap_or_end'
     for insn in decoder.disasm(code, address, count=max_insns):
         if insn.address != expected or insn.size not in (2, 4) or (
@@ -95,6 +113,7 @@ def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
             calls.append({
                 'site_rva': hex(insn.address), 'mnemonic': insn.mnemonic,
                 'direct': direct,
+                'linear_fallthrough_guarded': fallthrough_guarded,
                 'conditional_a32_execution': a32_condition_is_predicated(
                     mode, insn.cc, ARM_CC_AL, ARM_CC_INVALID),
                 'target_rva': hex(target & ~1) if direct else None,
@@ -133,6 +152,7 @@ def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
                 mode, insn.cc, ARM_CC_AL, ARM_CC_INVALID)
         )
         if conditional_pc_write:
+            fallthrough_guarded = True
             if not any(b['site_rva'] == hex(insn.address) for b in branches):
                 branches.append({
                     'site_rva': hex(insn.address),
@@ -142,6 +162,10 @@ def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
                     'conditional_pc_write': True,
                 })
             continue
+        if conditional_jump_fallthrough(
+                mode, mnemonic, insn.cc, ARM_CC_AL, ARM_CC_INVALID,
+                insn.group(CS_GRP_JUMP) and not insn.group(CS_GRP_CALL)):
+            fallthrough_guarded = True
         if (insn.group(CS_GRP_RET) or mnemonic in ('bx', 'bxj') or
                 (mnemonic.startswith('pop') and 'pc' in insn.op_str) or
                 (mnemonic.startswith('mov') and insn.op_str.startswith('pc,'))):
