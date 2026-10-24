@@ -7,6 +7,10 @@ on:
     paths:
       - .github/workflows/e4-readonly-replay.yml
       - implementation/tests/test_fdis_e4_*.py
+      - implementation/tests/test_team_fdis_owner_e4.py
+      - knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py
+      - knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json
+      - knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json
       - knowledge-system/evidence/diagnostics/audit_fdis_e4_seams.py
       - knowledge-system/evidence/diagnostics/fdis_e4_scan_trace.py
       - knowledge-system/evidence/diagnostics/replay_team_perception_lifecycle.py
@@ -17,6 +21,10 @@ on:
     paths:
       - .github/workflows/e4-readonly-replay.yml
       - implementation/tests/test_fdis_e4_*.py
+      - implementation/tests/test_team_fdis_owner_e4.py
+      - knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py
+      - knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json
+      - knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json
       - knowledge-system/evidence/diagnostics/audit_fdis_e4_seams.py
       - knowledge-system/evidence/diagnostics/fdis_e4_scan_trace.py
       - knowledge-system/evidence/diagnostics/replay_team_perception_lifecycle.py
@@ -39,6 +47,12 @@ jobs:
         run: python -m pip install --disable-pip-version-check 'unicorn==2.1.4' 'pyelftools==0.32'
       - name: E4 seam and event recorder unit tests
         run: python -m unittest discover -s implementation/tests -p 'test_fdis_e4_*.py' -v
+      - name: Verify original TD/GRais/fdis owner evidence and refusal tests
+        run: |
+          python -m unittest discover -s implementation/tests -p 'test_team_fdis_owner_e4.py' -v
+          python knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py \
+            knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json \
+            knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json
       - name: Verify original native identity before any execution
         run: |
           python - <<'PY'
