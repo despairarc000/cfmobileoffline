@@ -1,3 +1,4 @@
+- [2026-10-25 E4 bounded original ARM/Thumb initializer prefix disassembly, direct-call inventory; no CFG or registration proof](../experiments/TEAM_GRAIS_INIT_PREFIXES_E4.md)
 - [2026-10-24 E4 original registration slot A32 adjacent and PIC load-xref gate; prior adjacent scan zero, PIC CI pending](../experiments/TEAM_GRAIS_REGISTRATION_LOADS_E4.md)
 # Version 3 native vault — research only
 
