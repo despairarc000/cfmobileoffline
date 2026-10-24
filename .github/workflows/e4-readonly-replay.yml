@@ -1,0 +1,67 @@
+name: E4 read-only original ARM scan replay
+
+on:
+  pull_request:
+    branches:
+      - version3/implementation3
+    paths:
+      - .github/workflows/e4-readonly-replay.yml
+      - implementation/tests/test_fdis_e4_*.py
+      - knowledge-system/evidence/diagnostics/audit_fdis_e4_seams.py
+      - knowledge-system/evidence/diagnostics/fdis_e4_scan_trace.py
+      - knowledge-system/evidence/diagnostics/replay_team_perception_lifecycle.py
+      - knowledge-system/evidence/extracts/TEAM_PERCEPTION_LIFECYCLE_ARM.txt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  original-arm-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install read-only ARM replay dependencies
+        run: python -m pip install --disable-pip-version-check 'unicorn==2.1.4' 'pyelftools==0.32'
+      - name: E4 seam and event recorder unit tests
+        run: python -m unittest discover -s implementation/tests -p 'test_fdis_e4_*.py' -v
+      - name: Verify original native identity before any execution
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p = Path('source-evidence/raw/libil2cpp.so')
+          if not p.is_file():
+              raise SystemExit('Exact original ELF absent: cannot claim full replay')
+          digest = hashlib.sha256(p.read_bytes()).hexdigest()
+          expected = 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          if digest != expected:
+              raise SystemExit('Original native SHA mismatch: refusing replay')
+          print('Exact original ELF identity verified')
+          PY
+      - name: Execute unmodified original ARM fdis scan scenarios
+        run: |
+          python knowledge-system/evidence/diagnostics/replay_team_perception_lifecycle.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/fdis-e4-replay.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path(os.environ['RUNNER_TEMP']) / 'fdis-e4-replay.json'
+          result = json.loads(p.read_text())
+          assert result['all_passed'] and result['case_count'] == 32
+          scans = [c for c in result['cases'] if 'scan_exit' in c]
+          assert len(scans) == 28
+          assert {c['scan_exit'] for c in scans} == {
+              'no_acceptance', 'bot_accepted', 'player_accepted'
+          }
+          assert {c['load_bias'] for c in scans} == {'0x0', '0x40000000'}
+          for name in ('empty_retains_bot_flags', 'empty_retains_player_flags'):
+              entries = [c for c in scans if c['case'] == name]
+              assert len(entries) == 2
+              assert all(c['scan_exit'] == 'no_acceptance' for c in entries)
+          print('PASS: 28 original ARM scan paths, 4 iterator paths; two load biases')
+          PY
