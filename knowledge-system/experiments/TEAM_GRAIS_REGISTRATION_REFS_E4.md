@@ -29,3 +29,22 @@ At initial commit, original-ELF CI is **pending**; no relocation reference count
 Inspect original-ELF CI results. If relocation pointers exist, trace their **actual ARM32 loads/calls** through native initialization to a register argument of `il2cpp_codegen_register`; verify the same RVA at the call boundary and identify code-registration/options arguments. If no relocation exists, inspect PC-relative literal/data references and the exact initialization chain instead of loosening the build guard. Then resolve method-definition `20570` and method-inst `1066/1100/1107` against the exact SHA-matched metadata. Only afterward investigate per-spawn GRais/fdis lifecycle and E4 integration.
 
 **Rollback:** revert the new read-only script, tests, CI stage, report, routing/handoff and technical-plan additions. No immutable evidence, vendor library, original APK, E3 payload, signing key, or device log was changed.
+
+
+## Verified exact-original result — CI 40098319051
+
+[GitHub Actions run 40098319051](https://github.com/despairarc000/cfmobileoffline/actions/runs/40098319051), job `120885120182`, completed **SUCCESS** on commit `1b9d639f`. **13/13 new synthetic tests passed**, and the original-native SHA guard and candidate MethodSpec row guards passed. The exact original ARM32 ELF produced:
+
+| Original evidence | Observed value |
+| --- | --- |
+| Candidate registration | `0xF92FD4` |
+| Direct `R_ARM_RELATIVE` pointer relocation site | **`0xFF E588`** (canonical `0xFFE588`) |
+| Relocation format / section | `REL` / section 9 |
+| Symbol index / type | 0 / 23 (`R_ARM_RELATIVE`) |
+| Relocation implicit addend | `0xF92FD4` |
+| Total direct relative pointer references | **1** |
+| Raw aligned word matches | **1**, at `0xFFE588`, no truncation |
+
+**Claim (confirmed-static, high confidence):** The exact original ELF has one loader-relative pointer slot at `0xFFE588` whose original addend is the candidate registration RVA `0xF92FD4`. This is stronger than an isolated count-pattern match: native relocation data explicitly references the candidate. It still **does not** prove which original code reads the slot or that the actual IL2CPP registration call consumes the candidate.
+
+**Falsifier / next task:** identify ARM32 code/data references to slot `0xFFE588` and trace its loaded value into the actual `il2cpp_codegen_register` argument at a hash-verified native call boundary. If the slot is never consumed by registration initialization, downgrade the candidate identity despite the relocation. Then resolve the original method and instantiation types using hash-matched metadata. No E4 injection, APK, device execution or E3 phone acceptance was performed.
