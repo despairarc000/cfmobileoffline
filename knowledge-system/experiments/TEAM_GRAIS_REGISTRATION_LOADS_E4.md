@@ -19,3 +19,10 @@ Local verification: **14/14 synthetic tests PASS** with copies of the repository
 Inspect the exact-original CI JSON and candidate instruction RVAs. If candidates exist, independently decode the containing function, establish reachability, and trace the loaded pointer through register arguments to the native registration call. If zero, investigate nonadjacent, Thumb or other GOT/PC-relative patterns without weakening the SHA or relocation guards. Only then resolve method definition 20570 and instantiations 1066/1100/1107 against the hash-matched original metadata and address GRais/fdis per-spawn lifetime.
 
 **Acceptance boundary:** E3 remains host-tested and APK-packaged but not phone-accepted; E4 is not injected. No signed APK or on-device gameplay was produced. Rollback: revert the new diagnostic, tests, workflow, route, report, plan and handoff; originals are untouched.
+
+
+## Verified original-native CI follow-up — 2026-10-24
+
+[GitHub Actions run 40102748392](https://github.com/despairarc000/cfmobileoffline/actions/runs/40102748392), job `120898083156`, completed **SUCCESS** at original-ELF commit `544ad09a5e056c8589f7e3454d496b18b0d9efea`. The 14/14 new synthetic/refusal tests passed on the repository checkout; the exact-original SHA and `0xFFE588 -> 0xF92FD4` relocation/addend gates passed. The executable A32 adjacent literal/indexed load scan returned **0 candidates**, `reported=[]`, `truncated=false`. This is **confirmed-static negative evidence only for this specific two-instruction addressing pattern**. It does not mean the pointer is unused, the structural candidate is false, or no registration call exists. Nonadjacent loads, Thumb, ADR/add, GOT-base addressing and reachable CFG remain unexamined.
+
+**Revised exact next task:** inspect native initialization code for alternate/nonadjacent GOT or PC-relative addressing of `0xFFE588`; validate any candidate with actual ARM/Thumb instruction boundaries and trace the pointer to the registration-call argument. Do not lower hash/relocation guards or treat a syntactic match as reachability. No E4 injection, new APK or phone test.

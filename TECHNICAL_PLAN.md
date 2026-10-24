@@ -177,3 +177,6 @@ The exact-original native MethodSpec structural candidate at `0xF92FD4` is still
 ## E4 original registration-slot A32 load-xref gate (2026-10-24)
 
 The exact-original native relocation `0xFFE588 -> 0xF92FD4` is confirmed-static from prior CI. A new read-only, SHA-pinned executable A32 adjacent literal/indexed-load scanner and 14 synthetic tests narrow possible consumers; **its original-ELF scan remains pending**. It does not establish a reachable registration initialization call or `il2cpp_codegen_register` argument provenance. See `knowledge-system/experiments/TEAM_GRAIS_REGISTRATION_LOADS_E4.md`. E4 remains unpatched, E3 unchanged and on-phone acceptance pending.
+
+
+**E4 Run 13 CI result:** [40102748392](https://github.com/despairarc000/cfmobileoffline/actions/runs/40102748392) SUCCESS: new synthetic 14/14, exact-original native SHA/relocation gates PASS, **zero** adjacent simple A32 slot-load candidates. This excludes only that narrow addressing syntax, not registration use. Next inspect nonadjacent, Thumb and other GOT/PC-relative forms with instruction-boundary and CFG checks before any hook.
