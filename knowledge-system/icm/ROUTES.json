@@ -10,6 +10,17 @@
   ],
   "routes": [
     {
+      "topic": "E4 GRais.Start original ARM32 r4 this argument provenance entry prologue Unicorn replay GetComponent common target 0x6A3B5C cache call context",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_R4_E4_PROVENANCE.md",
+        "knowledge-system/evidence/diagnostics/audit_grais_r4_provenance_e4.py",
+        "knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py",
+        "implementation/tests/test_grais_r4_provenance_e4.py",
+        "implementation/tests/test_grais_entry_r4_e4.py",
+        "knowledge-system/experiments/TEAM_GRAIS_START_E4_CACHE_REPLAY.md"
+      ]
+    },
+    {
       "topic": "E4 GRais.Start original ARM32 Unicorn BL STR component cache pair replay r4 provenance GetComponent identity null return two load biases",
       "files": [
         "knowledge-system/experiments/TEAM_GRAIS_START_E4_CACHE_REPLAY.md",
