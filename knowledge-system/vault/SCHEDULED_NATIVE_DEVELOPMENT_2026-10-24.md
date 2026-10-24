@@ -45,3 +45,7 @@ Every run should:
 - `implementation/termux/README.md`
 
 Verification status of **this** commit: documentation-only; no native bytes, APK, device or host test outcome changed.
+
+## Run 1 checkpoint — 2026-10-24
+
+Added a standalone **native C E4 sensor freshness policy** and C/Python host tests. Host 2/2 unittest wrapper PASS; compiled freestanding ARM32 ELF object; separate ASan/UBSan C harness PASS. See `knowledge-system/experiments/TEAM_SENSOR_FRESHNESS_E4_HOST.md`. **Not yet an IL2CPP hook, native payload, signed APK or Android success.** Existing E3 bytes/spec untouched. Next bounded task: map a trustworthy per-completed-scan acceptance signal and lifecycle reset hook in original `fdis.cha/Updates` and TD/GRais, then create original-ARM host replay for those seams before attempting an E4 payload.
