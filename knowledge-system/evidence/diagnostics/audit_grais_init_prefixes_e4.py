@@ -45,6 +45,14 @@ def thumb_it_unmodeled(mode, mnemonic):
             and token.startswith('it') and all(c in 'te' for c in token[2:]))
 
 
+def a32_condition_is_predicated(mode, cc, always_code, invalid_code):
+    """Classify A32 condition-gated instructions without importing Capstone.
+
+    The caller supplies its enum constants. Thumb IT-state is not inferred.
+    """
+    return mode == 'ARM' and cc not in (always_code, invalid_code)
+
+
 def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
                        max_bytes=MAX_BYTES):
     """Decode only contiguous fall-through instructions in the given mode."""
@@ -87,6 +95,8 @@ def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
             calls.append({
                 'site_rva': hex(insn.address), 'mnemonic': insn.mnemonic,
                 'direct': direct,
+                'conditional_a32_execution': a32_condition_is_predicated(
+                    mode, insn.cc, ARM_CC_AL, ARM_CC_INVALID),
                 'target_rva': hex(target & ~1) if direct else None,
                 'target_mode_hint': target_mode if direct else None,
                 'target_file_backed_executable': (
@@ -119,7 +129,8 @@ def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
         conditional_pc_write = (
             mode == 'ARM' and ARM_REG_PC in written
             and not insn.group(CS_GRP_CALL)
-            and insn.cc not in (ARM_CC_AL, ARM_CC_INVALID)
+            and a32_condition_is_predicated(
+                mode, insn.cc, ARM_CC_AL, ARM_CC_INVALID)
         )
         if conditional_pc_write:
             if not any(b['site_rva'] == hex(insn.address) for b in branches):
