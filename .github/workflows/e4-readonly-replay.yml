@@ -242,6 +242,37 @@ jobs:
           print('Callee prefix SHA:', r['lookup_prefix_sha256'])
           print('PASS: original hash-pinned relocation evidence, NOT managed type identification')
           PY
+      - name: E4 MethodRef MethodSpec structural candidate synthetic tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_methodspec_e4.py' -v
+      - name: Scan exact-original native MethodSpec registration candidates (read-only)
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py \
+            source-evidence/raw/libil2cpp.so --limit 16 \
+            --output "$RUNNER_TEMP/grais-methodspec-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-methodspec-e4.json').read_text())
+          assert r['original_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert r['methodref_source_indices'] == ['0x3b4c', '0x3b7d', '0x3b84']
+          assert 0 <= r['candidate_count'] <= 16
+          assert r['candidate_count'] == len(r['metadata_registration_candidates'])
+          assert not r['registration_identity_confirmed']
+          assert not r['generic_method_identity_confirmed']
+          assert not r['component_type_identity_confirmed']
+          assert not r['runtime_component_pointer_confirmed']
+          assert not r['android_gameplay_verified']
+          assert not r['native_or_apk_modified']
+          for c in r['metadata_registration_candidates']:
+              assert len(c['method_specs']) == 3
+              print('STRUCTURAL CANDIDATE (not confirmed):',
+                    c['registration_candidate_rva'], c['method_specs'])
+          print('Candidate count:', r['candidate_count'],
+                'scan truncated:', r['scan_truncated'])
+          if not r['candidate_count']:
+              print('UNRESOLVED: no strict candidate; investigate registration layout/locator')
+          print('PASS: exact-hash read-only bounded scan; no MethodInfo identity claimed')
+          PY
       - name: Execute unmodified original ARM fdis scan scenarios
         run: |
           python knowledge-system/evidence/diagnostics/replay_team_perception_lifecycle.py \
