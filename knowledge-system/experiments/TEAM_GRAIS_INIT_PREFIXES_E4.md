@@ -55,3 +55,40 @@ Rollback: revert the diagnostic, tests, workflow and documentation commits. E4 i
 **Verification:** connector-based inspection of the actual branch scanner/workflow confirmed all seven emitted reasons equal all seven allowed reasons. A local isolated fixture run of the new test passed **1/1**, and removing the new reason produced the expected failure. This is **contract-test validation on a fixture**, not execution against a checked-out full repository, Capstone decoding, original-ELF disassembly or Android testing. GitHub Actions had been failing before runner allocation; a new-head run still requires independent inspection.
 
 **Next falsifiable gate:** run the stdlib contract test in a real checkout and then execute the full Capstone regression suite and nine-root original-ELF audit on a functioning runner. If CI still fails with no steps, inspect runner/account availability rather than attributing it to the decoder. Only after verified original call edges trace the registration pointer `0xFFE588`. Rollback: revert the CI/test and documentation commits. E3 unchanged and phone-unaccepted; E4 not injected, no APK generated.
+
+## Thumb IT-state safety gate — 2026-10-25
+
+**Scope / evidence confidence:** source-level defensive change and dependency-free
+isolated helper smoke test; **no exact-original or Capstone disassembly execution**.
+The existing linear Thumb prefix scanner did not track the predicate state of
+`IT`, `ITT`, `ITE` and longer IT blocks. A call or PC transfer immediately
+after IT could be incorrectly classified as unconditionally reachable. The
+scanner now records the IT instruction and stops with
+`thumb_it_state_not_tracked` before interpreting predicated successors.
+This intentionally loses potential downstream callsites rather than invent
+reachability. It does not claim a complete CFG or registration argument flow.
+
+Two Capstone-dependent synthetic cases were added: an IT-EQ followed by BL
+must stop before reporting the BL; a Thumb NOP followed by BL and BX must
+still report the call. The dependency-free CI-contract suite additionally
+tests the exact IT mnemonic vocabulary and the workflow stop-reason contract.
+The workflow whitelist now includes the new stop reason. An isolated local
+helper fixture passed 2/2 checks, but **repository-wide tests and both
+Capstone cases remain unexecuted** because the available local environment
+cannot install Capstone and Actions jobs still fail before runner allocation.
+The most recent observed head job for `b9732df8`, run 40130482808, has
+`runner_id=0` and `steps=[]`; the cause of the pre-run failure is unknown.
+
+**Provenance:** immutable original native SHA-256
+`ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e`;
+APK `96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209`;
+metadata `cfc2b0debd688f23ff5731039808c17bce6462f725314caa823724136e4d6c36`.
+No original/native/APK bytes, E3 payload, keys or device logs changed.
+
+**Falsifier / next:** restore an executable runner or a Capstone-equipped host,
+run the new two synthetic instruction tests and nine hash-pinned original
+prefixes; if Capstone emits different IT mnemonic forms, update the
+conservative guard only with verified decoder output. Trace a justified
+initializer edge to relocation slot `0xFFE588` only after verified decoding.
+Rollback: revert this scanner/test/CI/documentation commit. No E4 injection,
+signed APK, or E3 phone acceptance.

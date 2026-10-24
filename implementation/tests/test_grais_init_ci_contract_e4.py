@@ -5,12 +5,15 @@ ELF, or Android behavior. It intentionally requires no Capstone or vendor data.
 """
 import ast
 import re
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SCANNER = ROOT / "knowledge-system/evidence/diagnostics/audit_grais_init_prefixes_e4.py"
 WORKFLOW = ROOT / ".github/workflows/e4-readonly-replay.yml"
+sys.path.insert(0, str(ROOT / "knowledge-system/evidence/diagnostics"))
+from audit_grais_init_prefixes_e4 import thumb_it_unmodeled
 
 
 class TestE4InitPrefixCIContract(unittest.TestCase):
@@ -43,6 +46,18 @@ class TestE4InitPrefixCIContract(unittest.TestCase):
         accepted = set(re.findall(r"'([a-z_]+)'", match.group(1)))
         self.assertEqual(accepted, emitted,
                          "CI must accept every scanner stop reason, and no unknown ones")
+
+    def test_thumb_it_vocabulary_refusal_without_capstone(self):
+        for mnemonic in ("it", "itt", "ite", "ittt", "itet",
+                         "itee", "itttt", "iteee"):
+            with self.subTest(mnemonic=mnemonic):
+                self.assertTrue(thumb_it_unmodeled("Thumb", mnemonic))
+        for mode, mnemonic in (("ARM", "it"), ("Thumb", "bl"),
+                               ("Thumb", "item"), ("Thumb", "ittttt"),
+                               ("Thumb", "mov"), ("Thumb", "iteq"),
+                               ("Thumb", "nop")):
+            with self.subTest(mode=mode, mnemonic=mnemonic):
+                self.assertFalse(thumb_it_unmodeled(mode, mnemonic))
 
 
 if __name__ == "__main__":

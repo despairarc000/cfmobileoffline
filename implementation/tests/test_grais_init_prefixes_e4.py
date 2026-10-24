@@ -178,6 +178,28 @@ class TestInitPrefixes(unittest.TestCase):
         self.assertTrue(any(b['site_rva'] == '0x1020'
                             for b in r['branches_not_followed']))
 
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_thumb_it_stops_before_predicated_call(self):
+        data = bytearray(code_fixture())
+        # Thumb IT EQ (08 bf) predicates the following BL. Its execution
+        # cannot be inferred by a linear decoder without IT-state tracking.
+        data[0x240:0x248] = bytes.fromhex('08bf00f000f87047')
+        loads, _ = headers(data)
+        r = disassemble_prefix(bytes(data), loads, 0x1040, 'Thumb')
+        self.assertEqual(r['instruction_count'], 1)
+        self.assertEqual(r['stop_reason'], 'thumb_it_state_not_tracked')
+        self.assertFalse(r['direct_and_indirect_calls'])
+
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_thumb_nop_is_not_it(self):
+        data = bytearray(code_fixture())
+        data[0x240:0x248] = bytes.fromhex('00bf00f000f87047')
+        loads, _ = headers(data)
+        r = disassemble_prefix(bytes(data), loads, 0x1040, 'Thumb')
+        self.assertEqual(r['instruction_count'], 3)
+        self.assertEqual(r['stop_reason'], 'return_or_indirect_transfer')
+        self.assertEqual(len(r['direct_and_indirect_calls']), 1)
+
 
 if __name__ == '__main__':
     unittest.main()

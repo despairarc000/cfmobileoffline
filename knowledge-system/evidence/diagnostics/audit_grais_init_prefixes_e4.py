@@ -33,6 +33,18 @@ def executable_bytes(data, loads, address, size):
     return data[fileoff + address - lo:fileoff + end - lo]
 
 
+def thumb_it_unmodeled(mode, mnemonic):
+    """Conservatively refuse linear Thumb fall-through after an IT block.
+
+    IT/ITT/ITE/etc. condition the following 1-4 instructions. Without
+    tracking that state, a linear decoder can mislabel conditional calls or
+    control transfers as unconditional. Do not infer their reachability.
+    """
+    token = mnemonic.lower().split('.')[0]
+    return (mode == 'Thumb' and 2 <= len(token) <= 5
+            and token.startswith('it') and all(c in 'te' for c in token[2:]))
+
+
 def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
                        max_bytes=MAX_BYTES):
     """Decode only contiguous fall-through instructions in the given mode."""
@@ -87,6 +99,12 @@ def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
                 'target_rva': hex(target & ~1) if direct else None,
             })
         mnemonic = insn.mnemonic.lower()
+        # Capstone decodes IT blocks but this bounded linear inventory does
+        # not model their predicate state. Stop before interpreting any
+        # instruction governed by IT, rather than inventing fall-through.
+        if thumb_it_unmodeled(mode, mnemonic):
+            stop = 'thumb_it_state_not_tracked'
+            break
         # A32 instructions may write PC *conditionally* (e.g. LDREQ PC,
         # MOVNE PC,LR). Their not-taken path reaches the next instruction.
         # Record the transfer as an unfollowed alternate successor instead

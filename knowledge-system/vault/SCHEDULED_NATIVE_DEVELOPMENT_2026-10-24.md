@@ -190,3 +190,23 @@ Added `audit_grais_init_prefixes_e4.py` (Capstone A32/T32 bounded original-ELF i
 **Next task:** confirm whether the new-head Actions job allocates a runner. If so, verify the new stdlib contract, full pinned-Capstone synthetic tests and nine exact-original ARM/Thumb initializer prefixes; only then trace one justified path to `0xFFE588`. If no runner is allocated, obtain actual GitHub Actions account/runner failure diagnostics without weakening the hash/bytes guards. Keep the same draft PR #21, never auto-merge.
 
 **Post-change CI observation:** [run 40130400386](https://github.com/despairarc000/cfmobileoffline/actions/runs/40130400386) for workflow/test commit `a124f84101dc1d61632b68d4f4355c26c01dba32` ended `failure` before runner allocation. Job `120980702737` has `runner_id=0`, empty runner name and `steps=[]` (created 2026-10-24 20:34:39 UTC, completed 20:34:41 UTC). Thus even the new dependency-free contract test **did not execute in Actions**; the local isolated-fixture result and connector static cross-check are the only new verification. Precise runner refusal reason remains inaccessible. Do not attribute this failure to Capstone, scanner code, or billing without the missing annotations/account diagnostic.
+
+## Continuation — 2026-10-25, Thumb IT-state fail-closed guard
+
+**Code change:** E4's bounded ARM/Thumb original-initializer prefix scanner
+now stops at a Thumb IT-family instruction instead of treating subsequent
+predicated instructions as unconditional linear fall-through. New stop reason:
+`thumb_it_state_not_tracked`. Added two Capstone synthetic cases, a
+dependency-free IT mnemonic guard test and CI stop-reason whitelist update.
+Source evidence and E3 native payload unchanged; E4 remains unpatched.
+
+**Verification:** isolated local helper tests 2/2 PASS; this is **not**
+full repository, Capstone or original-ELF verification. Latest previously
+observed Actions head `b9732df8` run 40130482808 failed with zero runner
+allocation and no steps. Inspect the new head's Actions result before claiming
+tests. Original APK/native/metadata SHA guards preserved. No Android result.
+
+**Next:** obtain actionable Actions runner failure annotations or a
+Capstone-equipped environment, run both new synthetic cases and exact-original
+nine-root inventory, then trace one evidence-backed initializer call toward
+registration pointer slot `0xFFE588`. No merge or phone acceptance claim.

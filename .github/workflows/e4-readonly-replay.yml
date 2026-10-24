@@ -414,7 +414,8 @@ jobs:
           assert all(x['stop_reason'] in (
               'return_or_indirect_transfer', 'unconditional_branch_not_followed',
               'instruction_budget', 'byte_or_segment_budget', 'decode_gap_or_end',
-              'invalid_instruction_boundary', 'pc_write_or_indirect_transfer') for x in r['roots'])
+              'invalid_instruction_boundary', 'pc_write_or_indirect_transfer',
+              'thumb_it_state_not_tracked') for x in r['roots'])
           assert not r['complete_cfg_verified']
           assert not r['registration_slot_read_confirmed']
           assert not r['registration_argument_flow_confirmed']
