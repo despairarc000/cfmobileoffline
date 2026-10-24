@@ -3,7 +3,8 @@
 Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`. The vault retains research records; a host-verified E1 native candidate now lives under `implementation/`. No in-game adaptive AI success is established.
 
 ## Current Codex investigation
-- [2026-10-24 E4 original fdis scan-return recorder: read-only replay instrumented, 8 pure tests passed, full original ELF CI pending](../experiments/TEAM_FDIS_E4_REPLAY_TRACE.md)
+- [2026-10-24 E4 original TD/GRais/fdis prefab owner evidence gate: 20 candidates, no runtime pointer proof](../experiments/TEAM_FDIS_E4_OWNER_GATE.md)
+- [2026-10-24 E4 original fdis scan-return recorder: full original ELF CI passed (32 cases; 16 unit tests), no Android execution](../experiments/TEAM_FDIS_E4_REPLAY_TRACE.md)
 - [2026-10-24 E4 fdis original ARM scan-completion seam audit: three exits, six local host tests; no native hook](../experiments/TEAM_FDIS_E4_SEAMS.md)
 - [2026-10-24 E4 native C sensor-freshness host contract: 2 tests and ARM32 cross-compile, not integrated into game](../experiments/TEAM_SENSOR_FRESHNESS_E4_HOST.md)
 - [2026-10-21 perception freshness and pending callback audit: 32 original ARM host cases](../findings/TEAM_PERCEPTION_AND_ASYNC_OWNERS.md)
