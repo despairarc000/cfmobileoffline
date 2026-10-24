@@ -10,6 +10,16 @@
   ],
   "routes": [
     {
+      "topic": "E4 GRais.Start original ARM32 GOT relocation R_ARM_RELATIVE type pointer cell 0xffee70 0xffee74 0xffee78 shared lookup 0x6a3b5c ELF read-only audit",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_GOT_RELOC_E4_AUDIT.md",
+        "knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py",
+        "implementation/tests/test_grais_got_reloc_e4.py",
+        ".github/workflows/e4-readonly-replay.yml",
+        "knowledge-system/experiments/TEAM_GRAIS_CACHE_ARGS_E4_REPLAY.md"
+      ]
+    },
+    {
       "topic": "E4 GRais.Start original ARM32 typed argument GOT slot literal relocation 0xffee70 0xffee74 0xffee78 r1 mock GetComponent replay",
       "files": [
         "knowledge-system/experiments/TEAM_GRAIS_CACHE_ARGS_E4_REPLAY.md",
