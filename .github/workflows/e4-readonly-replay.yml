@@ -1,6 +1,16 @@
 name: E4 read-only original ARM scan replay
 
 on:
+  push:
+    branches:
+      - work/hourly-native-development-2026-10-24
+    paths:
+      - .github/workflows/e4-readonly-replay.yml
+      - implementation/tests/test_fdis_e4_*.py
+      - knowledge-system/evidence/diagnostics/audit_fdis_e4_seams.py
+      - knowledge-system/evidence/diagnostics/fdis_e4_scan_trace.py
+      - knowledge-system/evidence/diagnostics/replay_team_perception_lifecycle.py
+      - knowledge-system/evidence/extracts/TEAM_PERCEPTION_LIFECYCLE_ARM.txt
   pull_request:
     branches:
       - version3/implementation3
