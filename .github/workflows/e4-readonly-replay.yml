@@ -10,6 +10,8 @@ on:
       - implementation/tests/test_team_fdis_owner_e4.py
       - implementation/tests/test_grais_start_e4.py
       - implementation/tests/test_grais_start_cache_e4.py
+      - implementation/tests/test_grais_r4_provenance_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_r4_provenance_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_start_cache_e4.py
       - knowledge-system/evidence/diagnostics/probe_grais_start_e4.py
       - knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py
@@ -28,6 +30,8 @@ on:
       - implementation/tests/test_team_fdis_owner_e4.py
       - implementation/tests/test_grais_start_e4.py
       - implementation/tests/test_grais_start_cache_e4.py
+      - implementation/tests/test_grais_r4_provenance_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_r4_provenance_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_start_cache_e4.py
       - knowledge-system/evidence/diagnostics/probe_grais_start_e4.py
       - knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py
@@ -114,6 +118,28 @@ jobs:
           assert not report['Android_gameplay_verified']
           assert not report['native_or_apk_modified']
           print('PASS: 18 original-byte two-instruction call/store scenarios, mocked Unity call, no full Start proof')
+          PY
+      - name: E4 GRais.Start r4 provenance synthetic refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_r4_provenance_e4.py' -v
+      - name: Audit exact original GRais.Start r4 and shared component lookup context
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_grais_r4_provenance_e4.py \
+            source-evidence/raw/libil2cpp.so \
+            knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json \
+            --output "$RUNNER_TEMP/grais-r4-provenance-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-r4-provenance-e4.json').read_text())
+          assert r['source_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert len(r['callsite_contexts']) == 3
+          assert r['target_rva'] == '0x6a3b5c'
+          assert not r['method_body_cfg_verified']
+          assert not r['target_managed_identity_verified']
+          assert not r['component_types_verified_at_runtime']
+          assert not r['android_gameplay_verified']
+          assert not r['native_or_apk_modified']
+          print('PASS: exact original read-only r4/argument context audited; no runtime claim')
           PY
       - name: Execute unmodified original ARM fdis scan scenarios
         run: |
