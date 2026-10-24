@@ -62,6 +62,23 @@ class TestInitPrefixes(unittest.TestCase):
         self.assertEqual(r['direct_and_indirect_calls'][0]['target_mode_hint'], 'ARM')
 
     @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_a32_conditional_bl_is_not_labeled_unconditional(self):
+        data = bytearray(code_fixture())
+        # BLNE +0 then BL +0 then BX LR. Both are syntactic callsites,
+        # but only the second call is unconditional on the fall-through.
+        struct.pack_into('<III', data, 0x220, 0x1b000000, 0xeb000000, 0xe12fff1e)
+        loads, _ = headers(data)
+        r = disassemble_prefix(bytes(data), loads, 0x1020, 'ARM')
+        self.assertEqual(r['instruction_count'], 3)
+        self.assertEqual(len(r['direct_and_indirect_calls']), 2)
+        self.assertEqual(
+            [c['conditional_a32_execution'] for c in r['direct_and_indirect_calls']],
+            [True, False],
+        )
+        self.assertEqual(r['stop_reason'], 'return_or_indirect_transfer')
+
+
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
     def test_t32_bl_and_return(self):
         data = code_fixture()
         loads, _ = headers(data)
