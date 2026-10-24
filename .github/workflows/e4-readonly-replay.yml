@@ -15,7 +15,9 @@ on:
       - implementation/tests/test_grais_cache_args_e4.py
       - implementation/tests/test_grais_got_reloc_e4.py
       - implementation/tests/test_grais_methodspec_e4.py
+      - implementation/tests/test_grais_registration_refs_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py
@@ -43,7 +45,9 @@ on:
       - implementation/tests/test_grais_cache_args_e4.py
       - implementation/tests/test_grais_got_reloc_e4.py
       - implementation/tests/test_grais_methodspec_e4.py
+      - implementation/tests/test_grais_registration_refs_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py
@@ -278,6 +282,31 @@ jobs:
           if not r['candidate_count']:
               print('UNRESOLVED: no strict candidate; investigate registration layout/locator')
           print('PASS: exact-hash read-only bounded scan; no MethodInfo identity claimed')
+          PY
+      - name: E4 registration relocation xref synthetic refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_registration_refs_e4.py' -v
+      - name: Audit exact-original metadata-registration relocation references (read-only)
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/grais-registration-refs-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-registration-refs-e4.json').read_text())
+          assert r['original_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert r['candidate_registration_rva'] == '0xf92fd4'
+          assert r['candidate_methodspec_table_rva'] == '0xe97478'
+          assert r['candidate_methodspec_rows_match_prior_evidence']
+          assert r['relative_relocation_reference_count'] == len(r['relative_relocation_references'])
+          assert not r['registration_callsite_confirmed']
+          assert not r['managed_method_identity_confirmed']
+          assert not r['component_type_identity_confirmed']
+          assert not r['android_gameplay_verified'] and not r['native_or_apk_modified']
+          print('Candidate relocation references:', r['relative_relocation_references'])
+          print('Raw pointer words:', r['raw_word_matches'])
+          if not r['relative_relocation_reference_count']:
+              print('UNRESOLVED: no direct R_ARM_RELATIVE pointer anchor found')
+          print('PASS: exact-build read-only registration pointer-reference audit; no callsite proof')
           PY
       - name: Execute unmodified original ARM fdis scan scenarios
         run: |
