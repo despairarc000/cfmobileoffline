@@ -10,7 +10,7 @@
   ],
   "routes": [
     {
-      "topic": "E4 original ARM32 IL2CPP registration slot 0xFFE588 executable A32 literal indexed load xref read-only callsite candidates",
+      "topic": "E4 original ARM32 IL2CPP registration slot 0xFFE588 executable A32 adjacent literal indexed and PIC LDR ADD PC base LDR xref read-only callsite candidates",
       "files": [
         "knowledge-system/experiments/TEAM_GRAIS_REGISTRATION_LOADS_E4.md",
         "knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py",
