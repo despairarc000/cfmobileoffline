@@ -151,5 +151,33 @@ class TestInitPrefixes(unittest.TestCase):
         self.assertEqual(len(r['branches_not_followed']), 1)
 
 
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_conditional_a32_ldr_pc_preserves_not_taken_fallthrough(self):
+        data = bytearray(code_fixture())
+        # LDRNE PC, [PC] transfers control only when NE is true.
+        # The following BL is reachable when NE is false.
+        struct.pack_into('<III', data, 0x220, 0x159ff000, 0xeb000000, 0xe12fff1e)
+        loads, _ = headers(data)
+        r = disassemble_prefix(bytes(data), loads, 0x1020, 'ARM')
+        self.assertEqual(r['instruction_count'], 3)
+        self.assertEqual(r['stop_reason'], 'return_or_indirect_transfer')
+        self.assertEqual(len(r['direct_and_indirect_calls']), 1)
+        self.assertTrue(any(b['site_rva'] == '0x1020'
+                            for b in r['branches_not_followed']))
+
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_conditional_a32_mov_pc_preserves_not_taken_fallthrough(self):
+        data = bytearray(code_fixture())
+        # MOVNE PC, LR is conditional even if classified as a return.
+        struct.pack_into('<III', data, 0x220, 0x11a0f00e, 0xeb000000, 0xe12fff1e)
+        loads, _ = headers(data)
+        r = disassemble_prefix(bytes(data), loads, 0x1020, 'ARM')
+        self.assertEqual(r['instruction_count'], 3)
+        self.assertEqual(r['stop_reason'], 'return_or_indirect_transfer')
+        self.assertEqual(len(r['direct_and_indirect_calls']), 1)
+        self.assertTrue(any(b['site_rva'] == '0x1020'
+                            for b in r['branches_not_followed']))
+
+
 if __name__ == '__main__':
     unittest.main()
