@@ -20,6 +20,9 @@ BLOCKS = tuple((literal, 0xE79F0000, 0xE5901000, 0xE1A00004,
                 site[4], site[5]) for literal, site in zip(LITERAL_LOADS, SITES))
 WORDS = tuple(word for block in BLOCKS for word in block)
 OBJECT, STACK = 0x2003000, 0x3008000
+# Historical name only: exact-original cells are unresolved v27 MethodRef tokens,
+# so these are synthetic stand-ins for the *r1 method argument* (possibly MethodInfo*),
+# NOT proven Il2CppClass*/TypeInfo values. See TEAM_GRAIS_GOT_RELOC_E4_AUDIT.md.
 TYPE_FIXTURES = (0x2013000, 0x2014000, 0x2015000)
 RESULT_FIXTURES = ((0, 0, 0), (0x2016000, 0x2017000, 0x2018000),
                    (0x2016000, 0, 0x2018000))
@@ -85,7 +88,7 @@ def replay(data, slots, bias, returns):
                 'relocated GOT target not an aligned mapped original-image pointer')
         targets.append(target)
     require(len(set(targets)) == 3, 'component lookup target cells alias')
-    # Modify ONLY emulator memory: original type-pointer cells get distinct fixtures.
+    # Modify ONLY emulator memory: original MethodRef usage cells get distinct r1 fixtures.
     for target, token in zip(targets, TYPE_FIXTURES):
         u.mem_write(target, W(token))
     saved = {}
