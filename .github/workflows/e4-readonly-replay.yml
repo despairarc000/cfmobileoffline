@@ -18,10 +18,12 @@ on:
       - implementation/tests/test_grais_registration_refs_e4.py
       - implementation/tests/test_grais_registration_loads_e4.py
       - implementation/tests/test_grais_init_roots_e4.py
+      - implementation/tests/test_grais_init_prefixes_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_init_roots_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_init_prefixes_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py
@@ -52,10 +54,12 @@ on:
       - implementation/tests/test_grais_registration_refs_e4.py
       - implementation/tests/test_grais_registration_loads_e4.py
       - implementation/tests/test_grais_init_roots_e4.py
+      - implementation/tests/test_grais_init_prefixes_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_init_roots_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_init_prefixes_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py
@@ -84,7 +88,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install read-only ARM replay dependencies
-        run: python -m pip install --disable-pip-version-check 'unicorn==2.1.4' 'pyelftools==0.32'
+        run: python -m pip install --disable-pip-version-check 'unicorn==2.1.4' 'pyelftools==0.32' 'capstone==5.0.5'
       - name: E4 seam and event recorder unit tests
         run: python -m unittest discover -s implementation/tests -p 'test_fdis_e4_*.py' -v
       - name: Verify original TD/GRais/fdis owner evidence and refusal tests
@@ -387,4 +391,34 @@ jobs:
           print('ELF dynamic DT_INIT root:', r['dt_init_rva'])
           print('ELF init-array roots:', r['init_array_entries'])
           print('STATIC ROOT INVENTORY ONLY: follow original code/CFG before claiming registration call')
+          PY
+
+      - name: E4 mode-aware ARM/Thumb initializer prefix synthetic tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_init_prefixes_e4.py' -v
+      - name: Disassemble exact-original ELF init-root prefixes (read-only, bounded)
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_grais_init_prefixes_e4.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/grais-init-prefixes-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-init-prefixes-e4.json').read_text())
+          assert r['original_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert r['root_count'] == 9 and len(r['roots']) == 9
+          assert [x['mode'] for x in r['roots']].count('Thumb') == 2
+          assert all(0 < x['instruction_count'] <= 64 for x in r['roots'])
+          assert all(x['stop_reason'] in (
+              'return_or_indirect_transfer', 'unconditional_branch_not_followed',
+              'instruction_budget', 'byte_or_segment_budget', 'decode_gap_or_end',
+              'invalid_instruction_boundary') for x in r['roots'])
+          assert not r['complete_cfg_verified']
+          assert not r['registration_slot_read_confirmed']
+          assert not r['registration_argument_flow_confirmed']
+          assert not r['il2cpp_codegen_register_identity_confirmed']
+          assert not r['native_or_apk_modified'] and not r['android_gameplay_verified']
+          print('BOUNDED ORIGINAL PREFIXES, NOT REACHABLE CALL GRAPH:')
+          for x in r['roots']:
+              print(x['entry_rva'], x['mode'], x['instruction_count'], x['stop_reason'],
+                    'calls=', x['direct_and_indirect_calls'],
+                    'branches=', x['branches_not_followed'])
           PY
