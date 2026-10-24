@@ -21,6 +21,7 @@ REG_FIELDS = ('genericClasses', 'genericInsts', 'genericMethodTable', 'types',
 REG_BYTES = len(REG_FIELDS) * 8
 SPEC_BYTES = 12
 MAX_REGISTRATIONS = 64
+MAX_SPEC_COUNT = 250_000  # conservative candidate ceiling; not a proven build count
 
 
 def u32(data, offset):
@@ -43,11 +44,15 @@ def inspect_registration(data, segments, rva, indices=SOURCE_INDICES):
         max_index = max(indices)
         specs = fields['methodSpecs']
         insts = fields['genericInsts']
-        if not (max_index < specs['count'] <= 5_000_000):
+        if not (max_index < specs['count'] <= MAX_SPEC_COUNT):
             return None
-        if not (0 < insts['count'] <= 5_000_000):
+        if not (0 < insts['count'] <= MAX_SPEC_COUNT):
             return None
         if not all(0 < fields[k]['count'] <= 20_000_000 for k in REG_FIELDS):
+            return None
+        # Reject obvious address-like words misread as registration counts.
+        if not all(fields[k]['count'] <= MAX_SPEC_COUNT for k in
+                   ('genericClasses', 'genericInsts', 'genericMethodTable', 'types', 'methodSpecs')):
             return None
         if not all(fields[k]['pointer_rva'] % 4 == 0 for k in REG_FIELDS):
             return None
@@ -108,7 +113,7 @@ def find_registrations(data, segments, indices=SOURCE_INDICES, limit=MAX_REGISTR
         for rva in range(first, last + 1, 4):
             offset = fileoff + rva - vstart
             count = u32(data, offset + 32)
-            if count <= max(indices) or count > 5_000_000:
+            if count <= max(indices) or count > MAX_SPEC_COUNT:
                 continue
             if rva in seen:
                 continue
