@@ -103,3 +103,12 @@ Host validation: six Python tests passed on a locally reconstructed fixture with
 ### Run 9 exact-native follow-up
 
 [CI run 40086435881](https://github.com/despairarc000/cfmobileoffline/actions/runs/40086435881) **SUCCESS** for 14 synthetic tests plus original-ELF relocation audit. Original GOT slots `0xFFEE70/74/78` each have `R_ARM_RELATIVE` (symbol 0), target file-backed cells `0xFD42E4/0xFD43A4/0xFD43C0`. Original words `0xC0007699/0xC00076FB/0xC0007709` are unresolved **MethodRef** usage tokens (metadata v27) at indices `0x3B4C/0x3B7D/0x3B84`, not TypeInfo. Added token decoder, two more synthetic tests, and strict original-value CI guards; [run 40086586352](https://github.com/despairarc000/cfmobileoffline/actions/runs/40086586352), job 120850670842, **SUCCESS**, with 16/16 synthetic tests and exact-original token assertions. The previous `TYPE_FIXTURES` are mock r1 pointers, not evidence of type identity. Next independently map the three MethodRef indices to generic methods, then audit the common callee and lifecycle. No APK/phone change.
+
+
+## Run 10 checkpoint — 2026-10-24
+
+**New code:** `knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py` (exact-native-SHA, bounded read-only ELF32 `Il2CppMetadataRegistration` candidate scan) and `implementation/tests/test_grais_methodspec_e4.py` (15 synthetic positive/refusal tests). Added the stage to `.github/workflows/e4-readonly-replay.yml` and routed evidence in `knowledge-system/experiments/TEAM_GRAIS_METHODSPEC_E4_CANDIDATES.md`.
+
+**New technical distinction:** IL2CPP v27 `MethodRef` source indices `0x3B4C/0x3B7D/0x3B84` are candidate **`methodSpecs` table indices**, not indices into the separate `genericMethodTable`. This mapping is based on public IL2CPP structure/lookup code and still needs the game's actual registration RVA, metadata method definitions and generic instantiation resolution. The scanner reports candidates, not verified managed identities. Zero/ambiguous candidates are unresolved, not proof of absence.
+
+**Actually executed locally:** 15/15 synthetic tests PASS with a minimal local copy of the existing ELF mapping helper; original-ELF CI status must be checked. No original binary/metadata, E3 payload, E4 game hook, signed APK or phone behavior changed. Next: inspect original-ELF candidate report; independently prove registration callsite, method-definition identity and generic instantiation types before E4 injection.
