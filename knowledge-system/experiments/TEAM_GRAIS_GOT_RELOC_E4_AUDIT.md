@@ -19,9 +19,27 @@ Date: 2026-10-24. Working branch: `work/hourly-native-development-2026-10-24`. D
 
 **Executed locally:** 14/14 synthetic tests PASS and Python compilation PASS. These tests use constructed ELF32 fixtures; they do not inspect the authentic original ELF.
 
-**Original-ELF CI result:** pending verification at the time this record was first committed. Do not infer original relocation type or target-cell address from the synthetic tests. In particular, the tool reports `all_three_direct_relative_and_distinct` but does not silently assume it is true.
+**Original-ELF CI result:** subsequently verified in run 40086435881, as detailed below. Do not infer original relocation type or target-cell address from the synthetic tests. In particular, the tool reports `all_three_direct_relative_and_distinct` but does not silently assume it is true.
 
 The original native, metadata, E3 payload/specification, and phone installation were not modified. E4 is still an unintegrated native C policy.
+
+## Exact-original CI findings — 2026-10-24
+
+GitHub Actions [run 40086435881](https://github.com/despairarc000/cfmobileoffline/actions/runs/40086435881), job `120850228004`, **SUCCESS**. The workflow verified the complete original native SHA-256, executed **14/14 synthetic relocation/refusal tests**, ran the new original-ELF audit, and retained passing preceding original ARM replays. The exact original ELF has these independently read relocation and cell values:
+
+| GRais field | GOT slot | Relocation | Original target cell RVA | Original cell word | IL2CPP v27 usage classification |
+| --- | --- | --- | --- | --- | --- |
+| AIHP +0x50 | `0xFFEE70` | `R_ARM_RELATIVE`, REL, symbol 0 | `0xFD42E4` | `0xC0007699` | MethodRef, index `0x3B4C`, unresolved |
+| cess +0x48 | `0xFFEE74` | `R_ARM_RELATIVE`, REL, symbol 0 | `0xFD43A4` | `0xC00076FB` | MethodRef, index `0x3B7D`, unresolved |
+| fdis +0x4C | `0xFFEE78` | `R_ARM_RELATIVE`, REL, symbol 0 | `0xFD43C0` | `0xC0007709` | MethodRef, index `0x3B84`, unresolved |
+
+All three native relocation targets are distinct and file-backed. The original `0x6A3B5C..0x6A3BDC` shared callee prefix SHA-256 is `0b46a0f4d2fa41557115ee010011b17c9e11d3fb679304076881120d4bf3bc7b`. A32 direct-BL word patterns in that bounded prefix target `0x25D980` and `0x25DA38`; they do not identify the full method.
+
+**Important correction to the prior replay terminology:** these three original cells do **not** contain unresolved TypeInfo usage tokens. Their high three bits are `110` (usage kind 6, **MethodRef**) and their low bit is set. Under the metadata-v27 encoding, the source index is `(word & 0x1FFFFFFE) >> 1`. The earlier `TYPE_FIXTURES` in `replay_grais_cache_args_e4.py` are synthetic `r1` pointer values; that replay cannot establish real type arguments. The more accurate hypothesis is that `r1` carries a resolved generic **MethodInfo** reference for three distinct calls, potentially `GetComponent<T>`, but the exact generic methods and callee are **not yet resolved**. Do not treat `r1` as a proven `Il2CppClass*` type token.
+
+Encoding cross-check: [Il2CppInspector MetadataUsage.cs](https://github.com/djkaty/Il2CppInspector/blob/master/Il2CppInspector.Common/IL2CPP/MetadataUsage.cs) and [IL2CPP metadata usage overview](https://katyscode.wordpress.com/2021/01/14/il2cppinspector-tutorial-working-with-code-in-il2cpp-dll-injection-projects/). These describe the v27 unresolved-token low bit and usage-kind/index decoding. The *original three words* above came from the exact project ELF CI, not those external sources.
+
+The audit now decodes v27 tokens and the stricter workflow requires the **exact three original relocations, cell RVAs, MethodRef words and indices**. This is static native evidence, **not** live MethodInfo pointer identity, a complete `0x6A3B5C` body trace, or a device result. Next resolve MethodRef source indices `0x3B4C/0x3B7D/0x3B84` against the authentic metadata-registration/generic-method tables, then verify the common callee contract before any E4 hook.
 
 ## Interpretation and next falsifiable test
 
