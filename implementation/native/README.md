@@ -44,3 +44,7 @@ Use --shoot-reposition with the APK builder, or with native inspect/apply/rollba
 ## E3: TD/GRais GR-only knife/chase/hop diagnostic
 
 The separate `patch_team_melee_e3.py` + `team_melee_chase_e3.json` candidate targets the team family, selects verified GR 樱-GR, equips the authentic knife/controller and chases current visible enemies with height-offset hops. No melee damage. Appended mapped RX/PHDR and owned BSS; exact hash guards and truncating rollback. C/stubs/linker/compiler builder are reproducible; 17 host cases and complete APK signing passed. **Android untested**. See [E3 results](../../knowledge-system/experiments/TEAM_MELEE_CHASE_E3_RESULTS.md) and [phone workflow](../termux/README.md). E1/E1D/E2 and E3 are separate original-input experiments.
+
+## E4: native sensor freshness host component (not patched)
+
+`team_sensor_freshness_e4.{h,c}` is an allocation-free C contract for completed TD/`fdis` sensor observations, copied last-seen coordinates, freshness expiry and per-bot generation reset. `implementation/tests/test_team_sensor_freshness_e4.{c,py}` exercise the host C policy and ARM32 freestanding compilation. **No original ARM hook, E3 payload/spec change, APK or Android gameplay result.** The native integration still requires mapping a real current-scan acceptance event rather than reading cached `se/pl/sde`. See [E4 evidence and integration gate](../../knowledge-system/experiments/TEAM_SENSOR_FRESHNESS_E4_HOST.md).
