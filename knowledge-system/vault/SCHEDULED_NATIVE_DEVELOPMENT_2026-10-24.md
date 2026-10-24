@@ -139,3 +139,8 @@ Host validation: six Python tests passed on a locally reconstructed fixture with
 
 
 **Run 13 exact-original follow-up:** [CI 40102748392](https://github.com/despairarc000/cfmobileoffline/actions/runs/40102748392) SUCCESS, new synthetic 14/14 PASS, original SHA and registration relocation guards PASS. **0 adjacent A32 literal/indexed load candidates**, no truncation. This is bounded negative evidence for only that syntax, **not** absence of pointer use. Next inspect alternate/nonadjacent/Thumb addressing in original initialization and establish callsite argument provenance; E3/phone and E4 integration unchanged.
+
+
+## Run 14 checkpoint — 2026-10-24
+
+**Narrow native research/tooling change:** extended `audit_grais_registration_loads_e4.py` with a second bounded original-A32 PIC load pattern (`LDR literal; ADD PC; LDR [base]`) and 14 synthetic/refusal tests in `test_grais_registration_loads_e4.py`, keeping the previous adjacent scan. The exact original native SHA-256 and `0xFFE588 -> 0xF92FD4` relocation/addend guards are unchanged. The E4 GitHub Actions workflow now asserts and prints the separate PIC result. Original-ELF CI and the actual candidate count are **pending** until checked; no full registration callsite/MethodSpec managed identity/phone acceptance is claimed. E3 payload and APK unchanged. **Next:** inspect exact-original PIC scan; if positive, verify instruction boundaries, containing function and r0-r2 flow into the registration callee; if zero, investigate noncontiguous A32 and Thumb paths without relaxing guards.
