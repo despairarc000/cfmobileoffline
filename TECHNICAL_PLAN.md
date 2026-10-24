@@ -180,3 +180,8 @@ The exact-original native relocation `0xFFE588 -> 0xF92FD4` is confirmed-static 
 
 
 **E4 Run 13 CI result:** [40102748392](https://github.com/despairarc000/cfmobileoffline/actions/runs/40102748392) SUCCESS: new synthetic 14/14, exact-original native SHA/relocation gates PASS, **zero** adjacent simple A32 slot-load candidates. This excludes only that narrow addressing syntax, not registration use. Next inspect nonadjacent, Thumb and other GOT/PC-relative forms with instruction-boundary and CFG checks before any hook.
+
+
+## E4 registration-slot PIC ARM32 xref gate (2026-10-24)
+
+The previous exact-native scan found zero **adjacent A32 literal/indexed** xrefs of the confirmed relocation slot `0xFFE588` (CI 40102748392). A second strictly read-only scanner now checks the distinct contiguous A32 PIC sequence `LDR literal -> ADD PC -> LDR [base]`, including signed displacements and conservative refusal tests. The exact-native hash/relocation gates remain mandatory. A syntactic candidate is not a reachable IL2CPP registration callsite. CI original-ELF results are pending; E4 is not injected, E3 and complete APK packaging are unchanged, and Android acceptance is still absent. See `knowledge-system/experiments/TEAM_GRAIS_REGISTRATION_LOADS_E4.md`.
