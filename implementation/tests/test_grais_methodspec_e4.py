@@ -87,6 +87,13 @@ class TestGraisMethodSpecE4(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertFalse(result['all_three_share_method_definition'])
 
+    def test_address_like_counts_rejected(self):
+        data = fixture()
+        # Prior original-ELF heuristic produced false candidates whose counts
+        # were actually address-like words around 1.4-1.9 million.
+        struct.pack_into('<I', data, 0x100 + REG - 0x1000 + 32, 1486256)
+        self.assertIsNone(inspect_registration(bytes(data), load_segments(data), REG))
+
     def test_bad_count_rejected(self):
         data = fixture()
         struct.pack_into('<I', data, 0x100 + REG - 0x1000 + 8, 0)
