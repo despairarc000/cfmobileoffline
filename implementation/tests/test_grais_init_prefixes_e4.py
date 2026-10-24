@@ -1,0 +1,111 @@
+"""Synthetic ELF32 A32/T32 disassembly/refusal tests; not phone tests."""
+import importlib.util
+import struct
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'knowledge-system/evidence/diagnostics'))
+from audit_grais_init_roots_e4 import AuditError, headers
+from audit_grais_init_prefixes_e4 import audit, disassemble_prefix, trace_roots
+from test_grais_init_roots_e4 import fixture
+
+CAPSTONE = importlib.util.find_spec('capstone') is not None
+
+
+def code_fixture():
+    data = bytearray(fixture())
+    # A32 BL from 0x1020 to 0x1030, followed by BX LR.
+    struct.pack_into('<II', data, 0x220, 0xeb000002, 0xe12fff1e)
+    # T32 BL from 0x1040 to 0x1044, followed by BX LR.
+    data[0x240:0x246] = bytes.fromhex('00f000f87047')
+    return bytes(data)
+
+
+class TestInitPrefixes(unittest.TestCase):
+    def test_unknown_native_sha_refused(self):
+        with self.assertRaisesRegex(AuditError, 'unknown original native SHA'):
+            audit(code_fixture())
+
+    def test_invalid_mode_refused_before_decoder(self):
+        loads, _ = headers(code_fixture())
+        with self.assertRaisesRegex(AuditError, 'invalid instruction mode'):
+            disassemble_prefix(code_fixture(), loads, 0x1020, 'MIPS')
+
+    def test_unaligned_a32_refused(self):
+        loads, _ = headers(code_fixture())
+        with self.assertRaisesRegex(AuditError, 'misaligned'):
+            disassemble_prefix(code_fixture(), loads, 0x1022, 'ARM')
+
+    def test_unaligned_t32_refused(self):
+        loads, _ = headers(code_fixture())
+        with self.assertRaisesRegex(AuditError, 'misaligned'):
+            disassemble_prefix(code_fixture(), loads, 0x1041, 'Thumb')
+
+    def test_invalid_budgets_refused(self):
+        loads, _ = headers(code_fixture())
+        for n in (0, 65):
+            with self.subTest(n=n), self.assertRaisesRegex(AuditError, 'invalid decode budget'):
+                disassemble_prefix(code_fixture(), loads, 0x1020, 'ARM', max_insns=n)
+        with self.assertRaisesRegex(AuditError, 'invalid decode budget'):
+            disassemble_prefix(code_fixture(), loads, 0x1020, 'ARM', max_bytes=257)
+
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_a32_bl_and_return(self):
+        data = code_fixture()
+        loads, _ = headers(data)
+        r = disassemble_prefix(data, loads, 0x1020, 'ARM')
+        self.assertEqual(r['instruction_count'], 2)
+        self.assertEqual(r['stop_reason'], 'return_or_indirect_transfer')
+        self.assertEqual(r['direct_and_indirect_calls'][0]['target_rva'], '0x1030')
+        self.assertEqual(r['direct_and_indirect_calls'][0]['target_mode_hint'], 'ARM')
+
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_t32_bl_and_return(self):
+        data = code_fixture()
+        loads, _ = headers(data)
+        r = disassemble_prefix(data, loads, 0x1040, 'Thumb')
+        self.assertEqual(r['instruction_count'], 2)
+        self.assertEqual(r['stop_reason'], 'return_or_indirect_transfer')
+        self.assertEqual(r['direct_and_indirect_calls'][0]['target_rva'], '0x1044')
+        self.assertEqual(r['direct_and_indirect_calls'][0]['target_mode_hint'], 'Thumb')
+
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_indirect_call_never_fabricates_target(self):
+        data = bytearray(code_fixture())
+        struct.pack_into('<I', data, 0x220, 0xe12fff33)  # BLX r3
+        loads, _ = headers(data)
+        r = disassemble_prefix(bytes(data), loads, 0x1020, 'ARM')
+        self.assertEqual(len(r['direct_and_indirect_calls']), 1)
+        self.assertFalse(r['direct_and_indirect_calls'][0]['direct'])
+        self.assertIsNone(r['direct_and_indirect_calls'][0]['target_rva'])
+
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_budget_does_not_follow_call(self):
+        data = code_fixture()
+        loads, _ = headers(data)
+        r = disassemble_prefix(data, loads, 0x1020, 'ARM', max_insns=1)
+        self.assertEqual(r['instruction_count'], 1)
+        self.assertEqual(r['stop_reason'], 'instruction_budget')
+        self.assertEqual(len(r['direct_and_indirect_calls']), 1)
+
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_unmapped_executable_entry_refused(self):
+        data = code_fixture()
+        loads, _ = headers(data)
+        with self.assertRaisesRegex(AuditError, 'not uniquely executable'):
+            disassemble_prefix(data, loads, 0x3000, 'ARM')
+
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_synthetic_init_roots_preserve_mode_hints(self):
+        r = trace_roots(code_fixture())
+        self.assertEqual(r['root_count'], 3)  # DT_INIT plus two init-array entries
+        self.assertEqual([x['mode'] for x in r['roots']], ['ARM', 'ARM', 'Thumb'])
+        self.assertFalse(r['complete_cfg_verified'])
+        self.assertFalse(r['registration_argument_flow_confirmed'])
+        self.assertFalse(r['native_or_apk_modified'])
+
+
+if __name__ == '__main__':
+    unittest.main()
