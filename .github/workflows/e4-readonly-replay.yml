@@ -214,6 +214,21 @@ jobs:
           assert [x['got_slot_rva'] for x in r['watched_slots']] == ['0xffee70', '0xffee74', '0xffee78']
           assert len(r['lookup_first_12_a32_words']) == 12
           assert r['lookup_rva'] == '0x6a3b5c'
+          assert r['all_three_direct_relative_and_distinct']
+          assert r['all_three_unresolved_methodrefs_distinct']
+          for slot, expected_rva, expected_word, expected_index in zip(
+              r['watched_slots'],
+              ('0xfd42e4', '0xfd43a4', '0xfd43c0'),
+              ('0xc0007699', '0xc00076fb', '0xc0007709'),
+              (0x3b4c, 0x3b7d, 0x3b84)):
+              assert slot['relocation']['format'] == 'REL'
+              assert slot['relocation']['type'] == 23
+              assert slot['relocation']['symbol_index'] == 0
+              assert slot['target_cell_rva'] == expected_rva
+              assert slot['target_cell_initial_word'] == expected_word
+              assert slot['metadata_usage_v27']['usage_kind'] == 'MethodRef'
+              assert slot['metadata_usage_v27']['source_index'] == expected_index
+              assert slot['metadata_usage_v27']['unresolved_token_low_bit_set']
           assert not r['actual_managed_type_identity_verified']
           assert not r['shared_callee_method_identity_verified']
           assert not r['live_component_lookup_verified']
