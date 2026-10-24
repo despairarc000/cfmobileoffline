@@ -3,6 +3,7 @@
 Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`. The vault retains research records; a host-verified E1 native candidate now lives under `implementation/`. No in-game adaptive AI success is established.
 
 ## Current Codex investigation
+- [2026-10-24 E4 original GRais.Start ARM32 two-instruction call/store replay: 18 mock-return scenarios configured; full-Start/runtime pointer proof pending](../experiments/TEAM_GRAIS_START_E4_CACHE_REPLAY.md)
 - [2026-10-24 E4 GRais.Start original ARM32 fdis store at 0xD184FC, exact-ELF CI PASS, runtime pointer proof pending](../experiments/TEAM_GRAIS_START_E4_PROBE.md)
 - [2026-10-24 E4 original TD/GRais/fdis prefab owner evidence gate: 20 candidates, no runtime pointer proof](../experiments/TEAM_FDIS_E4_OWNER_GATE.md)
 - [2026-10-24 E4 original fdis scan-return recorder: full original ELF CI passed (32 cases; 16 unit tests), no Android execution](../experiments/TEAM_FDIS_E4_REPLAY_TRACE.md)
