@@ -355,5 +355,10 @@ jobs:
           assert not r['registration_initialization_callsite_confirmed']
           assert not r['registration_argument_flow_confirmed']
           assert not r['android_gameplay_verified'] and not r['native_or_apk_modified']
+          p = r['pic_a32_candidates']
+          assert p['candidate_count'] >= len(p['reported'])
+          assert p['truncated'] == (p['candidate_count'] > 64)
+          assert all(x['slot_rva'] == '0xffe588' for x in p['reported'])
           print('Adjacent A32 slot-load candidates (not verified callsites):', a)
+          print('PIC literal/ADD/base-LDR candidates (not verified callsites):', p)
           PY
