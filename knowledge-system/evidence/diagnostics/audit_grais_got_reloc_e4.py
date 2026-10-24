@@ -97,6 +97,21 @@ def parse_relocations(data, watched_slots=SLOTS):
     return found
 
 
+def decode_metadata_usage_v27(word):
+    """Classify an *unresolved* IL2CPP v27 metadata usage token, not a pointer.
+
+    Top three bits select usage kind; low bit 1 marks a token not yet replaced
+    with a runtime pointer. The middle 28 bits contain the source index.
+    """
+    kind = (word >> 29) & 7
+    names = {1: 'TypeInfo', 2: 'Il2CppType', 3: 'MethodDef',
+             4: 'FieldInfo', 5: 'StringLiteral', 6: 'MethodRef', 7: 'FieldRva'}
+    return {'usage_kind': names.get(kind, 'Invalid'),
+            'usage_tag': kind,
+            'source_index': (word & 0x1FFFFFFE) >> 1,
+            'unresolved_token_low_bit_set': bool(word & 1)}
+
+
 def trace_slots(data, segments, relocations, slots=SLOTS):
     need(len(slots) == 3 and len(set(slots)) == 3, 'invalid GOT slot list')
     records = []
@@ -111,7 +126,7 @@ def trace_slots(data, segments, relocations, slots=SLOTS):
                   'raw_slot_word': hex(value), 'relocation': reloc,
                   'direct_relative_pointer': relative,
                   'target_cell_rva': None, 'target_cell_storage': None,
-                  'target_cell_initial_word': None}
+                  'target_cell_initial_word': None, 'metadata_usage_v27': None}
         if relative and value % 4 == 0:
             try:
                 cell, storage = read_rva(data, segments, value)
@@ -121,6 +136,8 @@ def trace_slots(data, segments, relocations, slots=SLOTS):
                 record['target_cell_rva'] = hex(value)
                 record['target_cell_storage'] = storage
                 record['target_cell_initial_word'] = hex(struct.unpack('<I', cell)[0])
+                if storage == 'file':
+                    record['metadata_usage_v27'] = decode_metadata_usage_v27(struct.unpack('<I', cell)[0])
         records.append(record)
     target_rvas = [r['target_cell_rva'] for r in records]
     return records, (all(target_rvas) and len(set(target_rvas)) == 3)
@@ -147,6 +164,11 @@ def audit(data):
     return {'original_native_sha256': ORIGINAL_SHA,
             'watched_slots': slots,
             'all_three_direct_relative_and_distinct': bool(distinct),
+            'all_three_unresolved_methodrefs_distinct': bool(distinct and all(
+                r['metadata_usage_v27'] and
+                r['metadata_usage_v27']['usage_kind'] == 'MethodRef' and
+                r['metadata_usage_v27']['unresolved_token_low_bit_set']
+                for r in slots) and len({r['metadata_usage_v27']['source_index'] for r in slots}) == 3),
             'lookup_rva': hex(LOOKUP_RVA),
             'lookup_prefix_sha256': hashlib.sha256(prefix).hexdigest(),
             'lookup_first_12_a32_words': [f'{w:08x}' for w in words[:12]],
