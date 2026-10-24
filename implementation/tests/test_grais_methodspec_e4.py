@@ -129,6 +129,38 @@ class TestGraisMethodSpecE4(unittest.TestCase):
         struct.pack_into('<I', data, 0x100 + REG - 0x1000 + 7*8 + 4, 0x900000)
         self.assertIsNone(inspect_registration(bytes(data), load_segments(data), REG))
 
+
+    def test_zero_metadata_usages_null_pointer_is_valid(self):
+        data = fixture()
+        struct.pack_into('<II', data, 0x100 + REG - 0x1000 + 7*8, 0, 0)
+        result = inspect_registration(bytes(data), load_segments(data), REG)
+        self.assertIsNotNone(result)
+        self.assertTrue(result['metadata_usages_empty'])
+
+    def test_zero_metadata_usages_null_pointer_is_discoverable(self):
+        data = fixture()
+        struct.pack_into('<II', data, 0x100 + REG - 0x1000 + 7*8, 0, 0)
+        results, truncated = find_registrations(bytes(data), load_segments(data))
+        self.assertFalse(truncated)
+        self.assertEqual([r['registration_candidate_rva'] for r in results], ['0x1200'])
+
+    def test_nonempty_metadata_usages_null_pointer_rejected(self):
+        data = fixture()
+        struct.pack_into('<II', data, 0x100 + REG - 0x1000 + 7*8, 10, 0)
+        self.assertIsNone(inspect_registration(bytes(data), load_segments(data), REG))
+
+    def test_zero_metadata_usages_unmapped_nonnull_pointer_rejected(self):
+        data = fixture()
+        struct.pack_into('<II', data, 0x100 + REG - 0x1000 + 7*8, 0, 0x900000)
+        self.assertIsNone(inspect_registration(bytes(data), load_segments(data), REG))
+
+    def test_zero_metadata_usages_mapped_nonnull_pointer_is_valid(self):
+        data = fixture()
+        struct.pack_into('<II', data, 0x100 + REG - 0x1000 + 7*8, 0, 0x3D000)
+        result = inspect_registration(bytes(data), load_segments(data), REG)
+        self.assertIsNotNone(result)
+        self.assertTrue(result['metadata_usages_empty'])
+
     def test_non_genuine_elf_rejected(self):
         data = fixture()
         data[0] = 0
