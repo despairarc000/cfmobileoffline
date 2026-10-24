@@ -17,9 +17,11 @@ on:
       - implementation/tests/test_grais_methodspec_e4.py
       - implementation/tests/test_grais_registration_refs_e4.py
       - implementation/tests/test_grais_registration_loads_e4.py
+      - implementation/tests/test_grais_init_roots_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_init_roots_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py
@@ -49,9 +51,11 @@ on:
       - implementation/tests/test_grais_methodspec_e4.py
       - implementation/tests/test_grais_registration_refs_e4.py
       - implementation/tests/test_grais_registration_loads_e4.py
+      - implementation/tests/test_grais_init_roots_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_init_roots_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py
       - knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py
@@ -361,4 +365,26 @@ jobs:
           assert all(x['slot_rva'] == '0xffe588' for x in p['reported'])
           print('Adjacent A32 slot-load candidates (not verified callsites):', a)
           print('PIC literal/ADD/base-LDR candidates (not verified callsites):', p)
+          PY
+
+      - name: E4 ELF32 initialization-root synthetic refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_init_roots_e4.py' -v
+      - name: Inventory exact-original ELF32 dynamic init roots (read-only)
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_grais_init_roots_e4.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/grais-init-roots-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-init-roots-e4.json').read_text())
+          assert r['original_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert r['root_count'] == len(r['init_array_entries']) + bool(r['dt_init_rva'])
+          assert r['init_array_size_bytes'] == 4 * len(r['init_array_entries'])
+          assert not r['registration_callsite_confirmed']
+          assert not r['initialization_reachability_confirmed']
+          assert not r['registration_argument_flow_confirmed']
+          assert not r['native_or_apk_modified'] and not r['android_gameplay_verified']
+          print('ELF dynamic DT_INIT root:', r['dt_init_rva'])
+          print('ELF init-array roots:', r['init_array_entries'])
+          print('STATIC ROOT INVENTORY ONLY: follow original code/CFG before claiming registration call')
           PY
