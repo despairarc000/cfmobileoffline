@@ -65,3 +65,32 @@ GitHub Actions [run 40090687794](https://github.com/despairarc000/cfmobileofflin
 **Confidence/provenance:** High for the former scanner's source-code exclusion bug; medium for this external layout applying to the Unity 2020.3/v27 binary; unverified for any newly discovered original registration candidate until fresh CI. The previous exact-original strict scan returned **0 candidates** in run 40090687794. Do not mistake structural matches for registration-callsite proof or component identity.
 
 **Falsifier / next task:** Inspect the new exact-original CI count and any rows, then independently anchor the true metadata-registration pointer through original native initialization before resolving MethodSpec definitions and generic type instantiations. No E4 hook, signed APK, E3 modification or Android gameplay result. **Rollback:** revert the scanner/tests/workflow and this documentation update. Immutable source artifacts remain untouched.
+
+
+### Run 11 exact-original CI result — unique structural candidate, not callsite proof
+
+[GitHub Actions run 40094759527](https://github.com/despairarc000/cfmobileoffline/actions/runs/40094759527), job 120874574706, completed **SUCCESS** on the exact original native SHA `ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e`. All **21/21 MethodSpec synthetic tests** passed (the prior 16 plus five new optional-metadata-usages cases), and the original-ELF read-only scan found **one structural candidate**, `scan_truncated=false`:
+
+| Original candidate field | Observed value |
+| --- | --- |
+| Candidate registration RVA | `0xF92FD4` |
+| `genericClassesCount` | 1,815 |
+| `genericInstsCount` | 1,296 |
+| `genericMethodTableCount` | 15,096 |
+| `typesCount` | 10,760 |
+| `methodSpecsCount` | 15,964 |
+| `methodSpecs` table RVA | `0xE97478` |
+| `fieldOffsetsCount` / `typeDefinitionsSizesCount` | 4,593 / 4,593 |
+| `metadataUsagesCount` | **0**, pointer NULL |
+
+All three watched MethodRef source indices now decode into rows of this **candidate** table:
+
+| Source index | MethodSpec RVA | Method-definition index | Class-inst index | Method-inst index |
+| --- | --- | --- | --- | --- |
+| `0x3B4C` | `0xEC3C08` | 20570 | -1 | 1066 |
+| `0x3B7D` | `0xEC3E54` | 20570 | -1 | 1100 |
+| `0x3B84` | `0xEC3EA8` | 20570 | -1 | 1107 |
+
+**Claim / confidence:** High for the *hash-matched scanner output* and row values; **medium, inferred** that this unique coherent structure is the actual `Il2CppMetadataRegistration`. Three identical method-definition indices with distinct method-instantiation indices, sensible counts, and equal type-layout counts strengthen the hypothesis but do **not** prove the native registration callsite or that method definition 20570 is `GetComponent<T>`.
+
+**Next falsifier:** Independently trace the original `s_Il2CppCodegenRegistration` / `il2cpp_codegen_register` initialization path to prove it passes `0xF92FD4` as metadata registration. Then resolve method definition 20570 and generic instantiation types 1066/1100/1107 against the exact SHA-matched `global-metadata.dat`. No runtime pointer/respawn proof, no E4 hook, no signed APK or phone acceptance. The original and E3 remain unchanged.
