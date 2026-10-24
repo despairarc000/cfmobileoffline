@@ -210,3 +210,12 @@ tests. Original APK/native/metadata SHA guards preserved. No Android result.
 Capstone-equipped environment, run both new synthetic cases and exact-original
 nine-root inventory, then trace one evidence-backed initializer call toward
 registration pointer slot `0xFFE588`. No merge or phone acceptance claim.
+
+
+## Continuation — 2026-10-25, A32 conditional callsite provenance
+
+**Narrow E4 source/test increment:** the original initializer-prefix scanner now explicitly tags ARM32 condition-gated call instructions with `conditional_a32_execution`, avoiding the unsupported inference that a decoded `BLNE` must execute. Reused the same pure predicate in conditional PC-write fall-through. Added one dependency-free helper regression and one Capstone-dependent synthetic `BLNE`/unconditional `BL` case. Changes are on the existing `work/hourly-native-development-2026-10-24` branch and PR #21 only; no branch or PR duplication.
+
+**Verification:** isolated reproduction of the helper passed 1/1 locally and compiled, but not the full repository suite. Local Capstone 5.0.5 installation failed (DNS), and no exact original ELF was present. The [latest code-head Actions run 40139240819](https://github.com/despairarc000/cfmobileoffline/actions/runs/40139240819) failed before runner allocation (job 121007246577, no steps), so neither new Capstone test nor original nine-root disassembly ran. The precise Actions refusal reason is still unavailable. Claim level: confirmed code change; original-native/runtime interpretation unverified. See `knowledge-system/experiments/TEAM_GRAIS_INIT_PREFIXES_E4.md`.
+
+**Next bounded task:** recover runnable CI or an environment with pinned Capstone and the exact original ELF; run all pending tests and disassemble the nine roots. Verify conditional callsite flags, then trace a genuine initialization path to registration slot `0xFFE588`. Preserve original SHA/bytes guards and E3 host-only/packaged, not phone-accepted boundary. No E4 injection, new APK, or device acceptance.
