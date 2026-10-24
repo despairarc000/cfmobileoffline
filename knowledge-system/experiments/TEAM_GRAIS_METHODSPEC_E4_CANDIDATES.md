@@ -54,3 +54,14 @@ The next gate remains an independently located native registration callsite and 
 GitHub Actions [run 40090687794](https://github.com/despairarc000/cfmobileoffline/actions/runs/40090687794) completed **SUCCESS**. The exact original native SHA gate passed; the committed **16/16** MethodSpec synthetic tests passed in the repository checkout. The stricter original-ELF candidate scan returned **0 candidates**, `scan_truncated=false`. This is a **negative result for this specific heuristic**, not evidence that the original has no `Il2CppMetadataRegistration`. It prevents misreporting the six loose, suspicious matches as resolved methods.
 
 **Next corrective direction:** stop relying on count-only pattern scanning. Identify the actual native metadata registration pointer from the original registration initialization call chain or a trustworthy generated mapping, then decode `methodSpecs` using that anchored pointer. Confirm the target layout and `global-metadata.dat` method/instantiation indices before labeling any component. No E4 hook is authorized by these results.
+
+
+## Run 11 — optional metadataUsages layout correction (2026-10-24)
+
+**Claim (medium confidence, inferred from published IL2CPP layout):** The final `Il2CppMetadataRegistration.metadataUsagesCount` may legitimately be zero, with a NULL pointer. The previous structural scanner rejected all zero counts and dereferenced every pointer, which could exclude a real generated registration. Sources: https://reimu.moe/2024/06/09/IL2Cpp-String-Literals/ and https://katyscode.wordpress.com/2020/12/27/il2cpp-part-2/. Neither proves the exact original game's count.
+
+**Concrete native tooling:** `audit_grais_methodspec_e4.py` now accepts (0, NULL) only for the optional final metadata-usages pair. Nonempty NULL and unmapped non-NULL pointers are still rejected; all original-native SHA, MethodSpec index and file-backed table guards remain. Five new synthetic tests cover acceptance, discovery and refusals. CI now triggers on the scanner/test paths and reports whether a candidate has empty metadata usages.
+
+**Confidence/provenance:** High for the former scanner's source-code exclusion bug; medium for this external layout applying to the Unity 2020.3/v27 binary; unverified for any newly discovered original registration candidate until fresh CI. The previous exact-original strict scan returned **0 candidates** in run 40090687794. Do not mistake structural matches for registration-callsite proof or component identity.
+
+**Falsifier / next task:** Inspect the new exact-original CI count and any rows, then independently anchor the true metadata-registration pointer through original native initialization before resolving MethodSpec definitions and generic type instantiations. No E4 hook, signed APK, E3 modification or Android gameplay result. **Rollback:** revert the scanner/tests/workflow and this documentation update. Immutable source artifacts remain untouched.
