@@ -3,6 +3,7 @@
 Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`. The vault retains research records; a host-verified E1 native candidate now lives under `implementation/`. No in-game adaptive AI success is established.
 
 ## Current Codex investigation
+- [2026-10-24 E4 native C sensor-freshness host contract: 2 tests and ARM32 cross-compile, not integrated into game](../experiments/TEAM_SENSOR_FRESHNESS_E4_HOST.md)
 - [2026-10-21 perception freshness and pending callback audit: 32 original ARM host cases](../findings/TEAM_PERCEPTION_AND_ASYNC_OWNERS.md)
 - [E3 GR-team knife/chase/hop diagnostic: 17 host tests, full APK signing, phone pending](../experiments/TEAM_MELEE_CHASE_E3_RESULTS.md)
 - [PR #19/#20 review, integration guards and original hand-mount decode (2026-10-20)](PR19_PR20_INTEGRATION_REVIEW_2026-10-20.md)
