@@ -9,6 +9,8 @@ on:
       - implementation/tests/test_fdis_e4_*.py
       - implementation/tests/test_team_fdis_owner_e4.py
       - implementation/tests/test_grais_start_e4.py
+      - implementation/tests/test_grais_start_cache_e4.py
+      - knowledge-system/evidence/diagnostics/replay_grais_start_cache_e4.py
       - knowledge-system/evidence/diagnostics/probe_grais_start_e4.py
       - knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py
       - knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json
@@ -25,6 +27,8 @@ on:
       - implementation/tests/test_fdis_e4_*.py
       - implementation/tests/test_team_fdis_owner_e4.py
       - implementation/tests/test_grais_start_e4.py
+      - implementation/tests/test_grais_start_cache_e4.py
+      - knowledge-system/evidence/diagnostics/replay_grais_start_cache_e4.py
       - knowledge-system/evidence/diagnostics/probe_grais_start_e4.py
       - knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py
       - knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json
@@ -87,6 +91,29 @@ jobs:
           assert report['runtime_pointer_equality_verified'] is False
           assert report['native_or_apk_modified'] is False
           print('PASS: hash-pinned original GRais.Start A32 store candidates, not runtime owner proof')
+          PY
+      - name: E4 GRais.Start call-store synthetic refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_start_cache_e4.py' -v
+      - name: Replay exact original GRais.Start call-store pairs with mocked component returns
+        run: |
+          python knowledge-system/evidence/diagnostics/replay_grais_start_cache_e4.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/grais-start-cache-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-start-cache-e4.json').read_text())
+          assert report['source_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert report['all_passed'] and report['case_count'] == 18
+          assert {c['field'] for c in report['cases']} == {'GRais.AIHP','GRais.cess','GRais.fdis'}
+          assert {c['load_bias'] for c in report['cases']} == {'0x0','0x40000000'}
+          assert sum(c['returned_null'] for c in report['cases']) == 6
+          assert all(c['only_expected_field_written'] and c['callee_saved_preserved'] for c in report['cases'])
+          assert not report['full_Grais_Start_replayed']
+          assert not report['r4_is_runtime_this_verified']
+          assert not report['GetComponent_identity_verified']
+          assert not report['Android_gameplay_verified']
+          assert not report['native_or_apk_modified']
+          print('PASS: 18 original-byte two-instruction call/store scenarios, mocked Unity call, no full Start proof')
           PY
       - name: Execute unmodified original ARM fdis scan scenarios
         run: |
