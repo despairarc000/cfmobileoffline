@@ -2,6 +2,8 @@
 
 Date: 2026-10-24. Working branch: `work/hourly-native-development-2026-10-24`. Draft PR #21 targets `version3/implementation3`. **Read-only original ARM32 host execution; no E4 native injection, modified ELF/APK, or Android gameplay acceptance.**
 
+> **Follow-up correction (2026-10-24):** The exact original GOT relocation audit established that the three file-backed cells contain **unresolved IL2CPP metadata-v27 MethodRef tokens** `0xC0007699`, `0xC00076FB`, `0xC0007709` (source indices `0x3B4C`, `0x3B7D`, `0x3B84`), **not TypeInfo tokens**. The emulator's `TYPE_FIXTURES` are arbitrary stand-in `r1` pointer values; their variable name does not establish the runtime argument type. `r1` may be a resolved generic `MethodInfo*`, but the exact methods and common callee remain unresolved. See [the original-ELF GOT audit](TEAM_GRAIS_GOT_RELOC_E4_AUDIT.md) and its CI evidence. The six prior original-instruction scenarios remain valid for register/dataflow behavior, not managed type identity.
+
 ## Provenance and method boundary
 
 - Immutable original APK SHA-256: `96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209`.
