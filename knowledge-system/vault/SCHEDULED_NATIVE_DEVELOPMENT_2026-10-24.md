@@ -1,0 +1,47 @@
+# Hourly native development — branch handoff (2026-10-24)
+
+Status: **planning/review checkpoint**, not a new gameplay patch or Android acceptance. Source branch: `version3/implementation3`. Working branch: `work/hourly-native-development-2026-10-24`. Draft PR target: `version3/implementation3` only; do not merge automatically, and never merge branch-specific implementation into `main`.
+
+## Why this baseline
+
+The repository contains multiple diverged histories. `feat/roam-radius-recovery-experiment` is more extensive in portable Python/Termux navigation work, but `version3/implementation3` is the more developed **native Unity IL2CPP** integration line. It has exact-build ARM32 patch specifications, host instruction replay, complete APK rebuilding/signing validation, and E1/E1D/E2/E3 records. Both lines' work is valuable; do not collapse their histories or describe portable tests as phone gameplay. Helper PR #19/#20 research already appears integrated in Version 3; re-read their integration review before repeating work.
+
+## Authenticated baseline and bounded evidence
+
+- Original Unity Android package is a locally held complete APK. It is **not** a conventional source-code project, and a standalone .so is not a valid installation deliverable.
+- Original APK SHA-256: `96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209`.
+- Original `lib/armeabi-v7a/libil2cpp.so` SHA-256: `ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e`.
+- Original metadata SHA-256: `cfc2b0debd688f23ff5731039808c17bce6462f725314caa823724136e4d6c36`.
+- Read `AGENTS.md`, `IDEA_PLAN.md`, `TECHNICAL_PLAN.md`, `knowledge-system/README.md`, `knowledge-system/icm/ROUTES.json`, and scoped instructions before edits.
+- Do not confuse `grAI`, `GRai`, `GRais`. The reported Shanxi, two-team, respawning match statically points to TD/`GRais`, while older E1/E1D/E2 work targeted `grAI`; live installed-build and controller verification remains missing.
+- E3: native TD/`GRais` GR-only knife/chase/visible-offset-hop diagnostic is implemented, host-verified and packaged. **Not installed/gameplay-accepted**. This is not knife damage, robust LOS freshness, full weapon switching or adaptive bot AI.
+- A follow-up original ARM replay identified stale `fdis` visibility flags after an empty array and pending waypoint coroutine writers. E3 still depends on those flags; do not represent its target gating as fresh LOS.
+
+## Highest-value next development gates
+
+1. **Verify current reality:** reread latest branch commits/PRs and evidence; check whether any newer host/phone result supersedes this record. Rebase/reconcile deliberately instead of overwriting others' work.
+2. **Fix evidence/control contract before expanding gameplay:** map TD/`GRais` sensor freshness, canceled/expired target handling, stale `s1` waits, and authoritative original movement/weapon/coroutine writers; audit smallest possible change against raw original ARM and metadata.
+3. **Make bounded regression tests:** original-byte replay and host register/ABI, loader/ELF guard, exact input/output hash, revert/rollback, failure injection and state cleanup. Label fixture/mock boundaries honestly.
+4. **Implement the smallest reversible next candidate** only after mapping target/controller, selecting an independently testable behavior, and writing falsifiers and phone acceptance conditions. Prioritize reliable behavior over flashy features.
+5. **Device dependency:** ask for a phone result only when required. No claim of installed APK, live LOS, animation, melee damage, or real Android success without matching signed APK and observed results.
+
+## Scheduled iteration protocol
+
+Every run should:
+1. Inspect latest `work/hourly-native-development-2026-10-24` and `version3/implementation3`, open PRs, scoped AGENTS, routed evidence and last completed work. Avoid duplicating a previous run or parallel PR.
+2. Pick **one small meaningful** unfinished task. If the previous task is awaiting device evidence, do unrelated safe static research or automated host validation; never fabricate acceptance.
+3. Make actual repository changes when safe and tools permit: edit an appropriate research/test/implementation file on the working branch, use build/hash guards, and maintain knowledge/vault evidence with confidence labels. Never change immutable `source-evidence/raw/`.
+4. Run available checks using suitable tools. If execution or original local APK is unavailable, be explicit and do not mark checks passed. Never download or commit the ~1 GB APK, compiled vendor binary, generated assets, signing keys, tokens or private phone logs.
+5. Keep **one draft PR** from this working branch to `version3/implementation3`, updating that PR as work progresses. No automatic merge. Preserve `main` as clean documentation backup.
+6. Report the concrete change, source branch/commit, test evidence, blockers, and next bounded task. If no safe/code-backed change is possible, report why rather than inventing an advance.
+
+## Important handoff references
+
+- `knowledge-system/findings/OFFLINE_AI_CONTROLLER_ROUTING.md`
+- `knowledge-system/findings/TEAM_PERCEPTION_AND_ASYNC_OWNERS.md`
+- `knowledge-system/experiments/TEAM_MELEE_CHASE_E3_RESULTS.md`
+- `knowledge-system/vault/PR19_PR20_INTEGRATION_REVIEW_2026-10-20.md`
+- `implementation/native/README.md`
+- `implementation/termux/README.md`
+
+Verification status of **this** commit: documentation-only; no native bytes, APK, device or host test outcome changed.
