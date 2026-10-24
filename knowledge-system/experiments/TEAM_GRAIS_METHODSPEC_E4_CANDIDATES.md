@@ -47,3 +47,10 @@ GitHub Actions [run 40090564668](https://github.com/despairarc000/cfmobileofflin
 The scanner was tightened to reject address-like counts above a conservative 250,000 for the five leading registration fields, with an additional refusal regression (now 16 synthetic cases). **This threshold is heuristic, not a verified count for this game.** The stricter original-ELF CI run must be inspected before reporting its candidate count. A zero result would mean **no candidate under the strict filter**, not that MethodSpec resolution is impossible.
 
 The next gate remains an independently located native registration callsite and `global-metadata.dat` cross-check. Do not treat heuristic candidates as resolved methods or patch the game from these addresses.
+
+
+### Stricter original-ELF result (verified)
+
+GitHub Actions [run 40090687794](https://github.com/despairarc000/cfmobileoffline/actions/runs/40090687794) completed **SUCCESS**. The exact original native SHA gate passed; the committed **16/16** MethodSpec synthetic tests passed in the repository checkout. The stricter original-ELF candidate scan returned **0 candidates**, `scan_truncated=false`. This is a **negative result for this specific heuristic**, not evidence that the original has no `Il2CppMetadataRegistration`. It prevents misreporting the six loose, suspicious matches as resolved methods.
+
+**Next corrective direction:** stop relying on count-only pattern scanning. Identify the actual native metadata registration pointer from the original registration initialization call chain or a trustworthy generated mapping, then decode `methodSpecs` using that anchored pointer. Confirm the target layout and `global-metadata.dat` method/instantiation indices before labeling any component. No E4 hook is authorized by these results.
