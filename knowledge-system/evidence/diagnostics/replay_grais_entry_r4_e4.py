@@ -38,11 +38,10 @@ def validate_entry(data):
 
 
 def replay_entry(data, entry, load_bias, this_value):
-    from unicorn import Uc, UC_ARCH_ARM, UC_MODE_ARM, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
-    from unicorn import arm_const as ar
-
     require(load_bias in LOAD_BIASES, "unsupported load bias")
     require(this_value in THIS_VALUES, "unsupported this fixture")
+    from unicorn import Uc, UC_ARCH_ARM, UC_MODE_ARM, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
+    from unicorn import arm_const as ar
     page = START & ~0xFFF
     _, code = elf_rva_region(data, page, page + 0x2000)
     u = Uc(UC_ARCH_ARM, UC_MODE_ARM)
@@ -95,7 +94,7 @@ def execute(data):
             "seed_rva": hex(SEED_RVA), "case_count": len(cases), "cases": cases,
             "all_passed": True, "linear_candidate": provenance["linear_r4_from_entry_r0_candidate"],
             "full_start_replayed": False, "component_lookup_executed": False,
-            "live_grAIS_this_verified": False, "android_gameplay_verified": False,
+            "live_grais_this_verified": False, "android_gameplay_verified": False,
             "native_or_apk_modified": False}
 
 
@@ -111,7 +110,7 @@ def main():
             f.write("\n")
     print(json.dumps({k: report[k] for k in ("source_native_sha256", "seed_rva",
           "case_count", "all_passed", "linear_candidate", "full_start_replayed",
-          "live_grAIS_this_verified", "android_gameplay_verified")}, indent=2))
+          "live_grais_this_verified", "android_gameplay_verified")}, indent=2))
 
 
 if __name__ == "__main__":
