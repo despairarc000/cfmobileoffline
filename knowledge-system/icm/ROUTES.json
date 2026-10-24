@@ -10,6 +10,17 @@
   ],
   "routes": [
     {
+      "topic": "E4 TD GRais fdis owner candidate component co-location per-spawn lifecycle pointer association runtime identity metadata prefab audit",
+      "files": [
+        "knowledge-system/experiments/TEAM_FDIS_E4_OWNER_GATE.md",
+        "knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py",
+        "implementation/tests/test_team_fdis_owner_e4.py",
+        "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json",
+        "knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json",
+        "knowledge-system/findings/TEAM_BOT_BEHAVIOR.md"
+      ]
+    },
+    {
       "topic": "E4 fdis cha Updates original ARM completed scan return seams bot player no acceptance exact hash gate",
       "files": [
         "knowledge-system/experiments/TEAM_FDIS_E4_REPLAY_TRACE.md",
