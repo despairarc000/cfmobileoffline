@@ -12,6 +12,11 @@
     {
       "topic": "E4 fdis cha Updates original ARM completed scan return seams bot player no acceptance exact hash gate",
       "files": [
+        "knowledge-system/experiments/TEAM_FDIS_E4_REPLAY_TRACE.md",
+        "knowledge-system/evidence/diagnostics/fdis_e4_scan_trace.py",
+        "knowledge-system/evidence/diagnostics/replay_team_perception_lifecycle.py",
+        "implementation/tests/test_fdis_e4_scan_trace.py",
+        ".github/workflows/e4-readonly-replay.yml",
         "knowledge-system/experiments/TEAM_FDIS_E4_SEAMS.md",
         "knowledge-system/evidence/diagnostics/audit_fdis_e4_seams.py",
         "implementation/tests/test_fdis_e4_seams.py",
