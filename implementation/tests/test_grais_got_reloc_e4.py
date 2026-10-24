@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'knowledge-system/evidence/diagnostics'))
 from audit_grais_got_reloc_e4 import (AuditError, audit, check_elf, load_segments,
-                                      read_rva, parse_relocations, trace_slots)
+                                      read_rva, parse_relocations, trace_slots, decode_metadata_usage_v27)
 
 
 def synthetic(reltype=23, sym=0, duplicate=False, rela=False):
@@ -40,6 +40,22 @@ WATCH = (0x1040, 0x1044, 0x1048)
 
 
 class TestGraisGotRelocE4(unittest.TestCase):
+    def test_v27_unresolved_methodref_token_decoding(self):
+        for word, expected in ((0xc0007699, 0x3b4c),
+                               (0xc00076fb, 0x3b7d),
+                               (0xc0007709, 0x3b84)):
+            r = decode_metadata_usage_v27(word)
+            self.assertEqual(r['usage_kind'], 'MethodRef')
+            self.assertEqual(r['source_index'], expected)
+            self.assertTrue(r['unresolved_token_low_bit_set'])
+
+    def test_v27_typeinfo_not_misclassified_as_methodref(self):
+        r = decode_metadata_usage_v27(0x20000003)
+        self.assertEqual(r['usage_kind'], 'TypeInfo')
+        self.assertEqual(r['source_index'], 1)
+        self.assertTrue(r['unresolved_token_low_bit_set'])
+        self.assertFalse(decode_metadata_usage_v27(0xc0007698)['unresolved_token_low_bit_set'])
+
     def test_relocation_table_and_relative_pointer_cells(self):
         data = synthetic()
         segments = load_segments(data)
