@@ -2,7 +2,7 @@
 
 Date: 2026-10-24. Branch: `work/hourly-native-development-2026-10-24`; existing draft PR #21 targets `version3/implementation3`.
 
-**Status: new executable read-only native instruction probe and synthetic regression tests. Exact original-ELF probe output is pending CI verification. No runtime pointer equality, Unity API semantics, IL2CPP hook, modified native, signed APK, or Android gameplay acceptance.**
+**Status: original native ARM32 field-write candidate scan verified by GitHub Actions on the exact original ELF; 12 synthetic probe tests and 32 prior original-ELF perception/iterator scenarios also passed in the same run. This is confirmed-static instruction evidence, NOT runtime pointer equality, Unity API semantics, IL2CPP hook, modified native, signed APK, or Android gameplay acceptance.**
 
 ## Original provenance and research question
 
@@ -37,6 +37,23 @@ python knowledge-system/evidence/diagnostics/probe_grais_start_e4.py \
   knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json \
   --output /tmp/grais-start-e4-new.json
 ```
+
+
+## Subsequent exact-original-ELF CI evidence (2026-10-24)
+
+GitHub Actions [run 40070452976](https://github.com/despairarc000/cfmobileoffline/actions/runs/40070452976), job **120802554442**, completed **successfully**. It verified the full original native SHA, ran **12/12** new probe unit tests, **15/15** TD/GRais/fdis owner tests, **16/16** E4 scan/seam tests, and **32/32** original-ELF Unicorn perception/iterator scenarios (28 scan paths and four iterator resumes, two load biases). Unity APIs remain mocked in the Unicorn tests. The GRais.Start field-write probe itself is **static original-byte scanning**, not original-ARM execution.
+
+The exact original native scan interval `0xD17F88..0xD185FC` has SHA-256 `8ff3781bdfc78aa27a96e1884db2fc7c6fb26e8e15b1616a0701a5c13ec66da4`. It found these three direct A32 `STR` candidates (each is `r0` to `[r4, #field_offset]`):
+
+| Candidate field | Store RVA | Original ARM word | Immediately preceding BL |
+| --- | --- | --- | --- |
+| `GRais.AIHP +0x50` | `0xD184CC` | `e5840050` | `0xD184C8 → 0x6A3B5C` |
+| `GRais.cess +0x48` | `0xD184E4` | `e5840048` | `0xD184E0 → 0x6A3B5C` |
+| `GRais.fdis +0x4C` | **`0xD184FC`** | **`e584004c`** | **`0xD184F8 → 0x6A3B5C`** |
+
+**Confidence: high / confirmed-static for original instruction bytes and proximity.** The repeated call target `0x6A3B5C` is a concrete common call-site candidate, **not yet identified as a particular `GetComponent<T>` implementation** by original instruction replay or metadata resolution. `r4` has not yet been independently proven to equal the executing managed `GRais.this` in all paths, and `r0` has not yet been proven to contain the matching live `fdis` component. The scan is not a complete CFG and cannot establish live object lifetime or callback ownership.
+
+**Next experiment now precisely scoped:** replay the original `0xD184E0..0xD18500` call/store sequence in Unicorn with controlled return values for `0x6A3B5C`, at both load biases. Verify the surrounding `r4` provenance, null/error branches and whether the exact `+0x4C` store receives the expected returned pointer. Preserve AAPCS registers/VFP and compare the resulting managed object fields. Do not use the candidate as a production hook until this gate passes.
 
 ## Next falsifiable gate
 
