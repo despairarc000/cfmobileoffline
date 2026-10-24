@@ -3,6 +3,7 @@
 Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`. The vault retains research records; a host-verified E1 native candidate now lives under `implementation/`. No in-game adaptive AI success is established.
 
 ## Current Codex investigation
+- [2026-10-24 E4 original GOT relocation and shared callee prefix audit; 14 synthetic refusal tests, exact-native CI gated; managed type identity unresolved](../experiments/TEAM_GRAIS_GOT_RELOC_E4_AUDIT.md)
 - [2026-10-24 E4 original GRais.Start r4 receives entry r0: 6 original ARM prologue replay cases, common lookup still unresolved](../experiments/TEAM_GRAIS_R4_E4_PROVENANCE.md)
 - [2026-10-24 E4 original GRais.Start ARM32 two-instruction call/store replay: 18 mock-return scenarios configured; full-Start/runtime pointer proof pending](../experiments/TEAM_GRAIS_START_E4_CACHE_REPLAY.md)
 - [2026-10-24 E4 GRais.Start original ARM32 fdis store at 0xD184FC, exact-ELF CI PASS, runtime pointer proof pending](../experiments/TEAM_GRAIS_START_E4_PROBE.md)
