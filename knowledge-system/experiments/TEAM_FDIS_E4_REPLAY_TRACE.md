@@ -2,7 +2,7 @@
 
 Date: 2026-10-24. Working branch: `work/hourly-native-development-2026-10-24`. Draft PR: #21 targeting `version3/implementation3`.
 
-**Status: read-only replay instrumented; pure recorder tests partially executed. The full original ELF replay is NOT yet verified this run. No IL2CPP hook, patch, new APK, or Android gameplay acceptance.** Existing E3 native specification and payload remain unchanged.
+**Current status (2026-10-24 follow-up): read-only original-ELF replay verified by GitHub Actions. The initial implementation's partial local test status is retained below as historical context. No IL2CPP hook, patch, new APK, or Android gameplay acceptance.** Existing E3 native specification and payload remain unchanged.
 
 ## Exact evidence boundary
 
@@ -44,3 +44,11 @@ The replay itself verifies the **entire** original ELF SHA-256 before execution.
 An exit event is not yet a usable `CFTeamScan` for the E4 native C policy. The implementation still lacks an authenticated per-bot `fdis`/GRais association, a per-spawn epoch and scan sequence, monotonic timestamp, stable target identity, target-alive snapshot, and target position captured only on a true acceptance. Cached `sde` is not a substitute. The replay's raw `target_pointer` is a fixture address, not a stable identity.
 
 **Next bounded task:** verify CI/full original-ELF replay results and fix any failures without weakening guards; then map exact `fdis` ownership and lifecycle/target-position capture in TD/`GRais` before proposing an ARM hook. E3 phone acceptance remains a separate pending gate.
+
+## Subsequent original-ELF CI verification (2026-10-24)
+
+This section supersedes the earlier pending-CI statement for the original replay without retroactively changing what was run in the initial automation environment.
+
+GitHub Actions [run 40062733423](https://github.com/despairarc000/cfmobileoffline/actions/runs/40062733423), job 120779508426, completed successfully against commit `2e94f41c3bbc120e9f6c06b508e7283f13f80834`. The job log confirms **16/16** Python E4 seam/recorder tests PASS, exact original `libil2cpp.so` SHA-256 verification, and **32/32** full original-ELF Unicorn scenarios PASS: 28 `fdis.cha` scan cases and four iterator cases at load biases `0x0` and `0x40000000`. Empty scans with stale cached bot/player flags correctly emitted `no_acceptance` events in the replay.
+
+A second [run 40066745733](https://github.com/despairarc000/cfmobileoffline/actions/runs/40066745733), job 120791501638, independently reran those 16+32 tests and passed a new **15/15** static TD/GRais/fdis prefab owner-audit test suite. See [owner gate](TEAM_FDIS_E4_OWNER_GATE.md). All these results are **host evidence with mocked Unity APIs**, not native E4 injection or Android/actual Shanxi gameplay.
