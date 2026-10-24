@@ -10,6 +10,16 @@
   ],
   "routes": [
     {
+      "topic": "E4 MethodRef v27 0x3B4C 0x3B7D 0x3B84 Il2CppMethodSpec metadata registration generic method lookup candidate read-only scan",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_METHODSPEC_E4_CANDIDATES.md",
+        "knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py",
+        "implementation/tests/test_grais_methodspec_e4.py",
+        "knowledge-system/experiments/TEAM_GRAIS_GOT_RELOC_E4_AUDIT.md",
+        ".github/workflows/e4-readonly-replay.yml"
+      ]
+    },
+    {
       "topic": "E4 GRais.Start original ARM32 GOT relocation R_ARM_RELATIVE type pointer cell 0xffee70 0xffee74 0xffee78 shared lookup 0x6a3b5c ELF read-only audit",
       "files": [
         "knowledge-system/experiments/TEAM_GRAIS_GOT_RELOC_E4_AUDIT.md",
