@@ -48,7 +48,11 @@ def inspect_registration(data, segments, rva, indices=SOURCE_INDICES):
             return None
         if not (0 < insts['count'] <= MAX_SPEC_COUNT):
             return None
-        if not all(0 < fields[k]['count'] <= 20_000_000 for k in REG_FIELDS):
+        # metadataUsages may be absent (count=0, pointer=NULL) in generated IL2CPP.
+        if not all(0 < fields[k]['count'] <= 20_000_000
+                   for k in REG_FIELDS if k != 'metadataUsages'):
+            return None
+        if fields['metadataUsages']['count'] > 20_000_000:
             return None
         # Reject obvious address-like words misread as registration counts.
         if not all(fields[k]['count'] <= MAX_SPEC_COUNT for k in
@@ -56,10 +60,15 @@ def inspect_registration(data, segments, rva, indices=SOURCE_INDICES):
             return None
         if not all(fields[k]['pointer_rva'] % 4 == 0 for k in REG_FIELDS):
             return None
-        # Check every registration pointer is file-backed. This is a strict
-        # candidate filter, not proof of registration or its runtime use.
+        # Never dereference NULL for an empty metadataUsages table.
+        # All other pointers must be non-NULL and file-backed.
         for k in REG_FIELDS:
-            file_bytes(data, segments, fields[k]['pointer_rva'], 4)
+            entry = fields[k]
+            if k == 'metadataUsages' and entry['count'] == 0 and entry['pointer_rva'] == 0:
+                continue
+            if entry['pointer_rva'] == 0:
+                return None
+            file_bytes(data, segments, entry['pointer_rva'], 4)
         # Verify table is large enough to hold the final watched entry.
         need(specs['pointer_rva'] + specs['count'] * SPEC_BYTES <= 0x100000000,
              'MethodSpec table RVA overflow')
@@ -88,6 +97,7 @@ def inspect_registration(data, segments, rva, indices=SOURCE_INDICES):
             'generic_insts_count': insts['count'],
             'generic_insts_table_rva': hex(insts['pointer_rva']),
             'registration_counts': {k: fields[k]['count'] for k in REG_FIELDS},
+            'metadata_usages_empty': fields['metadataUsages']['count'] == 0,
             'method_specs': rows,
             'all_three_share_method_definition': len({r['method_definition_index'] for r in rows}) == 1,
             'all_three_distinct_method_inst_index': len({r['method_inst_index'] for r in rows}) == 3,
