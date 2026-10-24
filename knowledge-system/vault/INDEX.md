@@ -3,6 +3,7 @@
 Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`. The vault retains research records; a host-verified E1 native candidate now lives under `implementation/`. No in-game adaptive AI success is established.
 
 ## Current Codex investigation
+- [2026-10-24 E4 original native metadata-registration pointer-reference xref audit; callsite and method identities pending](../experiments/TEAM_GRAIS_REGISTRATION_REFS_E4.md)
 - [2026-10-24 E4 MethodRef v27 source indices -> MethodSpec registration structural candidates; 15 local synthetic tests, original-ELF CI pending; managed identities unresolved](../experiments/TEAM_GRAIS_METHODSPEC_E4_CANDIDATES.md)
 - [2026-10-24 E4 original GOT relocation and shared callee prefix audit; 14 synthetic refusal tests, exact-native CI gated; managed type identity unresolved](../experiments/TEAM_GRAIS_GOT_RELOC_E4_AUDIT.md)
 - [2026-10-24 E4 original GRais.Start r4 receives entry r0: 6 original ARM prologue replay cases, common lookup still unresolved](../experiments/TEAM_GRAIS_R4_E4_PROVENANCE.md)
