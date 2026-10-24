@@ -9,7 +9,8 @@ sys.path.insert(0, str(ROOT / 'knowledge-system/evidence/diagnostics'))
 from audit_grais_got_reloc_e4 import AuditError, load_segments
 from audit_grais_registration_loads_e4 import (
     decode_pc_literal, decode_pc_indexed, executable_ranges,
-    scan_adjacent_a32, audit, SLOT_RVA,
+    scan_adjacent_a32, decode_pic_add, decode_pic_load, scan_pic_a32,
+    audit, SLOT_RVA,
 )
 from test_grais_methodspec_e4 import fixture
 
@@ -86,6 +87,72 @@ class TestRegistrationLoads(unittest.TestCase):
     def test_original_hash_gate(self):
         with self.assertRaisesRegex(AuditError, 'unknown native SHA'):
             audit(build())
+
+
+
+    def pic(self, add=0xe08f0000, load=0xe5901000, literal_delta=0):
+        data = bytearray(build(second=add, offset=literal_delta))
+        struct.pack_into('<I', data, 0x100 + CODE - 0x1000 + 8, load)
+        return bytes(data)
+
+    def pic_scan(self, data, slot=SLOT_RVA, limit=64):
+        return scan_pic_a32(data, load_segments(data), executable_ranges(data), slot, limit)
+
+    def test_pic_literal_add_base_load_positive(self):
+        r = self.pic_scan(self.pic())
+        self.assertEqual(r['candidate_count'], 1)
+        self.assertEqual(r['reported'][0]['slot_rva'], hex(SLOT_RVA))
+        self.assertEqual(r['reported'][0]['add_instruction_rva'], hex(CODE + 4))
+        self.assertEqual(r['reported'][0]['load_instruction_rva'], hex(CODE + 8))
+
+    def test_pic_separate_base_register(self):
+        self.assertEqual(self.pic_scan(self.pic(add=0xe08f1000, load=0xe5912000))['candidate_count'], 1)
+
+    def test_pic_positive_load_displacement(self):
+        self.assertEqual(self.pic_scan(self.pic(load=0xe5901004, literal_delta=-4))['candidate_count'], 1)
+
+    def test_pic_negative_load_displacement(self):
+        self.assertEqual(self.pic_scan(self.pic(load=0xe5101004, literal_delta=4))['candidate_count'], 1)
+
+    def test_pic_wrong_slot_rejected(self):
+        self.assertEqual(self.pic_scan(self.pic(literal_delta=4))['candidate_count'], 0)
+
+    def test_pic_wrong_add_register_rejected(self):
+        self.assertIsNone(decode_pic_add(0xe08f0001, 14, 0))
+        self.assertEqual(self.pic_scan(self.pic(add=0xe08f0001))['candidate_count'], 0)
+
+    def test_pic_shifted_add_rejected(self):
+        self.assertEqual(self.pic_scan(self.pic(add=0xe08f0080))['candidate_count'], 0)
+
+    def test_pic_add_immediate_rejected(self):
+        self.assertEqual(self.pic_scan(self.pic(add=0xe28f0000))['candidate_count'], 0)
+
+    def test_pic_condition_mismatch_rejected(self):
+        self.assertEqual(self.pic_scan(self.pic(add=0x108f0000))['candidate_count'], 0)
+        self.assertEqual(self.pic_scan(self.pic(load=0x15901000))['candidate_count'], 0)
+
+    def test_pic_writeback_or_postindex_rejected(self):
+        self.assertEqual(self.pic_scan(self.pic(load=0xe5b01000))['candidate_count'], 0)
+        self.assertEqual(self.pic_scan(self.pic(load=0xe4901000))['candidate_count'], 0)
+
+    def test_pic_byte_load_and_pc_destination_rejected(self):
+        self.assertEqual(self.pic_scan(self.pic(load=0xe5d01000))['candidate_count'], 0)
+        self.assertEqual(self.pic_scan(self.pic(load=0xe590f000))['candidate_count'], 0)
+
+    def test_pic_limit_and_slot_alignment_refused(self):
+        with self.assertRaisesRegex(AuditError, 'invalid reporting'):
+            self.pic_scan(self.pic(), limit=0)
+        with self.assertRaisesRegex(AuditError, 'invalid reporting'):
+            self.pic_scan(self.pic(), slot=SLOT_RVA + 1)
+
+    def test_pic_nonexecutable_rejected(self):
+        with self.assertRaisesRegex(AuditError, 'no executable'):
+            self.pic_scan(self.pic()[:0] + build(executable=False))
+
+    def test_pic_first_word_must_be_literal_load(self):
+        data = bytearray(self.pic())
+        struct.pack_into('<I', data, 0x100 + CODE - 0x1000, 0xe58f00f8)
+        self.assertEqual(self.pic_scan(bytes(data))['candidate_count'], 0)
 
 
 if __name__ == '__main__':
