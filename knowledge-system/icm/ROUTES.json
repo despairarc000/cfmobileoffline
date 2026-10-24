@@ -10,6 +10,16 @@
   ],
   "routes": [
     {
+      "topic": "E4 exact-original ARM32 Thumb DT_INIT_ARRAY bounded Capstone initialization prefix direct BL BLX call edges instruction boundaries not CFG registration slot provenance",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_INIT_PREFIXES_E4.md",
+        "knowledge-system/evidence/diagnostics/audit_grais_init_prefixes_e4.py",
+        "implementation/tests/test_grais_init_prefixes_e4.py",
+        "knowledge-system/experiments/TEAM_GRAIS_INIT_ROOTS_E4.md",
+        ".github/workflows/e4-readonly-replay.yml"
+      ]
+    },
+    {
       "topic": "E4 original ELF32 ARM DT_INIT DT_INIT_ARRAY dynamic initialization roots Thumb ARM mode hints relocation verified start of native registration CFG",
       "files": [
         "knowledge-system/experiments/TEAM_GRAIS_INIT_ROOTS_E4.md",
