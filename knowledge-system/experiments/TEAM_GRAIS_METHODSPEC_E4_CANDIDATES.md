@@ -29,7 +29,7 @@ The scanner does **not** parse `global-metadata.dat` or identify `GetComponent<T
 
 ## Verification and confidence
 
-**Executed locally:** 15/15 synthetic tests PASS (Python 3) using a minimal local copy of the existing ELF segment helper; syntax compilation PASS. Cases include valid rows, candidate search, different method-definition indices, bad table pointer/count, invalid generic instantiation, negative method definition, non-generic rows, misalignment, unmapped metadata usages, malformed ELF, unknown original SHA and candidate limit. This is **not** original-ELF verification. The committed GitHub Actions workflow runs the same suite using the actual repository helper and scans the exact original ELF, but **its result must be checked separately**.
+**Executed locally:** 16/16 synthetic tests PASS (Python 3) using a minimal local copy of the existing ELF segment helper; syntax compilation PASS. Cases include valid rows, candidate search, different method-definition indices, bad table pointer/count, invalid generic instantiation, negative method definition, non-generic rows, misalignment, unmapped metadata usages, malformed ELF, unknown original SHA and candidate limit. This is **not** original-ELF verification. The committed GitHub Actions workflow runs the same suite using the actual repository helper and scans the exact original ELF, but **its result must be checked separately**.
 
 **Evidence label:** `confirmed-static` for previous original GOT MethodRef tokens; `proposed/inferred` for matching these indices to a particular registration table until the exact original scanner output and actual registration call-site linkage are inspected. No confirmed-runtime or gameplay evidence.
 
@@ -38,3 +38,12 @@ The scanner does **not** parse `global-metadata.dat` or identify `GetComponent<T
 Inspect the exact-original CI JSON/log for structural candidate count and the three MethodSpec rows. If unique and structurally plausible, independently locate the original `Il2CppMetadataRegistration` registration call site and verify its pointer equals the candidate RVA; validate method-definition index against the hash-matched `global-metadata.dat` method definitions and resolve generic instantiation indices to the three managed component types. If none/ambiguous, improve the locator rather than guessing. Then map `fdis` lifetime through TD/`GRais` death/respawn and design a reversible E4 hook only after ownership gates.
 
 **Rollback:** revert the read-only script, synthetic tests, workflow stage and this report. Original ELF, metadata, E3 payload and APK remain unchanged.
+
+
+## Original-ELF CI feedback and tightened false-positive gate
+
+GitHub Actions [run 40090564668](https://github.com/despairarc000/cfmobileoffline/actions/runs/40090564668) **SUCCESS** (exact original SHA verified, existing ARM replays and initial 15 synthetic MethodSpec tests passed). The first structural scanner returned **six candidates, zero truncation**. They are **not confirmed registration tables**: examples have methodSpecsCount 1,486,256 and 1,941,528, with address-like neighboring count values and three unrelated apparent method definitions; other candidates contain zero/overlapping records. Those are warning signs of interpreting unrelated native data as a registration structure, not evidence of six genuine registrations.
+
+The scanner was tightened to reject address-like counts above a conservative 250,000 for the five leading registration fields, with an additional refusal regression (now 16 synthetic cases). **This threshold is heuristic, not a verified count for this game.** The stricter original-ELF CI run must be inspected before reporting its candidate count. A zero result would mean **no candidate under the strict filter**, not that MethodSpec resolution is impossible.
+
+The next gate remains an independently located native registration callsite and `global-metadata.dat` cross-check. Do not treat heuristic candidates as resolved methods or patch the game from these addresses.
