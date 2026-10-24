@@ -157,3 +157,8 @@ The three `GRais.Start` component-cache arguments have original unresolved v27 `
 A new exact-native-hash read-only structural scanner and synthetic tests live in `knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py` and `implementation/tests/test_grais_methodspec_e4.py`. Initial original-ELF CI found six **ambiguous, suspicious** structural candidates; do not use those RVAs for injection. A conservative count filter was added to reduce address-like false positives. Read `knowledge-system/experiments/TEAM_GRAIS_METHODSPEC_E4_CANDIDATES.md` for provenance and limits.
 
 **No E4 native hook until** the original metadata registration callsite is mapped, the MethodSpec indices are resolved against authentic metadata and generic instantiations, and TD/GRais/fdis sensor instance lifetime across death/respawn is verified. E3 host packaging does not substitute for a phone acceptance test.
+
+
+## E4 optional metadataUsages registration-layout gate — 2026-10-24
+
+The read-only eight-pair metadata-registration heuristic previously required positive `metadataUsagesCount`. Published IL2CPP layouts permit an empty final metadata-usages table with a NULL pointer. The scanner now models that case without weakening exact-original native SHA, MethodSpec bounds or non-NULL pointer checks. This corrects a diagnostic false-negative condition only; it does **not** establish registration identity, `GetComponent<T>`, runtime pointer ownership, or gameplay. Inspect fresh original-ELF CI, then independently anchor the real registration through the native initialization call chain. E3 phone acceptance remains pending.
