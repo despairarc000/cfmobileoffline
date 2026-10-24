@@ -114,7 +114,7 @@ class TestGraisMethodSpecE4(unittest.TestCase):
 
     def test_unaligned_registration_pointer_rejected(self):
         data = fixture()
-        struct.pack_into('<I', data, 0x100 + REG - 0x1000 + 35*0 + 3*8 + 4, 0x3A001)
+        struct.pack_into('<I', data, 0x100 + REG - 0x1000 + 3*8 + 4, 0x3A001)
         self.assertIsNone(inspect_registration(bytes(data), load_segments(data), REG))
 
     def test_unmapped_metadata_usages_rejected(self):
