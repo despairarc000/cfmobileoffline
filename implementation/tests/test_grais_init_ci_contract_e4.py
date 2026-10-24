@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SCANNER = ROOT / "knowledge-system/evidence/diagnostics/audit_grais_init_prefixes_e4.py"
 WORKFLOW = ROOT / ".github/workflows/e4-readonly-replay.yml"
 sys.path.insert(0, str(ROOT / "knowledge-system/evidence/diagnostics"))
-from audit_grais_init_prefixes_e4 import thumb_it_unmodeled
+from audit_grais_init_prefixes_e4 import thumb_it_unmodeled, a32_condition_is_predicated
 
 
 class TestE4InitPrefixCIContract(unittest.TestCase):
@@ -46,6 +46,16 @@ class TestE4InitPrefixCIContract(unittest.TestCase):
         accepted = set(re.findall(r"'([a-z_]+)'", match.group(1)))
         self.assertEqual(accepted, emitted,
                          "CI must accept every scanner stop reason, and no unknown ones")
+
+    def test_a32_call_predication_vocabulary_without_capstone(self):
+        # These synthetic codes model INVALID=0, AL=15 and NE=2. This
+        # verifies classification only, not actual Capstone decoding.
+        invalid, always, ne = 0, 15, 2
+        self.assertTrue(a32_condition_is_predicated('ARM', ne, always, invalid))
+        self.assertFalse(a32_condition_is_predicated('ARM', always, always, invalid))
+        self.assertFalse(a32_condition_is_predicated('ARM', invalid, always, invalid))
+        self.assertFalse(a32_condition_is_predicated('Thumb', ne, always, invalid))
+
 
     def test_thumb_it_vocabulary_refusal_without_capstone(self):
         for mnemonic in ("it", "itt", "ite", "ittt", "itet",
