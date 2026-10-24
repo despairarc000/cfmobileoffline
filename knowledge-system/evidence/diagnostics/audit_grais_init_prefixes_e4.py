@@ -44,7 +44,7 @@ def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
     try:
         from capstone import (Cs, CS_ARCH_ARM, CS_MODE_ARM, CS_MODE_THUMB,
                               CS_GRP_CALL, CS_GRP_JUMP, CS_GRP_RET)
-        from capstone.arm import ARM_OP_IMM
+        from capstone.arm import ARM_OP_IMM, ARM_REG_PC
     except ImportError as exc:
         raise AuditError('capstone required for ARM/Thumb instruction boundaries') from exc
     code = executable_bytes(data, loads, address, max_bytes)
@@ -94,6 +94,25 @@ def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
             break
         if mnemonic in ('b', 'b.w', 'b.n'):
             stop = 'unconditional_branch_not_followed'
+            break
+        # A non-call instruction that writes PC transfers control even when
+        # Capstone does not classify it as a return or jump (e.g. LDR PC or
+        # ADD PC). Do not invent fall-through callsites after such an edge.
+        # Ordinary conditional branches retain their *linear* fall-through
+        # inventory, with the alternate successor recorded but not traversed.
+        conditional_branches = {
+            'beq', 'bne', 'bhs', 'blo', 'bmi', 'bpl', 'bvs', 'bvc',
+            'bhi', 'bls', 'bge', 'blt', 'bgt', 'ble', 'cbz', 'cbnz',
+        }
+        try:
+            _, written = insn.regs_access()
+        except Exception as exc:
+            raise AuditError(
+                f'cannot establish register writes at {hex(insn.address)}'
+            ) from exc
+        if (ARM_REG_PC in written and not insn.group(CS_GRP_CALL)
+                and mnemonic.split('.')[0] not in conditional_branches):
+            stop = 'pc_write_or_indirect_transfer'
             break
     else:
         if count == max_insns:
