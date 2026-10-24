@@ -19,6 +19,7 @@ on:
       - implementation/tests/test_grais_registration_loads_e4.py
       - implementation/tests/test_grais_init_roots_e4.py
       - implementation/tests/test_grais_init_prefixes_e4.py
+      - implementation/tests/test_grais_init_ci_contract_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py
@@ -55,6 +56,7 @@ on:
       - implementation/tests/test_grais_registration_loads_e4.py
       - implementation/tests/test_grais_init_roots_e4.py
       - implementation/tests/test_grais_init_prefixes_e4.py
+      - implementation/tests/test_grais_init_ci_contract_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py
       - knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py
@@ -87,6 +89,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Validate E4 init-prefix report vocabulary against CI (stdlib only)
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_init_ci_contract_e4.py' -v
       - name: Install read-only ARM replay dependencies
         run: python -m pip install --disable-pip-version-check 'unicorn==2.1.4' 'pyelftools==0.32' 'capstone==5.0.5'
       - name: E4 seam and event recorder unit tests
@@ -410,7 +414,7 @@ jobs:
           assert all(x['stop_reason'] in (
               'return_or_indirect_transfer', 'unconditional_branch_not_followed',
               'instruction_budget', 'byte_or_segment_budget', 'decode_gap_or_end',
-              'invalid_instruction_boundary') for x in r['roots'])
+              'invalid_instruction_boundary', 'pc_write_or_indirect_transfer') for x in r['roots'])
           assert not r['complete_cfg_verified']
           assert not r['registration_slot_read_confirmed']
           assert not r['registration_argument_flow_confirmed']
