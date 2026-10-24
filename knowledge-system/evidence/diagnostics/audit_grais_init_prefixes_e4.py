@@ -44,7 +44,7 @@ def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
     try:
         from capstone import (Cs, CS_ARCH_ARM, CS_MODE_ARM, CS_MODE_THUMB,
                               CS_GRP_CALL, CS_GRP_JUMP, CS_GRP_RET)
-        from capstone.arm import ARM_OP_IMM, ARM_REG_PC
+        from capstone.arm import ARM_OP_IMM, ARM_REG_PC, ARM_CC_AL, ARM_CC_INVALID
     except ImportError as exc:
         raise AuditError('capstone required for ARM/Thumb instruction boundaries') from exc
     code = executable_bytes(data, loads, address, max_bytes)
@@ -87,6 +87,32 @@ def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
                 'target_rva': hex(target & ~1) if direct else None,
             })
         mnemonic = insn.mnemonic.lower()
+        # A32 instructions may write PC *conditionally* (e.g. LDREQ PC,
+        # MOVNE PC,LR). Their not-taken path reaches the next instruction.
+        # Record the transfer as an unfollowed alternate successor instead
+        # of treating the next instruction as unreachable. This is still a
+        # linear fall-through inventory, never a full CFG.
+        try:
+            _, written = insn.regs_access()
+        except Exception as exc:
+            raise AuditError(
+                f'cannot establish register writes at {hex(insn.address)}'
+            ) from exc
+        conditional_pc_write = (
+            mode == 'ARM' and ARM_REG_PC in written
+            and not insn.group(CS_GRP_CALL)
+            and insn.cc not in (ARM_CC_AL, ARM_CC_INVALID)
+        )
+        if conditional_pc_write:
+            if not any(b['site_rva'] == hex(insn.address) for b in branches):
+                branches.append({
+                    'site_rva': hex(insn.address),
+                    'mnemonic': insn.mnemonic,
+                    'direct': False,
+                    'target_rva': None,
+                    'conditional_pc_write': True,
+                })
+            continue
         if (insn.group(CS_GRP_RET) or mnemonic in ('bx', 'bxj') or
                 (mnemonic.startswith('pop') and 'pc' in insn.op_str) or
                 (mnemonic.startswith('mov') and insn.op_str.startswith('pc,'))):
@@ -95,21 +121,13 @@ def disassemble_prefix(data, loads, address, mode, max_insns=MAX_INSNS,
         if mnemonic in ('b', 'b.w', 'b.n'):
             stop = 'unconditional_branch_not_followed'
             break
-        # A non-call instruction that writes PC transfers control even when
-        # Capstone does not classify it as a return or jump (e.g. LDR PC or
-        # ADD PC). Do not invent fall-through callsites after such an edge.
-        # Ordinary conditional branches retain their *linear* fall-through
-        # inventory, with the alternate successor recorded but not traversed.
+        # Unconditional PC writes transfer control even when Capstone does
+        # not classify them as jumps (e.g. LDR PC or ADD PC). Thumb IT-state
+        # conditionality is not reconstructed; conservatively stop there.
         conditional_branches = {
             'beq', 'bne', 'bhs', 'blo', 'bmi', 'bpl', 'bvs', 'bvc',
             'bhi', 'bls', 'bge', 'blt', 'bgt', 'ble', 'cbz', 'cbnz',
         }
-        try:
-            _, written = insn.regs_access()
-        except Exception as exc:
-            raise AuditError(
-                f'cannot establish register writes at {hex(insn.address)}'
-            ) from exc
         if (ARM_REG_PC in written and not insn.group(CS_GRP_CALL)
                 and mnemonic.split('.')[0] not in conditional_branches):
             stop = 'pc_write_or_indirect_transfer'
