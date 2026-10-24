@@ -10,6 +10,16 @@
   ],
   "routes": [
     {
+      "topic": "E4 GRais.Start original ARM32 Unicorn BL STR component cache pair replay r4 provenance GetComponent identity null return two load biases",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_START_E4_CACHE_REPLAY.md",
+        "knowledge-system/evidence/diagnostics/replay_grais_start_cache_e4.py",
+        "implementation/tests/test_grais_start_cache_e4.py",
+        "knowledge-system/experiments/TEAM_GRAIS_START_E4_PROBE.md",
+        "knowledge-system/evidence/diagnostics/probe_grais_start_e4.py"
+      ]
+    },
+    {
       "topic": "E4 GRais.Start original A32 sensor cache fdis field write STR GetComponent pointer candidate original ELF probe",
       "files": [
         "knowledge-system/experiments/TEAM_GRAIS_START_E4_PROBE.md",
