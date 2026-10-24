@@ -10,6 +10,16 @@
   ],
   "routes": [
     {
+      "topic": "E4 native team sensor freshness current fdis scan event stale se pl sde cached visibility last-known position ARM32 host contract",
+      "files": [
+        "knowledge-system/experiments/TEAM_SENSOR_FRESHNESS_E4_HOST.md",
+        "implementation/native/team_sensor_freshness_e4.h",
+        "implementation/native/team_sensor_freshness_e4.c",
+        "implementation/tests/test_team_sensor_freshness_e4.py",
+        "knowledge-system/findings/TEAM_PERCEPTION_AND_ASYNC_OWNERS.md"
+      ]
+    },
+    {
       "topic": "team fdis stale visibility empty enemy array player priority perception freshness pending coroutine s1 jus waypoint wait rejected destination",
       "files": [
         "knowledge-system/findings/TEAM_PERCEPTION_AND_ASYNC_OWNERS.md",
