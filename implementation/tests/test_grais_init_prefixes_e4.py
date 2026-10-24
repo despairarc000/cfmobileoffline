@@ -107,5 +107,49 @@ class TestInitPrefixes(unittest.TestCase):
         self.assertFalse(r['native_or_apk_modified'])
 
 
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_ldr_pc_stops_before_unreachable_call(self):
+        data = bytearray(code_fixture())
+        # LDR PC, [PC] is an indirect transfer; the following BL is not
+        # contiguous fall-through and must not be reported as such.
+        struct.pack_into('<III', data, 0x220, 0xe59ff000, 0xeb000000, 0xe12fff1e)
+        loads, _ = headers(data)
+        r = disassemble_prefix(bytes(data), loads, 0x1020, 'ARM')
+        self.assertEqual(r['instruction_count'], 1)
+        self.assertEqual(r['stop_reason'], 'pc_write_or_indirect_transfer')
+        self.assertFalse(r['direct_and_indirect_calls'])
+
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_add_pc_stops_before_unreachable_call(self):
+        data = bytearray(code_fixture())
+        struct.pack_into('<III', data, 0x220, 0xe28ff004, 0xeb000000, 0xe12fff1e)
+        loads, _ = headers(data)
+        r = disassemble_prefix(bytes(data), loads, 0x1020, 'ARM')
+        self.assertEqual(r['instruction_count'], 1)
+        self.assertEqual(r['stop_reason'], 'pc_write_or_indirect_transfer')
+        self.assertFalse(r['direct_and_indirect_calls'])
+
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_pc_read_does_not_terminate_prefix(self):
+        data = bytearray(code_fixture())
+        # STR R0, [PC] reads PC as an address base but does not write PC.
+        struct.pack_into('<II', data, 0x220, 0xe58f0000, 0xe12fff1e)
+        loads, _ = headers(data)
+        r = disassemble_prefix(bytes(data), loads, 0x1020, 'ARM')
+        self.assertEqual(r['instruction_count'], 2)
+        self.assertEqual(r['stop_reason'], 'return_or_indirect_transfer')
+
+    @unittest.skipUnless(CAPSTONE, 'Capstone unavailable locally; CI installs pinned dependency')
+    def test_conditional_branch_keeps_linear_fallthrough(self):
+        data = bytearray(code_fixture())
+        # BNE is not unconditional: record its target and the next instruction.
+        struct.pack_into('<II', data, 0x220, 0x1a000000, 0xe12fff1e)
+        loads, _ = headers(data)
+        r = disassemble_prefix(bytes(data), loads, 0x1020, 'ARM')
+        self.assertEqual(r['instruction_count'], 2)
+        self.assertEqual(r['stop_reason'], 'return_or_indirect_transfer')
+        self.assertEqual(len(r['branches_not_followed']), 1)
+
+
 if __name__ == '__main__':
     unittest.main()
