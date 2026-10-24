@@ -10,6 +10,16 @@
   ],
   "routes": [
     {
+      "topic": "E4 original ELF32 ARM DT_INIT DT_INIT_ARRAY dynamic initialization roots Thumb ARM mode hints relocation verified start of native registration CFG",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_INIT_ROOTS_E4.md",
+        "knowledge-system/evidence/diagnostics/audit_grais_init_roots_e4.py",
+        "implementation/tests/test_grais_init_roots_e4.py",
+        "knowledge-system/experiments/TEAM_GRAIS_REGISTRATION_LOADS_E4.md",
+        ".github/workflows/e4-readonly-replay.yml"
+      ]
+    },
+    {
       "topic": "E4 original ARM32 IL2CPP registration slot 0xFFE588 executable A32 adjacent literal indexed and PIC LDR ADD PC base LDR xref read-only callsite candidates",
       "files": [
         "knowledge-system/experiments/TEAM_GRAIS_REGISTRATION_LOADS_E4.md",
