@@ -10,6 +10,17 @@
   ],
   "routes": [
     {
+      "topic": "E4 GRais.Start original ARM32 typed argument GOT slot literal relocation 0xffee70 0xffee74 0xffee78 r1 mock GetComponent replay",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_CACHE_ARGS_E4_REPLAY.md",
+        "knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py",
+        "implementation/tests/test_grais_cache_args_e4.py",
+        ".github/workflows/e4-readonly-replay.yml",
+        "knowledge-system/experiments/TEAM_GRAIS_R4_E4_PROVENANCE.md",
+        "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json"
+      ]
+    },
+    {
       "topic": "E4 GRais.Start original ARM32 r4 this argument provenance entry prologue Unicorn replay GetComponent common target 0x6A3B5C cache call context",
       "files": [
         "knowledge-system/experiments/TEAM_GRAIS_R4_E4_PROVENANCE.md",
