@@ -32,7 +32,7 @@ All three BLs target original RVA `0x6A3B5C`. **The called function's managed id
 ## Verification checkpoint
 
 - **Executed locally:** 8/8 pure-Python tests passed against a *local shim* of the imported probe module (not the original repository probe), and `py_compile` passed for the new files. Local environment lacks the original ELF, Unicorn and network package installation; this does **not** establish original-ELF replay.
-- **Original-ELF CI:** pending confirmation at the time of this record. The workflow is configured to run against `source-evidence/raw/libil2cpp.so`; do not call 18/18 PASS until an actual successful job log is inspected.
+- **Original-ELF CI: VERIFIED SUCCESS.** GitHub Actions [run 40074672277](https://github.com/despairarc000/cfmobileoffline/actions/runs/40074672277), job **120815379987**, completed on 2026-10-24. Inspected job steps and decoded logs: exact original native SHA-256 verified, **8/8** new synthetic refusal tests PASS, **18/18** original A32 two-instruction call/store Unicorn scenarios PASS (three field pairs × three mock returns × two load biases; six null-return cases). Existing 12/12 static probe, 15/15 owner audit, 16/16 E4 seam/recorder tests and 32/32 original-ELF perception/iterator cases also passed. The common component call at `0x6A3B5C` was mocked, and `r4` was seeded as a fixture: **full Start, live pointer identity, real Unity GetComponent, Shanxi and Android remain unverified**.
 - **Unchanged:** E3 original-native patch specification, signed APK/device installation, immutable `source-evidence/raw/`, and Android gameplay. No E4 hook, output APK or runtime instrumentation was built.
 
 ## Next bounded gate
