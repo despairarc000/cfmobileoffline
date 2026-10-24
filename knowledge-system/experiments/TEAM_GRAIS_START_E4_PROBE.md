@@ -26,7 +26,7 @@ The recovered function catalog pins `GRais.Start` to `0xD17F88` and fields `cess
 
 **Executed in this iteration:** `python -m unittest discover -s implementation/tests -p test_grais_start_e4.py -v` against the locally reconstructed exact new script/test files: **12/12 PASS**. These tests use synthetic A32/ELF fixtures; they do **not** establish the actual `GRais.Start` write location.
 
-**Not yet verified:** GitHub Actions completion of the new probe against `source-evidence/raw/libil2cpp.so`; actual direct `STR` candidate addresses and their CFG reachability; original-byte Unicorn `GRais.Start` cache replay; live pointer equality or Shanxi mode; Android acceptance. The previously reported 32 original-ELF perception/iterator cases are separate prior CI evidence and are not claimed to have been rerun in this local test.
+**Initial local checkpoint (superseded by the CI result below):** The original ELF was not available in the local container, so the original-byte probe, CFG reachability and Unicorn `GRais.Start` cache replay were not executed locally. The previous 32 original-ELF perception/iterator cases were not rerun locally. CI subsequently established the candidate instruction RVAs and repeated those 32 cases; CFG reachability, actual runtime pointer equality, Shanxi execution and Android acceptance remain unverified.
 
 Reproduce against the exact original library in a checked-out repository:
 
