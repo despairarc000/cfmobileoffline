@@ -8,6 +8,8 @@ on:
       - .github/workflows/e4-readonly-replay.yml
       - implementation/tests/test_fdis_e4_*.py
       - implementation/tests/test_team_fdis_owner_e4.py
+      - implementation/tests/test_team_respawn_owner_e4.py
+      - knowledge-system/evidence/diagnostics/audit_team_respawn_owner_e4.py
       - implementation/native/team_sensor_freshness_e4.c
       - implementation/native/team_sensor_freshness_e4.h
       - implementation/tests/test_team_sensor_*e4.*
@@ -48,6 +50,8 @@ on:
       - .github/workflows/e4-readonly-replay.yml
       - implementation/tests/test_fdis_e4_*.py
       - implementation/tests/test_team_fdis_owner_e4.py
+      - implementation/tests/test_team_respawn_owner_e4.py
+      - knowledge-system/evidence/diagnostics/audit_team_respawn_owner_e4.py
       - implementation/native/team_sensor_freshness_e4.c
       - implementation/native/team_sensor_freshness_e4.h
       - implementation/tests/test_team_sensor_*e4.*
@@ -99,6 +103,23 @@ jobs:
         run: python -m unittest discover -s implementation/tests -p 'test_grais_init_ci_contract_e4.py' -v
       - name: E4 native sensor contract and explicit invalidation host tests
         run: python -m unittest discover -s implementation/tests -p 'test_team_sensor_*e4.py' -v
+      - name: E4 TD/AIHP death and respawn static catalog gate (stdlib only)
+        run: |
+          python -m unittest discover -s implementation/tests -p 'test_team_respawn_owner_e4.py' -v
+          python knowledge-system/evidence/diagnostics/audit_team_respawn_owner_e4.py \
+            knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json \
+            --output "$RUNNER_TEMP/team-respawn-owner-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'team-respawn-owner-e4.json').read_text())
+          assert r['edge_count'] == 6 and r['aihp_coroutine_to_td_respawn_routes_catalogued']
+          assert not r['stable_target_identity_across_respawn_verified']
+          assert not r['fdis_invalidation_callback_mapped']
+          assert not r['callback_invocation_timing_verified']
+          assert not r['android_gameplay_verified'] and not r['native_or_apk_modified']
+          print('PASS: static catalog TD/AIHP respawn call edges; runtime callbacks unproven')
+          PY
       - name: Install read-only ARM replay dependencies
         run: python -m pip install --disable-pip-version-check 'unicorn==2.1.4' 'pyelftools==0.32' 'capstone==5.0.5'
       - name: E4 seam and event recorder unit tests
