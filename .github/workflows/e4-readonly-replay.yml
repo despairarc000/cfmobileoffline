@@ -169,6 +169,43 @@ jobs:
           assert not r['native_or_apk_modified']
           print('PASS: six original A32 callsite encodings only; execution and respawn order unproven')
           PY
+      - name: Preserve bounded original TD/AIHP A32 callsite evidence
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          report_path = Path(os.environ['RUNNER_TEMP']) / 'team-respawn-callsites-e4.json'
+          report = json.loads(report_path.read_text(encoding='utf-8'))
+          sites = report['callsites']
+          expected = {'0x77df94', '0x77dfd0', '0x59e6c8', '0x59e764', '0x4fb754', '0x4fb978'}
+          assert len(sites) == 6 and report['a32_direct_call_encodings_checked'] == 6
+          assert {s['callsite_rva'].lower() for s in sites} == expected
+          for s in sites:
+              words = s['pre_call_words']
+              assert len(words) <= 12
+              start = int(s['pre_call_context_start_rva'], 16)
+              site = int(s['callsite_rva'], 16)
+              assert site - start == 4 * len(words)
+              assert s['pre_call_context_is_linear_not_cfg'] is True
+              for index, word in enumerate(words):
+                  assert int(word['rva'], 16) == start + index * 4
+                  assert len(word['instruction_word_le']) == 8
+              raw = b''.join(int(w['instruction_word_le'], 16).to_bytes(4, 'little') for w in words)
+              raw += int(s['instruction_word_le'], 16).to_bytes(4, 'little')
+              assert hashlib.sha256(raw).hexdigest() == s['pre_call_context_sha256_including_call']
+              print(json.dumps({'site': s['callsite_rva'], 'word': s['instruction_word_le'],
+                                'target': s['decoded_target_rva'], 'target_offset': s['decoded_target_file_offset'],
+                                'pre_call_start': s['pre_call_context_start_rva'], 'pre_call_words': words,
+                                'window_sha256': s['pre_call_context_sha256_including_call'],
+                                'provenance': 'linear-original-A32-words-not-execution'}, sort_keys=True))
+          PY
+      - name: Upload bounded original TD/AIHP A32 callsite report
+        uses: actions/upload-artifact@v4
+        with:
+          name: e4-team-respawn-callsites-original-a32
+          path: ${{ runner.temp }}/team-respawn-callsites-e4.json
+          retention-days: 7
+          if-no-files-found: error
       - name: Probe original GRais.Start component-field write candidates
         run: |
           python knowledge-system/evidence/diagnostics/probe_grais_start_e4.py \
