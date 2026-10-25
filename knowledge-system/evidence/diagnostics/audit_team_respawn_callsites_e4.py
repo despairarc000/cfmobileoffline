@@ -84,14 +84,20 @@ def verify_sites(data, loads, edges):
         require(call['target_mode'] == 'ARM',
                 'catalogued A32 target cannot be reached in Thumb mode: ' + site_hex)
         target = call['target_rva']
-        require(any(executable and begin <= target and target + 4 <= end
-                    and 0 <= off and off + target - begin + 4 <= len(data)
-                    for begin, end, off, executable in loads),
-                'call target not in file-backed executable PT_LOAD')
+        # A destination in overlapping executable PT_LOAD mappings is not
+        # uniquely attributable to original bytes. Fail closed rather than
+        # silently accepting whichever mapping happens to appear first.
+        target_locations = [off + target - begin for begin, end, off, executable in loads
+                            if executable and begin <= target and target + 4 <= end
+                            and 0 <= off and off + target - begin + 4 <= len(data)]
+        require(bool(target_locations), 'call target not in file-backed executable PT_LOAD')
+        require(len(target_locations) == 1,
+                'call target ambiguously mapped by executable PT_LOADs')
         reports.append({'source_class': cls, 'catalog_method_rva': method_rva,
                         'callsite_rva': site_hex, 'instruction_word_le': f'{word:08x}',
                         'catalog_target_rva': target_hex,
                         'decoded_target_rva': hex(target),
+                        'decoded_target_file_offset': hex(target_locations[0]),
                         'pre_call_context_start_rva': hex(context_start),
                         'pre_call_words': pre_call_words,
                         'pre_call_context_sha256_including_call': hashlib.sha256(context_bytes).hexdigest(),
