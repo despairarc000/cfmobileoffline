@@ -1,0 +1,28 @@
+# E4 AIHP/TD original A32 respawn callsite gate
+
+Date: 2026-10-25. Branch: `work/hourly-native-development-2026-10-24`.
+**Read-only native instruction audit; no native patch, signed APK, device observation or E4 IL2CPP hook.**
+
+## Provenance and claim level
+
+- Original APK SHA-256: `96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209`.
+- Original ARM32 native SHA-256: `ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e`.
+- Original metadata SHA-256: `cfc2b0debd688f23ff5731039808c17bce6462f725314caa823724136e4d6c36`.
+- Static source: `knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json` (blob `067514266643ce88bd1957ca2c3a7a871f59f6b7`), original TD/AIHP owner report `TEAM_RESPAWN_OWNER_E4_CATALOG_GATE.md`.
+- Confidence **high** for the six catalogued direct edges and their source identities; **unverified** for matching each original ARM instruction word because this run lacked the exact native file locally and GitHub Actions execution is not confirmed.
+
+## Narrow native audit
+
+`audit_team_respawn_callsites_e4.py` requires the exact original native SHA, validates ELF32 ARM file-backed executable PT_LOADs using the existing initialization-root parser, checks the catalog native/metadata identity and six exact call edges, then independently decodes the six A32 callsite words as BL or BLX immediate. It refuses non-call branches, unexpected decoded targets, unaligned/non-executable sites, non-executable targets, malformed ELF and mismatched original native SHA. A conditional BL is marked conditional; decoded instructions are **not** a CFG, proof of reachability or evidence that a Unity callback actually fired. A BLX immediate records the Thumb destination mode.
+
+Watched original callsites: `AIHP.Update 0x77DF94/0x77DFD0`, `AIHP.s1.MoveNext 0x59E6C8/0x59E764`, `TD.grup 0x4FB754`, `TD.blup 0x4FB978`. Their catalogued destinations are respectively `0x77E004,0x77E108,0x4FB550,0x4FB774,0x4FAFE0,0x4FB298`.
+
+## Verification and falsifiers
+
+**Actually executed locally:** 10/10 stdlib synthetic instruction/refusal tests PASS and both new Python modules compile. Git blob SHA of locally tested source matches pushed code: `86035ccb12d8cc2bb0cb94eff5650d2d4633cfbe`; test blob `50741d9941673b00ceba608c0a5c18030dfa33a4`. This is **synthetic decoding**, not execution of original game bytes. The CI workflow includes the new tests before optional pip dependencies and the exact-original audit after the immutable native SHA gate; **CI status and actual original six instruction encodings are not yet verified**.
+
+If the original code at any catalogued callsite is Thumb, an indirect call, a different target, or not file-backed executable, the audit deliberately refuses rather than guessing. Its failure requires a fresh exact-original disassembly/metadata reconciliation, **not weakening guards**.
+
+Next bounded native step: run the original-byte gate, capture its six actual words/decoded destinations, then trace the conditional `TD.jm=false` path and ID argument capture in `AIHP.s1.MoveNext` under Unicorn at two load biases with explicitly mocked Unity/TD calls. Only after proving authoritative per-spawn identity, death/destroy/replacement order and fdis lifetime may an E4 invalidation hook be considered. E3 remains host-tested and APK-packaged, **not phone-accepted**. No original files, native payload, vendor binaries or APKs were changed.
+
+Rollback: revert only the new audit, synthetic test, workflow wiring and knowledge records. Original evidence and E3 bytes remain untouched.
