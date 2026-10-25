@@ -17,7 +17,9 @@
         "implementation/tests/test_team_respawn_callsites_e4.py",
         "knowledge-system/experiments/TEAM_RESPAWN_OWNER_E4_CATALOG_GATE.md",
         "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json",
-        ".github/workflows/e4-readonly-replay.yml"
+        ".github/workflows/e4-readonly-replay.yml",
+        "knowledge-system/evidence/diagnostics/validate_team_respawn_report_e4.py",
+        "implementation/tests/test_team_respawn_report_e4.py"
       ]
     },
     {
