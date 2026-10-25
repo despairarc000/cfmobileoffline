@@ -40,12 +40,14 @@ class DirectCallsites(unittest.TestCase):
         d, loads, edges = fixture(word=bl(0x104, 0x120, 1))
         self.assertTrue(m.verify_sites(d, loads, edges)[0]['conditional'])
 
-    def test_blx_immediate_thumb(self):
+    def test_blx_decoder_recognizes_thumb_but_arm_catalog_refuses(self):
         # BLX immediate with H=1 branches from 0x104 to 0x122.
-        d, loads, edges = fixture(target=0x122, word=0xfb000005)
-        decoded = m.verify_sites(d, loads, edges)[0]
+        decoded = m.decode_a32_call(0xfb000005, 0x104)
         self.assertEqual(decoded['target_mode'], 'Thumb')
-        self.assertEqual(decoded['decoded_target_rva'], '0x122')
+        self.assertEqual(decoded['target_rva'], 0x122)
+        d, loads, edges = fixture(target=0x122, word=0xfb000005)
+        with self.assertRaisesRegex(ValueError, 'Thumb mode'):
+            m.verify_sites(d, loads, edges)
 
     def test_branch_without_link_rejected(self):
         d, loads, edges = fixture(word=0xea000005)
@@ -57,7 +59,7 @@ class DirectCallsites(unittest.TestCase):
 
     def test_non_executable_rejected(self):
         d, loads, edges = fixture()
-        with self.assertRaisesRegex(ValueError, 'not uniquely file-backed executable'):
+        with self.assertRaisesRegex(ValueError, 'not uniquely file-backed'):
             m.verify_sites(d, [(0, 0x1000, 0, False)], edges)
 
     def test_non_executable_target_rejected(self):
@@ -68,6 +70,27 @@ class DirectCallsites(unittest.TestCase):
     def test_unaligned_site_rejected(self):
         d, loads, edges = fixture()
         with self.assertRaisesRegex(ValueError, 'alignment'): m.verify_sites(d, loads, [('AIHP','0x100','0x105','0x120')])
+
+    def test_source_method_outside_executable_mapping_rejected(self):
+        d, loads, edges = fixture()
+        with self.assertRaisesRegex(ValueError, 'source method and callsite'):
+            m.verify_sites(d, [(0x104, 0x1000, 0x104, True)], edges)
+
+    def test_method_and_site_split_across_segments_rejected(self):
+        d, loads, edges = fixture()
+        with self.assertRaisesRegex(ValueError, 'source method and callsite'):
+            m.verify_sites(d, [(0x100, 0x104, 0x100, True),
+                                (0x104, 0x1000, 0x104, True)], edges)
+
+    def test_duplicate_executable_mapping_rejected(self):
+        d, loads, edges = fixture()
+        with self.assertRaisesRegex(ValueError, 'not uniquely'):
+            m.verify_sites(d, loads + loads, edges)
+
+    def test_segment_file_offset_out_of_bounds_rejected(self):
+        d, loads, edges = fixture()
+        with self.assertRaisesRegex(ValueError, 'source method and callsite'):
+            m.verify_sites(d, [(0, 0x1000, len(d), True)], edges)
 
     def test_hash_guard_rejects_synthetic_elf(self):
         with self.assertRaisesRegex(ValueError, 'SHA-256'): m.audit(b'not an original ELF', {})

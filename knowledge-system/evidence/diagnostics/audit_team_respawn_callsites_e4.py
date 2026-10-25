@@ -50,18 +50,28 @@ def verify_sites(data, loads, edges):
     reports = []
     for cls, method_rva, site_hex, target_hex in edges:
         method, site, expected = (int(x, 16) for x in (method_rva, site_hex, target_hex))
-        require(site % 4 == 0 and method <= site, 'invalid A32 source/callsite alignment or ordering')
+        require(method % 4 == 0 and site % 4 == 0 and method <= site,
+                'invalid A32 source/callsite alignment or ordering')
+        # A matching word cannot prove source attribution unless the method
+        # entry and callsite share one unique file-backed executable mapping.
         locations = [off + site - begin for begin, end, off, executable in loads
-                     if executable and begin <= site and site + 4 <= end]
-        require(len(locations) == 1, 'callsite is not uniquely file-backed executable')
+                     if executable and begin <= method <= site and site + 4 <= end
+                     and 0 <= off and off + site - begin + 4 <= len(data)]
+        require(len(locations) == 1,
+                'source method and callsite are not uniquely file-backed in one executable PT_LOAD')
         word = struct.unpack_from('<I', data, locations[0])[0]
         call = decode_a32_call(word, site)
         require(call is not None, 'catalog callsite is not direct A32 BL/BLX: ' + site_hex)
         require(call['target_rva'] == expected,
                 'A32 encoded target differs from catalog: ' + site_hex)
+        # These six destinations are catalogued as A32 method entries.
+        # BLX-immediate into Thumb is not the same control-flow edge.
+        require(call['target_mode'] == 'ARM',
+                'catalogued A32 target cannot be reached in Thumb mode: ' + site_hex)
         target = call['target_rva']
-        require(any(executable and begin <= target < end
-                    for begin, end, _, executable in loads),
+        require(any(executable and begin <= target and target + 4 <= end
+                    and 0 <= off and off + target - begin + 4 <= len(data)
+                    for begin, end, off, executable in loads),
                 'call target not in file-backed executable PT_LOAD')
         reports.append({'source_class': cls, 'catalog_method_rva': method_rva,
                         'callsite_rva': site_hex, 'instruction_word_le': f'{word:08x}',

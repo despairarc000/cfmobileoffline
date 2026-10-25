@@ -26,3 +26,11 @@ If the original code at any catalogued callsite is Thumb, an indirect call, a di
 Next bounded native step: run the original-byte gate, capture its six actual words/decoded destinations, then trace the conditional `TD.jm=false` path and ID argument capture in `AIHP.s1.MoveNext` under Unicorn at two load biases with explicitly mocked Unity/TD calls. Only after proving authoritative per-spawn identity, death/destroy/replacement order and fdis lifetime may an E4 invalidation hook be considered. E3 remains host-tested and APK-packaged, **not phone-accepted**. No original files, native payload, vendor binaries or APKs were changed.
 
 Rollback: revert only the new audit, synthetic test, workflow wiring and knowledge records. Original evidence and E3 bytes remain untouched.
+
+## 2026-10-25 follow-up: A32 source attribution and ISA-state refusal
+
+**Scope:** read-only audit correctness, not a new original-game result. The earlier callsite check allowed a matching executable instruction word without establishing that the catalogued source method was in the same file-backed executable mapping. It also accepted a numerically matching BLX-immediate Thumb destination for these A32 method targets. The new guard requires one unique shared executable PT_LOAD with valid file bounds and rejects Thumb-mode transfers to the six catalogued A32 destinations. It does not establish complete method extent or CFG reachability.
+
+**Provenance and confidence:** high for these guard gaps from inspection of the prior audit; high for isolated host helper behavior (10/10 scenarios passed with a locally reproduced helper using the new predicates). The full 14-test repository suite and exact-original ELF audit have NOT executed here. A previously observed Actions run 40158906828 failed before any steps (runner_id=0, steps=[]). Falsifier: run the exact original SHA-pinned six-site audit; if any actual watched destination is Thumb or source and site occupy different executable segments, reconcile original ISA/method evidence instead of bypassing guards.
+
+**Next:** restore executable CI or exact-original local ELF verification; run all 14 tests and the six original callsites. Then analyze AIHP.s1.MoveNext ID/TD.jm=false/destroy-replacement ordering with original bytes and mocked calls. No E4 injection, E3 change, signed APK or Android acceptance.
