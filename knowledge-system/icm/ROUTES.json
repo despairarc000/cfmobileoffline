@@ -10,6 +10,17 @@
   ],
   "routes": [
     {
+      "topic": "E4 AIHP TD original ARM32 A32 BL BLX direct callsite instruction bytes exact native SHA death respawn audit",
+      "files": [
+        "knowledge-system/experiments/TEAM_RESPAWN_CALLSITES_E4_ARM_GATE.md",
+        "knowledge-system/evidence/diagnostics/audit_team_respawn_callsites_e4.py",
+        "implementation/tests/test_team_respawn_callsites_e4.py",
+        "knowledge-system/experiments/TEAM_RESPAWN_OWNER_E4_CATALOG_GATE.md",
+        "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json",
+        ".github/workflows/e4-readonly-replay.yml"
+      ]
+    },
+    {
       "topic": "E4 TD AIHP s1 coroutine GR BL death respawn replacement stable target identity callback owner static catalog gate",
       "files": [
         "knowledge-system/experiments/TEAM_RESPAWN_OWNER_E4_CATALOG_GATE.md",
