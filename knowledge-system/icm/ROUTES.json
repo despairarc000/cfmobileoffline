@@ -10,6 +10,18 @@
   ],
   "routes": [
     {
+      "topic": "E4 TD AIHP s1 coroutine GR BL death respawn replacement stable target identity callback owner static catalog gate",
+      "files": [
+        "knowledge-system/experiments/TEAM_RESPAWN_OWNER_E4_CATALOG_GATE.md",
+        "knowledge-system/evidence/diagnostics/audit_team_respawn_owner_e4.py",
+        "implementation/tests/test_team_respawn_owner_e4.py",
+        "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json",
+        "knowledge-system/findings/TEAM_BOT_BEHAVIOR.md",
+        "knowledge-system/findings/TEAM_PERCEPTION_AND_ASYNC_OWNERS.md",
+        "implementation/native/team_sensor_freshness_e4.h"
+      ]
+    },
+    {
       "topic": "E4 exact-original ARM32 Thumb DT_INIT_ARRAY bounded Capstone initialization prefix direct BL BLX call edges instruction boundaries not CFG registration slot provenance",
       "files": [
         "knowledge-system/experiments/TEAM_GRAIS_INIT_PREFIXES_E4.md",
