@@ -1,0 +1,76 @@
+"""Synthetic instruction/refusal checks; no original ELF or Android execution."""
+import importlib.util
+import struct
+import sys
+import unittest
+from pathlib import Path
+
+SCRIPT = (Path(__file__).resolve().parents[2] / 'knowledge-system' / 'evidence'
+          / 'diagnostics' / 'audit_team_respawn_callsites_e4.py')
+sys.path.insert(0, str(SCRIPT.parent))
+spec = importlib.util.spec_from_file_location('team_respawn_callsites_e4', SCRIPT)
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+
+def bl(site, target, cond=14):
+    delta = target - (site + 8)
+    assert delta % 4 == 0 and -(1 << 25) <= delta < (1 << 25)
+    return (cond << 28) | 0x0b000000 | ((delta >> 2) & 0xffffff)
+
+
+def fixture(site=0x104, target=0x120, word=None):
+    data = bytearray(0x1000)
+    struct.pack_into('<I', data, site, bl(site, target) if word is None else word)
+    return bytes(data), [(0, 0x1000, 0, True)], [('AIHP', '0x100', hex(site), hex(target))]
+
+
+class DirectCallsites(unittest.TestCase):
+    def test_forward_bl(self):
+        d, loads, edges = fixture()
+        report = m.verify_sites(d, loads, edges)
+        self.assertEqual(report[0]['decoded_target_rva'], '0x120')
+        self.assertFalse(report[0]['conditional'])
+
+    def test_backward_bl(self):
+        d, loads, edges = fixture(0x200, 0x100)
+        self.assertEqual(m.verify_sites(d, loads, edges)[0]['decoded_target_rva'], '0x100')
+
+    def test_conditional_bl_is_not_unconditional_execution(self):
+        d, loads, edges = fixture(word=bl(0x104, 0x120, 1))
+        self.assertTrue(m.verify_sites(d, loads, edges)[0]['conditional'])
+
+    def test_blx_immediate_thumb(self):
+        # BLX immediate with H=1 branches from 0x104 to 0x122.
+        d, loads, edges = fixture(target=0x122, word=0xfb000005)
+        decoded = m.verify_sites(d, loads, edges)[0]
+        self.assertEqual(decoded['target_mode'], 'Thumb')
+        self.assertEqual(decoded['decoded_target_rva'], '0x122')
+
+    def test_branch_without_link_rejected(self):
+        d, loads, edges = fixture(word=0xea000005)
+        with self.assertRaisesRegex(ValueError, 'not direct A32'): m.verify_sites(d, loads, edges)
+
+    def test_wrong_target_rejected(self):
+        d, loads, edges = fixture(target=0x124, word=bl(0x104, 0x120))
+        with self.assertRaisesRegex(ValueError, 'differs from catalog'): m.verify_sites(d, loads, edges)
+
+    def test_non_executable_rejected(self):
+        d, loads, edges = fixture()
+        with self.assertRaisesRegex(ValueError, 'not uniquely file-backed executable'):
+            m.verify_sites(d, [(0, 0x1000, 0, False)], edges)
+
+    def test_non_executable_target_rejected(self):
+        d, loads, edges = fixture()
+        with self.assertRaisesRegex(ValueError, 'target not in file-backed executable'):
+            m.verify_sites(d, [(0, 0x110, 0, True), (0x110, 0x1000, 0x110, False)], edges)
+
+    def test_unaligned_site_rejected(self):
+        d, loads, edges = fixture()
+        with self.assertRaisesRegex(ValueError, 'alignment'): m.verify_sites(d, loads, [('AIHP','0x100','0x105','0x120')])
+
+    def test_hash_guard_rejects_synthetic_elf(self):
+        with self.assertRaisesRegex(ValueError, 'SHA-256'): m.audit(b'not an original ELF', {})
+
+
+if __name__ == '__main__': unittest.main()
