@@ -44,6 +44,22 @@ int cf_team_sensor_ingest(CFTeamSensor *state, const CFTeamScan *scan) {
     return 1;
 }
 
+int cf_team_sensor_invalidate(CFTeamSensor *state, uint32_t epoch,
+                              uint32_t expected_sequence, uint32_t target_id) {
+    if (!state || !state->epoch || epoch != state->epoch ||
+        !state->have_sample || !state->have_memory || !target_id ||
+        target_id != state->target_id ||
+        expected_sequence != state->last_sequence) return 0;
+
+    /* Do not reset last_sequence/last_sample_at: old scans stay rejected. */
+    state->have_memory = 0;
+    state->visible_at_sample = 0;
+    state->target_id = 0;
+    state->last_seen_at = 0.0f;
+    state->x = state->y = state->z = 0.0f;
+    return 1;
+}
+
 CFTeamTarget cf_team_sensor_query(const CFTeamSensor *state, float now,
                                   float visible_age, float memory_age) {
     CFTeamTarget out = {0};
