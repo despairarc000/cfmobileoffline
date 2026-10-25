@@ -60,6 +60,21 @@ def verify_sites(data, loads, edges):
         require(len(locations) == 1,
                 'source method and callsite are not uniquely file-backed in one executable PT_LOAD')
         word = struct.unpack_from('<I', data, locations[0])[0]
+        # Capture a bounded, un-interpreted A32 pre-call window for subsequent
+        # argument-provenance research. Never read before the catalogued method
+        # entry or outside the uniquely mapped executable segment. These words
+        # are NOT a decoded CFG, register trace, or proof of runtime execution.
+        context_start = max(method, site - 12 * 4)
+        context_offset = locations[0] - (site - context_start)
+        require(0 <= context_offset <= locations[0] and
+                locations[0] + 4 <= len(data), 'pre-call context outside file-backed method')
+        context_bytes = data[context_offset:locations[0] + 4]
+        require(len(context_bytes) == site - context_start + 4,
+                'incomplete pre-call context')
+        pre_call_words = [
+            {'rva': hex(rva), 'instruction_word_le': f'{struct.unpack_from("<I", data, context_offset + rva - context_start)[0]:08x}'}
+            for rva in range(context_start, site, 4)
+        ]
         call = decode_a32_call(word, site)
         require(call is not None, 'catalog callsite is not direct A32 BL/BLX: ' + site_hex)
         require(call['target_rva'] == expected,
@@ -76,7 +91,11 @@ def verify_sites(data, loads, edges):
         reports.append({'source_class': cls, 'catalog_method_rva': method_rva,
                         'callsite_rva': site_hex, 'instruction_word_le': f'{word:08x}',
                         'catalog_target_rva': target_hex,
-                        'decoded_target_rva': hex(target), **call})
+                        'decoded_target_rva': hex(target),
+                        'pre_call_context_start_rva': hex(context_start),
+                        'pre_call_words': pre_call_words,
+                        'pre_call_context_sha256_including_call': hashlib.sha256(context_bytes).hexdigest(),
+                        'pre_call_context_is_linear_not_cfg': True, **call})
     return reports
 
 
