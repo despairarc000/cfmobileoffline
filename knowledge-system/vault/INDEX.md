@@ -14,6 +14,7 @@ Evidence labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `i
 - [2026-10-24 E4 original TD/GRais/fdis prefab owner evidence gate: 20 candidates, no runtime pointer proof](../experiments/TEAM_FDIS_E4_OWNER_GATE.md)
 - [2026-10-24 E4 original fdis scan-return recorder: full original ELF CI passed (32 cases; 16 unit tests), no Android execution](../experiments/TEAM_FDIS_E4_REPLAY_TRACE.md)
 - [2026-10-24 E4 fdis original ARM scan-completion seam audit: three exits, six local host tests; no native hook](../experiments/TEAM_FDIS_E4_SEAMS.md)
+- [2026-10-25 E4 original AIHP/TD A32 direct-callsite gate: 10 synthetic tests PASS, exact original ELF execution pending](../experiments/TEAM_RESPAWN_CALLSITES_E4_ARM_GATE.md)
 - [2026-10-25 E4 TD/AIHP death/respawn catalog callgraph gate: six edges, no stable target identity or callback proof](../experiments/TEAM_RESPAWN_OWNER_E4_CATALOG_GATE.md)
 - [2026-10-24 E4 native C sensor-freshness host contract: 2 tests and ARM32 cross-compile, not integrated into game](../experiments/TEAM_SENSOR_FRESHNESS_E4_HOST.md)
 - [2026-10-21 perception freshness and pending callback audit: 32 original ARM host cases](../findings/TEAM_PERCEPTION_AND_ASYNC_OWNERS.md)
