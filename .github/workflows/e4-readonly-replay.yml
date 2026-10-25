@@ -8,6 +8,9 @@ on:
       - .github/workflows/e4-readonly-replay.yml
       - implementation/tests/test_fdis_e4_*.py
       - implementation/tests/test_team_fdis_owner_e4.py
+      - implementation/native/team_sensor_freshness_e4.c
+      - implementation/native/team_sensor_freshness_e4.h
+      - implementation/tests/test_team_sensor_*e4.*
       - implementation/tests/test_grais_start_e4.py
       - implementation/tests/test_grais_start_cache_e4.py
       - implementation/tests/test_grais_r4_provenance_e4.py
@@ -45,6 +48,9 @@ on:
       - .github/workflows/e4-readonly-replay.yml
       - implementation/tests/test_fdis_e4_*.py
       - implementation/tests/test_team_fdis_owner_e4.py
+      - implementation/native/team_sensor_freshness_e4.c
+      - implementation/native/team_sensor_freshness_e4.h
+      - implementation/tests/test_team_sensor_*e4.*
       - implementation/tests/test_grais_start_e4.py
       - implementation/tests/test_grais_start_cache_e4.py
       - implementation/tests/test_grais_r4_provenance_e4.py
@@ -91,6 +97,8 @@ jobs:
           python-version: '3.11'
       - name: Validate E4 init-prefix report vocabulary against CI (stdlib only)
         run: python -m unittest discover -s implementation/tests -p 'test_grais_init_ci_contract_e4.py' -v
+      - name: E4 native sensor contract and explicit invalidation host tests
+        run: python -m unittest discover -s implementation/tests -p 'test_team_sensor_*e4.py' -v
       - name: Install read-only ARM replay dependencies
         run: python -m pip install --disable-pip-version-check 'unicorn==2.1.4' 'pyelftools==0.32' 'capstone==5.0.5'
       - name: E4 seam and event recorder unit tests
