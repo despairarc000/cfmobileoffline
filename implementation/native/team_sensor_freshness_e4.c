@@ -37,6 +37,7 @@ int cf_team_sensor_ingest(CFTeamSensor *state, const CFTeamScan *scan) {
     state->visible_at_sample = 1;
     state->have_memory = 1;
     state->target_id = scan->target_id;
+    state->accepted_sequence = scan->sequence;
     state->last_seen_at = scan->sampled_at;
     state->x = scan->x;
     state->y = scan->y;
@@ -45,13 +46,14 @@ int cf_team_sensor_ingest(CFTeamSensor *state, const CFTeamScan *scan) {
 }
 
 int cf_team_sensor_invalidate(CFTeamSensor *state, uint32_t epoch,
-                              uint32_t expected_sequence, uint32_t target_id) {
+                              uint32_t expected_accepted_sequence, uint32_t target_id) {
     if (!state || !state->epoch || epoch != state->epoch ||
         !state->have_sample || !state->have_memory || !target_id ||
         target_id != state->target_id ||
-        expected_sequence != state->last_sequence) return 0;
+        expected_accepted_sequence != state->accepted_sequence) return 0;
 
-    /* Do not reset last_sequence/last_sample_at: old scans stay rejected. */
+    /* Keep completed-scan ordering; clear only the accepted target token. */
+    state->accepted_sequence = 0;
     state->have_memory = 0;
     state->visible_at_sample = 0;
     state->target_id = 0;

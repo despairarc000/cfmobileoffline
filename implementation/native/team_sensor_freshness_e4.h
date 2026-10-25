@@ -19,7 +19,8 @@ typedef struct {
 
 typedef struct {
     uint32_t epoch;
-    uint32_t last_sequence;
+    uint32_t last_sequence;      /* Most recent completed scan (replay guard). */
+    uint32_t accepted_sequence;  /* Last accepted target sample (callback token). */
     uint32_t target_id;
     uint8_t have_sample;
     uint8_t visible_at_sample;
@@ -52,11 +53,14 @@ int cf_team_sensor_ingest(CFTeamSensor *state, const CFTeamScan *scan);
 
 /* Explicit owner-confirmed target death/despawn/cancel, NOT inferred from a
    failed scan or a cached fdis flag. The caller must supply the current
-   generation, completed-scan sequence and target identity. A stale callback
-   must not erase a later target. Returns 1 only if memory was invalidated.
-   This preserves scan ordering; no Unity/IL2CPP owner callback is mapped yet. */
+   generation, ACCEPTED-sample sequence and target identity, captured at
+   acceptance (not the latest completed scan sequence). Failed scans may
+   advance last_sequence without changing the accepted-sample token. A stale
+   callback must not erase a later acceptance, even of the same target ID.
+   Returns 1 only if memory was invalidated; scan ordering is preserved.
+   No Unity/IL2CPP owner callback or stable target identity is mapped yet. */
 int cf_team_sensor_invalidate(CFTeamSensor *state, uint32_t epoch,
-                              uint32_t expected_sequence, uint32_t target_id);
+                              uint32_t expected_accepted_sequence, uint32_t target_id);
 
 /* Returns a copied position only. Caller MUST NOT read target's live transform
    after LOS expires. visible_age and memory_age are caller-selected bounds in

@@ -2,6 +2,7 @@
 #include "../native/team_sensor_freshness_e4.h"
 #include <assert.h>
 #include <stdio.h>
+#include <stdint.h>
 
 static CFTeamScan accepted(uint32_t epoch, uint32_t seq, uint32_t id, float at) {
     CFTeamScan s = {0};
@@ -39,18 +40,20 @@ int main(void) {
     assert(!cf_team_sensor_invalidate(NULL, 21, 2, 77));
     assert(!cf_team_sensor_invalidate(&a, 0, 2, 77));
     assert(!cf_team_sensor_invalidate(&a, 20, 2, 77));
-    assert(!cf_team_sensor_invalidate(&a, 21, 1, 77)); /* stale sequence */
+    assert(!cf_team_sensor_invalidate(&a, 21, 2, 77)); /* failed scan is not acceptance */
+    assert(a.accepted_sequence == 1 && a.last_sequence == 2);
     assert(!cf_team_sensor_invalidate(&a, 21, 2, 0));
     assert(!cf_team_sensor_invalidate(&a, 21, 2, 88)); /* wrong target */
     assert(query(&a, 1.2f).kind == CF_TEAM_LAST_KNOWN);
 
     /* Owner-confirmed invalidation removes only the matching memory. */
-    assert(cf_team_sensor_invalidate(&a, 21, 2, 77));
+    assert(cf_team_sensor_invalidate(&a, 21, 1, 77));
     assert(query(&a, 1.2f).kind == CF_TEAM_NO_TARGET);
     assert(a.last_sequence == 2 && a.have_sample);
+    assert(a.accepted_sequence == 0);
     assert(a.target_id == 0 && !a.have_memory && !a.visible_at_sample);
     assert(a.x == 0.0f && a.y == 0.0f && a.z == 0.0f);
-    assert(!cf_team_sensor_invalidate(&a, 21, 2, 77)); /* idempotent refusal */
+    assert(!cf_team_sensor_invalidate(&a, 21, 1, 77)); /* idempotent refusal */
     s = accepted(21, 2, 77, 1.3f);
     assert(!cf_team_sensor_ingest(&a, &s)); /* cannot replay old scan */
 
@@ -63,6 +66,23 @@ int main(void) {
     assert(!cf_team_sensor_invalidate(&a, 21, 2, 88)); /* wrong sequence */
     assert(query(&a, 1.4f).kind == CF_TEAM_VISIBLE_SNAPSHOT);
 
+    /* Misses preserve the last accepted token, not the latest scan sequence. */
+    s = accepted(21, 4, 88, 1.5f);
+    s.scanned_candidates = 0;
+    assert(cf_team_sensor_ingest(&a, &s));
+    assert(a.last_sequence == 4 && a.accepted_sequence == 3);
+    assert(!cf_team_sensor_invalidate(&a, 21, 4, 88));
+    assert(query(&a, 1.5f).kind == CF_TEAM_LAST_KNOWN);
+
+    /* Reaccepting the SAME ID invalidates the earlier callback token. */
+    s = accepted(21, 5, 88, 1.6f);
+    assert(cf_team_sensor_ingest(&a, &s));
+    assert(a.accepted_sequence == 5);
+    assert(!cf_team_sensor_invalidate(&a, 21, 3, 88));
+    assert(query(&a, 1.6f).kind == CF_TEAM_VISIBLE_SNAPSHOT);
+    assert(cf_team_sensor_invalidate(&a, 21, 5, 88));
+    assert(query(&a, 1.6f).kind == CF_TEAM_NO_TARGET);
+
     /* Independent bot state, generation reset and no cross-owner clearing. */
     cf_team_sensor_reset(&b, 22);
     s = accepted(22, 1, 88, 1.4f);
@@ -74,6 +94,18 @@ int main(void) {
     assert(query(&b, 1.4f).kind == CF_TEAM_VISIBLE_SNAPSHOT);
     assert(cf_team_sensor_invalidate(&b, 22, 1, 88));
     assert(query(&b, 1.4f).kind == CF_TEAM_NO_TARGET);
+
+    /* Serial rollover: accepted token UINT32_MAX survives failed scan 0. */
+    cf_team_sensor_reset(&b, 24);
+    s = accepted(24, UINT32_MAX, 66, 2.0f);
+    assert(cf_team_sensor_ingest(&b, &s));
+    s = accepted(24, 0, 66, 2.1f);
+    s.accepted_this_scan = 0;
+    assert(cf_team_sensor_ingest(&b, &s));
+    assert(b.last_sequence == 0 && b.accepted_sequence == UINT32_MAX);
+    assert(!cf_team_sensor_invalidate(&b, 24, 0, 66));
+    assert(cf_team_sensor_invalidate(&b, 24, UINT32_MAX, 66));
+    assert(!cf_team_sensor_ingest(&b, &s)); /* replay still rejected */
 
     puts("E4 explicit target invalidation: PASS (host contract only)");
     return 0;
