@@ -1,5 +1,6 @@
 """Synthetic instruction/refusal checks; no original ELF or Android execution."""
 import importlib.util
+import hashlib
 import struct
 import sys
 import unittest
@@ -91,6 +92,35 @@ class DirectCallsites(unittest.TestCase):
         d, loads, edges = fixture()
         with self.assertRaisesRegex(ValueError, 'source method and callsite'):
             m.verify_sites(d, [(0, 0x1000, len(d), True)], edges)
+
+    def test_pre_call_window_is_bounded_to_method_entry(self):
+        d, loads, edges = fixture()
+        result = m.verify_sites(d, loads, edges)[0]
+        self.assertEqual(result['pre_call_context_start_rva'], '0x100')
+        self.assertEqual([w['rva'] for w in result['pre_call_words']], ['0x100'])
+        self.assertTrue(result['pre_call_context_is_linear_not_cfg'])
+        self.assertEqual(result['pre_call_context_sha256_including_call'],
+                         hashlib.sha256(d[0x100:0x108]).hexdigest())
+
+    def test_pre_call_window_caps_at_twelve_instructions(self):
+        d, loads, edges = fixture(site=0x180, target=0x200)
+        result = m.verify_sites(d, loads, edges)[0]
+        self.assertEqual(result['pre_call_context_start_rva'], '0x150')
+        self.assertEqual(len(result['pre_call_words']), 12)
+        self.assertEqual(result['pre_call_words'][0]['rva'], '0x150')
+        self.assertEqual(result['pre_call_words'][-1]['rva'], '0x17c')
+        self.assertEqual(result['pre_call_context_sha256_including_call'],
+                         hashlib.sha256(d[0x150:0x184]).hexdigest())
+
+    def test_pre_call_context_matches_actual_little_endian_words(self):
+        d, loads, edges = fixture(site=0x180, target=0x200)
+        data = bytearray(d)
+        struct.pack_into('<I', data, 0x17c, 0xe1a01002)
+        result = m.verify_sites(bytes(data), loads, edges)[0]
+        self.assertEqual(result['pre_call_words'][-1],
+                         {'rva': '0x17c', 'instruction_word_le': 'e1a01002'})
+        self.assertEqual(result['pre_call_context_sha256_including_call'],
+                         hashlib.sha256(data[0x150:0x184]).hexdigest())
 
     def test_hash_guard_rejects_synthetic_elf(self):
         with self.assertRaisesRegex(ValueError, 'SHA-256'): m.audit(b'not an original ELF', {})
