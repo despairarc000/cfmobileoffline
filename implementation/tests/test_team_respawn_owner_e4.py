@@ -69,6 +69,30 @@ class RespawnOwnerAudit(unittest.TestCase):
         m['declaration'] = 'void unrelated()'
         with self.assertRaisesRegex(ValueError, 'expected method'): module.audit(c)
 
+    def test_changed_td_respawn_argument_contract(self):
+        c = fixture(); td = next(x for x in c['classes'] if x['class'] == 'TD')
+        m = next(x for x in td['methods'] if x['rva'] == '0x4fb550')
+        m['declaration'] = 'public void grup(int id, int sd) { }'
+        with self.assertRaisesRegex(ValueError, 'expected method'): module.audit(c)
+
+    def test_changed_td_binder_argument_contract(self):
+        c = fixture(); td = next(x for x in c['classes'] if x['class'] == 'TD')
+        m = next(x for x in td['methods'] if x['rva'] == '0x4fb298')
+        m['declaration'] = 'private void blss(GameObject s, int id, bool se, int sid) { }'
+        with self.assertRaisesRegex(ValueError, 'expected method'): module.audit(c)
+
+    def test_changed_aihp_update_signature(self):
+        c = fixture(); owner = next(x for x in c['classes'] if x['class'] == 'AIHP')
+        m = next(x for x in owner['methods'] if x['rva'] == '0x77df24')
+        m['declaration'] = 'private bool Update() { }'
+        with self.assertRaisesRegex(ValueError, 'expected method'): module.audit(c)
+
+    def test_signature_prefix_not_enough(self):
+        c = fixture(); owner = next(x for x in c['classes'] if x['class'] == 'AIHP')
+        m = next(x for x in owner['methods'] if x['rva'] == '0x77e288')
+        m['declaration'] += ' // unexpected suffix'
+        with self.assertRaisesRegex(ValueError, 'expected method'): module.audit(c)
+
     def test_malformed_catalog(self):
         with self.assertRaisesRegex(ValueError, 'catalog object'): module.audit([])
 

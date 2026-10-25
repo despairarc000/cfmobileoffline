@@ -20,14 +20,20 @@ EDGES = (
     ('TD', '0x4fb550', '0x4fb754', '0x4fafe0'),  # grup -> grss
     ('TD', '0x4fb774', '0x4fb978', '0x4fb298'),  # blup -> blss
 )
+# Exact recovered signatures: changes in argument order/count or return type
+# must invalidate the respawn-owner contract before any ABI/hook inference.
 METHODS = (
-    ('AIHP', '0x77e288', 'IEnumerator s1('),
-    ('AIHP.<s1>d__19', '0x59e3b8', 'MoveNext('),
-    ('TD', '0x4fb550', 'void grup('),
-    ('TD', '0x4fb774', 'void blup('),
-    ('TD', '0x4fafe0', 'void grss('),
-    ('TD', '0x4fb298', 'void blss('),
+    ('AIHP', '0x77df24', 'private void Update() { }'),
+    ('AIHP', '0x77e004', 'private void zes() { }'),
+    ('AIHP', '0x77e108', 'private void tus() { }'),
+    ('AIHP', '0x77e288', 'private IEnumerator s1() { }'),
+    ('AIHP.<s1>d__19', '0x59e3b8', 'private bool MoveNext() { }'),
+    ('TD', '0x4fb550', 'public void grup(int id, int sd, int sid) { }'),
+    ('TD', '0x4fb774', 'public void blup(int id, int sd, int sid) { }'),
+    ('TD', '0x4fafe0', 'private void grss(GameObject s, int id, bool se, int sd, int sid) { }'),
+    ('TD', '0x4fb298', 'private void blss(GameObject s, int id, bool se, int sd, int sid) { }'),
 )
+
 FIELDS = {
     'AIHP': ('public int id; // 0x18', 'public int ids; // 0x1C', 'private TD td; // 0x20'),
     'AIHP.<s1>d__19': ('public AIHP <>4__this; // 0x10', 'private int <ids>5__2; // 0x14'),
@@ -67,7 +73,7 @@ def audit(catalog):
             methods[(cls, m['rva'])] = m
     for cls, rva, signature in METHODS:
         m = methods.get((cls, rva))
-        if not m or signature not in m.get('declaration', ''):
+        if not m or m.get('declaration') != signature:
             raise ValueError('missing expected method: ' + cls + ' ' + rva)
     checked = []
     for cls, rva, site, target in EDGES:
