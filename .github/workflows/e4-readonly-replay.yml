@@ -9,7 +9,9 @@ on:
       - implementation/tests/test_fdis_e4_*.py
       - implementation/tests/test_team_fdis_owner_e4.py
       - implementation/tests/test_team_respawn_owner_e4.py
+      - implementation/tests/test_team_respawn_callsites_e4.py
       - knowledge-system/evidence/diagnostics/audit_team_respawn_owner_e4.py
+      - knowledge-system/evidence/diagnostics/audit_team_respawn_callsites_e4.py
       - implementation/native/team_sensor_freshness_e4.c
       - implementation/native/team_sensor_freshness_e4.h
       - implementation/tests/test_team_sensor_*e4.*
@@ -51,7 +53,9 @@ on:
       - implementation/tests/test_fdis_e4_*.py
       - implementation/tests/test_team_fdis_owner_e4.py
       - implementation/tests/test_team_respawn_owner_e4.py
+      - implementation/tests/test_team_respawn_callsites_e4.py
       - knowledge-system/evidence/diagnostics/audit_team_respawn_owner_e4.py
+      - knowledge-system/evidence/diagnostics/audit_team_respawn_callsites_e4.py
       - implementation/native/team_sensor_freshness_e4.c
       - implementation/native/team_sensor_freshness_e4.h
       - implementation/tests/test_team_sensor_*e4.*
@@ -120,6 +124,8 @@ jobs:
           assert not r['android_gameplay_verified'] and not r['native_or_apk_modified']
           print('PASS: static catalog TD/AIHP respawn call edges; runtime callbacks unproven')
           PY
+      - name: E4 TD/AIHP A32 callsite encoding synthetic/refusal tests (stdlib only)
+        run: python -m unittest discover -s implementation/tests -p 'test_team_respawn_callsites_e4.py' -v
       - name: Install read-only ARM replay dependencies
         run: python -m pip install --disable-pip-version-check 'unicorn==2.1.4' 'pyelftools==0.32' 'capstone==5.0.5'
       - name: E4 seam and event recorder unit tests
@@ -145,6 +151,23 @@ jobs:
           if digest != expected:
               raise SystemExit('Original native SHA mismatch: refusing replay')
           print('Exact original ELF identity verified')
+          PY
+      - name: Audit original TD/AIHP A32 direct-callsite encodings (read-only)
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_team_respawn_callsites_e4.py \
+            source-evidence/raw/libil2cpp.so \
+            knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json \
+            --output "$RUNNER_TEMP/team-respawn-callsites-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'team-respawn-callsites-e4.json').read_text())
+          assert r['catalog_edges_checked'] == 6 and r['a32_direct_call_encodings_checked'] == 6
+          assert not r['method_entry_and_full_cfg_verified']
+          assert not r['id_argument_provenance_verified'] and not r['destroy_and_respawn_order_verified']
+          assert not r['stable_target_identity_verified'] and not r['android_gameplay_verified']
+          assert not r['native_or_apk_modified']
+          print('PASS: six original A32 callsite encodings only; execution and respawn order unproven')
           PY
       - name: Probe original GRais.Start component-field write candidates
         run: |
