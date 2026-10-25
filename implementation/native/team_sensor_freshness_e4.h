@@ -50,6 +50,14 @@ void cf_team_sensor_reset(CFTeamSensor *state, uint32_t epoch);
    Does NOT invoke Unity, read managed pointers, raycast or update the original fdis. */
 int cf_team_sensor_ingest(CFTeamSensor *state, const CFTeamScan *scan);
 
+/* Explicit owner-confirmed target death/despawn/cancel, NOT inferred from a
+   failed scan or a cached fdis flag. The caller must supply the current
+   generation, completed-scan sequence and target identity. A stale callback
+   must not erase a later target. Returns 1 only if memory was invalidated.
+   This preserves scan ordering; no Unity/IL2CPP owner callback is mapped yet. */
+int cf_team_sensor_invalidate(CFTeamSensor *state, uint32_t epoch,
+                              uint32_t expected_sequence, uint32_t target_id);
+
 /* Returns a copied position only. Caller MUST NOT read target's live transform
    after LOS expires. visible_age and memory_age are caller-selected bounds in
    the same time units as sampled_at (e.g. 0.45f and 2.0f). */
