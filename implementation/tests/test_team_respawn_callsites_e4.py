@@ -68,6 +68,28 @@ class DirectCallsites(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'target not in file-backed executable'):
             m.verify_sites(d, [(0, 0x110, 0, True), (0x110, 0x1000, 0x110, False)], edges)
 
+    def test_target_mapping_is_unique_and_records_file_offset(self):
+        d, _, edges = fixture()
+        loads = [(0x100, 0x110, 0x100, True),
+                 (0x120, 0x130, 0x220, True)]
+        report = m.verify_sites(d, loads, edges)
+        self.assertEqual(report[0]['decoded_target_file_offset'], '0x220')
+
+    def test_duplicate_executable_target_mapping_rejected(self):
+        d, _, edges = fixture()
+        loads = [(0x100, 0x110, 0x100, True),
+                 (0x120, 0x130, 0x120, True),
+                 (0x120, 0x130, 0x220, True)]
+        with self.assertRaisesRegex(ValueError, 'target ambiguously mapped'):
+            m.verify_sites(d, loads, edges)
+
+    def test_target_file_offset_out_of_bounds_rejected(self):
+        d, _, edges = fixture()
+        loads = [(0x100, 0x110, 0x100, True),
+                 (0x120, 0x130, len(d), True)]
+        with self.assertRaisesRegex(ValueError, 'target not in file-backed executable'):
+            m.verify_sites(d, loads, edges)
+
     def test_unaligned_site_rejected(self):
         d, loads, edges = fixture()
         with self.assertRaisesRegex(ValueError, 'alignment'): m.verify_sites(d, loads, [('AIHP','0x100','0x105','0x120')])
