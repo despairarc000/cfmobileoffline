@@ -272,3 +272,9 @@ Next: execute 14/14 regression tests and the six exact-original ARM32 callsites 
 **Verification boundary:** connector writes and GitHub blob identity are confirmed; full 17-test suite and six exact-original callsite windows have **not** executed in this run. Recent Actions jobs failed before runner allocation (zero steps), and the exact native binary is absent locally. No TD.jm branch/argument provenance or authoritative death/despawn callback has been established. No E4 hook, E3 change, signed APK, Android acceptance, new branch/PR or merge.
 
 **Next:** run all 17 synthetic cases and the six original native windows; if passing, decode A32 `id/sd/sid` argument setup and TD.jm=false routing in `AIHP.s1.MoveNext 0x59E3B8`, then build bounded original-byte Unicorn scenarios at two load biases for capture/destroy/replacement order. Preserve source-evidence/raw and original APK/native/metadata SHA identities.
+
+## Continuation — 2026-10-25, unique TD/AIHP ARM32 call-destination mapping
+
+One bounded read-only native-audit fix: unlike source/callsite mapping, the prior destination guard accepted any executable PT_LOAD match. It now refuses zero or multiple file-backed executable mappings and records the uniquely resolved destination file offset for the six watched A32 BL edges. Added three synthetic tests (suite **20**). Source native and metadata SHA guards, expected call targets, method catalog and original inputs remain unchanged. Evidence: `knowledge-system/experiments/TEAM_RESPAWN_CALLSITES_E4_ARM_GATE.md`.
+
+Verification boundary: GitHub commit/push does not mean the 20-case suite or original six-window audit executed. Run both when a runner or SHA-matched local native becomes available. Continue with original `AIHP.s1.MoveNext 0x59E3B8` register/argument and `TD.jm=false` destroy/replace ordering only after that gate; E4 remains unintegrated and E3 remains host-only/APK-packaged without phone acceptance. No raw/native/APK bytes modified.
