@@ -10,6 +10,8 @@ on:
       - implementation/tests/test_team_fdis_owner_e4.py
       - implementation/tests/test_team_respawn_owner_e4.py
       - implementation/tests/test_team_respawn_callsites_e4.py
+      - implementation/tests/test_team_respawn_report_e4.py
+      - knowledge-system/evidence/diagnostics/validate_team_respawn_report_e4.py
       - knowledge-system/evidence/diagnostics/audit_team_respawn_owner_e4.py
       - knowledge-system/evidence/diagnostics/audit_team_respawn_callsites_e4.py
       - implementation/native/team_sensor_freshness_e4.c
@@ -54,6 +56,8 @@ on:
       - implementation/tests/test_team_fdis_owner_e4.py
       - implementation/tests/test_team_respawn_owner_e4.py
       - implementation/tests/test_team_respawn_callsites_e4.py
+      - implementation/tests/test_team_respawn_report_e4.py
+      - knowledge-system/evidence/diagnostics/validate_team_respawn_report_e4.py
       - knowledge-system/evidence/diagnostics/audit_team_respawn_owner_e4.py
       - knowledge-system/evidence/diagnostics/audit_team_respawn_callsites_e4.py
       - implementation/native/team_sensor_freshness_e4.c
@@ -126,6 +130,8 @@ jobs:
           PY
       - name: E4 TD/AIHP A32 callsite encoding synthetic/refusal tests (stdlib only)
         run: python -m unittest discover -s implementation/tests -p 'test_team_respawn_callsites_e4.py' -v
+      - name: E4 TD/AIHP report integrity/refusal tests (stdlib only)
+        run: python -m unittest discover -s implementation/tests -p 'test_team_respawn_report_e4.py' -v
       - name: Install read-only ARM replay dependencies
         run: python -m pip install --disable-pip-version-check 'unicorn==2.1.4' 'pyelftools==0.32' 'capstone==5.0.5'
       - name: E4 seam and event recorder unit tests
@@ -171,6 +177,8 @@ jobs:
           PY
       - name: Preserve bounded original TD/AIHP A32 callsite evidence
         run: |
+          python knowledge-system/evidence/diagnostics/validate_team_respawn_report_e4.py \
+            "$RUNNER_TEMP/team-respawn-callsites-e4.json"
           python - <<'PY'
           import hashlib, json, os
           from pathlib import Path
