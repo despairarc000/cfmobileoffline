@@ -1,0 +1,526 @@
+name: E4 read-only original ARM scan replay
+
+on:
+  push:
+    branches:
+      - work/hourly-native-development-2026-10-24
+    paths:
+      - .github/workflows/e4-readonly-replay.yml
+      - implementation/tests/test_fdis_e4_*.py
+      - implementation/tests/test_team_fdis_owner_e4.py
+      - implementation/tests/test_team_respawn_owner_e4.py
+      - implementation/tests/test_team_respawn_callsites_e4.py
+      - implementation/tests/test_team_respawn_report_e4.py
+      - knowledge-system/evidence/diagnostics/validate_team_respawn_report_e4.py
+      - knowledge-system/evidence/diagnostics/audit_team_respawn_owner_e4.py
+      - knowledge-system/evidence/diagnostics/audit_team_respawn_callsites_e4.py
+      - implementation/native/team_sensor_freshness_e4.c
+      - implementation/native/team_sensor_freshness_e4.h
+      - implementation/tests/test_team_sensor_*e4.*
+      - implementation/tests/test_grais_start_e4.py
+      - implementation/tests/test_grais_start_cache_e4.py
+      - implementation/tests/test_grais_r4_provenance_e4.py
+      - implementation/tests/test_grais_entry_r4_e4.py
+      - implementation/tests/test_grais_cache_args_e4.py
+      - implementation/tests/test_grais_got_reloc_e4.py
+      - implementation/tests/test_grais_methodspec_e4.py
+      - implementation/tests/test_grais_registration_refs_e4.py
+      - implementation/tests/test_grais_registration_loads_e4.py
+      - implementation/tests/test_grais_init_roots_e4.py
+      - implementation/tests/test_grais_init_prefixes_e4.py
+      - implementation/tests/test_grais_init_ci_contract_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_init_roots_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_init_prefixes_e4.py
+      - knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py
+      - knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_r4_provenance_e4.py
+      - knowledge-system/evidence/diagnostics/replay_grais_start_cache_e4.py
+      - knowledge-system/evidence/diagnostics/probe_grais_start_e4.py
+      - knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py
+      - knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json
+      - knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json
+      - knowledge-system/evidence/diagnostics/audit_fdis_e4_seams.py
+      - knowledge-system/evidence/diagnostics/fdis_e4_scan_trace.py
+      - knowledge-system/evidence/diagnostics/replay_team_perception_lifecycle.py
+      - knowledge-system/evidence/extracts/TEAM_PERCEPTION_LIFECYCLE_ARM.txt
+  pull_request:
+    branches:
+      - version3/implementation3
+    paths:
+      - .github/workflows/e4-readonly-replay.yml
+      - implementation/tests/test_fdis_e4_*.py
+      - implementation/tests/test_team_fdis_owner_e4.py
+      - implementation/tests/test_team_respawn_owner_e4.py
+      - implementation/tests/test_team_respawn_callsites_e4.py
+      - implementation/tests/test_team_respawn_report_e4.py
+      - knowledge-system/evidence/diagnostics/validate_team_respawn_report_e4.py
+      - knowledge-system/evidence/diagnostics/audit_team_respawn_owner_e4.py
+      - knowledge-system/evidence/diagnostics/audit_team_respawn_callsites_e4.py
+      - implementation/native/team_sensor_freshness_e4.c
+      - implementation/native/team_sensor_freshness_e4.h
+      - implementation/tests/test_team_sensor_*e4.*
+      - implementation/tests/test_grais_start_e4.py
+      - implementation/tests/test_grais_start_cache_e4.py
+      - implementation/tests/test_grais_r4_provenance_e4.py
+      - implementation/tests/test_grais_entry_r4_e4.py
+      - implementation/tests/test_grais_cache_args_e4.py
+      - implementation/tests/test_grais_got_reloc_e4.py
+      - implementation/tests/test_grais_methodspec_e4.py
+      - implementation/tests/test_grais_registration_refs_e4.py
+      - implementation/tests/test_grais_registration_loads_e4.py
+      - implementation/tests/test_grais_init_roots_e4.py
+      - implementation/tests/test_grais_init_prefixes_e4.py
+      - implementation/tests/test_grais_init_ci_contract_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_init_roots_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_init_prefixes_e4.py
+      - knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py
+      - knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py
+      - knowledge-system/evidence/diagnostics/audit_grais_r4_provenance_e4.py
+      - knowledge-system/evidence/diagnostics/replay_grais_start_cache_e4.py
+      - knowledge-system/evidence/diagnostics/probe_grais_start_e4.py
+      - knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py
+      - knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json
+      - knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json
+      - knowledge-system/evidence/diagnostics/audit_fdis_e4_seams.py
+      - knowledge-system/evidence/diagnostics/fdis_e4_scan_trace.py
+      - knowledge-system/evidence/diagnostics/replay_team_perception_lifecycle.py
+      - knowledge-system/evidence/extracts/TEAM_PERCEPTION_LIFECYCLE_ARM.txt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  original-arm-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate E4 init-prefix report vocabulary against CI (stdlib only)
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_init_ci_contract_e4.py' -v
+      - name: E4 native sensor contract and explicit invalidation host tests
+        run: python -m unittest discover -s implementation/tests -p 'test_team_sensor_*e4.py' -v
+      - name: E4 TD/AIHP death and respawn static catalog gate (stdlib only)
+        run: |
+          python -m unittest discover -s implementation/tests -p 'test_team_respawn_owner_e4.py' -v
+          python knowledge-system/evidence/diagnostics/audit_team_respawn_owner_e4.py \
+            knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json \
+            --output "$RUNNER_TEMP/team-respawn-owner-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'team-respawn-owner-e4.json').read_text())
+          assert r['edge_count'] == 6 and r['aihp_coroutine_to_td_respawn_routes_catalogued']
+          assert not r['stable_target_identity_across_respawn_verified']
+          assert not r['fdis_invalidation_callback_mapped']
+          assert not r['callback_invocation_timing_verified']
+          assert not r['android_gameplay_verified'] and not r['native_or_apk_modified']
+          print('PASS: static catalog TD/AIHP respawn call edges; runtime callbacks unproven')
+          PY
+      - name: E4 TD/AIHP A32 callsite encoding synthetic/refusal tests (stdlib only)
+        run: python -m unittest discover -s implementation/tests -p 'test_team_respawn_callsites_e4.py' -v
+      - name: E4 TD/AIHP report integrity/refusal tests (stdlib only)
+        run: python -m unittest discover -s implementation/tests -p 'test_team_respawn_report_e4.py' -v
+      - name: Install read-only ARM replay dependencies
+        run: python -m pip install --disable-pip-version-check 'unicorn==2.1.4' 'pyelftools==0.32' 'capstone==5.0.5'
+      - name: E4 seam and event recorder unit tests
+        run: python -m unittest discover -s implementation/tests -p 'test_fdis_e4_*.py' -v
+      - name: Verify original TD/GRais/fdis owner evidence and refusal tests
+        run: |
+          python -m unittest discover -s implementation/tests -p 'test_team_fdis_owner_e4.py' -v
+          python knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py \
+            knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json \
+            knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json
+      - name: E4 original GRais.Start field-write probe synthetic regression tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_start_e4.py' -v
+      - name: Verify original native identity before any execution
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p = Path('source-evidence/raw/libil2cpp.so')
+          if not p.is_file():
+              raise SystemExit('Exact original ELF absent: cannot claim full replay')
+          digest = hashlib.sha256(p.read_bytes()).hexdigest()
+          expected = 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          if digest != expected:
+              raise SystemExit('Original native SHA mismatch: refusing replay')
+          print('Exact original ELF identity verified')
+          PY
+      - name: Audit original TD/AIHP A32 direct-callsite encodings (read-only)
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_team_respawn_callsites_e4.py \
+            source-evidence/raw/libil2cpp.so \
+            knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json \
+            --output "$RUNNER_TEMP/team-respawn-callsites-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'team-respawn-callsites-e4.json').read_text())
+          assert r['catalog_edges_checked'] == 6 and r['a32_direct_call_encodings_checked'] == 6
+          assert not r['method_entry_and_full_cfg_verified']
+          assert not r['id_argument_provenance_verified'] and not r['destroy_and_respawn_order_verified']
+          assert not r['stable_target_identity_verified'] and not r['android_gameplay_verified']
+          assert not r['native_or_apk_modified']
+          print('PASS: six original A32 callsite encodings only; execution and respawn order unproven')
+          PY
+      - name: Preserve bounded original TD/AIHP A32 callsite evidence
+        run: |
+          python knowledge-system/evidence/diagnostics/validate_team_respawn_report_e4.py \
+            "$RUNNER_TEMP/team-respawn-callsites-e4.json"
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          report_path = Path(os.environ['RUNNER_TEMP']) / 'team-respawn-callsites-e4.json'
+          report = json.loads(report_path.read_text(encoding='utf-8'))
+          sites = report['callsites']
+          expected = {'0x77df94', '0x77dfd0', '0x59e6c8', '0x59e764', '0x4fb754', '0x4fb978'}
+          assert len(sites) == 6 and report['a32_direct_call_encodings_checked'] == 6
+          assert {s['callsite_rva'].lower() for s in sites} == expected
+          for s in sites:
+              words = s['pre_call_words']
+              assert len(words) <= 12
+              start = int(s['pre_call_context_start_rva'], 16)
+              site = int(s['callsite_rva'], 16)
+              assert site - start == 4 * len(words)
+              assert s['pre_call_context_is_linear_not_cfg'] is True
+              for index, word in enumerate(words):
+                  assert int(word['rva'], 16) == start + index * 4
+                  assert len(word['instruction_word_le']) == 8
+              raw = b''.join(int(w['instruction_word_le'], 16).to_bytes(4, 'little') for w in words)
+              raw += int(s['instruction_word_le'], 16).to_bytes(4, 'little')
+              assert hashlib.sha256(raw).hexdigest() == s['pre_call_context_sha256_including_call']
+              print(json.dumps({'site': s['callsite_rva'], 'word': s['instruction_word_le'],
+                                'target': s['decoded_target_rva'], 'target_offset': s['decoded_target_file_offset'],
+                                'pre_call_start': s['pre_call_context_start_rva'], 'pre_call_words': words,
+                                'window_sha256': s['pre_call_context_sha256_including_call'],
+                                'provenance': 'linear-original-A32-words-not-execution'}, sort_keys=True))
+          PY
+      - name: Upload bounded original TD/AIHP A32 callsite report
+        uses: actions/upload-artifact@v4
+        with:
+          name: e4-team-respawn-callsites-original-a32
+          path: ${{ runner.temp }}/team-respawn-callsites-e4.json
+          retention-days: 7
+          if-no-files-found: error
+      - name: Probe original GRais.Start component-field write candidates
+        run: |
+          python knowledge-system/evidence/diagnostics/probe_grais_start_e4.py \
+            source-evidence/raw/libil2cpp.so \
+            knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json \
+            --output "$RUNNER_TEMP/grais-start-e4-sites.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-start-e4-sites.json').read_text())
+          assert report['fdis_candidate_count'] >= 1
+          assert report['runtime_pointer_equality_verified'] is False
+          assert report['native_or_apk_modified'] is False
+          print('PASS: hash-pinned original GRais.Start A32 store candidates, not runtime owner proof')
+          PY
+      - name: E4 GRais.Start call-store synthetic refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_start_cache_e4.py' -v
+      - name: Replay exact original GRais.Start call-store pairs with mocked component returns
+        run: |
+          python knowledge-system/evidence/diagnostics/replay_grais_start_cache_e4.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/grais-start-cache-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-start-cache-e4.json').read_text())
+          assert report['source_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert report['all_passed'] and report['case_count'] == 18
+          assert {c['field'] for c in report['cases']} == {'GRais.AIHP','GRais.cess','GRais.fdis'}
+          assert {c['load_bias'] for c in report['cases']} == {'0x0','0x40000000'}
+          assert sum(c['returned_null'] for c in report['cases']) == 6
+          assert all(c['only_expected_field_written'] and c['callee_saved_preserved'] for c in report['cases'])
+          assert not report['full_Grais_Start_replayed']
+          assert not report['r4_is_runtime_this_verified']
+          assert not report['GetComponent_identity_verified']
+          assert not report['Android_gameplay_verified']
+          assert not report['native_or_apk_modified']
+          print('PASS: 18 original-byte two-instruction call/store scenarios, mocked Unity call, no full Start proof')
+          PY
+      - name: E4 GRais.Start r4 provenance synthetic refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_r4_provenance_e4.py' -v
+      - name: Audit exact original GRais.Start r4 and shared component lookup context
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_grais_r4_provenance_e4.py \
+            source-evidence/raw/libil2cpp.so \
+            knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json \
+            --output "$RUNNER_TEMP/grais-r4-provenance-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-r4-provenance-e4.json').read_text())
+          assert r['source_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert len(r['callsite_contexts']) == 3
+          assert r['target_rva'] == '0x6a3b5c'
+          assert not r['method_body_cfg_verified']
+          assert not r['target_managed_identity_verified']
+          assert not r['component_types_verified_at_runtime']
+          assert not r['android_gameplay_verified']
+          assert not r['native_or_apk_modified']
+          print('PASS: exact original read-only r4/argument context audited; no runtime claim')
+          PY
+      - name: E4 original GRais.Start entry replay refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_entry_r4_e4.py' -v
+      - name: Replay original GRais.Start entry r0 to r4 in Unicorn
+        run: |
+          python knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py \
+            source-evidence/raw/libil2cpp.so \
+            --output "$RUNNER_TEMP/grais-entry-r4-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-entry-r4-e4.json').read_text())
+          assert r['source_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert r['seed_rva'] == '0xd17f98'
+          assert r['case_count'] == 6 and r['all_passed']
+          assert {c['load_bias'] for c in r['cases']} == {'0x0', '0x40000000'}
+          assert all(c['r4_equals_entry_r0'] and c['original_instructions_executed'] == 5 for c in r['cases'])
+          assert not r['full_start_replayed'] and not r['component_lookup_executed']
+          assert not r['live_grais_this_verified'] and not r['android_gameplay_verified']
+          assert not r['native_or_apk_modified']
+          print('PASS: 6 original ARM prologue scenarios; entry argument transfer, not runtime this identity')
+          PY
+      - name: E4 GRais.Start typed argument sequence synthetic refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_cache_args_e4.py' -v
+      - name: Replay original GRais.Start typed argument loads, mocked lookup and stores
+        run: |
+          python knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/grais-cache-args-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-cache-args-e4.json').read_text())
+          assert r['source_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert r['all_passed'] and r['case_count'] == 6
+          assert len(r['literal_and_got_slot_rvas']) == 3
+          assert {c['load_bias'] for c in r['cases']} == {'0x0', '0x40000000'}
+          assert sorted(c['null_returns'] for c in r['cases']) == [0,0,1,1,3,3]
+          assert all(c['calls_observed'] == 3 and c['original_instructions_executed'] == 18
+                     and c['distinct_got_targets'] and c['only_expected_fields_written']
+                     and c['callee_saved_preserved'] for c in r['cases'])
+          assert not r['actual_type_identities_verified']
+          assert not r['lookup_method_identity_verified']
+          assert not r['full_grais_start_replayed']
+          assert not r['runtime_ownership_verified']
+          assert not r['android_gameplay_verified']
+          assert not r['native_or_apk_modified']
+          print('PASS: 6 exact-original 18-instruction argument/GOT fixture replays; no runtime identity claim')
+          PY
+      - name: E4 GOT relocation and pointer-cell synthetic refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_got_reloc_e4.py' -v
+      - name: E4 original GOT relocation and shared callee-prefix audit
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/grais-got-reloc-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-got-reloc-e4.json').read_text())
+          assert r['original_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert [x['got_slot_rva'] for x in r['watched_slots']] == ['0xffee70', '0xffee74', '0xffee78']
+          assert len(r['lookup_first_12_a32_words']) == 12
+          assert r['lookup_rva'] == '0x6a3b5c'
+          assert r['all_three_direct_relative_and_distinct']
+          assert r['all_three_unresolved_methodrefs_distinct']
+          for slot, expected_rva, expected_word, expected_index in zip(
+              r['watched_slots'],
+              ('0xfd42e4', '0xfd43a4', '0xfd43c0'),
+              ('0xc0007699', '0xc00076fb', '0xc0007709'),
+              (0x3b4c, 0x3b7d, 0x3b84)):
+              assert slot['relocation']['format'] == 'REL'
+              assert slot['relocation']['type'] == 23
+              assert slot['relocation']['symbol_index'] == 0
+              assert slot['target_cell_rva'] == expected_rva
+              assert slot['target_cell_initial_word'] == expected_word
+              assert slot['metadata_usage_v27']['usage_kind'] == 'MethodRef'
+              assert slot['metadata_usage_v27']['source_index'] == expected_index
+              assert slot['metadata_usage_v27']['unresolved_token_low_bit_set']
+          assert not r['actual_managed_type_identity_verified']
+          assert not r['shared_callee_method_identity_verified']
+          assert not r['live_component_lookup_verified']
+          assert not r['android_gameplay_verified']
+          assert not r['native_or_apk_modified']
+          for slot in r['watched_slots']:
+              print('GOT evidence:', slot['field_candidate'], slot['got_slot_rva'],
+                    'reloc=', slot['relocation'], 'cell=', slot['target_cell_rva'],
+                    'storage=', slot['target_cell_storage'])
+          print('Direct relative/distinct:', r['all_three_direct_relative_and_distinct'])
+          print('Callee prefix SHA:', r['lookup_prefix_sha256'])
+          print('PASS: original hash-pinned relocation evidence, NOT managed type identification')
+          PY
+      - name: E4 MethodRef MethodSpec structural candidate synthetic tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_methodspec_e4.py' -v
+      - name: Scan exact-original native MethodSpec registration candidates (read-only)
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py \
+            source-evidence/raw/libil2cpp.so --limit 16 \
+            --output "$RUNNER_TEMP/grais-methodspec-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-methodspec-e4.json').read_text())
+          assert r['original_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert r['methodref_source_indices'] == ['0x3b4c', '0x3b7d', '0x3b84']
+          assert 0 <= r['candidate_count'] <= 16
+          assert r['candidate_count'] == len(r['metadata_registration_candidates'])
+          assert not r['registration_identity_confirmed']
+          assert not r['generic_method_identity_confirmed']
+          assert not r['component_type_identity_confirmed']
+          assert not r['runtime_component_pointer_confirmed']
+          assert not r['android_gameplay_verified']
+          assert not r['native_or_apk_modified']
+          for c in r['metadata_registration_candidates']:
+              assert len(c['method_specs']) == 3
+              print('STRUCTURAL CANDIDATE (not confirmed):',
+                    c['registration_candidate_rva'],
+                    'metadata_usages_empty=', c['metadata_usages_empty'],
+                    c['method_specs'])
+          print('Candidate count:', r['candidate_count'],
+                'scan truncated:', r['scan_truncated'])
+          if not r['candidate_count']:
+              print('UNRESOLVED: no strict candidate; investigate registration layout/locator')
+          print('PASS: exact-hash read-only bounded scan; no MethodInfo identity claimed')
+          PY
+      - name: E4 registration relocation xref synthetic refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_registration_refs_e4.py' -v
+      - name: Audit exact-original metadata-registration relocation references (read-only)
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/grais-registration-refs-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-registration-refs-e4.json').read_text())
+          assert r['original_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert r['candidate_registration_rva'] == '0xf92fd4'
+          assert r['candidate_methodspec_table_rva'] == '0xe97478'
+          assert r['candidate_methodspec_rows_match_prior_evidence']
+          assert r['relative_relocation_reference_count'] == len(r['relative_relocation_references'])
+          assert not r['registration_callsite_confirmed']
+          assert not r['managed_method_identity_confirmed']
+          assert not r['component_type_identity_confirmed']
+          assert not r['android_gameplay_verified'] and not r['native_or_apk_modified']
+          print('Candidate relocation references:', r['relative_relocation_references'])
+          print('Raw pointer words:', r['raw_word_matches'])
+          if not r['relative_relocation_reference_count']:
+              print('UNRESOLVED: no direct R_ARM_RELATIVE pointer anchor found')
+          print('PASS: exact-build read-only registration pointer-reference audit; no callsite proof')
+          PY
+      - name: Execute unmodified original ARM fdis scan scenarios
+        run: |
+          python knowledge-system/evidence/diagnostics/replay_team_perception_lifecycle.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/fdis-e4-replay.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path(os.environ['RUNNER_TEMP']) / 'fdis-e4-replay.json'
+          result = json.loads(p.read_text())
+          assert result['all_passed'] and result['case_count'] == 32
+          scans = [c for c in result['cases'] if 'scan_exit' in c]
+          assert len(scans) == 28
+          assert {c['scan_exit'] for c in scans} == {
+              'no_acceptance', 'bot_accepted', 'player_accepted'
+          }
+          assert {c['load_bias'] for c in scans} == {'0x0', '0x40000000'}
+          for name in ('empty_retains_bot_flags', 'empty_retains_player_flags'):
+              entries = [c for c in scans if c['case'] == name]
+              assert len(entries) == 2
+              assert all(c['scan_exit'] == 'no_acceptance' for c in entries)
+          print('PASS: 28 original ARM scan paths, 4 iterator paths; two load biases')
+          PY
+
+      - name: E4 registration-slot A32 load-xref synthetic refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_registration_loads_e4.py' -v
+      - name: Scan original executable A32 for registration-slot literal/indexed loads
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/grais-registration-loads-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-registration-loads-e4.json').read_text())
+          assert r['original_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert r['verified_pointer_slot_rva'] == '0xffe588'
+          assert r['candidate_registration_rva'] == '0xf92fd4'
+          a = r['adjacent_a32_candidates']
+          assert a['candidate_count'] >= len(a['reported'])
+          assert a['truncated'] == (a['candidate_count'] > 64)
+          assert all(x['slot_rva'] == '0xffe588' for x in a['reported'])
+          assert not r['registration_initialization_callsite_confirmed']
+          assert not r['registration_argument_flow_confirmed']
+          assert not r['android_gameplay_verified'] and not r['native_or_apk_modified']
+          p = r['pic_a32_candidates']
+          assert p['candidate_count'] >= len(p['reported'])
+          assert p['truncated'] == (p['candidate_count'] > 64)
+          assert all(x['slot_rva'] == '0xffe588' for x in p['reported'])
+          print('Adjacent A32 slot-load candidates (not verified callsites):', a)
+          print('PIC literal/ADD/base-LDR candidates (not verified callsites):', p)
+          PY
+
+      - name: E4 ELF32 initialization-root synthetic refusal tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_init_roots_e4.py' -v
+      - name: Inventory exact-original ELF32 dynamic init roots (read-only)
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_grais_init_roots_e4.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/grais-init-roots-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-init-roots-e4.json').read_text())
+          assert r['original_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert r['root_count'] == len(r['init_array_entries']) + bool(r['dt_init_rva'])
+          assert r['init_array_size_bytes'] == 4 * len(r['init_array_entries'])
+          assert not r['registration_callsite_confirmed']
+          assert not r['initialization_reachability_confirmed']
+          assert not r['registration_argument_flow_confirmed']
+          assert not r['native_or_apk_modified'] and not r['android_gameplay_verified']
+          print('ELF dynamic DT_INIT root:', r['dt_init_rva'])
+          print('ELF init-array roots:', r['init_array_entries'])
+          print('STATIC ROOT INVENTORY ONLY: follow original code/CFG before claiming registration call')
+          PY
+
+      - name: E4 mode-aware ARM/Thumb initializer prefix synthetic tests
+        run: python -m unittest discover -s implementation/tests -p 'test_grais_init_prefixes_e4.py' -v
+      - name: Disassemble exact-original ELF init-root prefixes (read-only, bounded)
+        run: |
+          python knowledge-system/evidence/diagnostics/audit_grais_init_prefixes_e4.py \
+            source-evidence/raw/libil2cpp.so --output "$RUNNER_TEMP/grais-init-prefixes-e4.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'grais-init-prefixes-e4.json').read_text())
+          assert r['original_native_sha256'] == 'ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e'
+          assert r['root_count'] == 9 and len(r['roots']) == 9
+          assert [x['mode'] for x in r['roots']].count('Thumb') == 2
+          assert all(0 < x['instruction_count'] <= 64 for x in r['roots'])
+          assert all(x['stop_reason'] in (
+              'return_or_indirect_transfer', 'unconditional_branch_not_followed',
+              'instruction_budget', 'byte_or_segment_budget', 'decode_gap_or_end',
+              'invalid_instruction_boundary', 'pc_write_or_indirect_transfer',
+              'thumb_it_state_not_tracked') for x in r['roots'])
+          assert not r['complete_cfg_verified']
+          assert not r['registration_slot_read_confirmed']
+          assert not r['registration_argument_flow_confirmed']
+          assert not r['il2cpp_codegen_register_identity_confirmed']
+          assert not r['native_or_apk_modified'] and not r['android_gameplay_verified']
+          print('BOUNDED ORIGINAL PREFIXES, NOT REACHABLE CALL GRAPH:')
+          for x in r['roots']:
+              print(x['entry_rva'], x['mode'], x['instruction_count'], x['stop_reason'],
+                    'calls=', x['direct_and_indirect_calls'],
+                    'branches=', x['branches_not_followed'])
+          PY

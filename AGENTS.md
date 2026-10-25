@@ -1,3 +1,11 @@
+# Hourly continuation worktree (2026-10-24)
+
+This checkout is `work/hourly-native-development-2026-10-24`, a continuation branch **forked from** `version3/implementation3` for evidence-led scheduled development of the same native ARM32/Unity IL2CPP approach. It is **not** a new approach forked from `main` and does not reset the Version 3 plan. Use this branch for reviewable changes and a draft PR **back to `version3/implementation3`**; never merge automatically or push implementation artifacts to the protected `main`. The scheduled assistant owns iteration/handoff and must reread the current repository state each run rather than treating its last report as truth.
+
+Start with [the scheduled handoff](knowledge-system/vault/SCHEDULED_NATIVE_DEVELOPMENT_2026-10-24.md) and the inherited rules below. `source-evidence/raw/` and local original APK/native/metadata are **immutable recovered evidence**, while scoped `implementation/` working copies, patch specifications, tests, technical plan and clearly labeled knowledge findings may be changed on this working branch. Exact hashes, provenance, expected behavior, test status and rollback remain mandatory. No signed APK, proprietary binary payload, keystore, token or private device log may be committed. All on-phone testing requires the full signed APK, not a standalone .so; do not claim actual gameplay success from static analysis or mocks. **Live phone acceptance is still pending for E3.**
+
+---
+
 # CrossFire Mobile Offline — Codex implementation-branch entry point
 
 `version3/implementation3` is Codex’s active review-to-implementation branch for studying and improving adaptive offline bots through the original game’s systems. Codex owns this approach; its architecture is not authoritative for other approaches.

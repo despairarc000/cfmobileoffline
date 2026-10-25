@@ -10,6 +10,169 @@
   ],
   "routes": [
     {
+      "topic": "E4 AIHP TD original ARM32 A32 BL BLX direct callsite instruction bytes exact native SHA death respawn audit",
+      "files": [
+        "knowledge-system/experiments/TEAM_RESPAWN_CALLSITES_E4_ARM_GATE.md",
+        "knowledge-system/evidence/diagnostics/audit_team_respawn_callsites_e4.py",
+        "implementation/tests/test_team_respawn_callsites_e4.py",
+        "knowledge-system/experiments/TEAM_RESPAWN_OWNER_E4_CATALOG_GATE.md",
+        "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json",
+        ".github/workflows/e4-readonly-replay.yml",
+        "knowledge-system/evidence/diagnostics/validate_team_respawn_report_e4.py",
+        "implementation/tests/test_team_respawn_report_e4.py"
+      ]
+    },
+    {
+      "topic": "E4 TD AIHP s1 coroutine GR BL death respawn replacement stable target identity callback owner static catalog gate",
+      "files": [
+        "knowledge-system/experiments/TEAM_RESPAWN_OWNER_E4_CATALOG_GATE.md",
+        "knowledge-system/evidence/diagnostics/audit_team_respawn_owner_e4.py",
+        "implementation/tests/test_team_respawn_owner_e4.py",
+        "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json",
+        "knowledge-system/findings/TEAM_BOT_BEHAVIOR.md",
+        "knowledge-system/findings/TEAM_PERCEPTION_AND_ASYNC_OWNERS.md",
+        "implementation/native/team_sensor_freshness_e4.h"
+      ]
+    },
+    {
+      "topic": "E4 exact-original ARM32 Thumb DT_INIT_ARRAY bounded Capstone initialization prefix direct BL BLX call edges instruction boundaries not CFG registration slot provenance",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_INIT_PREFIXES_E4.md",
+        "knowledge-system/evidence/diagnostics/audit_grais_init_prefixes_e4.py",
+        "implementation/tests/test_grais_init_prefixes_e4.py",
+        "knowledge-system/experiments/TEAM_GRAIS_INIT_ROOTS_E4.md",
+        ".github/workflows/e4-readonly-replay.yml"
+      ]
+    },
+    {
+      "topic": "E4 original ELF32 ARM DT_INIT DT_INIT_ARRAY dynamic initialization roots Thumb ARM mode hints relocation verified start of native registration CFG",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_INIT_ROOTS_E4.md",
+        "knowledge-system/evidence/diagnostics/audit_grais_init_roots_e4.py",
+        "implementation/tests/test_grais_init_roots_e4.py",
+        "knowledge-system/experiments/TEAM_GRAIS_REGISTRATION_LOADS_E4.md",
+        ".github/workflows/e4-readonly-replay.yml"
+      ]
+    },
+    {
+      "topic": "E4 original ARM32 IL2CPP registration slot 0xFFE588 executable A32 adjacent literal indexed and PIC LDR ADD PC base LDR xref read-only callsite candidates",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_REGISTRATION_LOADS_E4.md",
+        "knowledge-system/evidence/diagnostics/audit_grais_registration_loads_e4.py",
+        "implementation/tests/test_grais_registration_loads_e4.py",
+        "knowledge-system/experiments/TEAM_GRAIS_REGISTRATION_REFS_E4.md",
+        ".github/workflows/e4-readonly-replay.yml"
+      ]
+    },
+    {
+      "topic": "E4 IL2CPP metadata registration pointer-reference relocation xref original ARM32 R_ARM_RELATIVE candidate 0xF92FD4 native init callsite",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_REGISTRATION_REFS_E4.md",
+        "knowledge-system/evidence/diagnostics/audit_grais_registration_refs_e4.py",
+        "implementation/tests/test_grais_registration_refs_e4.py",
+        "knowledge-system/experiments/TEAM_GRAIS_METHODSPEC_E4_CANDIDATES.md",
+        ".github/workflows/e4-readonly-replay.yml"
+      ]
+    },
+    {
+      "topic": "E4 MethodRef v27 0x3B4C 0x3B7D 0x3B84 Il2CppMethodSpec metadata registration generic method lookup candidate read-only scan",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_METHODSPEC_E4_CANDIDATES.md",
+        "knowledge-system/evidence/diagnostics/audit_grais_methodspec_e4.py",
+        "implementation/tests/test_grais_methodspec_e4.py",
+        "knowledge-system/experiments/TEAM_GRAIS_GOT_RELOC_E4_AUDIT.md",
+        ".github/workflows/e4-readonly-replay.yml"
+      ]
+    },
+    {
+      "topic": "E4 GRais.Start original ARM32 GOT relocation R_ARM_RELATIVE type pointer cell 0xffee70 0xffee74 0xffee78 shared lookup 0x6a3b5c ELF read-only audit",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_GOT_RELOC_E4_AUDIT.md",
+        "knowledge-system/evidence/diagnostics/audit_grais_got_reloc_e4.py",
+        "implementation/tests/test_grais_got_reloc_e4.py",
+        ".github/workflows/e4-readonly-replay.yml",
+        "knowledge-system/experiments/TEAM_GRAIS_CACHE_ARGS_E4_REPLAY.md"
+      ]
+    },
+    {
+      "topic": "E4 GRais.Start original ARM32 typed argument GOT slot literal relocation 0xffee70 0xffee74 0xffee78 r1 mock GetComponent replay",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_CACHE_ARGS_E4_REPLAY.md",
+        "knowledge-system/evidence/diagnostics/replay_grais_cache_args_e4.py",
+        "implementation/tests/test_grais_cache_args_e4.py",
+        ".github/workflows/e4-readonly-replay.yml",
+        "knowledge-system/experiments/TEAM_GRAIS_R4_E4_PROVENANCE.md",
+        "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json"
+      ]
+    },
+    {
+      "topic": "E4 GRais.Start original ARM32 r4 this argument provenance entry prologue Unicorn replay GetComponent common target 0x6A3B5C cache call context",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_R4_E4_PROVENANCE.md",
+        "knowledge-system/evidence/diagnostics/audit_grais_r4_provenance_e4.py",
+        "knowledge-system/evidence/diagnostics/replay_grais_entry_r4_e4.py",
+        "implementation/tests/test_grais_r4_provenance_e4.py",
+        "implementation/tests/test_grais_entry_r4_e4.py",
+        "knowledge-system/experiments/TEAM_GRAIS_START_E4_CACHE_REPLAY.md"
+      ]
+    },
+    {
+      "topic": "E4 GRais.Start original ARM32 Unicorn BL STR component cache pair replay r4 provenance GetComponent identity null return two load biases",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_START_E4_CACHE_REPLAY.md",
+        "knowledge-system/evidence/diagnostics/replay_grais_start_cache_e4.py",
+        "implementation/tests/test_grais_start_cache_e4.py",
+        "knowledge-system/experiments/TEAM_GRAIS_START_E4_PROBE.md",
+        "knowledge-system/evidence/diagnostics/probe_grais_start_e4.py"
+      ]
+    },
+    {
+      "topic": "E4 GRais.Start original A32 sensor cache fdis field write STR GetComponent pointer candidate original ELF probe",
+      "files": [
+        "knowledge-system/experiments/TEAM_GRAIS_START_E4_PROBE.md",
+        "knowledge-system/evidence/diagnostics/probe_grais_start_e4.py",
+        "implementation/tests/test_grais_start_e4.py",
+        "knowledge-system/experiments/TEAM_FDIS_E4_OWNER_GATE.md",
+        "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json"
+      ]
+    },
+    {
+      "topic": "E4 TD GRais fdis owner candidate component co-location per-spawn lifecycle pointer association runtime identity metadata prefab audit",
+      "files": [
+        "knowledge-system/experiments/TEAM_FDIS_E4_OWNER_GATE.md",
+        "knowledge-system/evidence/diagnostics/audit_team_fdis_owner_e4.py",
+        "implementation/tests/test_team_fdis_owner_e4.py",
+        "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json",
+        "knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json",
+        "knowledge-system/findings/TEAM_BOT_BEHAVIOR.md"
+      ]
+    },
+    {
+      "topic": "E4 fdis cha Updates original ARM completed scan return seams bot player no acceptance exact hash gate",
+      "files": [
+        "knowledge-system/experiments/TEAM_FDIS_E4_REPLAY_TRACE.md",
+        "knowledge-system/evidence/diagnostics/fdis_e4_scan_trace.py",
+        "knowledge-system/evidence/diagnostics/replay_team_perception_lifecycle.py",
+        "implementation/tests/test_fdis_e4_scan_trace.py",
+        ".github/workflows/e4-readonly-replay.yml",
+        "knowledge-system/experiments/TEAM_FDIS_E4_SEAMS.md",
+        "knowledge-system/evidence/diagnostics/audit_fdis_e4_seams.py",
+        "implementation/tests/test_fdis_e4_seams.py",
+        "knowledge-system/evidence/extracts/TEAM_PERCEPTION_LIFECYCLE_ARM.txt",
+        "knowledge-system/experiments/TEAM_SENSOR_FRESHNESS_E4_HOST.md"
+      ]
+    },
+    {
+      "topic": "E4 native team sensor freshness current fdis scan event stale se pl sde cached visibility last-known position ARM32 host contract",
+      "files": [
+        "knowledge-system/experiments/TEAM_SENSOR_FRESHNESS_E4_HOST.md",
+        "implementation/native/team_sensor_freshness_e4.h",
+        "implementation/native/team_sensor_freshness_e4.c",
+        "implementation/tests/test_team_sensor_freshness_e4.py",
+        "knowledge-system/findings/TEAM_PERCEPTION_AND_ASYNC_OWNERS.md"
+      ]
+    },
+    {
       "topic": "team fdis stale visibility empty enemy array player priority perception freshness pending coroutine s1 jus waypoint wait rejected destination",
       "files": [
         "knowledge-system/findings/TEAM_PERCEPTION_AND_ASYNC_OWNERS.md",
