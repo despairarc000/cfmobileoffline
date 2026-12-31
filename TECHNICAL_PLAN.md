@@ -1,0 +1,2 @@
+# Isolated candidate release readiness plan
+Check exact current main and candidate commit/tree metadata, archived independent QA result boundaries, recorded owner control/diagnostic and historical signer failure before deciding readiness. Coordinate other owners for latest FFA/TDM/input pins. No rerunning synthetic tests and no new game work. Distinguish source/host acceptance of a hypothesis from package trial permission, rollback and actual matched live evidence; write minimal go/no-go decision. Branch-only readback.
