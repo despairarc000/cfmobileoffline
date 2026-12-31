@@ -1,0 +1,3 @@
+# Isolated respawn loader and unwind preflight
+
+Independently verify owner original ELF metadata and existing candidate projected program headers, without materializing the candidate. Cross-check AOSP ARM32 loader and unwind table lookup semantics; separate 4KiB map geometry from actual loader and package behavior. Enumerate exact authored wrapper's stack states and determine whether original EXIDX can cover them. Report whether existing index/section preserves and covers the new wrapper. Preserve original duplicate starts and terminal sentinel, no rewrite or new unwind construction. Publish reproducible read-only verifier/fixtures, exact pins and test limits. No device operation.
