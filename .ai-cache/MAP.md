@@ -1,5 +1,11 @@
 # CrossFire Mobile Offline
 
+## Find a system or trace a match
+
+- [App hierarchy](../knowledge-system/vault/APP_SYSTEM_HIERARCHY_2026-12-31.md) covers both original game assemblies. Use the 14-system index and 95 responsibility groups for menu, inventory, player input, weapon, AI, lifecycle, HUD or rendering questions. Follow the linked declarations or one of the eight event paths. The groups are analytical and the calls are static.
+- [Death and round transitions](../knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md) separates lethal HP, score, movement stop, retirement and the next spawn. [Dynamic bot design review](../knowledge-system/vault/TEAM_BOT_DYNAMIC_DESIGN_REVIEW_2026-12-31.md) covers proposals and model tests.
+- [Owner library layout](../knowledge-system/vault/OWNER_ELF_LAYOUT_2026-12-31.md) records native layout checks and remaining uncertainty.
+
 ## Start with the play mode
 
 Read [the branch rules](../AGENTS.md), [project overview](../README.md) and [intended bot behavior](../IDEA_PLAN.md). The goal is to improve an existing offline Unity build. Keep main for documentation and shared evidence. Put implementation work on a separate approach branch.

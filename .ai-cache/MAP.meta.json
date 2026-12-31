@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "despairarc000/cfmobileoffline",
-  "source_commit": "babec462785584ec7c9a97a6c2c6be0d3a8c1d9f",
-  "fingerprint": "bbe85a1d31cd6334c7365f71f766041c868045a7daf8fe5d0f89fa21ce0da093",
+  "source_commit": "98ff25075c088b66a4dd6d6544f427e0f7f8645a",
+  "fingerprint": "01f29c7d8c223a0c6fd5a2e33b4ec25f59ead495eaf99b75466e3cc76ee60881",
   "evidence_paths": [
     "AGENTS.md",
     "IDEA_PLAN.md",
@@ -19,7 +19,11 @@
     "knowledge-system/vault/ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md",
     "knowledge-system/vault/LOCAL_PACKAGING_CONTROL_2026-12-31.md",
     "knowledge-system/vault/TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md",
-    "knowledge-system/vault/ORIGINAL_MAP_ARCHITECTURE_2026-12-31.md"
+    "knowledge-system/vault/ORIGINAL_MAP_ARCHITECTURE_2026-12-31.md",
+    "knowledge-system/vault/APP_SYSTEM_HIERARCHY_2026-12-31.md",
+    "knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md",
+    "knowledge-system/vault/TEAM_BOT_DYNAMIC_DESIGN_REVIEW_2026-12-31.md",
+    "knowledge-system/vault/OWNER_ELF_LAYOUT_2026-12-31.md"
   ],
-  "map_digest": "bc5677a71d90fa68443edbdbb8214ef731b218b953cb005c0d8ff972de0b2bc4"
+  "map_digest": "74817fa583f0b8d5208d5713938488eaa08b50c4143395f665421ae79de4f4d8"
 }
