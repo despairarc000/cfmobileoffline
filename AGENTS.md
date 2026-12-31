@@ -1,3 +1,7 @@
+# Synthetic interface red-team audit branch
+
+Derived from main at 51a41dcc55da7bf47c667f709b98431b851a233e. Scope: independent synthetic scheduler, lifetime, input and presentation interface acceptance tests and adversarial counterexamples. Docs/test-only, no game assets, binaries, patches, gameplay operations or Android. No direct main edits. Follow existing scoped instructions. Plan-first; verify exact branch changes.
+
 # CrossFire Mobile Offline — main branch entry point
 
 `main` is the protected documentation backup, return point, and clean branch source. Documentation and knowledge-system updates may be pushed here. Implementation code, working copies, technical plans, APK patchers, native modifications, and generated gameplay artifacts must not be pushed to `main`.
