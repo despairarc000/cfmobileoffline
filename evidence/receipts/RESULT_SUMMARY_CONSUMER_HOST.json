@@ -1,0 +1,285 @@
+{
+  "evidence": "original_ARM32_with_mocked_engine_and_prefs",
+  "executed_Start_calls": 48,
+  "stable": [
+    {
+      "bias": "0x900000",
+      "input": 0,
+      "fens_experience_value": 0.0,
+      "jie_award_delta": 0
+    },
+    {
+      "bias": "0x900000",
+      "input": 9,
+      "fens_experience_value": 1.8,
+      "jie_award_delta": 0
+    },
+    {
+      "bias": "0x900000",
+      "input": 10,
+      "fens_experience_value": 2.0,
+      "jie_award_delta": 1
+    },
+    {
+      "bias": "0x900000",
+      "input": 9999,
+      "fens_experience_value": 1999.8000000000002,
+      "jie_award_delta": 999
+    },
+    {
+      "bias": "0x900000",
+      "input": 10000,
+      "fens_experience_value": 2000.0,
+      "jie_award_delta": 1000
+    },
+    {
+      "bias": "0x900000",
+      "input": 60000,
+      "fens_experience_value": 12000.0,
+      "jie_award_delta": 6000
+    },
+    {
+      "bias": "0x1400000",
+      "input": 0,
+      "fens_experience_value": 0.0,
+      "jie_award_delta": 0
+    },
+    {
+      "bias": "0x1400000",
+      "input": 9,
+      "fens_experience_value": 1.8,
+      "jie_award_delta": 0
+    },
+    {
+      "bias": "0x1400000",
+      "input": 10,
+      "fens_experience_value": 2.0,
+      "jie_award_delta": 1
+    },
+    {
+      "bias": "0x1400000",
+      "input": 9999,
+      "fens_experience_value": 1999.8000000000002,
+      "jie_award_delta": 999
+    },
+    {
+      "bias": "0x1400000",
+      "input": 10000,
+      "fens_experience_value": 2000.0,
+      "jie_award_delta": 1000
+    },
+    {
+      "bias": "0x1400000",
+      "input": 60000,
+      "fens_experience_value": 12000.0,
+      "jie_award_delta": 6000
+    }
+  ],
+  "injected_reads": [
+    {
+      "award_base_input": 10001,
+      "xp_request_delta": 2000,
+      "bias": "0x900000",
+      "injected_GetInt_sequence": [
+        9999,
+        10000,
+        10001
+      ],
+      "displayed_score_input": 9999,
+      "displayed_xp_input": 10000,
+      "cached_xp_input": 10001
+    },
+    {
+      "award_base_input": 9999,
+      "xp_request_delta": 1999,
+      "bias": "0x900000",
+      "injected_GetInt_sequence": [
+        10000,
+        10000,
+        9999
+      ],
+      "displayed_score_input": 10000,
+      "displayed_xp_input": 10000,
+      "cached_xp_input": 9999
+    },
+    {
+      "award_base_input": 10000,
+      "xp_request_delta": 2000,
+      "bias": "0x900000",
+      "injected_GetInt_sequence": [
+        9999,
+        9999,
+        10000
+      ],
+      "displayed_score_input": 9999,
+      "displayed_xp_input": 9999,
+      "cached_xp_input": 10000
+    },
+    {
+      "award_base_input": 10001,
+      "xp_request_delta": 2000,
+      "bias": "0x1400000",
+      "injected_GetInt_sequence": [
+        9999,
+        10000,
+        10001
+      ],
+      "displayed_score_input": 9999,
+      "displayed_xp_input": 10000,
+      "cached_xp_input": 10001
+    },
+    {
+      "award_base_input": 9999,
+      "xp_request_delta": 1999,
+      "bias": "0x1400000",
+      "injected_GetInt_sequence": [
+        10000,
+        10000,
+        9999
+      ],
+      "displayed_score_input": 10000,
+      "displayed_xp_input": 10000,
+      "cached_xp_input": 9999
+    },
+    {
+      "award_base_input": 10000,
+      "xp_request_delta": 2000,
+      "bias": "0x1400000",
+      "injected_GetInt_sequence": [
+        9999,
+        9999,
+        10000
+      ],
+      "displayed_score_input": 9999,
+      "displayed_xp_input": 9999,
+      "cached_xp_input": 10000
+    }
+  ],
+  "supplied_repeated_Start": [
+    {
+      "bias": "0x900000",
+      "input_per_supplied_Start": [
+        9999,
+        10000
+      ],
+      "first_award_delta": 999,
+      "second_award_delta": 1000,
+      "fresh_consumer_second_award_delta": 1000
+    },
+    {
+      "bias": "0x900000",
+      "input_per_supplied_Start": [
+        10000,
+        10000
+      ],
+      "first_award_delta": 1000,
+      "second_award_delta": 1000,
+      "fresh_consumer_second_award_delta": 1000
+    },
+    {
+      "bias": "0x900000",
+      "input_per_supplied_Start": [
+        9,
+        10
+      ],
+      "first_award_delta": 0,
+      "second_award_delta": 1,
+      "fresh_consumer_second_award_delta": 1
+    },
+    {
+      "bias": "0x1400000",
+      "input_per_supplied_Start": [
+        9999,
+        10000
+      ],
+      "first_award_delta": 999,
+      "second_award_delta": 1000,
+      "fresh_consumer_second_award_delta": 1000
+    },
+    {
+      "bias": "0x1400000",
+      "input_per_supplied_Start": [
+        10000,
+        10000
+      ],
+      "first_award_delta": 1000,
+      "second_award_delta": 1000,
+      "fresh_consumer_second_award_delta": 1000
+    },
+    {
+      "bias": "0x1400000",
+      "input_per_supplied_Start": [
+        9,
+        10
+      ],
+      "first_award_delta": 0,
+      "second_award_delta": 1,
+      "fresh_consumer_second_award_delta": 1
+    }
+  ],
+  "executed_ups_calls": 18,
+  "xp_action": [
+    {
+      "bias": "0x900000",
+      "input": 0,
+      "xp_increment": 0
+    },
+    {
+      "bias": "0x900000",
+      "input": 9,
+      "xp_increment": 1
+    },
+    {
+      "bias": "0x900000",
+      "input": 10,
+      "xp_increment": 2
+    },
+    {
+      "bias": "0x900000",
+      "input": 9999,
+      "xp_increment": 1999
+    },
+    {
+      "bias": "0x900000",
+      "input": 10000,
+      "xp_increment": 2000
+    },
+    {
+      "bias": "0x900000",
+      "input": 60000,
+      "xp_increment": 12000
+    },
+    {
+      "bias": "0x1400000",
+      "input": 0,
+      "xp_increment": 0
+    },
+    {
+      "bias": "0x1400000",
+      "input": 9,
+      "xp_increment": 1
+    },
+    {
+      "bias": "0x1400000",
+      "input": 10,
+      "xp_increment": 2
+    },
+    {
+      "bias": "0x1400000",
+      "input": 9999,
+      "xp_increment": 1999
+    },
+    {
+      "bias": "0x1400000",
+      "input": 10000,
+      "xp_increment": 2000
+    },
+    {
+      "bias": "0x1400000",
+      "input": 60000,
+      "xp_increment": 12000
+    }
+  ],
+  "actual_unity_render_or_persistence": false,
+  "scene_attachment": null
+}

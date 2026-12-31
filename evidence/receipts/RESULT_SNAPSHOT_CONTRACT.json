@@ -1,0 +1,71 @@
+{
+  "evidence": "authored_contract_with_supplied_authority",
+  "histories": [
+    {
+      "policy": "first_admission_score",
+      "late_credit_before_publication": false,
+      "failed_first_no_request": false,
+      "published_score": 9999,
+      "destination": "msui",
+      "live_score_after_all_credit": 10004
+    },
+    {
+      "policy": "first_admission_score",
+      "late_credit_before_publication": false,
+      "failed_first_no_request": true,
+      "published_score": 9999,
+      "destination": "msui",
+      "live_score_after_all_credit": 10004
+    },
+    {
+      "policy": "first_admission_score",
+      "late_credit_before_publication": true,
+      "failed_first_no_request": false,
+      "published_score": 9999,
+      "destination": "msui",
+      "live_score_after_all_credit": 10005
+    },
+    {
+      "policy": "first_admission_score",
+      "late_credit_before_publication": true,
+      "failed_first_no_request": true,
+      "published_score": 9999,
+      "destination": "msui",
+      "live_score_after_all_credit": 10005
+    },
+    {
+      "policy": "settled_publication_score",
+      "late_credit_before_publication": false,
+      "failed_first_no_request": false,
+      "published_score": 9999,
+      "destination": "msui",
+      "live_score_after_all_credit": 10004
+    },
+    {
+      "policy": "settled_publication_score",
+      "late_credit_before_publication": false,
+      "failed_first_no_request": true,
+      "published_score": 9999,
+      "destination": "msui",
+      "live_score_after_all_credit": 10004
+    },
+    {
+      "policy": "settled_publication_score",
+      "late_credit_before_publication": true,
+      "failed_first_no_request": false,
+      "published_score": 10000,
+      "destination": "msui2",
+      "live_score_after_all_credit": 10005
+    },
+    {
+      "policy": "settled_publication_score",
+      "late_credit_before_publication": true,
+      "failed_first_no_request": true,
+      "published_score": 10000,
+      "destination": "msui2",
+      "live_score_after_all_credit": 10005
+    }
+  ],
+  "unqualified_pending_attempt_remains_unpublished": true,
+  "production_binding": null
+}
