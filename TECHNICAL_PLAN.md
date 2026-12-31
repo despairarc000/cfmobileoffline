@@ -1,0 +1,3 @@
+# Original non-TD AI analysis
+
+Starting docs 72530fa; native archival b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f. Read the existing controller and match atlases and historical FFA findings; do not repeat roster census or count previous experiments as new. Inspect selected original FFA and melee decision/state/lifecycle/animation paths and look for reproducible differing behavior. If possible use original-instruction host calls with fully declared Unity substitutions. Distinguish shared abstraction from distinct state owners; special-mode evidence limited to exact callbacks. Deliver compact source-pinned docs and read back commit. Analysis only.
