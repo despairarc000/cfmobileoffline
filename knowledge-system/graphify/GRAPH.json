@@ -106,6 +106,20 @@
       "label": "Team death-system evidence, host receipts and proposed native acceptance gates (no device fix)",
       "path": "knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md",
       "evidence": "inferred"
+    },
+    {
+      "id": "original_match_lifecycle_atlas_20261231",
+      "kind": "finding",
+      "label": "Original match mode clock/result/round and actor-lifecycle atlas — static",
+      "path": "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "original_match_atlas_static_receipt_20261231",
+      "kind": "experiment",
+      "label": "49 bounded archived original A32 windows — static review only",
+      "path": "knowledge-system/evidence/manifests/ORIGINAL_MATCH_ATLAS_STATIC_RECEIPT_2026-12-31.json",
+      "evidence": "confirmed-static"
     }
   ],
   "edges": [
@@ -268,6 +282,26 @@
       "from": "team_bot_death_system_20261231",
       "to": "local_packaging_control_20261231",
       "relation": "requires-device-death-verification"
+    },
+    {
+      "from": "original_match_lifecycle_atlas_20261231",
+      "to": "original_match_atlas_static_receipt_20261231",
+      "relation": "qualified-by-bounded-original-ranges"
+    },
+    {
+      "from": "original_match_lifecycle_atlas_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "extends-mode-specific-manager-contract"
+    },
+    {
+      "from": "original_match_lifecycle_atlas_20261231",
+      "to": "original_map_architecture_20261231",
+      "relation": "depends-on-source-qualified-scene-mode-identity"
+    },
+    {
+      "from": "original_match_lifecycle_atlas_20261231",
+      "to": "team_bot_death_system_20261231",
+      "relation": "separates-health-lifetime-and-round-result"
     }
   ]
 }
