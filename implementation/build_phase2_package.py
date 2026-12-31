@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Owner-local exact-build PHASE 2 combined game guard APK packaging. No install."""
 import argparse
+import base64
+import binascii
 from dataclasses import dataclass
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import secrets
 import shutil
 import struct
 import subprocess
@@ -307,23 +310,120 @@ def jarsigner_verify(path):
          "Ordinary JAR signature not verified or unsigned payloads reported")
 
 
-def signer_fingerprint(path):
+def signer_lines(text):
+    return [re.sub(r"\x1b\[[0-9;]*m","",line).strip() for line in text.splitlines()]
+
+
+def normalized_sha256(value):
+    value=value.strip()
+    if re.fullmatch(r"[0-9a-fA-F]{64}",value):
+        return value.lower()
+    if re.fullmatch(r"(?:[0-9a-fA-F]{2}:){31}[0-9a-fA-F]{2}",value):
+        return value.replace(":","").lower()
+    if re.fullmatch(r"(?:[0-9a-fA-F]{2}[ \t]+){31}[0-9a-fA-F]{2}",value):
+        return "".join(value.split()).lower()
+    raise ValueError("Malformed verified signer certificate SHA-256")
+
+
+def parse_apksigner_report(stdout,stderr):
+    lines=signer_lines(stdout+"\n"+stderr)
+    need(not any(re.match(r"(?i)^(DOES NOT VERIFY|ERROR:|Verification failed\b|Failed to verify\b)",line)
+                 for line in lines),"APK SDK verifier reported failure")
+    need(any(line.lower()=="verifies" for line in lines),"APK SDK verifier returned no positive Verifies report")
+    schemes={}
+    for line in lines:
+        m=re.fullmatch(r"Verified using v([0-9.]+) scheme\b.*:\s*(true|false)",line,re.I)
+        if m:
+            key,value=m.group(1),m.group(2).lower()
+            need(key not in schemes or schemes[key]==value,"Conflicting APK signature-scheme reports")
+            schemes[key]=value
+    need(schemes.get("1")=="true","APK SDK verifier did not positively verify JAR/v1")
+    need(not any(key!="1" and value=="true" for key,value in schemes.items()),
+         "Unexpected non-v1 verified signing scheme")
+    counts=[]
+    signer_ids=set()
+    digests=[]
+    for line in lines:
+        m=re.fullmatch(r"Number of signers\s*:\s*(\d+)",line,re.I)
+        if m:counts.append(int(m.group(1)))
+        m=re.match(r"Signer\s*#\s*(\d+)\b",line,re.I)
+        if m:signer_ids.add(int(m.group(1)))
+        need(not re.match(r"Signer\s*\(minSdkVersion=",line,re.I),
+             "Unexpected signing lineage / multiple SDK signer ranges")
+        m=re.fullmatch(r"Signer\s*#\s*(\d+)\s+certificate(?:\s*#\s*1)?\s+SHA[- ]?256"
+                       r"(?:\s+(?:digest|fingerprint))?\s*:\s*(.+)",line,re.I)
+        if m:digests.append((int(m.group(1)),normalized_sha256(m.group(2))))
+    need(not counts or set(counts)=={1},"Expected exactly one verified SDK signer")
+    need(not signer_ids or signer_ids=={1},"Unexpected multiple or non-original SDK signer labels")
+    need(bool(counts or signer_ids),"SDK signer cardinality unavailable")
+    unique=set(digests)
+    need(len(unique)<=1 and all(i==1 for i,_ in unique),"Conflicting SDK signer certificate fingerprints")
+    if unique:
+        return next(iter(unique))[1]
+    # A positive verified v1 report with explicit single-signer count can use
+    # the independently verified JAR leaf DER when display digest is absent.
+    need(counts and set(counts)=={1},"SDK signer certificate identity unavailable")
+    return None
+
+
+def parse_keytool_leaf_pem(stdout,stderr):
+    lines=signer_lines(stdout+"\n"+stderr)
+    need(not any(re.match(r"(?i)^(keytool error:|error:|not a signed jar|exception\b)",line)
+                 for line in lines),"Keytool reported signer certificate failure")
+    signers=[(i,int(m.group(1))) for i,line in enumerate(lines)
+             if (m:=re.fullmatch(r"Signer\s*#\s*(\d+)\s*:",line,re.I))]
+    need(len(signers)==1 and signers[0][1]==1,"Expected exactly one JAR signer certificate chain")
+    certs=[(i,int(m.group(1))) for i,line in enumerate(lines)
+           if (m:=re.fullmatch(r"Certificate\s*#\s*(\d+)\s*:",line,re.I))]
+    need(bool(certs) and certs[0][1]==1 and all(i>signers[0][0] and n==j+1 for j,(i,n) in enumerate(certs)),
+         "Missing or ambiguous JAR leaf certificate")
+    leaf=lines[certs[0][0]+1:certs[1][0] if len(certs)>1 else len(lines)]
+    begin=[i for i,line in enumerate(leaf) if line=="-----BEGIN CERTIFICATE-----"]
+    end=[i for i,line in enumerate(leaf) if line=="-----END CERTIFICATE-----"]
+    need(len(begin)==len(end)==1 and begin[0]<end[0],"Keytool leaf certificate PEM unavailable")
+    try:
+        der=base64.b64decode("".join(leaf[begin[0]+1:end[0]]),validate=True)
+    except (binascii.Error,ValueError):
+        raise ValueError("Invalid keytool leaf certificate PEM")
+    need(2<=len(der)<=65536 and der[0]==0x30,"Invalid DER leaf certificate")
+    n=der[1]
+    if n&128:
+        length_bytes=n&127
+        need(1<=length_bytes<=4 and len(der)>=2+length_bytes and der[2]!=0,"Invalid DER leaf length")
+        content_len=int.from_bytes(der[2:2+length_bytes],"big");header_len=2+length_bytes
+        need(content_len>=128,"Noncanonical DER length")
+    else:
+        content_len=n;header_len=2
+    need(header_len+content_len==len(der),"Incomplete DER leaf certificate")
+    return digest_bytes(der)
+
+
+def keytool_leaf(path):
+    r=subprocess.run(["keytool","-J-Duser.language=en","-J-Duser.country=US","-printcert","-rfc","-jarfile",str(path)],
+                     check=True,capture_output=True,text=True)
+    return parse_keytool_leaf_pem(r.stdout,r.stderr)
+
+
+def signer_fingerprint(path,c=None):
+    # Caller has independently verified full ordinary JAR signature and payloads.
     if shutil.which("apksigner"):
         r=subprocess.run(["apksigner","verify","--verbose","--print-certs",str(path)],
                          check=True,capture_output=True,text=True)
-        matches=re.findall(r"(?im)^Signer #\d+ certificate SHA-256 digest:\s*([0-9a-f]{64})\s*$",r.stdout)
-        need(len(matches)==1,"Expected one verified APK signer")
-        return matches[0].lower(),"apksigner_verified"
+        sdk_fp=parse_apksigner_report(r.stdout,r.stderr)
+        if shutil.which("keytool"):
+            jar_fp=keytool_leaf(path)
+            if sdk_fp is not None:
+                need(sdk_fp==jar_fp,"SDK and JAR leaf certificate identities disagree")
+                return sdk_fp,"apksigner_verified_keytool_certificate_match"
+            need(c is not None and not path.with_suffix(path.suffix+".idsig").exists(),
+                 "Cannot establish plain v1-only signer certificate identity")
+            with zipfile.ZipFile(path,"r") as z:ordinary_v1_layout(z,c)
+            return jar_fp,"apksigner_v1_verified_keytool_certificate"
+        need(sdk_fp is not None,"No SDK certificate digest or independent keytool certificate")
+        return sdk_fp,"apksigner_verified"
     if shutil.which("keytool"):
-        r=subprocess.run(["keytool","-J-Duser.language=en","-J-Duser.country=US","-printcert","-jarfile",str(path)],
-                         check=True,capture_output=True,text=True)
-        need(len(re.findall(r"(?im)^Signer #\d+:",r.stdout))==1,"Expected one JAR signer")
-        matches=re.findall(r"(?im)^\s*SHA256:\s*([0-9a-f:]{95})\s*$",r.stdout)
-        need(len(matches)>=1,"Signer fingerprint unavailable")
-        fingerprint=matches[0].replace(":","").lower()
-        need(len(fingerprint)==64,"Malformed signer fingerprint")
-        return fingerprint,"jar_verified_keytool_certificate"
-    return None,"android_signer_verification_unavailable"
+        return keytool_leaf(path),"jar_verified_keytool_certificate"
+    raise ValueError("No ordinary signer certificate identity tool available")
 
 
 def ordinary_v1_layout(z,c):
@@ -445,9 +545,40 @@ def control_fingerprint(control,c,p):
         need(len(c.entries(z))==162 and z.getinfo(NATIVE).file_size==p.original_size
              and digest_bytes(z.read(NATIVE))==p.before_sha,"Comparator is not same original native")
     jarsigner_verify(control)
-    fp,status=signer_fingerprint(control)
+    fp,status=signer_fingerprint(control,c)
     need(fp is not None,"Existing control certificate comparison unavailable")
     return fp,status
+
+
+def local_signer_preflight(original,c):
+    """Small disposable signature-format check; never a playable/install step."""
+    need(shutil.which("jarsigner") and shutil.which("keytool"),
+         "Existing ordinary jarsigner and keytool are required for local signer preflight")
+    # APK verifier needs binary AndroidManifest min-SDK metadata. Read only
+    # this supplied local entry, not assets/code, to test a non-game fixture.
+    with zipfile.ZipFile(original,"r") as z:
+        c.entries(z)
+        info=z.getinfo("AndroidManifest.xml")
+        need(0<info.file_size<=2*1024**2,"Unsupported local manifest size for signer preflight")
+        manifest=z.read(info)
+    disposable_password=secrets.token_hex(16) # synthetic key ONLY, never owner's password.
+    with tempfile.TemporaryDirectory(prefix="cf-disposable-signer-check-") as td:
+        work=Path(td);key=work/"disposable.p12";fixture=work/"SIGNING-TEST-ONLY.apk"
+        with zipfile.ZipFile(fixture,"w",compression=zipfile.ZIP_DEFLATED) as z:
+            z.writestr("AndroidManifest.xml",manifest)
+            z.writestr("assets/signing-check-fixture.txt",b"Non-game synthetic signing fixture. Never install.")
+        subprocess.run(["keytool","-genkeypair","-alias","fixture","-keyalg","RSA","-keysize","2048",
+                        "-validity","2","-storetype","PKCS12","-dname","CN=Disposable CF signer-output test",
+                        "-keystore",str(key),"-storepass",disposable_password,"-keypass",disposable_password],
+                       check=True,capture_output=True,text=True)
+        subprocess.run(["jarsigner","-sigalg","SHA256withRSA","-digestalg","SHA-256","-keystore",str(key),
+                        "-storepass",disposable_password,"-keypass",disposable_password,str(fixture),"fixture"],
+                       check=True,capture_output=True,text=True)
+        jarsigner_verify(fixture)
+        fp,status=signer_fingerprint(fixture,c)
+        need(fp is not None,"Disposable signer preflight found no verified certificate identity")
+    print("Signing-tool compatibility preflight passed; disposable fixture deleted.",file=sys.stderr)
+    return status
 
 
 def stat_id(path):
@@ -476,6 +607,7 @@ def run(original,output,keystore,alias,control=None):
     recovery=c.checked_original(original)
     need(shutil.disk_usage(output.parent).free>=2*c.APK_SIZE+256*1024**2,
          "Require about 2.4 GB extra free space beside original")
+    signer_preflight="existing_control_verified" if control is not None else local_signer_preflight(original,c)
     owned=[]
     try:
         with tempfile.TemporaryDirectory(prefix=".cf-phase2-",dir=output.parent) as tmp:
@@ -499,7 +631,7 @@ def run(original,output,keystore,alias,control=None):
             need(before_proof["candidate_sha256"]==after_proof["candidate_sha256"],"Native verifier disagreement")
             checked_identity=stat_id(packed)
             jarsigner_verify(packed)
-            fp,sig_status=signer_fingerprint(packed)
+            fp,sig_status=signer_fingerprint(packed,c)
             need(stat_id(packed)==checked_identity,"Signed APK changed during certificate verification")
             if control_fp is not None:
                 need(fp==control_fp and stat_id(control)==control_before,"Control signer/source changed or differs")
@@ -529,6 +661,7 @@ def run(original,output,keystore,alias,control=None):
                   "phase2_native_diff_verified":True,"local_JAR_signed_package_verified":True,
                   "known_stale_bundle_crc_normalized_after_payload_hash_check":True,
                   "stored_zip_geometry":g,"jar_signature_verified":True,"apk_signer_check":sig_status,
+                  "signer_compatibility_preflight":signer_preflight,
                   "signer_certificate_sha256":fp,"control_certificate_match":True if control_fp else None,
                   "control_certificate_check":control_verification,"control_full_payload_equivalence_verified":False,
                   "debug_only":True,"new_unwind_coverage_verified":False,

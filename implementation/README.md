@@ -9,7 +9,7 @@ The branch's local package source does not introduce new bot AI, aiming techniqu
 
 ## Pinned source and recipe
 
-- `build_phase2_package.py` SHA-256 **57e0f2a29cdcef735466f4d2735494f51ffe9137eadd6b8cd50a53f7a41c22ae**.
+- `build_phase2_package.py` SHA-256 **a7610ffe1e97132b746cb5733b40aa5d23577c6d91f158869aab2489be205791**.
 - `build_packaging_control.py` byte-identical authored dependency from [b139b8e6](https://github.com/despairarc000/cfmobileoffline/blob/b139b8e6a8f01efe2418b7288e992098710bd146/implementation/termux/build_packaging_control.py), SHA-256 `a7c4747d92d5742103965a0cb71d6d8a71eea2542cfc8e47e38a822dff2d144c`.
 - `transform_phase2_elf.py` and `manifest.json` exact authored copies from [ecebf47f21458ce8d4c466fb64708cd4e8674e94](https://github.com/despairarc000/cfmobileoffline/tree/ecebf47f21458ce8d4c466fb64708cd4e8674e94/implementation), SHA-256 respectively `7327a1f545118ee981faa53fdd054747e3463a88cf21d9367b4f23fe53285773` and `258166d57ae5f35f4dd4bfc3dbdf9d33885720730b6ee4675268fafc72090eeb`.
 - `tests/test_transform_phase2_elf.py` exact authored synthetic fixture from the same commit. No vendor file in this branch.
@@ -43,4 +43,14 @@ Packaging suite:
 python3 -B -m unittest discover -s implementation/tests -p test_build_phase2_package.py -v
 ```
 
-45/45 host synthetic fixtures passed, including exact published combined transformer's authored synthetic package integration and three component mutation refusals. Common ZIP/sign/ordinary-v1 alignment proof functions are byte-identical to old b140d8e helper path; production loader pin/manifest identities verified before publish. No actual native payload, game APK, cryptographic signing key, SDK or phone operation executed in this lane. Actual owner package candidate SHA, ordinary signer results, native loader, marker and gameplay guard outcomes pending.
+54/54 host synthetic fixtures passed, including exact published combined transformer's authored synthetic package integration and three component mutation refusals. Common ZIP/sign/ordinary-v1 alignment proof functions are byte-identical to old b140d8e helper path; production loader pin/manifest identities verified before publish. No actual native payload, game APK, cryptographic signing key, SDK or phone operation executed in this lane. Actual owner package candidate SHA, ordinary signer results, native loader, marker and gameplay guard outcomes pending.
+
+## Signer verification compatibility update
+
+Owner previously reported refusal `Expected one verified APK signer` after the older narrow apksigner stdout digest parser. The old signed-control file is no longer present. The reported SDK CLI version `0.9` is also the version string in current [AOSP ApkSignerTool](https://android.googlesource.com/platform/tools/apksig/+/master/src/apksigner/java/com/android/apksigner/ApkSignerTool.java). Actual failed candidate display output was not captured, so the exact cause is not promoted to an observed invalid-certificate claim.
+
+Revised source requires positive normal SDK v1 verification if SDK available, one signer and no conflicting/unexpected modern scheme or negative report. It compares a standard SDK digest (ordinary contiguous/colon/space forms, both streams) to independently hashed keytool RFC leaf DER. If verified v1 one-signer count is explicit but display digest absent, plain JAR/v1 archive layout plus previous full JAR signature verification and independently read one-signer DER leaf are necessary. Nonzero SDK return, malformed/conflicting/multiple/unknown identity, no normal certificate verifier and signature failures are all refusals. Android compatibility remains unproven. It never skips optional supplied control certificate comparison.
+
+With no control supplied, the same normal verifier is first exercised on a tiny disposable local non-game signing fixture (only local original manifest entry and dummy text; random temporary key, no owner's password; all deleted). This preflight catches local tool incompatibility before gigabyte repack. Then the actual complete APK is signed with the owner's existing key as before. No candidate output from a failed run is accepted or installed.
+
+Additional synthetic cases exercise SDK stdout/stderr variants, duplicate identical display lines vs multiple/conflicting signers, positive one-signer v1-only digest fallback, negative/unknown reports, tool nonzero errors, malformed certificate PEM/DER, independent leaf mismatch, and absent normal cert tooling. Actual OpenJDK 21 standard jarsigner (via jdk.jartool module) signed a disposable synthetic JAR: derived leaf DER SHA256 matched keytool textual SHA256; signing that synthetic archive with a second throwaway key produced two signer chains. Actual SDK tool and owner APK/device were not available in this host lane. No native transformer/dependency/manifest was changed.

@@ -1,5 +1,7 @@
 """Synthetic ZIP/ELF only. No protected payloads, signing keys or actual game input."""
 import hashlib
+import base64
+import subprocess
 import io
 from pathlib import Path
 import struct
@@ -300,20 +302,78 @@ class SignTests(unittest.TestCase):
         for output in ("no verification","jar verified. Warning: unsigned entries"):
             with mock.patch.object(a.subprocess,"run",return_value=types.SimpleNamespace(stdout=output,stderr="")):
                 with self.assertRaises(ValueError):a.jarsigner_verify(Path("mock.apk"))
+    def sdk_report(self,digest=None,signers=1):
+        base="Verifies\nVerified using v1 scheme (JAR signing): true\nVerified using v2 scheme (APK Signature Scheme v2): false\nNumber of signers: "+str(signers)+"\n"
+        return base+("Signer #1 certificate SHA-256 digest: "+digest+"\n" if digest else "")
+    def leaf(self,chain=False):
+        # Deliberately fake DER-sequence shape, not an X.509 or actual signature.
+        der=b"\x30\x03\x02\x01\x01"
+        txt="Signer #1:\nCertificate #1:\n-----BEGIN CERTIFICATE-----\n"+base64.b64encode(der).decode()+"\n-----END CERTIFICATE-----\n"
+        if chain:txt+="Certificate #2:\n-----BEGIN CERTIFICATE-----\nMAMCAQI=\n-----END CERTIFICATE-----\n"
+        return h(der),txt
     def test_apksigner_fingerprint_standard(self):
-        fingerprint="a"*64
-        with mock.patch.object(a.shutil,"which",return_value="/mock"),mock.patch.object(a.subprocess,"run",return_value=types.SimpleNamespace(stdout="Signer #1 certificate SHA-256 digest: "+fingerprint+"\n")):
-            self.assertEqual(a.signer_fingerprint(Path("mock.apk")),(fingerprint,"apksigner_verified"))
-    def test_wrong_or_multiple_apk_signers_refused(self):
-        with mock.patch.object(a.shutil,"which",return_value="/mock"),mock.patch.object(a.subprocess,"run",return_value=types.SimpleNamespace(stdout="Signer #1 certificate SHA-256 digest: "+"a"*64+"\nSigner #2 certificate SHA-256 digest: "+"b"*64+"\n")):
-            with self.assertRaises(ValueError):a.signer_fingerprint(Path("mock.apk"))
+        fp,pem=self.leaf()
+        with mock.patch.object(a.shutil,"which",return_value="/mock"),mock.patch.object(a.subprocess,"run",side_effect=[
+            types.SimpleNamespace(stdout=self.sdk_report(fp),stderr=""),
+            types.SimpleNamespace(stdout=pem,stderr="")]):
+            self.assertEqual(a.signer_fingerprint(Path("mock.apk"),c),(fp,"apksigner_verified_keytool_certificate_match"))
+    def test_sdk_stderr_colon_digest_and_duplicate_identical_labels(self):
+        digest="ab"*32;colon=":".join(["AB"]*32)
+        stdout=self.sdk_report()
+        line=" \x1b[32mSigner #1 certificate SHA256 fingerprint: "+colon+"\x1b[0m\r\n"
+        self.assertEqual(a.parse_apksigner_report(stdout,line+line),digest)
+    def test_sdk_multiple_or_conflicting_signer_refused(self):
+        for text in (self.sdk_report("a"*64,2),
+                     self.sdk_report("a"*64)+"Signer #2 certificate SHA-256 digest: "+"b"*64+"\n",
+                     self.sdk_report("a"*64)+"Signer #1 certificate SHA-256 digest: "+"b"*64+"\n"):
+            with self.assertRaises(ValueError):a.parse_apksigner_report(text,"")
+    def test_sdk_unverified_or_unrecognized_cannot_fallback(self):
+        for text in ("usage: apksigner verify --verbose --print-certs",
+                     "Signer #1 certificate SHA-256 digest: "+"a"*64,
+                     self.sdk_report()+"DOES NOT VERIFY\n",
+                     self.sdk_report()+"ERROR: invalid signature\n",
+                     self.sdk_report().replace("true","false")):
+            with self.assertRaises(ValueError):a.parse_apksigner_report(text,"")
+    def test_sdk_modern_scheme_refused_for_v1_recipe(self):
+        with self.assertRaises(ValueError):a.parse_apksigner_report(
+            self.sdk_report().replace("v2): false","v2): true"),"")
+    def test_sdk_missing_digest_requires_positive_explicit_count(self):
+        self.assertIsNone(a.parse_apksigner_report(self.sdk_report(),""))
+        with self.assertRaises(ValueError):a.parse_apksigner_report("Verifies\nVerified using v1 scheme (JAR signing): true\n","")
+    def test_missing_sdk_digest_uses_verified_v1_jar_leaf(self):
+        fp,pem=self.leaf()
+        with mock.patch.object(a.shutil,"which",return_value="/mock"),mock.patch.object(a.subprocess,"run",side_effect=[
+            types.SimpleNamespace(stdout=self.sdk_report(),stderr=""),types.SimpleNamespace(stdout=pem,stderr="")]), \
+            mock.patch.object(a.Path,"exists",return_value=False),mock.patch.object(a.zipfile,"ZipFile"), \
+            mock.patch.object(a,"ordinary_v1_layout") as plain:
+            self.assertEqual(a.signer_fingerprint(Path("mock.apk"),c),(fp,"apksigner_v1_verified_keytool_certificate"))
+            plain.assert_called_once()
+    def test_sdk_failure_never_skips_to_java(self):
+        with mock.patch.object(a.shutil,"which",return_value="/mock"),mock.patch.object(a.subprocess,"run",
+            side_effect=subprocess.CalledProcessError(1,"apksigner")) as call, mock.patch.object(a,"keytool_leaf") as kt:
+            with self.assertRaises(subprocess.CalledProcessError):a.signer_fingerprint(Path("mock.apk"),c)
+            kt.assert_not_called()
+    def test_sdk_and_jar_identity_mismatch_refused(self):
+        fp,pem=self.leaf()
+        with mock.patch.object(a.shutil,"which",return_value="/mock"),mock.patch.object(a.subprocess,"run",side_effect=[
+            types.SimpleNamespace(stdout=self.sdk_report("0"*64),stderr=""),types.SimpleNamespace(stdout=pem,stderr="")]):
+            with self.assertRaisesRegex(ValueError,"identities disagree"):a.signer_fingerprint(Path("mock.apk"),c)
     def test_keytool_fingerprint_without_apksigner_standard(self):
-        text="Signer #1:\nCertificate #1:\n SHA256: "+":".join(["AB"]*32)+"\n"
-        with mock.patch.object(a.shutil,"which",side_effect=[None,"/mock"]),mock.patch.object(a.subprocess,"run",return_value=types.SimpleNamespace(stdout=text)):
-            self.assertEqual(a.signer_fingerprint(Path("mock.apk")),("ab"*32,"jar_verified_keytool_certificate"))
-    def test_no_certificate_detector_labeled_unavailable(self):
+        fp,pem=self.leaf(True)
+        with mock.patch.object(a.shutil,"which",side_effect=[None,"/mock"]),mock.patch.object(a.subprocess,"run",return_value=types.SimpleNamespace(stdout=pem,stderr="")):
+            self.assertEqual(a.signer_fingerprint(Path("mock.apk"),c),(fp,"jar_verified_keytool_certificate"))
+    def test_keytool_multiple_signers_and_corrupt_leaf_refused(self):
+        _,pem=self.leaf()
+        for text in (pem+pem.replace("Signer #1:","Signer #2:",1),pem.replace("MAMCAQE=","bad#base64"),
+                     pem.replace("Certificate #1:","Certificate #2:"),pem.replace("Signer #1:","Other:")):
+            with self.assertRaises(ValueError):a.parse_keytool_leaf_pem(text,"")
+    def test_no_certificate_detector_refused_instead_of_unknown(self):
         with mock.patch.object(a.shutil,"which",return_value=None):
-            self.assertEqual(a.signer_fingerprint(Path("mock.apk")),(None,"android_signer_verification_unavailable"))
+            with self.assertRaises(ValueError):a.signer_fingerprint(Path("mock.apk"),c)
+    def test_preflight_missing_signer_tools_refused_before_owner_read(self):
+        with mock.patch.object(a.shutil,"which",return_value=None),mock.patch.object(a.zipfile,"ZipFile") as z:
+            with self.assertRaises(ValueError):a.local_signer_preflight(Path("owner.apk"),c)
+            z.assert_not_called()
     def test_no_zipalign_realign_requires_preexisting_valid_signature(self):
         with mock.patch.object(a.shutil,"which",return_value=None),mock.patch.object(a,"geometry",return_value={"all_stored_aligned":False,"native_stored_count":6,"misaligned_count":1}),mock.patch.object(a,"jarsigner_verify",side_effect=ValueError("not signed")),mock.patch.object(a,"ordinary_v1_realign") as repack:
             with self.assertRaises(ValueError):a.signed_alignment(Path("mock.apk"),Path("mockdir"),c)
