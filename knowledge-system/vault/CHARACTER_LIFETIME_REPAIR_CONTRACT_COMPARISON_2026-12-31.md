@@ -4,6 +4,8 @@
 
 Baseline `51a41dcc55da7bf47c667f709b98431b851a233e`; original owner APK `96bbd6f3…e5209`, prior documentation only. [Team lifetime/scheduler census](TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md) distinguishes same-name timers and coroutine owners; [original match lifecycle atlas](ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md) distinguishes manager paths; [retained life audit](ORIGINAL_BOT_LIFETIME_DEEP_AUDIT_2026-12-31.md) already demonstrated conditional FFA and melee old callbacks; [cross-mode oracles](CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.md) establishes what observations distinguish models. The prior team [death candidate](https://github.com/despairarc000/cfmobileoffline/commit/c342c3e) is held after [QA](https://github.com/despairarc000/cfmobileoffline/commit/5d0a19a) disagreed on 12 ended/unknown scope cases, and [spawn candidate](https://github.com/despairarc000/cfmobileoffline/commit/f3e94fe) remains unshipped. No prior host cases rerun. No game modification, raw vendor content, APK, Android or live performance experiment.
 
+> **Independent follow-up:** [feasibility and adapter review](CHARACTER_LIFETIME_CONTRACT_FEASIBILITY_2026-12-31.md) identifies unproven runtime authority and three additional synthetic interface gaps; no deployment is justified by the authored 1,312-case suite.
+
 ## Competing contracts and why they differ
 
 | Contract | Problem it claims to solve | Counterpressure |
@@ -40,7 +42,7 @@ In other modes, the same questions are useful, not the same controller/field/ope
 
 ## Reproducible synthetic comparison
 
-[Fixture runner](../evidence/diagnostics/compare_character_lifetime_contracts_2026_12_31.cjs) needs only Node.js. From a checkout containing this report:
+[Fixture runner](https://github.com/despairarc000/cfmobileoffline/blob/f31f64d20cd015c2d9758bf65c93b995481f5cd5/knowledge-system/evidence/diagnostics/compare_character_lifetime_contracts_2026_12_31.cjs) needs only Node.js. Run from a checkout of the pinned research commit `f31f64d20cd015c2d9758bf65c93b995481f5cd5` (the docs-only main need not contain the runner):
 
 ```sh
 node knowledge-system/evidence/diagnostics/compare_character_lifetime_contracts_2026_12_31.cjs

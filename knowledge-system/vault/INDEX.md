@@ -6,6 +6,8 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 
 ## Original in-game AI deep audit
 
+- [Death/respawn contract feasibility](CHARACTER_LIFETIME_CONTRACT_FEASIBILITY_2026-12-31.md) — original owner crosswalk, matched terminal-vs-intermediate boundaries, held release gate and independent adapter findings.
+
 - [Death/respawn candidate contracts](CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.md) — 277 synthetic scenarios comparing cancellation, lifetime keys, readiness and mode-specific disposition; no original-game integration.
 
 - [Owner’s single-match observation card](OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md) — optional text-only game QA on the existing installation, with explicit observation and causation limits.

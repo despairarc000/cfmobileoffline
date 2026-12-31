@@ -336,9 +336,17 @@
       "files": [
         "knowledge-system/vault/CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.md",
         "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.json",
-        "knowledge-system/evidence/diagnostics/compare_character_lifetime_contracts_2026_12_31.cjs",
         "knowledge-system/vault/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md",
         "knowledge-system/vault/CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "character life repair original authority crosswalk narrow timed end admission terminal score outcome post result valid elimination cleanup held candidates and unresolved adapter gaps",
+      "files": [
+        "knowledge-system/vault/CHARACTER_LIFETIME_CONTRACT_FEASIBILITY_2026-12-31.md",
+        "knowledge-system/vault/CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md",
+        "knowledge-system/vault/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md"
       ]
     }
   ]

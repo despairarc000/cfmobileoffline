@@ -344,6 +344,13 @@
       "label": "277 synthetic character-life histories and 1312 contract probes per candidate",
       "path": "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.json",
       "evidence": "synthetic-fixture-comparison-only"
+    },
+    {
+      "id": "character_lifetime_contract_feasibility_20261231",
+      "kind": "finding",
+      "label": "Feasibility limits and original authority crosswalk for death/respawn contract",
+      "path": "knowledge-system/vault/CHARACTER_LIFETIME_CONTRACT_FEASIBILITY_2026-12-31.md",
+      "evidence": "prior-original-evidence-crosswalk-and-independent-synthetic-review-not-game-implementation"
     }
   ],
   "edges": [
@@ -911,6 +918,21 @@
       "from": "character_lifetime_contract_comparison_20261231",
       "to": "cross_mode_state_ownership_oracles_20261231",
       "relation": "uses-mode-specific-observation-criteria"
+    },
+    {
+      "from": "character_lifetime_contract_feasibility_20261231",
+      "to": "character_lifetime_contract_comparison_20261231",
+      "relation": "qualifies"
+    },
+    {
+      "from": "character_lifetime_contract_feasibility_20261231",
+      "to": "original_match_lifecycle_atlas_20261231",
+      "relation": "distinguishes-real-owner"
+    },
+    {
+      "from": "character_lifetime_contract_feasibility_20261231",
+      "to": "team_lifetime_scheduler_ownership_20261231",
+      "relation": "identifies-missing-runtime-authority"
     }
   ]
 }
