@@ -1,0 +1,6 @@
+# Test visual effect ownership assumptions with synthetic events
+
+1. Use already verified original flash-request and reference-reread findings, no repeating original instruction or media analysis. Selected live model-to-renderer binding remains unknown.
+2. Compare minimal object-level enable/disable, captured reference, per-bind/latest event owner, and independent pulse-instance contracts with abstract events. Model actual presentation as unknown unless independently observed.
+3. Predeclare synthetic acceptance cases: overlapping requests, repeated activation (no-op), duplicates/out-of-order arrivals, late completion across bind or life changes, current vs captured reference, pointer reuse, two owners aliasing a target, teardown versus late cleanup, and unknown binding or unsupported pulse behavior. Preserve explicit assumptions about ownership, monotonic admission and timebase. Probe bounded permutations and mutants for need of each token dimension.
+4. Record cases and counts, failure modes, cost/limitations and smallest safe observation threshold. Never choose or edit gameplay behavior; actual visual streak remains unresolved. Include reproducible test-only source, report and receipt; verify branch, links and provenance.
