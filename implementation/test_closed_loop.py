@@ -1,7 +1,7 @@
 """Synthetic fixture only. No original assets, engine methods or Android."""
 import unittest
 from closed_loop_bot import (
-    ACK_BY, REACTION, Cue, Executor, Goal, Hint, Policy, Receipt, Scope, Sight, Snapshot,
+    ACK_BY, REACTION, Cue, Executor, Goal, Hint, Policy, Receipt, Scope, Sight, Snapshot, Track, Belief,
 )
 
 S=Scope('test-scene',1,0,1,1)
@@ -10,6 +10,9 @@ B=Cue('amber','ground')
 C=Cue('green','ground')
 UP=Cue('blue','upper')
 ROUTES=frozenset((A,B,C))
+T=Track(S.scene,S.round,1,1)
+def event(seq,at,kind,target=None,cue=None,observer=S):
+    return Sight(seq,at,kind,T if target=='avatar' else target,cue,observer)
 class World:
     """Private fixture state never appears in Snapshot; movement evolves only from accepted offers."""
     def __init__(self,hidden=B,sticky=False):
@@ -78,15 +81,15 @@ def run_world(hidden=B, reveal=True):
     for now in range(0,6000,100):
         # Three separate observable appearances at the same cue.
         if 0<=now<=400 or 800<=now<=1200 or 1600<=now<=2000:
-            obs=Sight(now//100,now,'seen','avatar',A)
+            obs=event(now//100,now,'seen','avatar',A)
         elif now<2100:
-            obs=Sight(now//100,now,'missed')
+            obs=event(now//100,now,'missed')
         elif reveal and w.empty:
             if revealed_at is None:
                 revealed_at=now
-            obs=Sight(now//100,now,'seen','avatar',hidden) if now<revealed_at+500 else Sight(now//100,now,'missed')
+            obs=event(now//100,now,'seen','avatar',hidden) if now<revealed_at+500 else event(now//100,now,'missed')
         else:
-            obs=Sight(now//100,now,'missed')
+            obs=event(now//100,now,'missed')
         offer=w.step(now,obs,hidden=now>=2100 and revealed_at is None)
         if revealed_at is not None and offer and offer.goal.kind=='respond' and offer.goal.cue==hidden and response_at is None:
             response_at=now
@@ -126,12 +129,12 @@ class Cases(unittest.TestCase):
     def test_continuous_and_distinct_episodes(self):
         b=self.p.belief
         for i in range(21):
-            b.update(Snapshot(i*100,Sight(i,i*100,'seen','avatar',A)))
+            b.update(Snapshot(i*100,event(i,i*100,'seen','avatar',A)))
         self.assertEqual(b.total_episodes,1)
-        b.update(Snapshot(2100,Sight(21,2100,'unchecked')))
-        self.assertEqual(b.visible,'avatar')
-        b.update(Snapshot(2300,Sight(22,2300,'missed')))
-        b.update(Snapshot(2400,Sight(23,2400,'seen','avatar',A)))
+        b.update(Snapshot(2100,event(21,2100,'unchecked')))
+        self.assertEqual(b.visible,T)
+        b.update(Snapshot(2300,event(22,2300,'missed')))
+        b.update(Snapshot(2400,event(23,2400,'seen','avatar',A)))
         self.assertEqual(b.total_episodes,2)
         self.assertFalse(b.reaction_ready(2400))
         self.assertEqual(b.estimate(2400),A)
@@ -173,7 +176,8 @@ class Cases(unittest.TestCase):
         self.assertFalse(other.request_stock(True))
         self.assertFalse(self.port.stock)
         self.p.receive(Receipt(a.token,'released',0,quiet=True))
-        self.assertTrue(other.request_stock(True))
+        self.assertFalse(other.request_stock(True))
+        self.assertTrue(self.p.request_stock(True))
         self.assertIsNone(self.tick(1,routes=ROUTES))
     def test_stuck_bounded(self):
         key=Goal('roam',A)
@@ -235,34 +239,34 @@ class Cases(unittest.TestCase):
         self.p.receive(Receipt(a.token,'released',self.p.now,quiet=True))
         self.assertTrue(self.p.request_stock(True))
     def test_fresh_sight_reappearance(self):
-        self.tick(0,Sight(0,0,'seen','avatar',A))
-        self.p.belief.update(Snapshot(100,Sight(1,100,'missed')))
-        self.tick(3900,Sight(2,3900,'seen','avatar',B))
+        self.tick(0,event(0,0,'seen','avatar',A))
+        self.p.belief.update(Snapshot(100,event(1,100,'missed')))
+        self.tick(3900,event(2,3900,'seen','avatar',B))
         self.assertFalse(self.p.belief.reaction_ready(3900))
-        self.p.belief.update(Snapshot(4100,Sight(3,4100,'seen','avatar',B)))
-        self.p.belief.update(Snapshot(4200,Sight(4,4200,'seen','avatar',B)))
+        self.p.belief.update(Snapshot(4100,event(3,4100,'seen','avatar',B)))
+        self.p.belief.update(Snapshot(4200,event(4,4200,'seen','avatar',B)))
         self.assertTrue(self.p.belief.reaction_ready(4200))
     def test_unchecked_does_not_extend_freshness(self):
         b=self.p.belief
-        b.update(Snapshot(0,Sight(0,0,'seen','avatar',A)))
-        b.update(Snapshot(100,Sight(1,100,'unchecked')))
-        b.update(Snapshot(300,Sight(2,300,'unchecked')))
+        b.update(Snapshot(0,event(0,0,'seen','avatar',A)))
+        b.update(Snapshot(100,event(1,100,'unchecked')))
+        b.update(Snapshot(300,event(2,300,'unchecked')))
         self.assertIsNone(b.visible)
         self.assertEqual(b.estimate(300),A)
-        b.update(Snapshot(301,Sight(1,301,'seen','avatar',B)))
+        b.update(Snapshot(301,event(1,301,'seen','avatar',B)))
         self.assertIsNone(b.visible)
     def test_successful_roam_cannot_repeat_forever(self):
         w=World()
         for now in range(0,4000,100):
-            w.step(now,Sight(now//100,now,'missed'))
+            w.step(now,event(now//100,now,'missed'))
         self.assertGreaterEqual(len(w.arrived),3)
         self.assertEqual(set(w.arrived[:3]),set(ROUTES))
         self.assertTrue(all(a!=b for a,b in zip(w.arrived,w.arrived[1:])))
     def test_completion_not_arrival_guarantee(self):
         b=self.p.belief
-        b.update(Snapshot(0,Sight(0,0,'seen','avatar',A)))
-        b.update(Snapshot(100,Sight(1,100,'missed')))
-        a=self.port.offer(S,Goal('inspect',A),100)
+        b.update(Snapshot(0,event(0,0,'seen','avatar',A)))
+        b.update(Snapshot(100,event(1,100,'missed')))
+        a=self.port.offer(S,Goal('inspect',A),100,self.p.claim,b.estimate_evidence(100))
         self.p.now=100
         self.ack(a)
         self.ack(a,'done',route=UP,empty=True,quiet=True)
@@ -276,6 +280,150 @@ class Cases(unittest.TestCase):
         self.assertIsNone(self.tick(500,urgent=True))
         self.assertEqual(self.port.lease.phase,'draining')
         self.assertEqual(self.ack(a,'done',quiet=True),'obsolete')
+
+    def test_redteam_malformed_seen_cannot_refresh(self):
+        b=self.p.belief
+        b.update(Snapshot(0,event(0,0,'seen',T,A)))
+        for n,t in enumerate((200,400,600,800,1000),1):
+            b.update(Snapshot(t,event(n,t,'seen',None,None)))
+        self.assertIsNone(b.visible)
+        self.assertEqual(b.sight_at,0)
+        self.assertEqual(b.last_at,0)
+        self.assertFalse(b.reaction_ready(1000))
+    def test_redteam_duplicate_policy_cannot_drain_or_receive(self):
+        p=self.p; q=Policy(S,self.port)
+        o=self.tick(0,event(0,0,'seen',T,A),routes=ROUTES)
+        self.ack(o)
+        q.tick(Snapshot(1,None,routes=ROUTES))
+        self.assertIsNone(q.claim)
+        self.assertEqual(self.port.lease.phase,'running')
+        self.assertEqual(q.receive(Receipt(o.token,'released',0,quiet=True)),'ignored')
+        q.end()
+        self.assertFalse(self.port.dead)
+        self.assertEqual(self.port.lease.phase,'running')
+    def test_redteam_dead_scope_cannot_reacquire(self):
+        o=self.tick(0,routes=ROUTES); self.ack(o)
+        self.p.end()
+        self.p.receive(Receipt(o.token,'released',0,quiet=True))
+        self.assertIsNone(Policy(S,self.port).tick(Snapshot(1,None,routes=ROUTES)))
+        self.assertFalse(self.port.bind(S,S._replace(ownership=2)))
+        new=S._replace(ownership=2,birth=2)
+        self.assertTrue(self.port.bind(S,new))
+        self.assertIsNotNone(Policy(new,self.port).tick(Snapshot(1,None,routes=ROUTES)))
+    def test_redteam_denied_stock_is_pure(self):
+        o=self.tick(0,routes=ROUTES);self.ack(o)
+        self.assertFalse(self.p.request_stock(False))
+        self.assertFalse(self.p.handoff)
+        self.assertEqual(self.port.lease.phase,'running')
+        self.assertEqual(self.port.stop_requests,[])
+    def test_redteam_wrong_surface_counts_failure(self):
+        offers=[]
+        for t in range(0,3600,300):
+            o=self.tick(t,routes=frozenset((A,)))
+            if o:
+                self.ack(o)
+                if o.goal.kind=='roam':
+                    offers.append(o)
+                    self.assertEqual(self.ack(o,'done',route=UP,quiet=True),'failed')
+                else:
+                    self.ack(o,'done',quiet=True)
+        self.assertEqual(len(offers),2)
+        self.assertEqual(self.p.failed[Goal('roam',A)],2)
+        self.assertNotIn(A,self.p.visited)
+    def test_redteam_recovery_exhaustion_is_explicit_and_recoverable(self):
+        outcomes=[]
+        for t in range(0,10000,100):
+            o=self.tick(t,urgent=True,routes=ROUTES)
+            if o:
+                outcomes.append(o.goal.kind)
+                self.ack(o)
+                self.ack(o,'failed' if o.goal.kind=='recover' else 'done',quiet=True)
+        self.assertEqual(outcomes.count('recover'),2)
+        self.assertIn('observe',outcomes)
+        self.assertEqual(self.p.status,'blocked_urgent')
+        o=self.tick(10000,urgent=False,routes=ROUTES)
+        self.assertEqual(o.goal.kind,'roam')
+        self.ack(o);self.ack(o,'done',route=o.goal.cue,quiet=True)
+        o=self.tick(10100,urgent=True,routes=ROUTES)
+        self.assertEqual(o.goal.kind,'recover')
+    def test_redteam_hint_horizon_not_refreshed_by_stream(self):
+        orig=S._replace(actor=1)
+        offers=[]
+        for t in range(0,12000,100):
+            o=self.tick(t,hints=(Hint(orig,t//100,t,B),),routes=ROUTES)
+            if o:
+                offers.append((t,o.goal.kind))
+                self.ack(o)
+                self.ack(o,'done',route=o.goal.cue,quiet=True)
+        self.assertIn('inspect',[g for _,g in offers])
+        self.assertTrue(all(t<600 for t,g in offers if g=='watch'))
+    def test_redteam_large_route_rotation(self):
+        routes=frozenset(Cue('c%02d'%i,'ground') for i in range(40))
+        arrived=[]
+        for t in range(0,90000,600):
+            o=self.tick(t,routes=routes)
+            self.assertIsNotNone(o)
+            self.ack(o)
+            self.ack(o,'done',route=o.goal.cue,quiet=True)
+            arrived.append(o.goal.cue)
+        self.assertEqual(set(arrived[:40]),routes)
+        self.assertEqual(len(set(arrived[-20:])),20)
+        self.assertLessEqual(len(self.p.visited),32)
+    def test_redteam_zero_time_and_observer_generation(self):
+        b=self.p.belief
+        for i in range(16):
+            b.update(Snapshot(0,event(i,0,'seen' if i%2==0 else 'missed',T,A)))
+        self.assertEqual(b.total_episodes,1)
+        b.update(Snapshot(100,event(16,100,'missed',observer=S._replace(ownership=0))))
+        self.assertEqual(b.visible,T)
+        b.update(Snapshot(110,event(17,110,'seen',T._replace(birth=2),B)))
+        self.assertEqual(b.visible,T._replace(birth=2))
+        b.update(Snapshot(120,event(18,120,'seen',T,A)))
+        self.assertEqual(b.visible,T._replace(birth=2))
+        self.assertEqual(b.last,B)
+    def test_redteam_delayed_inspection_does_not_consume_new_revision(self):
+        b=self.p.belief
+        b.update(Snapshot(0,event(0,0,'seen',T,A)))
+        b.update(Snapshot(100,event(1,100,'missed')))
+        o=self.port.offer(S,Goal('inspect',A),100,self.p.claim,b.estimate_evidence(100))
+        self.p.now=100;self.ack(o)
+        # Observation changed after offer; old completion delivery is delayed until 700ms.
+        b.update(Snapshot(500,event(2,500,'seen',T,A)))
+        b.update(Snapshot(600,event(3,600,'missed')))
+        self.p.now=700
+        self.assertEqual(self.p.receive(Receipt(o.token,'done',400,route=A,empty=True,quiet=True)),'done')
+        self.assertEqual(self.p.completed_revision[A].at,0)
+        self.assertEqual(b.estimate(1250),A)
+        self.assertIn(Goal('inspect',A),[g for _,g in self.p.choices(Snapshot(1400,None,routes=ROUTES),b.estimate_evidence(1400))])
+    def test_redteam_new_hint_revision_allows_reinspection(self):
+        orig=S._replace(actor=1); h=Hint(orig,1,0,B)
+        b=self.p.belief;b.update(Snapshot(0,None,(h,)))
+        first=self.port.offer(S,Goal('inspect',B),0,self.p.claim,b.estimate_evidence(0))
+        self.ack(first);self.p.now=200
+        self.ack(first,'done',route=B,empty=True,quiet=True)
+        h2=Hint(orig,2,900,B)
+        b.update(Snapshot(900,None,(h2,)))
+        self.assertEqual(b.estimate(900),B)
+        self.assertIn(Goal('inspect',B),[g for _,g in self.p.choices(Snapshot(900,None,(h2,),ROUTES),b.estimate_evidence(900))])
+    def test_redteam_new_tracks_do_not_inherit_pattern(self):
+        b=self.p.belief
+        for i,t in enumerate((0,400,800)):
+            b.update(Snapshot(t,event(i*2,t,'seen',T,A)))
+            b.update(Snapshot(t+100,event(i*2+1,t+100,'missed')))
+        self.assertEqual(b.estimate(900),A)
+        other=T._replace(birth=2)
+        b.update(Snapshot(1000,event(6,1000,'seen',other,B)))
+        b.update(Snapshot(1100,event(7,1100,'missed')))
+        self.assertEqual(b.estimate(1100),B)
+    def test_redteam_observer_stamp_required_and_non_sight_freshness(self):
+        b=self.p.belief
+        b.update(Snapshot(0,Sight(1,0,'seen',T,A)))
+        self.assertIsNone(b.visible)
+        b.update(Snapshot(100,event(2,100,'seen',T,A)))
+        b.update(Snapshot(200,event(3,200,'unchecked')))
+        self.assertEqual(b.sight_at,100)
+        b.update(Snapshot(500,event(4,500,'unchecked')))
+        self.assertIsNone(b.visible)
 
 def demonstration():
     import json

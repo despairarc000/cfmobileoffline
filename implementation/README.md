@@ -12,8 +12,9 @@ The test executable instantiates the original model and a virtual fixture owner.
 
 ## Files
 - closed_loop_bot.py: immutable inputs, belief, one-intent selector, sole serialized executor and lifetime-qualified lease.
-- test_closed_loop.py: 16 independent unittest methods, including a closed loop and paired hidden-route control.
+- test_closed_loop.py: 29 unittest methods (16 initial scenarios plus 13 independent red-team regression families), including a closed loop and paired hidden-route control.
 - trace.json: deterministic fixture output from actual host execution.
-- HOST_TEST_RECEIPT.md: exact scope, result, previous mistakes and known gaps.
+- HOST_TEST_RECEIPT.md: historical initial result and limitations at 32fa7e2.
+- HOST_REDTEAM_RECEIPT.md: independent counterexamples, contract changes and current result.
 
-The initial reference is intentionally small. Its cue keys are synthetic known surface identities, its single observed target identifier must be an opaque lifetime-aware identity in any eventual adapter, its owner scopes must be provided by an external authority, its simplified route and receipt fields are trusted fixture inputs, and there is no concurrent engine implementation. It does not establish movement, performance, fun, realism, or deployability in the game.
+The initial reference is intentionally small. Its cue keys are synthetic known surface identities, its observed target and observer explicitly require distinct externally supplied lifetime-aware stamps, its executor grants only a single registered claimant per externally provided owner scope, its simplified route and receipt fields are trusted fixture inputs, and there is no concurrent engine implementation. It does not establish movement, performance, fun, realism, or deployability in the game.
