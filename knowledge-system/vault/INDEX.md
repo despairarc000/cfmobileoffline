@@ -7,6 +7,7 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 ## Original in-game AI deep audit
 
 - [Six-issue repair acceptance decisions](REPAIR_ACCEPTANCE_DECISIONS_2026-12-31.md) — pick a single observable contrast, its positive/negative controls and safe stop/rollback; no release authorized.
+- [Release gate authority addendum](REPAIR_ACCEPTANCE_AUTHORITY_ADDENDUM_2026-12-31.md) — eight independent model boundary failures and exact original-proof requirements; no release gate unlocked.
 
 - [Owner’s single-match observation card](OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md) — optional text-only game QA on the existing installation, with explicit observation and causation limits.
 - [Player multitouch: move, look and lift ownership](ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md) — original callback replay, conditional wrong-finger case and the first phone observation that distinguishes it.

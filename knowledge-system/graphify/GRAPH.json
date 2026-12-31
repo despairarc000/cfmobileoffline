@@ -344,6 +344,20 @@
       "label": "Synthetic readiness-rubric truth table",
       "path": "knowledge-system/evidence/manifests/REPAIR_ACCEPTANCE_DECISIONS_2026-12-31.json",
       "evidence": "authored-design-only"
+    },
+    {
+      "id": "repair_acceptance_authority_addendum_20261231",
+      "kind": "document",
+      "label": "Release gate authority and independent red-team closure",
+      "path": "knowledge-system/vault/REPAIR_ACCEPTANCE_AUTHORITY_ADDENDUM_2026-12-31.md",
+      "evidence": "additional proof admission design only"
+    },
+    {
+      "id": "repair_acceptance_authority_addendum_20261231_receipt",
+      "kind": "evidence",
+      "label": "Synthetic release gate negative fixture receipt",
+      "path": "knowledge-system/evidence/manifests/REPAIR_ACCEPTANCE_AUTHORITY_ADDENDUM_2026-12-31.json",
+      "evidence": "authored-design-only"
     }
   ],
   "edges": [
@@ -921,6 +935,16 @@
       "from": "repair_acceptance_decisions_20261231",
       "to": "original_player_multitouch_ownership_20261231",
       "relation": "uses-separate-gesture-control"
+    },
+    {
+      "from": "repair_acceptance_decisions_20261231",
+      "to": "repair_acceptance_authority_addendum_20261231",
+      "relation": "qualifies-evidence-authority"
+    },
+    {
+      "from": "repair_acceptance_authority_addendum_20261231",
+      "to": "repair_acceptance_authority_addendum_20261231_receipt",
+      "relation": "tested-rubric-not-game"
     }
   ]
 }
