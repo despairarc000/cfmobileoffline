@@ -1,0 +1,115 @@
+{
+  "actual_android_unwind_tested": false,
+  "changed_before_original_lookup": 0,
+  "changed_exact_original_lookup": 5,
+  "count_neutral_abstract_counterfactual": {
+    "eligible_adjacent_cantunwind_boundaries_after_final_duplicate": 0,
+    "eligible_for_eleven_count_neutral_boundaries": false
+  },
+  "deployment_admitted": false,
+  "duplicate_pair_comparisons": [
+    {
+      "changed_descriptor_identity": true,
+      "new_kind": "compact",
+      "new_row": 9349,
+      "old_kind": "cantunwind",
+      "old_row": 9348,
+      "rva": "0x1ea764"
+    },
+    {
+      "changed_descriptor_identity": true,
+      "new_kind": "external",
+      "new_row": 9418,
+      "old_kind": "cantunwind",
+      "old_row": 9417,
+      "rva": "0x1ede50"
+    },
+    {
+      "changed_descriptor_identity": true,
+      "new_kind": "external",
+      "new_row": 9433,
+      "old_kind": "cantunwind",
+      "old_row": 9432,
+      "rva": "0x1ee8e4"
+    },
+    {
+      "changed_descriptor_identity": false,
+      "new_kind": "external",
+      "new_row": 9455,
+      "old_kind": "external",
+      "old_row": 9455,
+      "rva": "0x1ef154"
+    },
+    {
+      "changed_descriptor_identity": true,
+      "new_kind": "cantunwind",
+      "new_row": 9536,
+      "old_kind": "external",
+      "old_row": 9537,
+      "rva": "0x1f3bb0"
+    },
+    {
+      "changed_descriptor_identity": false,
+      "new_kind": "external",
+      "new_row": 9568,
+      "old_kind": "external",
+      "old_row": 9568,
+      "rva": "0x1f46a8"
+    },
+    {
+      "changed_descriptor_identity": true,
+      "new_kind": "compact",
+      "new_row": 9594,
+      "old_kind": "cantunwind",
+      "old_row": 9593,
+      "rva": "0x1f7d9c"
+    },
+    {
+      "changed_descriptor_identity": false,
+      "new_kind": "external",
+      "new_row": 11151,
+      "old_kind": "external",
+      "old_row": 11151,
+      "rva": "0x257ca8"
+    },
+    {
+      "changed_descriptor_identity": false,
+      "new_kind": "compact",
+      "new_row": 11260,
+      "old_kind": "compact",
+      "old_row": 11260,
+      "rva": "0x25d928"
+    }
+  ],
+  "evidence": "read_only_exact_owner_index_and_authored_cfg_synthetic_unwind",
+  "frameless_only_old_sentinel_states": 99,
+  "gap_lookup_checks": 269,
+  "gap_marker_count": 2,
+  "hypothetical_table_va_equal_file_offset": "0x1082000",
+  "old_terminal_preserved": true,
+  "original_index_entries": 48929,
+  "original_rebase_semantic_counts": {
+    "cantunwind": 5593,
+    "compact": 8649,
+    "external": 34687
+  },
+  "original_start_and_before_selection_comparisons": 97840,
+  "owner_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "projected_index_bytes": 391520,
+  "projected_new_markers": 11,
+  "projected_total_entries": 48940,
+  "range_count": 9,
+  "relocated_table_materialized": false,
+  "synthetic_recipe_checks": {
+    "all_frameless_fail": 376,
+    "all_frameless_pass": 20,
+    "all_save16_fail": 20,
+    "all_save16_pass": 376,
+    "range_selected_pass": 396
+  },
+  "vendor_image_materialized": false,
+  "schema": "cf-respawn-unwind-alternative-comparison-v1",
+  "original_archive_pin": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "preflight_pin": "13e9c73f7cab982a2bd733d85d6e8e8f0d8be08a",
+  "new_unit_fixture_methods": 4
+}
