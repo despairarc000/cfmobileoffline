@@ -1,0 +1,1722 @@
+{
+  "counts": {
+    "candidate_pairs": 240,
+    "unchanged_three_way_groups": 100,
+    "histories": 360,
+    "tail_followup_omissions": 4,
+    "same_update_omissions": 8,
+    "tail_partial_admission_counterexamples": 8
+  },
+  "examples": {
+    "no_late": {
+      "stock": {
+        "requests": 1,
+        "scores": [
+          5,
+          5,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            1
+          ],
+          [
+            "audio",
+            0
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 1,
+        "scores": [
+          5,
+          5,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            1
+          ],
+          [
+            "audio",
+            0
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "same_update": {
+        "requests": 1,
+        "scores": [
+          5,
+          5,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            1
+          ],
+          [
+            "audio",
+            0
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      }
+    },
+    "late_below": {
+      "stock": {
+        "requests": 1,
+        "scores": [
+          6,
+          5,
+          10000
+        ],
+        "trace": [
+          [
+            "sprite",
+            1
+          ],
+          [
+            "audio",
+            0
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            10000
+          ],
+          [
+            "scene",
+            1
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 1,
+        "scores": [
+          6,
+          5,
+          10000
+        ],
+        "trace": [
+          [
+            "sprite",
+            1
+          ],
+          [
+            "audio",
+            0
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            10000
+          ],
+          [
+            "scene",
+            1
+          ]
+        ]
+      },
+      "same_update": {
+        "requests": 1,
+        "scores": [
+          6,
+          5,
+          10000
+        ],
+        "trace": [
+          [
+            "sprite",
+            1
+          ],
+          [
+            "audio",
+            0
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            10000
+          ],
+          [
+            "scene",
+            1
+          ]
+        ]
+      }
+    },
+    "late_threshold": {
+      "stock": {
+        "requests": 2,
+        "scores": [
+          150,
+          149,
+          10000
+        ],
+        "trace": [
+          [
+            "sprite",
+            1
+          ],
+          [
+            "audio",
+            0
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            2
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            10000
+          ],
+          [
+            "scene",
+            1
+          ],
+          [
+            "persist",
+            10000
+          ],
+          [
+            "scene",
+            1
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          10000
+        ],
+        "trace": [
+          [
+            "sprite",
+            1
+          ],
+          [
+            "audio",
+            0
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            10000
+          ],
+          [
+            "scene",
+            1
+          ]
+        ]
+      },
+      "same_update": {
+        "requests": 2,
+        "scores": [
+          150,
+          149,
+          10000
+        ],
+        "trace": [
+          [
+            "sprite",
+            1
+          ],
+          [
+            "audio",
+            0
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            2
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            10000
+          ],
+          [
+            "scene",
+            1
+          ],
+          [
+            "persist",
+            10000
+          ],
+          [
+            "scene",
+            1
+          ]
+        ]
+      }
+    },
+    "same_update": {
+      "stock": {
+        "requests": 2,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            2
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "same_update": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      }
+    },
+    "first_score": {
+      "stock": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "same_update": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      }
+    },
+    "partial_latch": {
+      "stock": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 0,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": []
+      },
+      "same_update": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      }
+    },
+    "unknown2": {
+      "stock": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "same_update": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      }
+    },
+    "unknown255": {
+      "stock": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "same_update": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      }
+    },
+    "mode7": {
+      "stock": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "same_update": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      }
+    },
+    "mode8": {
+      "stock": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "same_update": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      }
+    },
+    "owner_mismatch": {
+      "stock": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "same_update": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      }
+    },
+    "metadata_missing": {
+      "stock": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "same_update": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      }
+    },
+    "cleanup": {
+      "stock": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "same_update": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      }
+    },
+    "round_end": {
+      "stock": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "same_update": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      }
+    },
+    "dead_handle": {
+      "stock": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "tail": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      },
+      "same_update": {
+        "requests": 1,
+        "scores": [
+          150,
+          149,
+          9999
+        ],
+        "trace": [
+          [
+            "sprite",
+            0
+          ],
+          [
+            "audio",
+            2
+          ],
+          [
+            "result-request",
+            1
+          ],
+          [
+            "activate"
+          ],
+          [
+            "wait-five"
+          ],
+          [
+            "persist",
+            9999
+          ],
+          [
+            "scene",
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "evidence": "original_ARM_host_controlled_order",
+  "actual_android": false,
+  "deployment": "HOLD: no authenticated result-request/round lifetime authority; same-update alternative does not suppress later updates",
+  "prior_fixture": "6c3e2a0296655c78639f1cd33c2b28126e4ddea0",
+  "native_full_rehash_run": false,
+  "original_archive_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+  "callee_saved_stack_checked": true,
+  "provisional_reservation": "RX+0x800 through RX+0xA40; exclusive variants; conflicts stationary",
+  "no_release": true
+}
