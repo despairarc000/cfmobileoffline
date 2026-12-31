@@ -1,0 +1,47 @@
+{
+  "schema": "cf-owned-team-respawn-death-gate-review-v1",
+  "status": "host-opcode-subset-verified_not_android_approved",
+  "source": {
+    "apu": "owner-provided",
+    "apk_sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+    "native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+    "native_size": 16776768,
+    "metadata_sha256": "cfc2b0debd688f23ff5731039808c17bce6462f725314caa823724136e4d6c36",
+    "method_start": 13731760,
+    "method_end_exclusive": 13732484,
+    "method_sha256": "434f6f1de6e6168e2b5f30de73acaa0dff8134b6ab771ec40b9a2626a08d14e9"
+  },
+  "site": 13731864,
+  "original_site_sha256": "f5f360698e44cfa4fe91b6d2eb149c97880caa174e95f01cfadc3cb6757eacdb",
+  "authored_branch_hex": "f8a20dea",
+  "authored_branch_sha256": "8bbc0e80a37d4fbcb1db530c97c59de90a4597f0e9900aaee5962af637dcc3ad",
+  "guard_rva": 17306624,
+  "guard_len": 216,
+  "guard_hex": "075df20a0f502de900c00fe1500094e5000050e32c00000a0c1090e5000051e3290000ca1010d0e5010051e32600001a301090e5000051e32300000a4c2094e5010052e12000001a201090e5000051e31d00000a98250fe3f62f4fe302208fe0002092e5000052e31700000a002092e5000052e31400000a5c2092e5000052e31100000a002092e5010052e10e00001aa430d1e5000053e30b00001abb30d1e5000053e30800001a0c1094e5000051e30500000a481094e5000051e30200000a0cf02ce10f50bde81c5df2ea0cf02ce10f50bde8d05cf2ea",
+  "guard_sha256": "f02b774c4e0a24c9b5722e0095d5424a07eab8bb6befc98e4fdcad44badbb91a",
+  "tdss_slot_rva": 16714236,
+  "externals": {
+    "original_admitted": 13731876,
+    "original_epilogue": 13731868,
+    "original_death_path": 13732160
+  },
+  "guarded_mode": "respawn_only",
+  "extra_rw_size": 0,
+  "extra_imports": 0,
+  "game_data_writes": 0,
+  "wrapper_calls": 0,
+  "stack_scratch_bytes": 24,
+  "verification": {
+    "pairs": 13680,
+    "admitted_identity": 6840,
+    "missed_redirect": 216,
+    "missed_unchanged": 6624,
+    "opcode_sites_exercised": 55,
+    "negative_wrong_admission_detected": true,
+    "negative_missing_status_restore_detected": true,
+    "actual_Android": false,
+    "actual_Unity_liveness": false,
+    "new_unwind_coverage": false,
+    "actual_gameplay": false
+  }
+}
