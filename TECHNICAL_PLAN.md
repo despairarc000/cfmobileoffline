@@ -13,3 +13,9 @@ Use only visible evidence. Decline an ordinary movement classification for unkno
 ## Verification and rollback
 
 Compare against known displacement under camera pan, a temporary halt and a return. Include motion of the camera alone and opposed motion that cancels the visible screen shift. Vary contrast, repeat textures, drop the subject, break reference agreement and change build labels. Exercise actual video decoding and local file handling as well as pure analysis. Test a narrow phone viewport and desktop, confirm no external fetch and inspect the summary. Pin source and results in the evidence notes. Rollback consists of closing or discarding the local tool. There is no persistent game state.
+
+## Follow-up on 1 January 2027 — body and part motion
+
+The [first checker](https://github.com/despairarc000/cfmobileoffline/tree/f961e7cecf0256399061a463632208a05ffe7900/implementation) follows one visible feature. A limb can move with the torso fixed and a single point cannot distinguish the two. Reproduce this case on an articulated calibration drawing with a moving camera. Keep the existing three-point workflow and add an optional second subject detail. Measure its displacement relative to the first within the same frames. Identify a sustained interval of low primary motion with repeated relative excursions. Show the interval on the timeline so it can be inspected. A single swing, steady change in posture, drift or motion at another time must not count as repetition during a pause.
+
+Retain unknown labels for unconfirmed observations. Stop on lost marks or inconsistent scenery. Do not infer a run cycle, actor identity, an internal wait or a change in game state. Compare fixed and moving parts under pan, walking and stopped intervals, small jitter, one-off displacement, partial coverage and appearance changes. Re-run the original engine, browser and independent replay checks. The prior revision remains available for rollback.
