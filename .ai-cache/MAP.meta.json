@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "despairarc000/cfmobileoffline",
-  "source_commit": "9a84f9fe8b267cbfa6c602c94beae11c9d220a46",
-  "fingerprint": "2201bd63a3c4d81243dcb236833eb83b50c57c9e0087e6e68b928dd554be965c",
+  "source_commit": "2d035f786001a64e57d0c60def01976813c8ce60",
+  "fingerprint": "be5e7eea7e381404f8634f41dd3c3263af30b3dd5487f48035e20d403f82f8e0",
   "evidence_paths": [
     "AGENTS.md",
     "IDEA_PLAN.md",
@@ -28,7 +28,8 @@
     "knowledge-system/vault/ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md",
     "knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_2_2026-12-31.md",
     "knowledge-system/vault/TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md",
-    "knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_3_2026-12-31.md"
+    "knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_3_2026-12-31.md",
+    "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md"
   ],
-  "map_digest": "1a0e7bdd3a95adf644160d50cfad6c7be2ded0495378428e7b54c4ccff19e264"
+  "map_digest": "cb69d7790a8ebce9de71e35f2668ef43eb9cce54d8f8ac4688733fa313d3bdd6"
 }

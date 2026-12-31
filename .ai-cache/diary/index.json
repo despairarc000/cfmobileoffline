@@ -32,6 +32,10 @@
     "2026-12-31_phase4-motion-feedback": {
       "page": 1,
       "digest": "e1395d8bc866697dde048d95dd4d254d3760378308d6ae57a634f125aa0262c9"
+    },
+    "2027-01-01_tdm-visible-motion-check": {
+      "page": 1,
+      "digest": "2943f657a149875db0b33ca9c4543c0cfd17f97277dbd278d7dbcaa74e2bf185"
     }
   }
 }
