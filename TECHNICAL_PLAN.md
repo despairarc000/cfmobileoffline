@@ -1,0 +1,3 @@
+# Scope
+
+Prioritize original fdis and cess, and GRais references only as ownership context. Review published 8,833 cases plus October 32 cases and passive adapter/producer receipts before new testing. Do not repeat those existing matrices. Inspect original rotation updater and visibility/cache ownership gaps using bounded archived native windows, supplied engine API boundaries and exact hashes. Test retained target vs a stored observation, independent target validity/admission and stale perception callbacks; distinguish hidden object movement and current sensor state without claiming Android behavior. No gameplay or packaging changes. Publish new evidence, explicit limitations, test script/receipt where practical, and knowledge routes.
