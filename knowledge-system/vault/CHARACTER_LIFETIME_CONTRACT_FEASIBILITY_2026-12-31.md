@@ -43,7 +43,7 @@ No extra static survey or repeat host replay repairs these evidence gaps. The mo
 
 ## Independent synthetic-interface review (post-comparison)
 
-Independently executed adversarial probes reported by the parallel mode-ownership review expose **three further adapter gaps**, despite the original authored comparison's 1,312 matching cases:
+The parallel mode-ownership review independently ran the [pinned checker](https://github.com/despairarc000/cfmobileoffline/blob/94ae8fd2851e9b3bdd6ddad0c99d029c7688372a/knowledge-system/evidence/diagnostics/probe_sibling_contract_boundaries.cjs) against the exact published comparison. Its probes expose **three further adapter gaps**, despite the original authored comparison's 1,312 matching cases:
 
 - Re-register an identical already-delivered nonunique actor-work ticket: the fixture's operation table overwrites its delivered state and eligibility becomes ALLOW again. Terminal ticket receipts must be monotone/idempotent or the input producer must independently prove exactly-once registration. Neither is established.
 - A newly bound actor whose health has not been corroborated returns ready=UNRESOLVED but actorWork=ALLOW. Separate initialization-stage work from ordinary active work, or require explicit ready authority where ordinary work is admitted. No original-game classification follows from the fixture.
