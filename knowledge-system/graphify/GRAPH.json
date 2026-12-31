@@ -344,6 +344,13 @@
       "label": "Synthetic ownership design variants and receipt",
       "path": "knowledge-system/evidence/manifests/TEAM_STATE_OWNERSHIP_DESIGN_MODEL_2026-12-31.json",
       "evidence": "authored-js-synthetic-no-original-native-or-android"
+    },
+    {
+      "id": "team_state_original_feasibility_20261231",
+      "kind": "finding",
+      "label": "Team native feasibility crosswalk — blocked on real authority",
+      "path": "knowledge-system/vault/TEAM_STATE_OWNERSHIP_ORIGINAL_FEASIBILITY_2026-12-31.md",
+      "evidence": "prior-native-evidence-cross-reference-and-peer-contract-review-no-new-native-execution"
     }
   ],
   "edges": [
@@ -916,6 +923,21 @@
       "from": "team_state_repair_design_20261231",
       "to": "team_navigation_motor_order_20261231",
       "relation": "addresses-motor-writer-disagreement-design-only"
+    },
+    {
+      "from": "team_state_repair_design_20261231",
+      "to": "team_state_original_feasibility_20261231",
+      "relation": "qualified-by-original-engine-feasibility"
+    },
+    {
+      "from": "team_state_original_feasibility_20261231",
+      "to": "team_decision_callback_20261231",
+      "relation": "references-stock-wait-seams"
+    },
+    {
+      "from": "team_state_original_feasibility_20261231",
+      "to": "team_navigation_motor_order_20261231",
+      "relation": "references-stock-motor-seams"
     }
   ]
 }

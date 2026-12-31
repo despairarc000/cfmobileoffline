@@ -2,6 +2,8 @@
 
 **Proposed, not implemented.** For fictional offline team modes TD/GRais only. This is a game-state design exercise and does not change the original software, package, Android device, action combat systems, or other modes. [Archived state fields](TEAM_STATE_OWNERSHIP_2026-12-31.md), [decision/coroutine replay](TEAM_DECISION_CALLBACK_2026-12-31.md) and [ordered motor replay](TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md) establish conditional stock failure paths; the new model tests a candidate *contract*, not native behavior. Main remains analysis-only. Independently reported death and spawn candidates remain subject to their existing HOLD and verification gates.
 
+**Original-engine feasibility follow-up:** [NO-GO and exact original ownership/terminal/acknowledgment gaps](TEAM_STATE_OWNERSHIP_ORIGINAL_FEASIBILITY_2026-12-31.md). Independent review identified required origin-qualified cancel intent and terminal authority independent of movement admission order; the earlier synthetic test result does not exercise those adapter guarantees.
+
 ## Decision
 
 Retain stock route selection, original controller/engine mechanics and wait durations when their ownership and normal behavior can be established. First repair **control ownership**, not intelligence or parameters. A narrow design can coordinate one logical current route, at most one **reserved underlying waypoint wait** per identified stable owner, one locomotion presentation intent per admitted decision, and a separate manager-owned terminal lifecycle.
