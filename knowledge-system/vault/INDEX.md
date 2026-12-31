@@ -15,6 +15,7 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 - [Original player avatar and locomotion](PLAYER_AVATAR_MECHANICS_2026-12-31.md)
 - [Original loadout and rank replay](ORIGINAL_LOADOUT_AND_RANK_REPLAY_2026-12-31.md)
 
+- [Team navigation motor and waiting order audit](TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md) — 92 bounded original callback observations; preserves map/lifetime evidence limits.
 - [Team bot death-system research (2026-12-31)](TEAM_BOT_DEATH_SYSTEM_2026-12-31.md) — authoritative death admission, async owner, presentation and round-transition host receipts; proposed repair and native acceptance gates, no game fix verified.
 - [Dynamic team bot design review (2026-12-31)](TEAM_BOT_DYNAMIC_DESIGN_REVIEW_2026-12-31.md) — new synthetic counterexamples, interface contracts and phased single-bot acceptance; no native implementation.
 - [Original maps and scene architecture (2026-12-31)](ORIGINAL_MAP_ARCHITECTURE_2026-12-31.md) — current map research: source-qualified scene catalog and loading, geometry/collision gaps, navigation/spawn evidence, mode ownership, and authoring readiness.

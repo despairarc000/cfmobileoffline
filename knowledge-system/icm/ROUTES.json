@@ -9,6 +9,16 @@
   ],
   "routes": [
     {
+      "topic": "team GRais navigation motor animation frame hold airun offmesh run jump wait inGSS near far path outcome speed order replay",
+      "files": [
+        "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md",
+        "knowledge-system/evidence/diagnostics/TEAM_NAVIGATION_MOTOR_REPLAY_2026-12-31.md",
+        "knowledge-system/evidence/manifests/TEAM_NAVIGATION_MOTOR_RECEIPT_2026-12-31.json",
+        "knowledge-system/vault/TEAM_BOT_BEHAVIOR_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_MECHANICS_MAP_WORLD_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "application architecture overview hierarchy systems subsystems app-wide class inventory IL2CPP method fields caller dependencies player controls camera FP_Input inventory item loadout menu weapon as1 fire hit detection human health HUD effects mode manager roster death spawn",
       "files": [
         "knowledge-system/vault/APP_SYSTEM_HIERARCHY_2026-12-31.md",

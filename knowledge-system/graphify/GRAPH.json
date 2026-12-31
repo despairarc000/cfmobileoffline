@@ -190,6 +190,20 @@
       "label": "Scoped avatar mechanics taxonomy",
       "path": "knowledge-system/evidence/manifests/PLAYER_AVATAR_MECHANICS_2026-12-31.json",
       "evidence": "confirmed-static-and-bounded-host"
+    },
+    {
+      "id": "team_navigation_motor_order_20261231",
+      "kind": "finding",
+      "label": "Team navigation/motor order, match hold, offmesh and pending wait — original ARM host",
+      "path": "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md",
+      "evidence": "bounded-original-arm32-host-replay-not-android"
+    },
+    {
+      "id": "team_navigation_motor_replay_20261231",
+      "kind": "experiment",
+      "label": "92 evaluated ordered callback observations, scope-limited",
+      "path": "knowledge-system/evidence/diagnostics/TEAM_NAVIGATION_MOTOR_REPLAY_2026-12-31.md",
+      "evidence": "bounded-original-arm32-host-replay-not-android"
     }
   ],
   "edges": [
@@ -507,6 +521,26 @@
       "from": "original_gameplay_mechanics_atlas_20261231",
       "to": "app_system_hierarchy_20261231",
       "relation": "deepens-full-app-type-inventory-with-native-and-host-evidence"
+    },
+    {
+      "from": "team_navigation_motor_order_20261231",
+      "to": "team_navigation_motor_replay_20261231",
+      "relation": "qualified-by-executed-traces"
+    },
+    {
+      "from": "team_navigation_motor_order_20261231",
+      "to": "original_controller_mechanics_20261231",
+      "relation": "deepens-team-motor-order"
+    },
+    {
+      "from": "team_navigation_motor_order_20261231",
+      "to": "original_mechanics_map_world_20261231",
+      "relation": "separates-agent-requests-from-map-connectivity"
+    },
+    {
+      "from": "team_navigation_motor_order_20261231",
+      "to": "team_bot_behavior_20261231",
+      "relation": "extends-known-scalar-overwrite-to-ordered-wait-and-animation"
     }
   ]
 }

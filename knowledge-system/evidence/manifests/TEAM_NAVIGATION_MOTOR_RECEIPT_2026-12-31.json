@@ -1,0 +1,797 @@
+{
+  "schema": "cf-original-team-navigation-motor-order-v1",
+  "evidence": "bounded-original-a32-host-execution-not-android",
+  "source": {
+    "ref": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+    "blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+    "owner_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+    "range": {
+      "start": "0xd185fc",
+      "end_exclusive": "0xd18f38",
+      "length": 2364,
+      "sha256": "d189cdfa041762ed1c517ea8131b12d6adc15e3980c5e963516e1fbdbd47f4c8"
+    },
+    "read_method": "GitHub exact archive base64 line range, scoped decoded original code SHA",
+    "image_biases": [
+      0,
+      33554432
+    ]
+  },
+  "scope": "state-0 living synthetic team-controller fixture; counts are evaluated original callbacks; uncounted setup; no pathfinding or animator playback",
+  "raw_bytes_exported": false,
+  "actual_android_test": false,
+  "results": {
+    "counts": {
+      "hold_far_contradiction": 8,
+      "offmesh_retains_run": 6,
+      "near_wait_nonzero_request": 10,
+      "path_state_orthogonality": 48,
+      "disabled_reenable_transition": 4,
+      "skip_and_admit_order": 6,
+      "leave_near_while_waiting": 10
+    },
+    "total": 92,
+    "ordered": {
+      "hold": [
+        {
+          "frame": 5,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "run",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              0
+            ],
+            [
+              "run",
+              true
+            ],
+            [
+              "destination",
+              [
+                2,
+                0,
+                0
+              ],
+              true
+            ]
+          ],
+          "agentRequest": 0,
+          "stored": 6,
+          "jump": false,
+          "run": true,
+          "waiting": 0,
+          "turn": 0,
+          "goal": 1
+        },
+        {
+          "frame": 10,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "run",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              0
+            ],
+            [
+              "run",
+              true
+            ],
+            [
+              "destination",
+              [
+                2,
+                0,
+                0
+              ],
+              true
+            ]
+          ],
+          "agentRequest": 0,
+          "stored": 6,
+          "jump": false,
+          "run": true,
+          "waiting": 0,
+          "turn": 0,
+          "goal": 1
+        },
+        {
+          "frame": 15,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "run",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              0
+            ],
+            [
+              "run",
+              true
+            ],
+            [
+              "destination",
+              [
+                2,
+                0,
+                0
+              ],
+              true
+            ]
+          ],
+          "agentRequest": 0,
+          "stored": 6,
+          "jump": false,
+          "run": true,
+          "waiting": 0,
+          "turn": 0,
+          "goal": 1
+        },
+        {
+          "frame": 20,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "run",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              0
+            ],
+            [
+              "run",
+              true
+            ],
+            [
+              "destination",
+              [
+                2,
+                0,
+                0
+              ],
+              true
+            ]
+          ],
+          "agentRequest": 0,
+          "stored": 6,
+          "jump": false,
+          "run": true,
+          "waiting": 0,
+          "turn": 0,
+          "goal": 1
+        }
+      ],
+      "link": [
+        {
+          "frame": 10,
+          "trace": [
+            [
+              "jump",
+              true
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              4
+            ],
+            [
+              "destination",
+              [
+                2,
+                0,
+                0
+              ],
+              true
+            ]
+          ],
+          "agentRequest": 4,
+          "stored": 4,
+          "jump": true,
+          "run": true,
+          "waiting": 0,
+          "turn": 0,
+          "goal": 1
+        },
+        {
+          "frame": 15,
+          "trace": [
+            [
+              "jump",
+              true
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              4
+            ],
+            [
+              "destination",
+              [
+                2,
+                0,
+                0
+              ],
+              true
+            ]
+          ],
+          "agentRequest": 4,
+          "stored": 4,
+          "jump": true,
+          "run": true,
+          "waiting": 0,
+          "turn": 0,
+          "goal": 1
+        },
+        {
+          "frame": 20,
+          "trace": [
+            [
+              "jump",
+              true
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              4
+            ],
+            [
+              "destination",
+              [
+                2,
+                0,
+                0
+              ],
+              true
+            ]
+          ],
+          "agentRequest": 4,
+          "stored": 4,
+          "jump": true,
+          "run": true,
+          "waiting": 0,
+          "turn": 0,
+          "goal": 1
+        }
+      ],
+      "near": [
+        {
+          "frame": 10,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              6
+            ],
+            [
+              "look",
+              2
+            ],
+            [
+              "run",
+              false
+            ],
+            [
+              "coroutine",
+              "s1"
+            ]
+          ],
+          "agentRequest": 6,
+          "stored": 0,
+          "jump": false,
+          "run": false,
+          "waiting": 1,
+          "turn": 1,
+          "goal": 1
+        },
+        {
+          "frame": 15,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              6
+            ],
+            [
+              "look",
+              0
+            ],
+            [
+              "run",
+              false
+            ]
+          ],
+          "agentRequest": 6,
+          "stored": 0,
+          "jump": false,
+          "run": false,
+          "waiting": 1,
+          "turn": 1,
+          "goal": 1
+        },
+        {
+          "frame": 20,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              6
+            ],
+            [
+              "look",
+              0
+            ],
+            [
+              "run",
+              false
+            ]
+          ],
+          "agentRequest": 6,
+          "stored": 0,
+          "jump": false,
+          "run": false,
+          "waiting": 1,
+          "turn": 1,
+          "goal": 1
+        },
+        {
+          "frame": 25,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              6
+            ],
+            [
+              "look",
+              0
+            ],
+            [
+              "run",
+              false
+            ]
+          ],
+          "agentRequest": 6,
+          "stored": 0,
+          "jump": false,
+          "run": false,
+          "waiting": 1,
+          "turn": 1,
+          "goal": 1
+        },
+        {
+          "frame": 30,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              6
+            ],
+            [
+              "look",
+              0
+            ],
+            [
+              "run",
+              false
+            ]
+          ],
+          "agentRequest": 6,
+          "stored": 0,
+          "jump": false,
+          "run": false,
+          "waiting": 1,
+          "turn": 1,
+          "goal": 1
+        }
+      ],
+      "reenable": [
+        {
+          "frame": 10,
+          "trace": [
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              6
+            ],
+            [
+              "run",
+              true
+            ],
+            [
+              "destination",
+              [
+                2,
+                0,
+                0
+              ],
+              true
+            ]
+          ],
+          "agentRequest": 6,
+          "stored": 6,
+          "jump": false,
+          "run": true,
+          "waiting": 0,
+          "turn": 0,
+          "goal": 1
+        },
+        {
+          "frame": 15,
+          "trace": [
+            [
+              "jump",
+              true
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              4
+            ],
+            [
+              "destination",
+              [
+                2,
+                0,
+                0
+              ],
+              true
+            ]
+          ],
+          "agentRequest": 4,
+          "stored": 4,
+          "jump": true,
+          "run": true,
+          "waiting": 0,
+          "turn": 0,
+          "goal": 1
+        }
+      ],
+      "skip": [
+        {
+          "frame": 5,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              6
+            ],
+            [
+              "run",
+              true
+            ],
+            [
+              "destination",
+              [
+                2,
+                0,
+                0
+              ],
+              true
+            ]
+          ],
+          "agentRequest": 6,
+          "stored": 6,
+          "jump": false,
+          "run": true,
+          "waiting": 0,
+          "turn": 0,
+          "goal": 1
+        },
+        {
+          "frame": 6,
+          "trace": [],
+          "agentRequest": 6,
+          "stored": 6,
+          "jump": false,
+          "run": true,
+          "waiting": 0,
+          "turn": 0,
+          "goal": 1
+        },
+        {
+          "frame": 10,
+          "trace": [
+            [
+              "jump",
+              true
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              4
+            ],
+            [
+              "destination",
+              [
+                2,
+                0,
+                0
+              ],
+              true
+            ]
+          ],
+          "agentRequest": 4,
+          "stored": 4,
+          "jump": true,
+          "run": true,
+          "waiting": 0,
+          "turn": 0,
+          "goal": 1
+        }
+      ],
+      "leave_near": [
+        {
+          "frame": 10,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              6
+            ],
+            [
+              "look",
+              2
+            ],
+            [
+              "run",
+              false
+            ],
+            [
+              "coroutine",
+              "s1"
+            ]
+          ],
+          "agentRequest": 6,
+          "stored": 0,
+          "jump": false,
+          "run": false,
+          "waiting": 1,
+          "turn": 1,
+          "goal": 1
+        },
+        {
+          "frame": 15,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              6
+            ],
+            [
+              "run",
+              true
+            ],
+            [
+              "destination",
+              [
+                2,
+                0,
+                0
+              ],
+              true
+            ]
+          ],
+          "agentRequest": 6,
+          "stored": 6,
+          "jump": false,
+          "run": true,
+          "waiting": 1,
+          "turn": 1,
+          "goal": 1
+        },
+        {
+          "frame": 20,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              6
+            ],
+            [
+              "look",
+              0
+            ],
+            [
+              "run",
+              false
+            ]
+          ],
+          "agentRequest": 6,
+          "stored": 0,
+          "jump": false,
+          "run": false,
+          "waiting": 1,
+          "turn": 1,
+          "goal": 1
+        },
+        {
+          "frame": 25,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              6
+            ],
+            [
+              "run",
+              true
+            ],
+            [
+              "destination",
+              [
+                2,
+                0,
+                0
+              ],
+              true
+            ]
+          ],
+          "agentRequest": 6,
+          "stored": 6,
+          "jump": false,
+          "run": true,
+          "waiting": 1,
+          "turn": 1,
+          "goal": 1
+        },
+        {
+          "frame": 30,
+          "trace": [
+            [
+              "jump",
+              false
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "speed",
+              6
+            ],
+            [
+              "look",
+              0
+            ],
+            [
+              "run",
+              false
+            ]
+          ],
+          "agentRequest": 6,
+          "stored": 0,
+          "jump": false,
+          "run": false,
+          "waiting": 1,
+          "turn": 1,
+          "goal": 1
+        }
+      ]
+    }
+  }
+}
