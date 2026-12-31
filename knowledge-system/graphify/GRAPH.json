@@ -330,6 +330,20 @@
       "label": "Owner single-match observation card (proposed, not executed)",
       "path": "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md",
       "evidence": "proposed"
+    },
+    {
+      "id": "character_lifetime_observation_receipt_20261231",
+      "kind": "finding",
+      "label": "Minimum character lifecycle observation receipt and scoped evidence oracle",
+      "path": "knowledge-system/vault/CHARACTER_LIFETIME_OBSERVATION_RECEIPT_2026-12-31.md",
+      "evidence": "proposed-receipt-contract-and-synthetic-shape-check-only"
+    },
+    {
+      "id": "character_lifetime_observation_receipt_20261231_fixture",
+      "kind": "experiment",
+      "label": "44 synthetic lifetime receipt example cases, zero game passes",
+      "path": "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_RECEIPT_ORACLE_2026-12-31.json",
+      "evidence": "synthetic-receipt-example-only"
     }
   ],
   "edges": [
@@ -882,6 +896,21 @@
       "from": "owner_single_match_observation_card_20261231",
       "to": "original_bot_visual_binding_coverage_20261231",
       "relation": "effect-observation-and-cause-boundary"
+    },
+    {
+      "from": "character_lifetime_observation_receipt_20261231",
+      "to": "character_lifetime_observation_receipt_20261231_fixture",
+      "relation": "supported-by-shape-fixtures"
+    },
+    {
+      "from": "character_lifetime_observation_receipt_20261231",
+      "to": "team_lifetime_scheduler_ownership_20261231",
+      "relation": "uses-original-authority-map"
+    },
+    {
+      "from": "character_lifetime_observation_receipt_20261231",
+      "to": "original_match_lifecycle_atlas_20261231",
+      "relation": "distinguishes-mode-transition-obligations"
     }
   ]
 }
