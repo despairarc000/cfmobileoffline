@@ -2,6 +2,7 @@
 
 All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`.
 
+- [Canonical original bot architecture (2026-12-31)](ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md) — start with mode/roster identity, then read state owners, evidence and unknowns before implementation.
 - [Historical grAI behavior review](BOT_BEHAVIOR_REVIEW.md)
 - [Team bot deterministic model receipts (2026-12-31)](TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md) — synthetic model evidence, no device verification; use for GRais team mode alternatives and acceptance gates.
 - [Historical patch findings](BOT_PATCH_NOTES.md)
@@ -13,5 +14,5 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 Version 3 has additional original recovered raw files, technical reports and source manifest. Neither branch contains a live adaptive controller.
 
 ## Local Android iteration and signing
-- [Owner-observed unsigned packaging control (2026-12-31)](LOCAL_PACKAGING_CONTROL_2026-12-31.md) — 162 retained payload entries match; signature/Android/gameplay gates open.
+- [Owner-observed unsigned packaging control (2026-12-31)](LOCAL_PACKAGING_CONTROL_2026-12-31.md) — 162 retained unsigned payload entries match; subsequent signed match is owner-reported, independent receipt/identity/round evidence open.
 - [Termux local APK reuse, signing and install limitations](TERMUX_APK_UPDATE_WORKFLOW.md)

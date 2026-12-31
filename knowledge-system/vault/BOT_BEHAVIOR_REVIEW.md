@@ -6,7 +6,7 @@ This review covers the recovered IL2CPP type metadata and ARM32 disassembly for 
 
 The review is static only. It does not claim that a change improves gameplay until it is tested on a device.
 
-> **Scope correction for team mode:** This is the historical free-for-all-oriented `grAI` review, not a validated description of the separate team controller `GRais`. See the [December 2026 team bot model receipts and pinned Version 3 routing evidence](TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md) before interpreting these claims as team-mode behavior.
+> **Scope correction for team mode:** This is the historical free-for-all-oriented `grAI` review, not a validated description of the separate team controller `GRais`. See the [canonical original bot architecture and pinned Version 3 evidence](ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md) before interpreting these claims as team-mode behavior. The [separate model receipts](TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md) are synthetic, not a description of the game's execution.
 
 ## Important distinction: two AI implementations exist
 

@@ -2,6 +2,8 @@
 
 **Scope:** fictional offline team bots, not player weapon tuning or a native implementation plan. Evidence type: **synthetic host models / agent-reported fixture results**, with separate `confirmed-static` source context and `user-observation` APK identity. No Android launch, live match, platform scheduler measurement, actual NavMesh query, or new native execution occurred in this wave. These observations prioritize validation, not authorize a gameplay edit.
 
+> Subsequent owner report: signed unchanged control entered and played a match. This is not independent runtime verification or a validation of the models below. See the [canonical architecture evidence map](ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md) and [dated package receipt](LOCAL_PACKAGING_CONTROL_2026-12-31.md). This document preserves the earlier wave's evidence boundary.
+
 ## Provenance and non-duplication
 
 - Shared documentation parent: `77fce065e11f25e413b55b9ee277018225fe07e2` (the [December feasibility diary](../../.ai-cache/diary/0001.md) already records the earlier package study).

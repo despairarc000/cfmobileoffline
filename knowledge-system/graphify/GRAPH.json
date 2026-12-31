@@ -57,6 +57,13 @@
       "label": "Owner unsigned local packaging receipt — no Android runtime",
       "path": "knowledge-system/vault/LOCAL_PACKAGING_CONTROL_2026-12-31.md",
       "evidence": "user-observation"
+    },
+    {
+      "id": "original_bot_architecture_20261231",
+      "kind": "finding",
+      "label": "Original controller ownership and mode architecture (static qualified map)",
+      "path": "knowledge-system/vault/ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md",
+      "evidence": "confirmed-static"
     }
   ],
   "edges": [
@@ -104,6 +111,21 @@
       "from": "local_packaging_control_20261231",
       "to": "team_bot_model_receipts_20261231",
       "relation": "package-gate-before-separate-runtime-verification"
+    },
+    {
+      "from": "original_bot_architecture_20261231",
+      "to": "botreview",
+      "relation": "qualifies-and-routes-historical-grAI-scope"
+    },
+    {
+      "from": "original_bot_architecture_20261231",
+      "to": "team_bot_model_receipts_20261231",
+      "relation": "separates-static-architecture-from-model-receipts"
+    },
+    {
+      "from": "original_bot_architecture_20261231",
+      "to": "local_packaging_control_20261231",
+      "relation": "distinguishes-owner-runtime-report-from-static-claims"
     }
   ]
 }
