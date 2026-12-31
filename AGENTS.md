@@ -1,3 +1,9 @@
+# Match/lifecycle atlas — analysis-only branch
+
+Branch: `work/original-match-lifecycle-atlas-2026-12-31`. Owner: Dot's match/lifecycle research lane. Start from the documentation-only main at `4b43cd57d747069b232edf7e92ebebfe7799fb71`.
+
+Workflow: read inherited routes and canonical mode, map, bot and death reports; write the branch analysis plan; verify original-build metadata/catalog and selected control-flow windows; record a system/subsystem/sub-subsystem atlas with scoped evidence, precise provenance, known gaps and links. No modification to actual gameplay, no APK building, no new vendor payload, credentials, device actions, or implementation edits. Preserve existing candidates and archived originals as immutable evidence. Only research documentation and navigation records are editable. If an implementation follows later it requires separate authorization and branch review. Main stays the documentation backup. A later integration owner may import the resulting knowledge records into the shared atlas.
+
 # CrossFire Mobile Offline — main branch entry point
 
 `main` is the protected documentation backup, return point, and clean branch source. Documentation and knowledge-system updates may be pushed here. Implementation code, working copies, technical plans, APK patchers, native modifications, and generated gameplay artifacts must not be pushed to `main`.
