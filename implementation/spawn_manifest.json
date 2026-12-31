@@ -1,0 +1,54 @@
+{
+  "format": "sa1-timed-result-respawn-guard-v1",
+  "original_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "rx": 17305600,
+  "patches": [
+    {
+      "name": "respawn_gr",
+      "entry": 5891784,
+      "entry_link": true,
+      "entry_original_sha256": "75d178ecc6c74b75ca2df8e633bdde61056d34eee013d042fa3a76c852d710f5",
+      "entry_branch_sha256": "045ec5628c27039bfc82274de865d4efd12bfc93491ceb55ae0cf5ed688ae80a",
+      "slot_offset": 2624,
+      "slot_rva": 17308224,
+      "capacity": 32,
+      "instruction_bytes": 12,
+      "external_branches": [
+        [
+          14,
+          false,
+          17308264
+        ]
+      ],
+      "payload_len": 12,
+      "payload_sha256": "89a34c79a30b3b0230d4985dfd0258ab88d9a393ad59c5d9dfe920a31f71992f",
+      "payload_hex": "0e102de90030a0e3060000ea"
+    },
+    {
+      "name": "respawn_bl",
+      "entry": 5891940,
+      "entry_link": true,
+      "entry_original_sha256": "d03abcfd645a2d4b457781a9bb78ad09e307b1e1ac871bd7551bd927e5f1fde4",
+      "entry_branch_sha256": "ec560f765260363f2d699e2c48e6e9fac92af0acc223b59e1f837e23f611feaf",
+      "slot_offset": 2656,
+      "slot_rva": 17308256,
+      "capacity": 416,
+      "instruction_bytes": 384,
+      "external_branches": [
+        [
+          14,
+          false,
+          5223760
+        ],
+        [
+          14,
+          false,
+          5224308
+        ]
+      ],
+      "payload_len": 400,
+      "payload_sha256": "ea7b79ac280a81e989429e23790e16ad70b55a5d83906152aa89b23c70528a0b",
+      "payload_hex": "0e102de90130a0e300c00fe1050050e15200001a000050e35000000a030010e34e00001a000057e34c00001a4c119fe501108fe00020d1e5010052e34700001a3c119fe501108fe0001091e5000051e34200000a030011e34000001a001091e5000051e33d00000a030011e33b00001a5c1091e5000051e33800000a030011e33600001a001091e5000051e33300000a030011e33100001a000051e12f00001a9c20d0e5010052e32c00001aa420d0e5000052e32900001ab920d0e5000052e32600001abb20d0e5000052e32300001ab0109fe501108fe00020d1e5010052e31e00001aa0109fe501108fe0001091e5000051e31900000a030011e31700001a001091e5000051e31400000a030011e31200001a5c1091e5000051e30f00000a030011e30d00001a001091e5000051e30a00000a030011e30800001a0c20d1e5000052e30500001a102091e5010052e30200001a0cf028e10e10bde81eff2fe1000053e30200001a0cf028e10e10bde85ee6d1ea0cf028e10e10bde8e4e6d1ea68faf7ff50eff6fff602f8ff1805f7ff"
+    }
+  ]
+}

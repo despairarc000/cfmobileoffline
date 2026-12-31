@@ -1,0 +1,1 @@
+Authored source-only native respawn candidate. Never publish original payloads or change main. Match the canonical original hash, exact call-site identities and scope. Do not combine with stationary diagnostics without resolving reserved slot capacities. Host tests are not Android evidence.
