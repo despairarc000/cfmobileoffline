@@ -9,6 +9,62 @@
   ],
   "routes": [
     {
+      "topic": "common observation receipt envelope six issues evidence privacy minimal owner card team motion lifetime player touch visual metadata static selected renderer cross-lane acceptance test source authority unknown no-go",
+      "files": [
+        "knowledge-system/vault/COMMON_OBSERVATION_RECEIPT_ENVELOPE_2026-12-31.md",
+        "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md",
+        "knowledge-system/vault/SELECTED_VISUAL_METADATA_RECEIPT_SPEC_2026-12-31.md",
+        "knowledge-system/vault/TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md",
+        "knowledge-system/vault/CROSS_LANE_EVIDENCE_ACCEPTANCE_2026-12-31.md",
+        "knowledge-system/vault/PLAYER_TOUCH_OBSERVATION_RECEIPT_2026-12-31.md",
+        "knowledge-system/vault/CHARACTER_LIFETIME_OBSERVATION_RECEIPT_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "owner-local metadata receipt specification for one selected model effect renderer visual trail and pose; sample/static vs observed variant and actual runtime selection; no extraction or device task",
+      "files": [
+        "knowledge-system/vault/SELECTED_VISUAL_METADATA_RECEIPT_SPEC_2026-12-31.md",
+        "knowledge-system/evidence/manifests/SELECTED_VISUAL_METADATA_RECEIPT_SPEC_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.md",
+        "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "TDM movement evidence receipt read-only observation coverage source order admission actor lifetime route operation ack unknown actual position pose synthetic classification",
+      "files": [
+        "knowledge-system/vault/TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md",
+        "knowledge-system/evidence/manifests/TEAM_MOTION_OBSERVATION_ORACLE_2026-12-31.json",
+        "knowledge-system/vault/TEAM_STATE_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/vault/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "cross lane receipt acceptance provenance false positives scope causality missing duplicate visual motion life touch evidence tier",
+      "files": [
+        "knowledge-system/vault/CROSS_LANE_EVIDENCE_ACCEPTANCE_2026-12-31.md",
+        "knowledge-system/evidence/manifests/CROSS_LANE_EVIDENCE_ACCEPTANCE_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "player multitouch observation receipt owner tap no drag early PointerUp physical contact versus UI dispatch selected receiver evidence acceptance",
+      "files": [
+        "knowledge-system/vault/PLAYER_TOUCH_OBSERVATION_RECEIPT_2026-12-31.md",
+        "knowledge-system/evidence/manifests/PLAYER_TOUCH_OBSERVATION_RECEIPT_2026-12-31.json",
+        "knowledge-system/evidence/diagnostics/PLAYER_TOUCH_OBSERVATION_RECEIPT_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "death spawn respawn lifetime observation receipt validity oracle QA actor birth identity actual removal retained reactivation manager admission terminal scene scope ledger synthetic evidence",
+      "files": [
+        "knowledge-system/vault/CHARACTER_LIFETIME_OBSERVATION_RECEIPT_2026-12-31.md",
+        "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_RECEIPT_ORACLE_2026-12-31.json",
+        "knowledge-system/vault/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md",
+        "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "repair design review release gate no-go all six issues candidate synthetic cross-component red team producer authority original feasibility EndDrag pointer up death spawn visual trail decision movement",
       "files": [
         "knowledge-system/vault/ORIGINAL_REPAIR_DESIGN_REVIEW_AND_RELEASE_GATES_2026-12-31.md",

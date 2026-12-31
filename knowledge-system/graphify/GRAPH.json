@@ -442,6 +442,76 @@
       "label": "Synthetic release gate negative fixture receipt",
       "path": "knowledge-system/evidence/manifests/REPAIR_ACCEPTANCE_AUTHORITY_ADDENDUM_2026-12-31.json",
       "evidence": "authored-design-only"
+    },
+    {
+      "id": "common_observation_receipt_envelope_20261231",
+      "kind": "finding",
+      "label": "Common evidence receipt envelope and issue routing — optional observation only; NO-GO",
+      "path": "knowledge-system/vault/COMMON_OBSERVATION_RECEIPT_ENVELOPE_2026-12-31.md",
+      "evidence": "proposed-evidence-envelope-and-synthetic-acceptance-no-runtime"
+    },
+    {
+      "id": "selected_visual_metadata_receipt_spec_20261231",
+      "kind": "document",
+      "label": "One-model owner-local visual metadata receipt specification",
+      "path": "knowledge-system/vault/SELECTED_VISUAL_METADATA_RECEIPT_SPEC_2026-12-31.md",
+      "evidence": "proposed-not-collected"
+    },
+    {
+      "id": "selected_visual_metadata_receipt_spec_20261231_template",
+      "kind": "document",
+      "label": "Unfilled visual metadata receipt specimen",
+      "path": "knowledge-system/evidence/manifests/SELECTED_VISUAL_METADATA_RECEIPT_SPEC_2026-12-31.json",
+      "evidence": "template-no-evidence"
+    },
+    {
+      "id": "team_motion_observation_schema_20261231",
+      "kind": "proposal",
+      "label": "Read-only TDM movement observation receipt and evidence classifier",
+      "path": "knowledge-system/vault/TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md",
+      "evidence": "proposed-synthetic-fixture-no-device-data"
+    },
+    {
+      "id": "team_motion_observation_oracle_20261231",
+      "kind": "experiment",
+      "label": "Synthetic TDM motion observation acceptance oracle result",
+      "path": "knowledge-system/evidence/manifests/TEAM_MOTION_OBSERVATION_ORACLE_2026-12-31.json",
+      "evidence": "authored-js-read-only-synthetic-no-gameplay"
+    },
+    {
+      "id": "cross_lane_evidence_acceptance_20261231",
+      "kind": "finding",
+      "label": "Cross-lane synthetic receipt false-positive oracle",
+      "path": "knowledge-system/vault/CROSS_LANE_EVIDENCE_ACCEPTANCE_2026-12-31.md",
+      "evidence": "authored synthetic evidence acceptance only"
+    },
+    {
+      "id": "cross_lane_evidence_acceptance_20261231_receipt",
+      "kind": "evidence",
+      "label": "Cross-lane receipt checker forty-case results",
+      "path": "knowledge-system/evidence/manifests/CROSS_LANE_EVIDENCE_ACCEPTANCE_2026-12-31.json",
+      "evidence": "synthetic only"
+    },
+    {
+      "id": "player_touch_observation_receipt_20261231",
+      "kind": "finding",
+      "label": "Player touch receipt and evidence-only acceptance oracle",
+      "path": "knowledge-system/vault/PLAYER_TOUCH_OBSERVATION_RECEIPT_2026-12-31.md",
+      "evidence": "synthetic receipt classifier; no actual phone evidence"
+    },
+    {
+      "id": "character_lifetime_observation_receipt_20261231",
+      "kind": "finding",
+      "label": "Minimum character lifecycle observation receipt and scoped evidence oracle",
+      "path": "knowledge-system/vault/CHARACTER_LIFETIME_OBSERVATION_RECEIPT_2026-12-31.md",
+      "evidence": "proposed-receipt-contract-and-synthetic-shape-check-only"
+    },
+    {
+      "id": "character_lifetime_observation_receipt_20261231_fixture",
+      "kind": "experiment",
+      "label": "44 synthetic lifetime receipt example cases, zero game passes",
+      "path": "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_RECEIPT_ORACLE_2026-12-31.json",
+      "evidence": "synthetic-receipt-example-only"
     }
   ],
   "edges": [
@@ -1204,6 +1274,96 @@
       "from": "visual_pulse_contract_comparison_20261231",
       "to": "cross_component_synthetic_repair_redteam_20261231",
       "relation": "qualified-by-independent-caller-boundary-counterexamples"
+    },
+    {
+      "from": "original_bot_visual_binding_coverage_20261231",
+      "to": "selected_visual_metadata_receipt_spec_20261231",
+      "relation": "specifies-one-missing-join"
+    },
+    {
+      "from": "selected_visual_metadata_receipt_spec_20261231",
+      "to": "selected_visual_metadata_receipt_spec_20261231_template",
+      "relation": "unfilled-structure"
+    },
+    {
+      "from": "selected_visual_metadata_receipt_spec_20261231",
+      "to": "owner_single_match_observation_card_20261231",
+      "relation": "optional-matched-observation"
+    },
+    {
+      "from": "selected_visual_metadata_receipt_spec_20261231",
+      "to": "original_bot_visual_event_audit_20261231",
+      "relation": "separates-request-from-render"
+    },
+    {
+      "from": "team_state_ownership_20261231",
+      "to": "team_motion_observation_schema_20261231",
+      "relation": "motivates-proposed-observation-contract"
+    },
+    {
+      "from": "team_motion_observation_schema_20261231",
+      "to": "team_motion_observation_oracle_20261231",
+      "relation": "synthetically-tested-by"
+    },
+    {
+      "from": "cross_lane_evidence_acceptance_20261231",
+      "to": "cross_lane_evidence_acceptance_20261231_receipt",
+      "relation": "supported-by-fixture-verdicts"
+    },
+    {
+      "from": "cross_lane_evidence_acceptance_20261231",
+      "to": "original_state_ownership_verification_20261231",
+      "relation": "qualifies-observation-evidence"
+    },
+    {
+      "from": "player_touch_observation_receipt_20261231",
+      "to": "player_pointer_native_admission_20261231",
+      "relation": "defines-observation-closure-contract"
+    },
+    {
+      "from": "character_lifetime_observation_receipt_20261231",
+      "to": "character_lifetime_observation_receipt_20261231_fixture",
+      "relation": "supported-by-shape-fixtures"
+    },
+    {
+      "from": "character_lifetime_observation_receipt_20261231",
+      "to": "team_lifetime_scheduler_ownership_20261231",
+      "relation": "uses-original-authority-map"
+    },
+    {
+      "from": "character_lifetime_observation_receipt_20261231",
+      "to": "original_match_lifecycle_atlas_20261231",
+      "relation": "distinguishes-mode-transition-obligations"
+    },
+    {
+      "from": "original_repair_design_review_release_gates_20261231",
+      "to": "common_observation_receipt_envelope_20261231",
+      "relation": "routes-evidence-without-opening-release-gate"
+    },
+    {
+      "from": "common_observation_receipt_envelope_20261231",
+      "to": "selected_visual_metadata_receipt_spec_20261231",
+      "relation": "routes-scoped-evidence-contract"
+    },
+    {
+      "from": "common_observation_receipt_envelope_20261231",
+      "to": "team_motion_observation_schema_20261231",
+      "relation": "routes-scoped-evidence-contract"
+    },
+    {
+      "from": "common_observation_receipt_envelope_20261231",
+      "to": "cross_lane_evidence_acceptance_20261231",
+      "relation": "routes-scoped-evidence-contract"
+    },
+    {
+      "from": "common_observation_receipt_envelope_20261231",
+      "to": "player_touch_observation_receipt_20261231",
+      "relation": "routes-scoped-evidence-contract"
+    },
+    {
+      "from": "common_observation_receipt_envelope_20261231",
+      "to": "character_lifetime_observation_receipt_20261231",
+      "relation": "routes-scoped-evidence-contract"
     }
   ]
 }
