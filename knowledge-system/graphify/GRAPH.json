@@ -631,6 +631,13 @@
       "label": "Historical native vs portable research, local patch workflow and controls",
       "path": "knowledge-system/vault/HISTORICAL_BRANCH_HANDOFF_2026-12-31.md",
       "evidence": "repository-readback; underlying evidence tier retained in linked record"
+    },
+    {
+      "id": "gameplay_dev_wave_20261231",
+      "kind": "index",
+      "label": "Latest gameplay development wave — scope, exact branch sources, HOLD",
+      "path": "knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_2026-12-31.md",
+      "evidence": "repository-readback-and-linked-lane-evidence-not-new-Android"
     }
   ],
   "edges": [
@@ -1653,6 +1660,41 @@
       "from": "cf_advanced_lineage_20261231",
       "to": "team_bot_dynamic_design_review_20261231",
       "relation": "qualifies-design-with-host-evidence"
+    },
+    {
+      "from": "cf_current_state_20261231",
+      "to": "gameplay_dev_wave_20261231",
+      "relation": "routes-latest-development"
+    },
+    {
+      "from": "gameplay_dev_wave_20261231",
+      "to": "cf_advanced_lineage_20261231",
+      "relation": "qualifies-with-new-lane-evidence"
+    },
+    {
+      "from": "gameplay_dev_wave_20261231",
+      "to": "original_player_multitouch_ownership_20261231",
+      "relation": "qualifies-with-new-lane-evidence"
+    },
+    {
+      "from": "gameplay_dev_wave_20261231",
+      "to": "original_bot_lifetime_deep_audit_20261231",
+      "relation": "qualifies-with-new-lane-evidence"
+    },
+    {
+      "from": "gameplay_dev_wave_20261231",
+      "to": "original_bot_visual_binding_coverage_20261231",
+      "relation": "qualifies-with-new-lane-evidence"
+    },
+    {
+      "from": "gameplay_dev_wave_20261231",
+      "to": "isolated_repair_source_trial_handoff_20261231",
+      "relation": "qualifies-with-new-lane-evidence"
+    },
+    {
+      "from": "gameplay_dev_wave_20261231",
+      "to": "local_packaging_control_20261231",
+      "relation": "qualifies-with-new-lane-evidence"
     }
   ]
 }

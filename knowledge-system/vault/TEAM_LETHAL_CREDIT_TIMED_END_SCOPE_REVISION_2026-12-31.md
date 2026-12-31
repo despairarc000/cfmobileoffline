@@ -1,5 +1,7 @@
 # Narrow timed-result scope revision of existing lethal-credit guard
 
+**Later host-verification update:** the [exact revised receiver/score replay](https://github.com/despairarc000/cfmobileoffline/blob/ce7f5e52fa24a672ea4ba8d337bdc959c380f8c9/research/TEAM_DEATH_RESULT_BOUNDARY_REPLAY.md) has now run against the pinned owner native input; the previously unrun harness gap in this historical report is closed. See the [development checkpoint](GAMEPLAY_DEVELOPMENT_WAVE_2026-12-31.md) for the measured scope. This does not change the live deployment HOLD.
+
 **Source-only experiment / HOLD.** This is not a deployed death-system fix, new gameplay mechanic, APK or release. It corrects the one known scope discrepancy in the prior authored ordinary-TDM lethal-credit recipe, without broadening what it does. No original native bytes, game assets, device, package, external vendor data or gameplay modification used in this turn. Existing [lifetime feasibility](CHARACTER_LIFETIME_CONTRACT_FEASIBILITY_2026-12-31.md) and [observation receipt](CHARACTER_LIFETIME_OBSERVATION_RECEIPT_2026-12-31.md) gates still apply.
 
 ## Exact prior evidence

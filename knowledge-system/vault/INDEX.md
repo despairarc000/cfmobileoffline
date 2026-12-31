@@ -8,6 +8,8 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 
 ## Original in-game AI deep audit
 
+- [Latest gameplay development wave](GAMEPLAY_DEVELOPMENT_WAVE_2026-12-31.md) — new source/host evidence and exact branch pins, with separate release gates.
+
 - [Owner’s single-match observation card](OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md) — optional text-only game QA on the existing installation, with explicit observation and causation limits.
 - [Player multitouch: move, look and lift ownership](ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md) — original callback replay, conditional wrong-finger case and the first phone observation that distinguishes it.
 
