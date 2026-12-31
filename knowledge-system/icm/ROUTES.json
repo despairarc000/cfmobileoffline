@@ -9,6 +9,15 @@
   ],
   "routes": [
     {
+      "topic": "visual effect request pulse overlap retrigger activation deactivation delayed completion captured reference binding lifetime synthetic ownership contract trail unverified",
+      "files": [
+        "knowledge-system/vault/VISUAL_PULSE_CONTRACT_COMPARISON_2026-12-31.md",
+        "knowledge-system/evidence/manifests/VISUAL_PULSE_CONTRACT_COMPARISON_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "player movement multi-touch multitouch can’t move and look at same time joystick HUD drag release pointer finger ownership OS Unity",
       "files": [
         "knowledge-system/vault/ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md",

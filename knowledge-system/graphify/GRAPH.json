@@ -330,6 +330,13 @@
       "label": "Owner single-match observation card (proposed, not executed)",
       "path": "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md",
       "evidence": "proposed"
+    },
+    {
+      "id": "visual_pulse_contract_comparison_20261231",
+      "kind": "finding",
+      "label": "Visual pulse contract model comparison (fictional display requests only)",
+      "path": "knowledge-system/vault/VISUAL_PULSE_CONTRACT_COMPARISON_2026-12-31.md",
+      "evidence": "synthetic-lease-model-not-original-render-or-android"
     }
   ],
   "edges": [
@@ -882,6 +889,16 @@
       "from": "owner_single_match_observation_card_20261231",
       "to": "original_bot_visual_binding_coverage_20261231",
       "relation": "effect-observation-and-cause-boundary"
+    },
+    {
+      "from": "visual_pulse_contract_comparison_20261231",
+      "to": "original_bot_visual_event_audit_20261231",
+      "relation": "bounds-visual-pulse-contract-not-runtime-binding"
+    },
+    {
+      "from": "visual_pulse_contract_comparison_20261231",
+      "to": "original_bot_visual_binding_coverage_20261231",
+      "relation": "bounds-visual-pulse-contract-not-runtime-binding"
     }
   ]
 }

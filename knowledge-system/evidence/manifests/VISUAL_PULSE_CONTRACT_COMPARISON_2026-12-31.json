@@ -1,0 +1,476 @@
+{
+  "schema": "cf-synthetic-visual-pulse-contract-v1",
+  "scope": "abstract visual leases and request acknowledgements only; no renderer/device/game/native execution",
+  "directCases": 24,
+  "suite": {
+    "current_boolean": {
+      "passes": [
+        "first_request",
+        "handoff_reference_to_other_owner",
+        "replayed_completion",
+        "teardown_late_completion",
+        "cancellation_notice_is_not_stop",
+        "distinct_owners_close_one",
+        "visibility_never_inferred_from_command"
+      ],
+      "fails": [
+        "repeat_fresh_command",
+        "overlap_old_completion",
+        "latest_completion_and_old_again",
+        "swap_current_reference",
+        "same_reference_new_binding",
+        "same_reference_new_life",
+        "late_old_request",
+        "late_old_close",
+        "replayed_bind_after_close",
+        "duplicate_after_completion",
+        "out_of_order_after_completion",
+        "unknown_binding_refuses",
+        "unknown_adapter_refuses",
+        "two_owners_same_target_refuse_alias",
+        "unconfirmed_request_refuses",
+        "unconfirmed_completion_refuses",
+        "unconfirmed_closure_refuses"
+      ],
+      "maxSimultaneous": 2
+    },
+    "captured_boolean": {
+      "passes": [
+        "first_request",
+        "swap_current_reference",
+        "replayed_completion",
+        "teardown_late_completion",
+        "cancellation_notice_is_not_stop",
+        "distinct_owners_close_one",
+        "visibility_never_inferred_from_command"
+      ],
+      "fails": [
+        "repeat_fresh_command",
+        "overlap_old_completion",
+        "latest_completion_and_old_again",
+        "same_reference_new_binding",
+        "same_reference_new_life",
+        "handoff_reference_to_other_owner",
+        "late_old_request",
+        "late_old_close",
+        "replayed_bind_after_close",
+        "duplicate_after_completion",
+        "out_of_order_after_completion",
+        "unknown_binding_refuses",
+        "unknown_adapter_refuses",
+        "two_owners_same_target_refuse_alias",
+        "unconfirmed_request_refuses",
+        "unconfirmed_completion_refuses",
+        "unconfirmed_closure_refuses"
+      ],
+      "maxSimultaneous": 2
+    },
+    "latest": {
+      "passes": [
+        "first_request",
+        "repeat_fresh_command",
+        "overlap_old_completion",
+        "latest_completion_and_old_again",
+        "swap_current_reference",
+        "same_reference_new_binding",
+        "same_reference_new_life",
+        "handoff_reference_to_other_owner",
+        "late_old_request",
+        "late_old_close",
+        "replayed_bind_after_close",
+        "duplicate_after_completion",
+        "out_of_order_after_completion",
+        "replayed_completion",
+        "teardown_late_completion",
+        "cancellation_notice_is_not_stop",
+        "unknown_binding_refuses",
+        "unknown_adapter_refuses",
+        "two_owners_same_target_refuse_alias",
+        "distinct_owners_close_one",
+        "unconfirmed_request_refuses",
+        "unconfirmed_completion_refuses",
+        "unconfirmed_closure_refuses",
+        "visibility_never_inferred_from_command"
+      ],
+      "fails": [],
+      "maxSimultaneous": 2
+    },
+    "isolated": {
+      "passes": [
+        "first_request",
+        "repeat_fresh_command",
+        "overlap_old_completion",
+        "latest_completion_and_old_again",
+        "swap_current_reference",
+        "same_reference_new_binding",
+        "same_reference_new_life",
+        "handoff_reference_to_other_owner",
+        "late_old_request",
+        "late_old_close",
+        "replayed_bind_after_close",
+        "duplicate_after_completion",
+        "out_of_order_after_completion",
+        "replayed_completion",
+        "teardown_late_completion",
+        "cancellation_notice_is_not_stop",
+        "unknown_binding_refuses",
+        "unknown_adapter_refuses",
+        "two_owners_same_target_refuse_alias",
+        "distinct_owners_close_one",
+        "unconfirmed_request_refuses",
+        "unconfirmed_completion_refuses",
+        "unconfirmed_closure_refuses",
+        "visibility_never_inferred_from_command"
+      ],
+      "fails": [],
+      "maxSimultaneous": 2
+    }
+  },
+  "metamorphic": {
+    "current_boolean": {
+      "comparisons": 659,
+      "passed": 175,
+      "failed": 484,
+      "firstCounterexample": {
+        "group": "same-binding-old-serial",
+        "sequence": [
+          "complete"
+        ],
+        "reference": "[[[\"A\",1,1,\"x\",2]],2,\"unobserved\"]",
+        "observed": "[[],2,\"unobserved\"]"
+      }
+    },
+    "captured_boolean": {
+      "comparisons": 659,
+      "passed": 145,
+      "failed": 514,
+      "firstCounterexample": {
+        "group": "same-binding-old-serial",
+        "sequence": [
+          "complete"
+        ],
+        "reference": "[[[\"A\",1,1,\"x\",2]],2,\"unobserved\"]",
+        "observed": "[[],2,\"unobserved\"]"
+      }
+    },
+    "latest": {
+      "comparisons": 659,
+      "passed": 659,
+      "failed": 0,
+      "firstCounterexample": null
+    },
+    "isolated": {
+      "comparisons": 659,
+      "passed": 659,
+      "failed": 0,
+      "firstCounterexample": null
+    }
+  },
+  "mutants": {
+    "serial": {
+      "case": "overlap_old_completion",
+      "detected": true,
+      "observed": {
+        "active": [],
+        "starts": 2,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      }
+    },
+    "binding": {
+      "case": "same_reference_new_binding",
+      "detected": true,
+      "observed": {
+        "active": [],
+        "starts": 2,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      }
+    },
+    "life": {
+      "case": "same_reference_new_life",
+      "detected": true,
+      "observed": {
+        "active": [],
+        "starts": 2,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      }
+    },
+    "actor": {
+      "case": "handoff_reference_to_other_owner",
+      "detected": true,
+      "observed": {
+        "active": [],
+        "starts": 2,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      }
+    }
+  },
+  "extra": {
+    "current_boolean": {
+      "edge": {
+        "active": [
+          [
+            "A",
+            1,
+            1,
+            "x",
+            1
+          ]
+        ],
+        "starts": 1,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      },
+      "burst": {
+        "active": [
+          [
+            "A",
+            1,
+            1,
+            "x",
+            1
+          ]
+        ],
+        "starts": 1,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      },
+      "closure": {
+        "active": [],
+        "starts": 1,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      },
+      "reverse": {
+        "active": [],
+        "starts": 1,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      },
+      "noIsolation": {
+        "active": [
+          [
+            "A",
+            1,
+            1,
+            "x",
+            1
+          ]
+        ],
+        "starts": 1,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      }
+    },
+    "captured_boolean": {
+      "edge": {
+        "active": [
+          [
+            "A",
+            1,
+            1,
+            "x",
+            1
+          ]
+        ],
+        "starts": 1,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      },
+      "burst": {
+        "active": [
+          [
+            "A",
+            1,
+            1,
+            "x",
+            1
+          ]
+        ],
+        "starts": 1,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      },
+      "closure": {
+        "active": [],
+        "starts": 1,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      },
+      "reverse": {
+        "active": [],
+        "starts": 1,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      },
+      "noIsolation": {
+        "active": [
+          [
+            "A",
+            1,
+            1,
+            "x",
+            1
+          ]
+        ],
+        "starts": 1,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      }
+    },
+    "latest": {
+      "edge": {
+        "active": [
+          [
+            "A",
+            1,
+            1,
+            "x",
+            1
+          ]
+        ],
+        "starts": 1,
+        "maxActive": 1,
+        "refusals": 1,
+        "visibility": "unobserved"
+      },
+      "burst": {
+        "active": [
+          [
+            "A",
+            1,
+            1,
+            "x",
+            3
+          ]
+        ],
+        "starts": 3,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      },
+      "closure": {
+        "active": [],
+        "starts": 2,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      },
+      "reverse": {
+        "active": [],
+        "starts": 2,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      },
+      "noIsolation": {
+        "active": [
+          [
+            "A",
+            1,
+            1,
+            "x",
+            1
+          ]
+        ],
+        "starts": 1,
+        "maxActive": 1,
+        "refusals": 0,
+        "visibility": "unobserved"
+      }
+    },
+    "isolated": {
+      "edge": {
+        "active": [],
+        "starts": 0,
+        "maxActive": 0,
+        "refusals": 3,
+        "visibility": "unobserved"
+      },
+      "burst": {
+        "active": [
+          [
+            "A",
+            1,
+            1,
+            "x",
+            1
+          ],
+          [
+            "A",
+            1,
+            1,
+            "x",
+            2
+          ]
+        ],
+        "starts": 2,
+        "maxActive": 2,
+        "refusals": 1,
+        "visibility": "unobserved"
+      },
+      "closure": {
+        "active": [],
+        "starts": 2,
+        "maxActive": 2,
+        "refusals": 0,
+        "visibility": "unobserved"
+      },
+      "reverse": {
+        "active": [
+          [
+            "A",
+            1,
+            1,
+            "x",
+            1
+          ]
+        ],
+        "starts": 2,
+        "maxActive": 2,
+        "refusals": 0,
+        "visibility": "unobserved"
+      },
+      "noIsolation": {
+        "active": [],
+        "starts": 0,
+        "maxActive": 0,
+        "refusals": 2,
+        "visibility": "unobserved"
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic monotonic actor life/binding and per-binding serial supplied by fixture, not observed in Unity",
+    "Exclusive reference/access or separate isolated lease is a prerequisite, not inferred from object address. The isolated policy additionally demands independently supplied isolation capability and models capacity only, not actual allocate/free or particle behavior.",
+    "start_command not confirmation of visible rendering; no display or source assets",
+    "No real time progression or eventual delivery; missing completion cannot guarantee stop",
+    "Current/captured boolean contracts are deliberately partial analogues, not an assertion about original game behavior"
+  ],
+  "baseline": "51a41dcc55da7bf47c667f709b98431b851a233e",
+  "prior_source_commits": [
+    "580fdba270aee6f234b91921239b034fa3cfcc0e",
+    "f8731bdd7c610a102918daf7bc83779ff4aa8616"
+  ],
+  "execution": "run() twice in functions JS isolate, equal JSON; no runtime/rendering instrumentation; additional replay of exact committed script matched receipt",
+  "test_only_script": "knowledge-system/evidence/diagnostics/compare_synthetic_visual_pulses.js",
+  "runner_commit": "c3e2241d5eea212e5ec3b0194428f2556ff7c4e0",
+  "runner_git_blob": "9ff2f9010939ade28ba618296a4af44cfda7e53b"
+}

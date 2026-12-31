@@ -15,6 +15,7 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 - [Team actor life and scheduler ownership](TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md) — two same-name callbacks, two same-name timers, five owners, and what actually stops each.
 - [Cross-mode ownership: what observations discriminate?](CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.md) — tested ambiguity of flags and names; mode-specific lifecycle and visual QA criteria.
 - [Do the published bot model records bind a rendered streak?](ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.md)
+- [Visual pulse ownership comparison (synthetic only)](VISUAL_PULSE_CONTRACT_COMPARISON_2026-12-31.md) — current/captured versus qualified event/instance contracts; renderer binding still required.
 - [Team scheduling and wait ownership](TEAM_DECISION_CALLBACK_2026-12-31.md)
 - [Team navigation/motor order](TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md)
 - [Non-team AI decision audit](ORIGINAL_NON_TEAM_AI_DECISIONS_2026-12-31.md)
