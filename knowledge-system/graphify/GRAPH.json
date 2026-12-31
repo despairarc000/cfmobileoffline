@@ -106,6 +106,13 @@
       "label": "Team death-system evidence, host receipts and proposed native acceptance gates (no device fix)",
       "path": "knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md",
       "evidence": "inferred"
+    },
+    {
+      "id": "original_mechanics_map_world_20261231",
+      "kind": "finding",
+      "label": "Original world mechanics: menu routing, scene rules, navigation consumers and contact interfaces; not runtime confirmation",
+      "path": "knowledge-system/vault/ORIGINAL_MECHANICS_MAP_WORLD_2026-12-31.md",
+      "evidence": "confirmed-static"
     }
   ],
   "edges": [
@@ -268,6 +275,16 @@
       "from": "team_bot_death_system_20261231",
       "to": "local_packaging_control_20261231",
       "relation": "requires-device-death-verification"
+    },
+    {
+      "from": "original_mechanics_map_world_20261231",
+      "to": "original_map_architecture_20261231",
+      "relation": "extends-source-scoped-catalog-with-mechanic-interfaces"
+    },
+    {
+      "from": "original_mechanics_map_world_20261231",
+      "to": "navmesh",
+      "relation": "separates-known-navigation-users-from-path-connectivity"
     }
   ]
 }

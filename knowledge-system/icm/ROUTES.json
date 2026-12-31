@@ -9,6 +9,14 @@
   ],
   "routes": [
     {
+      "topic": "original game mechanics map world selection async scene loading environmental interactions map triggers ambient animals chickenAI fesd guis decal demo PathAgent no verified route graph",
+      "files": [
+        "knowledge-system/vault/ORIGINAL_MECHANICS_MAP_WORLD_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_MAP_ARCHITECTURE_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "death system repair health lethality corpse motion death latch animation root motion stop agent retirement respawn replacement death cleanup delayed callback scoring simultaneous terminal deaths round epoch TD GRais AIHP",
       "files": [
         "knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md",
