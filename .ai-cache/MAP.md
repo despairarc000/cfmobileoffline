@@ -2,8 +2,8 @@
 
 ## Start with the current status
 
-- [Six reported issues and current evidence](../CURRENT_STATE.md) links the two development checkpoints, owner observations, implementation pins and open Android checks. Use a normal-speed control for movement comparisons.
-- [Advanced bot lineage](../knowledge-system/vault/ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md) distinguishes the Python prototype, previous ARM32 checks, actor ownership and the [C cooldown fix](https://github.com/despairarc000/cfmobileoffline/blob/098e592e8e4ab6664f81871a4005eaf21cd8c837/implementation/README.md). The last change is verified with synthetic inputs on x86-64. Run the [route test](https://github.com/despairarc000/cfmobileoffline/blob/098e592e8e4ab6664f81871a4005eaf21cd8c837/implementation/test_route_cooldowns.c) against the prior ownership revision before drawing conclusions about a long session.
+- [Six reported issues and current evidence](../CURRENT_STATE.md) links the three development checkpoints, owner observations, implementation pins and open Android checks. The [Wave 3 checkpoint](../knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_3_2026-12-31.md) keeps the separate respawn package on hold. Use a normal-speed control for movement comparisons.
+- [Advanced bot lineage](../knowledge-system/vault/ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md) distinguishes the Python prototype, previous ARM32 checks, actor ownership and the [C cooldown fix](https://github.com/despairarc000/cfmobileoffline/blob/098e592e8e4ab6664f81871a4005eaf21cd8c837/implementation/README.md). The [ARM32 route replay](https://github.com/despairarc000/cfmobileoffline/blob/f16418e7127385146c98646ecc495ee06f7d8017/implementation/README.md#arm32-route-replay) compares 18,824 steps per version with native results and checks stale events on the same living bot. The original game’s [motion and callback identity](../knowledge-system/vault/TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md) require separate live evidence.
 
 ## Find a system or trace a match
 

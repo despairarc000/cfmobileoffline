@@ -24,6 +24,10 @@
     "2026-12-31_phase4-route-cooldowns": {
       "page": 1,
       "digest": "6cbdf364300a5be4f641a2068ea4b87f26cd353473e5749eb399130ca868ca62"
+    },
+    "2026-12-31_phase4-arm32-route-replay": {
+      "page": 1,
+      "digest": "069159333e8ac640b07801cf67a0a17e8638531288d9830bedf16936668552ad"
     }
   }
 }
