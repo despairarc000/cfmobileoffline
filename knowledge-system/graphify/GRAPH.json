@@ -442,6 +442,20 @@
       "label": "Synthetic release gate negative fixture receipt",
       "path": "knowledge-system/evidence/manifests/REPAIR_ACCEPTANCE_AUTHORITY_ADDENDUM_2026-12-31.json",
       "evidence": "authored-design-only"
+    },
+    {
+      "id": "cross_lane_evidence_acceptance_20261231",
+      "kind": "finding",
+      "label": "Cross-lane synthetic receipt false-positive oracle",
+      "path": "knowledge-system/vault/CROSS_LANE_EVIDENCE_ACCEPTANCE_2026-12-31.md",
+      "evidence": "authored synthetic evidence acceptance only"
+    },
+    {
+      "id": "cross_lane_evidence_acceptance_20261231_receipt",
+      "kind": "evidence",
+      "label": "Cross-lane receipt checker forty-case results",
+      "path": "knowledge-system/evidence/manifests/CROSS_LANE_EVIDENCE_ACCEPTANCE_2026-12-31.json",
+      "evidence": "synthetic only"
     }
   ],
   "edges": [
@@ -1204,6 +1218,16 @@
       "from": "visual_pulse_contract_comparison_20261231",
       "to": "cross_component_synthetic_repair_redteam_20261231",
       "relation": "qualified-by-independent-caller-boundary-counterexamples"
+    },
+    {
+      "from": "cross_lane_evidence_acceptance_20261231",
+      "to": "cross_lane_evidence_acceptance_20261231_receipt",
+      "relation": "supported-by-fixture-verdicts"
+    },
+    {
+      "from": "cross_lane_evidence_acceptance_20261231",
+      "to": "original_state_ownership_verification_20261231",
+      "relation": "qualifies-observation-evidence"
     }
   ]
 }

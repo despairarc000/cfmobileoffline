@@ -9,6 +9,14 @@
   ],
   "routes": [
     {
+      "topic": "cross lane receipt acceptance provenance false positives scope causality missing duplicate visual motion life touch evidence tier",
+      "files": [
+        "knowledge-system/vault/CROSS_LANE_EVIDENCE_ACCEPTANCE_2026-12-31.md",
+        "knowledge-system/evidence/manifests/CROSS_LANE_EVIDENCE_ACCEPTANCE_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "repair design review release gate no-go all six issues candidate synthetic cross-component red team producer authority original feasibility EndDrag pointer up death spawn visual trail decision movement",
       "files": [
         "knowledge-system/vault/ORIGINAL_REPAIR_DESIGN_REVIEW_AND_RELEASE_GATES_2026-12-31.md",
