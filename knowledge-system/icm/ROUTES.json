@@ -9,6 +9,15 @@
   ],
   "routes": [
     {
+      "topic": "owner-local metadata receipt specification for one selected model effect renderer visual trail and pose; sample/static vs observed variant and actual runtime selection; no extraction or device task",
+      "files": [
+        "knowledge-system/vault/SELECTED_VISUAL_METADATA_RECEIPT_SPEC_2026-12-31.md",
+        "knowledge-system/evidence/manifests/SELECTED_VISUAL_METADATA_RECEIPT_SPEC_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.md",
+        "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "player movement multi-touch multitouch can’t move and look at same time joystick HUD drag release pointer finger ownership OS Unity",
       "files": [
         "knowledge-system/vault/ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md",

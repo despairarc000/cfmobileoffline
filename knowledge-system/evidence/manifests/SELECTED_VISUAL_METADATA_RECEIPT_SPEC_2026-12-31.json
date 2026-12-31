@@ -1,0 +1,134 @@
+{
+  "schema": "cfmo-selected-visual-metadata-receipt-v1",
+  "document_kind": "unfilled_specimen_not_evidence",
+  "status": "NOT_RUN",
+  "source_commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "prior_evidence": [
+    {
+      "commit": "f8731bdd7c610a102918daf7bc83779ff4aa8616",
+      "path": "knowledge-system/vault/ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.md"
+    },
+    {
+      "commit": "580fdba270aee6f234b91921239b034fa3cfcc0e",
+      "path": "knowledge-system/vault/ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.md"
+    }
+  ],
+  "receipt_id": null,
+  "evidence_class": null,
+  "scope": {
+    "build": {
+      "expected_original_apk_sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+      "expected_bundle_sha256": "3b6c075214542e7f7b2cd80beaf6f044bccd13d97f749ea30265bbec2a079530",
+      "expected_native_sha256_if_native_evidence_joined": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+      "observed_original_apk_sha256": null,
+      "observed_bundle_sha256": null,
+      "source_rechecked": null,
+      "installed_variant_label": null,
+      "installed_variant_sha256": null,
+      "installed_variant_authority": null
+    },
+    "source_scene": null,
+    "scene_epoch": null,
+    "manager_epoch": null,
+    "round_epoch": null,
+    "mode": null,
+    "rule": null,
+    "map_label": null,
+    "mode_rule_authority": null,
+    "specimen": {
+      "category": "nanwen1",
+      "slot": 0,
+      "role": "archived_static_sample_only",
+      "file": "sharedassets3.assets",
+      "expected_node_sha256": "7cebb06bec5f8d34c2eae4912cd3c578749a4901a452b28c8180c9265c08f4bc",
+      "path_id": "26751",
+      "archived_class": "GameObject"
+    },
+    "actual_selected_model": null,
+    "selection_evidence": null
+  },
+  "actor": {
+    "instance_id": null,
+    "birth_epoch": null,
+    "controller_component": null,
+    "identity_authority": null
+  },
+  "coverage": {
+    "local_reader_identity": null,
+    "unity_serialized_format": null,
+    "typed_field_schema_authority": null,
+    "root_component_list_complete": null,
+    "visited_objects": 0,
+    "visited_serialized_files": 0,
+    "depth_reached": 0,
+    "unreadable_nodes": [],
+    "unresolved_links": [],
+    "budget_stop": null,
+    "complete_claim_scope": null
+  },
+  "objects": [],
+  "links": [],
+  "renderer_observations": [],
+  "producer_bindings": [],
+  "attachment_observations": [],
+  "visual_episode": {
+    "receipt_id": null,
+    "evidence_class": null,
+    "view": "unknown",
+    "apparent_source": null,
+    "same_apparent_source": null,
+    "source_identity_authority": null,
+    "steady_view": null,
+    "unobstructed": null,
+    "quiet_before_first": null,
+    "events": [],
+    "complaint": {
+      "category": "unknown",
+      "description": null
+    },
+    "limitations": []
+  },
+  "claim_verdicts": [
+    {
+      "id": "sample_root_authenticated",
+      "status": "INCONCLUSIVE",
+      "authority": null
+    },
+    {
+      "id": "sample_component_and_effect_binding",
+      "status": "INCONCLUSIVE",
+      "authority": null
+    },
+    {
+      "id": "bounded_renderer_or_helper_binding",
+      "status": "INCONCLUSIVE",
+      "authority": null
+    },
+    {
+      "id": "sample_equals_live_selection",
+      "status": "INCONCLUSIVE",
+      "authority": null
+    },
+    {
+      "id": "activation_or_cleanup_of_selected_runtime_effect",
+      "status": "INCONCLUSIVE",
+      "authority": null
+    },
+    {
+      "id": "first_repeat_visible_symptom",
+      "status": "UNEXERCISED",
+      "authority": null
+    },
+    {
+      "id": "specific_visual_mismatch",
+      "status": "INCONCLUSIVE",
+      "authority": null
+    }
+  ],
+  "metadata_only": true,
+  "raw_content_exported": false,
+  "notes": [
+    "No actual receipt generated or collected. Expected fingerprints and sample ID come from archived records, not this task.",
+    "Null means unknown/not supplied except when a typed link explicitly records 'explicit_null'. Parent/renderer/module and installed-variant runtime facts require independent authority."
+  ]
+}

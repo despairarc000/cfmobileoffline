@@ -330,6 +330,20 @@
       "label": "Owner single-match observation card (proposed, not executed)",
       "path": "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md",
       "evidence": "proposed"
+    },
+    {
+      "id": "selected_visual_metadata_receipt_spec_20261231",
+      "kind": "document",
+      "label": "One-model owner-local visual metadata receipt specification",
+      "path": "knowledge-system/vault/SELECTED_VISUAL_METADATA_RECEIPT_SPEC_2026-12-31.md",
+      "evidence": "proposed-not-collected"
+    },
+    {
+      "id": "selected_visual_metadata_receipt_spec_20261231_template",
+      "kind": "document",
+      "label": "Unfilled visual metadata receipt specimen",
+      "path": "knowledge-system/evidence/manifests/SELECTED_VISUAL_METADATA_RECEIPT_SPEC_2026-12-31.json",
+      "evidence": "template-no-evidence"
     }
   ],
   "edges": [
@@ -882,6 +896,26 @@
       "from": "owner_single_match_observation_card_20261231",
       "to": "original_bot_visual_binding_coverage_20261231",
       "relation": "effect-observation-and-cause-boundary"
+    },
+    {
+      "from": "original_bot_visual_binding_coverage_20261231",
+      "to": "selected_visual_metadata_receipt_spec_20261231",
+      "relation": "specifies-one-missing-join"
+    },
+    {
+      "from": "selected_visual_metadata_receipt_spec_20261231",
+      "to": "selected_visual_metadata_receipt_spec_20261231_template",
+      "relation": "unfilled-structure"
+    },
+    {
+      "from": "selected_visual_metadata_receipt_spec_20261231",
+      "to": "owner_single_match_observation_card_20261231",
+      "relation": "optional-matched-observation"
+    },
+    {
+      "from": "selected_visual_metadata_receipt_spec_20261231",
+      "to": "original_bot_visual_event_audit_20261231",
+      "relation": "separates-request-from-render"
     }
   ]
 }
