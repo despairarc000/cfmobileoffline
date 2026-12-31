@@ -425,6 +425,58 @@ class Cases(unittest.TestCase):
         b.update(Snapshot(500,event(4,500,'unchecked')))
         self.assertIsNone(b.visible)
 
+    def test_redteam_transient_failure_does_not_poison_new_lifetime(self):
+        offers=[]
+        failed_at=[]
+        statuses=[]
+        new=T._replace(birth=2)
+        for now in range(0,11000,100):
+            sight=event(now//100,now,'seen',T,A) if now<2000 else (
+                event(now//100,now,'missed') if now<2600 else event(now//100,now,'seen',new,A))
+            o=self.tick(now,sight,routes=frozenset((A,)))
+            statuses.append((now,self.p.status))
+            if o:
+                offers.append((now,o.goal.kind,o.encounter))
+                self.ack(o)
+                if o.goal.kind=='respond' and len(failed_at)<2:
+                    failed_at.append(now)
+                    self.assertEqual(self.ack(o,'failed',quiet=True),'failed')
+                else:
+                    self.ack(o,'done',route=o.goal.cue,quiet=True)
+        self.assertEqual(failed_at,[300,700])
+        self.assertFalse(any(700<t<2000 and kind=='respond' for t,kind,_ in offers))
+        self.assertTrue(any(800<=t<2000 and st=='blocked_encounter' for t,st in statuses))
+        self.assertTrue(any(t>=2600 and kind=='respond' and rev==2 for t,kind,rev in offers))
+        self.assertTrue(self.p.belief.reaction_ready(10900))
+        self.assertNotEqual(self.p.status,'blocked_encounter')
+    def test_retry_budget_needs_actual_verified_separation_not_no_check(self):
+        offers=[]
+        for now in range(0,5000,100):
+            kind='unchecked' if 2000<=now<2600 else 'missed' if 3600<=now<4200 else 'seen'
+            o=self.tick(now,event(now//100,now,kind,T if kind=='seen' else None,A if kind=='seen' else None),routes=ROUTES)
+            if o:
+                self.ack(o)
+                offers.append((now,o.goal.kind,o.encounter))
+                self.ack(o,'failed' if o.goal.kind=='respond' else 'done',route=o.goal.cue,quiet=True)
+        self.assertEqual([t for t,g,_ in offers if g=='respond' and t<4200],[300,700])
+        self.assertTrue(any(t>=4200 and g=='respond' and rev==2 for t,g,rev in offers))
+    def test_previous_encounter_lease_drains_before_retry(self):
+        self.tick(0,event(0,0,'seen',T,A),routes=ROUTES)
+        first=self.port.lease.offer
+        self.ack(first)
+        # Hold old owner through a new observed track. No new admission before matching release.
+        self.assertIsNone(self.tick(100,event(1,100,'seen',T._replace(birth=2),A),routes=ROUTES))
+        self.assertEqual(self.port.lease.phase,'draining')
+        self.assertIsNone(self.tick(200,event(2,200,'seen',T._replace(birth=2),A),routes=ROUTES))
+        self.assertEqual(self.p.receive(Receipt(first.token,'failed',200,quiet=True)),'obsolete')
+        o=self.tick(201,event(3,201,'seen',T._replace(birth=2),A),routes=ROUTES)
+        self.assertIsNotNone(o)
+        self.assertNotEqual(o.token,first.token)
+        self.assertEqual(o.encounter,2)
+        self.assertEqual(self.p.failed,{})
+        self.assertEqual(self.p.receive(Receipt(first.token,'released',201,quiet=True)),'ignored')
+        self.assertEqual(self.port.lease.offer.token,o.token)
+
 def demonstration():
     import json
     w,reveal,response=run_world(B)

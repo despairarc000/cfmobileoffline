@@ -78,6 +78,7 @@ class Offer:
     goal: Goal
     at: int
     evidence: Evidence | None = None
+    encounter: int | None = None
 
 @dataclass(frozen=True)
 class Receipt:
@@ -127,11 +128,11 @@ class Executor:
         if self.lease:
             self._drain()
         return True
-    def offer(self, owner, goal, now, claim=None, evidence=None):
+    def offer(self, owner, goal, now, claim=None, evidence=None, encounter=None):
         if owner != self.owner or self.lease or not self.authoritative(claim):
             return None
         self.counter += 1
-        offer = Offer(Token(owner, self.counter, 'intent'), goal, now,evidence)
+        offer = Offer(Token(owner, self.counter, 'intent'), goal, now,evidence,encounter)
         self.lease = Lease(offer, claim, progress_at=now)
         return offer
     def _drain(self):
@@ -199,6 +200,8 @@ class Belief:
         self.last=None
         self.last_track=None
         self.last_at=-1
+        self.last_miss_at=-1
+        self.encounter_revision=0
         self.last_evidence=None
         self.episode_at=-1
         self.track_birth={}
@@ -218,6 +221,7 @@ class Belief:
             self.envelope_at=obs.at
             if obs.kind=='missed':
                 self.visible=None
+                self.last_miss_at=obs.at
                 self.sight_at=obs.at
             elif obs.kind=='seen' and isinstance(obs.target,Track) and isinstance(obs.cue,Cue):
                 t=obs.target
@@ -227,6 +231,9 @@ class Belief:
                     self.track_birth[t.slot]=t.birth
                     e=Evidence('sight',self.scope,obs.sequence,obs.at,obs.cue)
                     if self.visible!=t:
+                        # Retry eligibility changes only on observed identity change or a verified separated return.
+                        if t.birth>prior or (self.last_miss_at>self.last_at and obs.at-self.last_at>=FRESH):
+                            self.encounter_revision+=1
                         self.total_episodes+=1
                         self.episode_at=obs.at
                         key=(t,obs.cue)
@@ -308,6 +315,7 @@ class Policy:
         self.visited={}
         self.roam_cursor=None
         self.completed_revision={}
+        self.response_revision=0
     def active(self):
         return self.life and not self.handoff and self.executor.authoritative(self.claim)
     def receive(self,r):
@@ -318,7 +326,7 @@ class Policy:
             return 'ignored'
         g=l.offer.goal
         result=self.executor.receipt(r)
-        if not self.active():
+        if not self.active() or (g.kind in ('notice','respond') and l.offer.encounter!=self.belief.encounter_revision):
             return result
         if result=='done' and g.kind=='inspect' and r.route==g.cue and r.empty:
             self.belief.mark_empty(g.cue,r.at)
@@ -377,7 +385,10 @@ class Policy:
                 return [(1,Goal('observe'))]
             return [(100,recovery)]
         if b.visible is not None:
-            return [(90,Goal('respond' if b.reaction_ready(snap.now) else 'notice',b.last)),(1,Goal('observe'))]
+            g=Goal('respond' if b.reaction_ready(snap.now) else 'notice',b.last)
+            if self.failed.get(g,0)>=2:
+                self.status='blocked_encounter'
+            return [(90,g),(1,Goal('observe'))]
         rows=[]
         if evidence is not None:
             guess=evidence.cue
@@ -411,6 +422,16 @@ class Policy:
         self.urgent=snap.urgent
         old=self.belief.visible
         self.belief.update(snap)
+        if self.belief.encounter_revision!=self.response_revision:
+            self.response_revision=self.belief.encounter_revision
+            # An unrelated older failure does not prohibit a new verified encounter. No continuous
+            # sight update, no-check gap, resend or timeout can renew this budget.
+            for g in tuple(self.failed):
+                if g.kind in ('notice','respond'):
+                    self.failed.pop(g)
+            for g in tuple(self.retry):
+                if g.kind in ('notice','respond'):
+                    self.retry.pop(g)
         if old is not None and self.belief.visible is None:
             self.last_loss=self.now
         if self.belief.visible is not None:
@@ -429,7 +450,7 @@ class Policy:
                 return None
             g=l.offer.goal
             current=next((score for score,choice in rows if choice==g),None)
-            if current is None:
+            if current is None or (g.kind in ('notice','respond') and l.offer.encounter!=self.response_revision):
                 self.stop()
             elif self.now-l.offer.at>=DEADLINE:
                 self.stop(fail=True)
@@ -451,7 +472,8 @@ class Policy:
             return None
         if best:
             self.challenger=None
-            return self.executor.offer(self.scope,best[1],self.now,self.claim,evidence if best[1].kind=='inspect' else None)
+            return self.executor.offer(self.scope,best[1],self.now,self.claim,evidence if best[1].kind=='inspect' else None,
+                                       self.response_revision if best[1].kind in ('notice','respond') else None)
         if self.status=='ready':
             self.status='blocked_no_eligible'
         return None
