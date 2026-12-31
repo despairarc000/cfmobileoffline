@@ -9,6 +9,14 @@
   ],
   "routes": [
     {
+      "topic": "player multitouch alternative input root movement joystick action button run jump crouch Interactable Dynamic moved HUD raycast overlap",
+      "files": [
+        "knowledge-system/vault/PLAYER_ACTION_BUTTON_INPUT_ALTERNATIVE_2026-12-31.md",
+        "knowledge-system/evidence/manifests/PLAYER_ACTION_BUTTON_INPUT_ALTERNATIVE_2026-12-31.json",
+        "knowledge-system/evidence/diagnostics/PLAYER_ACTION_BUTTON_INPUT_ALTERNATIVE_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "common observation receipt envelope six issues evidence privacy minimal owner card team motion lifetime player touch visual metadata static selected renderer cross-lane acceptance test source authority unknown no-go",
       "files": [
         "knowledge-system/vault/COMMON_OBSERVATION_RECEIPT_ENVELOPE_2026-12-31.md",

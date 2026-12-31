@@ -17,6 +17,7 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 - [Read-only TDM motion observation receipt](TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md) — synthetic receipt-quality acceptance oracle, source-local coverage, requests versus actual motion; no live telemetry or gameplay.
 - [Cross-lane receipt evidence acceptance](CROSS_LANE_EVIDENCE_ACCEPTANCE_2026-12-31.md) — independent evidence quality/authority projections; not actual-game PASS.
 - [Player touch observation receipt](PLAYER_TOUCH_OBSERVATION_RECEIPT_2026-12-31.md) — separates OS/Unity/recipient/held/consumer evidence; executable synthetic acceptance oracle, no actual trial.
+- [Action-button input alternative](PLAYER_ACTION_BUTTON_INPUT_ALTERNATIVE_2026-12-31.md) — original Interactable and Dynamic semantics, separate joystick/action witness and conditional moving HUD overlap.
 - [Birth/death/respawn observation receipt](CHARACTER_LIFETIME_OBSERVATION_RECEIPT_2026-12-31.md) — minimum qualified runtime evidence and synthetic receipt verdict examples; previous HOLD unchanged.
 - [Visual pulse ownership comparison (synthetic only)](VISUAL_PULSE_CONTRACT_COMPARISON_2026-12-31.md) — current/captured versus qualified event/instance contracts; renderer binding still required.
 - [Team route ownership original feasibility](TEAM_STATE_OWNERSHIP_ORIGINAL_FEASIBILITY_2026-12-31.md) — original seam-to-required-primitive map, independent review qualifiers, explicit NO-GO.

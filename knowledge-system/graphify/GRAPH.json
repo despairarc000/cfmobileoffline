@@ -512,6 +512,13 @@
       "label": "44 synthetic lifetime receipt example cases, zero game passes",
       "path": "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_RECEIPT_ORACLE_2026-12-31.json",
       "evidence": "synthetic-receipt-example-only"
+    },
+    {
+      "id": "player_action_button_input_alternative_20261231",
+      "kind": "finding",
+      "label": "Original action button input alternative: Interactable and Dynamic",
+      "path": "knowledge-system/vault/PLAYER_ACTION_BUTTON_INPUT_ALTERNATIVE_2026-12-31.md",
+      "evidence": "bounded original ARM32 host/static; active UI scene unknown"
     }
   ],
   "edges": [
@@ -1364,6 +1371,21 @@
       "from": "common_observation_receipt_envelope_20261231",
       "to": "character_lifetime_observation_receipt_20261231",
       "relation": "routes-scoped-evidence-contract"
+    },
+    {
+      "from": "player_action_button_input_alternative_20261231",
+      "to": "original_player_multitouch_ownership_20261231",
+      "relation": "narrows-alternative-player-input-cause"
+    },
+    {
+      "from": "player_action_button_input_alternative_20261231",
+      "to": "player_pointer_native_admission_20261231",
+      "relation": "narrows-alternative-player-input-cause"
+    },
+    {
+      "from": "player_action_button_input_alternative_20261231",
+      "to": "player_avatar_mechanics_20261231",
+      "relation": "narrows-alternative-player-input-cause"
     }
   ]
 }
