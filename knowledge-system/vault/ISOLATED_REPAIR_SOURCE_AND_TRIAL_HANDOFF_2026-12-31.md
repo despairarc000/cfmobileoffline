@@ -1,5 +1,7 @@
 # Isolated repair source evaluation and local trial gate
 
+**Later adapter progress:** [isolated timed-respawn native-image adapter](https://github.com/despairarc000/cfmobileoffline/blob/ff8c89ae981306e64443158358e54762ae668cbf/research/ISOLATED_RESPAWN_NATIVE_ADAPTER_HOST.md) now passes exact-original in-memory construction, complete byte-scope/readback checks and 27 synthetic negative controls; no derived bytes retained or delivered, no package/loader/unwind or phone test. This supersedes the historical absence of a native transformer only; dedicated packaging, runtime applicability and safe rollback remain HOLD. See [wave 2](GAMEPLAY_DEVELOPMENT_WAVE_2_2026-12-31.md).
+
 **Later host-verification update:** the [exact revised receiver/score replay](https://github.com/despairarc000/cfmobileoffline/blob/ce7f5e52fa24a672ea4ba8d337bdc959c380f8c9/research/TEAM_DEATH_RESULT_BOUNDARY_REPLAY.md) has now run against the pinned owner native input; the previously unrun harness gap in this historical report is closed. See the [development checkpoint](GAMEPLAY_DEVELOPMENT_WAVE_2026-12-31.md) for the measured scope. This does not change the live deployment HOLD.
 
 **Additional later host-verification update:** [full TDM retirement iterator replay](https://github.com/despairarc000/cfmobileoffline/blob/e99c99b951c5e6604801d8547e553e1cd7a38796/research/TEAM_FULL_RETIREMENT_RESULT_REPLAY.md) verifies the selected call-boundary behavior across initial/resumed and terminal state. Original replacement callee remains mocked; live trial HOLD.
