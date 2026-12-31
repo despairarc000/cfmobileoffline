@@ -1,0 +1,179 @@
+{
+  "schema": "cf-team-scene-frame-witness-v1",
+  "owner_apk_sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+  "source_archive_commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "original_native_git_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+  "original_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "original_native_bytes": 16776768,
+  "dump_cs_git_blob": "18e35c9841947b2a511c5f5e0bbf88292ed4a53b",
+  "original_metadata_sha256": "cfc2b0debd688f23ff5731039808c17bce6462f725314caa823724136e4d6c36",
+  "rx_hypothetical": 17338368,
+  "rw_hypothetical": 17323264,
+  "rw_bytes": 256,
+  "default_armed": false,
+  "wrapper_bytes": 1468,
+  "wrapper_instruction_bytes": 1444,
+  "wrapper_sha256": "dbb007d9e338beb49c18c8c3639765cd1a1bf45699f3d32b365bac03bba29d68",
+  "sites": [
+    {
+      "name": "loaded",
+      "rva": 4363304,
+      "wrapper_rva": 17338368,
+      "resume_rva": 4363308,
+      "original_displaced_semantic": "push {r4,r5,r6,r10,r11,lr}",
+      "original_displaced_sha256": "22c3e6c6f5e09b8b8b48fdf71daf6556605838fea4a72c1e4d22c9678e4e848e"
+    },
+    {
+      "name": "unloaded",
+      "rva": 4363544,
+      "wrapper_rva": 17338392,
+      "resume_rva": 4363548,
+      "original_displaced_semantic": "push {r4,r5,r11,lr}",
+      "original_displaced_sha256": "83cc4e0449f51f0347aa005f72c08418e89a81bdfc1a4e32c0fb2b73c0ad1f67"
+    },
+    {
+      "name": "active",
+      "rva": 4363776,
+      "wrapper_rva": 17338416,
+      "resume_rva": 4363780,
+      "original_displaced_semantic": "push {r4,r5,r6,r10,r11,lr}",
+      "original_displaced_sha256": "22c3e6c6f5e09b8b8b48fdf71daf6556605838fea4a72c1e4d22c9678e4e848e"
+    },
+    {
+      "name": "td_frame",
+      "rva": 5218932,
+      "wrapper_rva": 17338440,
+      "resume_rva": 5218936,
+      "original_displaced_semantic": "movw r1,#26215",
+      "original_displaced_sha256": "e64336ead55bad20a89d91a3a949ecfc560e4a3b377eb4ada5da4a89d7ae891f"
+    },
+    {
+      "name": "gr_frame",
+      "rva": 13731836,
+      "wrapper_rva": 17338464,
+      "resume_rva": 13731840,
+      "original_displaced_semantic": "movw r1,#26215",
+      "original_displaced_sha256": "e64336ead55bad20a89d91a3a949ecfc560e4a3b377eb4ada5da4a89d7ae891f"
+    }
+  ],
+  "source_ranges": [
+    {
+      "name": "scene_callbacks",
+      "rva": 4363304,
+      "bytes": 712,
+      "sha256": "5350d992b78ed162fb7e61773b4bc1c594ce7ff90dbcf619d4f963403d01f0a1"
+    },
+    {
+      "name": "time_get_time",
+      "rva": 4396080,
+      "bytes": 72,
+      "sha256": "e3a2827f1bf91439c4b90a5691177b2610b1e4cec7ac4e1cabaa221fabdf4063"
+    },
+    {
+      "name": "time_get_frameCount",
+      "rva": 4396664,
+      "bytes": 72,
+      "sha256": "ad90c968820bbf47c4e3ae9d279b903aa270243026ce3075da711f6d09fd9f0b"
+    },
+    {
+      "name": "fdis_Start_Updates",
+      "rva": 10475268,
+      "bytes": 460,
+      "sha256": "1f54a32c76e52db8de726bd450a491cb07cc137cac122360590444d2399b68d5"
+    },
+    {
+      "name": "fdis_cha",
+      "rva": 10475728,
+      "bytes": 452,
+      "sha256": "79c14694ab8757b8878824465725256f685ff0b4d29312895ab1f8d2123eeb5c"
+    },
+    {
+      "name": "fdis_CanSeePlayer1",
+      "rva": 10476180,
+      "bytes": 728,
+      "sha256": "34b5f871ac33d4ab61c0f67f7305687fc04fadf7ad6a5e41de688d61081a8eec"
+    },
+    {
+      "name": "TestTimeBegin_Update",
+      "rva": 8357328,
+      "bytes": 116,
+      "sha256": "8771c5ded14754e66334a50b55738b7b34c15df76b9cae55a6aee64f876e0063"
+    },
+    {
+      "name": "TestTimeBegin_CountDown",
+      "rva": 13663764,
+      "bytes": 552,
+      "sha256": "8d5c6790f59d625efe9786d8b32fefa9f8a588bad24f6193561f61da7070ccf2"
+    },
+    {
+      "name": "TestTimeBegin_times",
+      "rva": 13664440,
+      "bytes": 180,
+      "sha256": "9f26f2eda26718ef6af55d857d56ab64c8656c6a9020e4f17282f0ea921d3958"
+    },
+    {
+      "name": "GRais_CameraRotateToLookAt",
+      "rva": 13735528,
+      "bytes": 536,
+      "sha256": "85459bd7e290f5d9897686f0c534106b8ffc3a9df411fe83d33878eb29f238c7"
+    },
+    {
+      "name": "TD_Update",
+      "rva": 5218844,
+      "bytes": 1496,
+      "sha256": "533ee014354739fd47c8d2d42ac353ff815a6c9ca920da39edc6d56565ec521a"
+    },
+    {
+      "name": "GRais_Updates",
+      "rva": 13731760,
+      "bytes": 724,
+      "sha256": "434f6f1de6e6168e2b5f30de73acaa0dff8134b6ab771ec40b9a2626a08d14e9"
+    }
+  ],
+  "rw_offsets": {
+    "MAGIC": 0,
+    "BOOT": 4,
+    "TD": 8,
+    "GR": 12,
+    "HP": 16,
+    "FDS": 20,
+    "ROUND": 24,
+    "BIRTH": 28,
+    "SEEN_BOOT": 32,
+    "POISON": 36,
+    "SCENE_SEQ": 40,
+    "EVENT_KIND": 44,
+    "EVENT_A": 48,
+    "EVENT_B": 52,
+    "ACTIVE_RAW": 56,
+    "ACTIVE_OBSERVED": 60,
+    "ACTIVE_EVENT": 64,
+    "GLOBAL_FRAME_VALID": 68,
+    "GLOBAL_FRAME": 72,
+    "RECEIPT_SEQ": 76,
+    "TD_VALID": 80,
+    "TD_FRAME": 84,
+    "TD_SCENE_SEQ": 88,
+    "TD_RECEIPT": 92,
+    "GR_VALID": 96,
+    "GR_FRAME": 100,
+    "GR_SCENE_SEQ": 104,
+    "GR_RECEIPT": 108,
+    "GR_ROUND": 112,
+    "GR_BIRTH": 116,
+    "SCENE_READY": 120,
+    "ORIGIN_TIME_VALID": 124,
+    "MODE_VALID": 128,
+    "TD_WITNESS": 132,
+    "GR_WITNESS": 136,
+    "GR_HP_WITNESS": 140,
+    "GR_FDS_WITNESS": 144,
+    "CFG_TD": 148,
+    "CFG_GR": 152,
+    "CFG_HP": 156,
+    "CFG_FDS": 160,
+    "CFG_ROUND": 164,
+    "CFG_BIRTH": 168
+  },
+  "evidence_scope": "actual authenticated original instruction spans, encoded wrapper site-level host fixture only; no actual native image installation, runtime scene membership, actor life, clock origin or Android gameplay"
+}
