@@ -1,0 +1,105 @@
+{
+  "actual_vendor_apk_built": false,
+  "admission": {
+    "android_install_verified": false,
+    "blocked": true,
+    "gaps": [
+      "actual Android loader evidence",
+      "reviewed wrapper unwind evidence",
+      "exact normal-speed signed rollback and successful-device observation",
+      "current installed exact package identity and observation"
+    ],
+    "install_action": "none",
+    "installed_observation_pin": null,
+    "loader_evidence_pin": null,
+    "rollback_observation_pin": null,
+    "schema": "cf-isolated-respawn-local-package-admission-v1",
+    "unwind_evidence_pin": null,
+    "variant": "ordinary-sa1-timed-respawn-only"
+  },
+  "negative_controls": 17,
+  "negatives": [
+    {
+      "reason": "Package build refused before I/O: actual Android loader evidence; reviewed wrapper unwind evidence; exact normal-speed signed rollback and successful-device observation; current installed exact package identity and observation",
+      "test": "unknown evidence before path I/O"
+    },
+    {
+      "reason": "rollback payloads or compression differ from original",
+      "test": "rollback changed game native"
+    },
+    {
+      "reason": "rollback payloads or compression differ from original",
+      "test": "rollback changed unrelated data"
+    },
+    {
+      "reason": "rollback certificate and local key differ",
+      "test": "wrong rollback/key cert"
+    },
+    {
+      "reason": "candidate certificate differs from rollback",
+      "test": "wrong output cert"
+    },
+    {
+      "reason": "rollback certificate and local key differ",
+      "test": "no rollback certificate"
+    },
+    {
+      "reason": "APK SDK verifier reported failure",
+      "test": "unsigned/negative SDK report"
+    },
+    {
+      "reason": "Expected exactly one verified SDK signer",
+      "test": "two signer report"
+    },
+    {
+      "reason": "Unexpected non-v1 verified signing scheme",
+      "test": "mixed v1 and v2 report"
+    },
+    {
+      "reason": "APK SDK verifier did not positively verify JAR/v1",
+      "test": "no positive verified JAR scheme"
+    },
+    {
+      "reason": "Known stale entry did not match actual payload identity",
+      "test": "wrong stale payload fingerprint"
+    },
+    {
+      "reason": "unexpected original entries",
+      "test": "wrong entry count"
+    },
+    {
+      "reason": "replacement payload is not different",
+      "test": "unchanged native target"
+    },
+    {
+      "reason": "source payload changed: assets/bundle",
+      "test": "changed original source"
+    },
+    {
+      "reason": "archive payload/metadata mismatch",
+      "test": "candidate archive tampered"
+    },
+    {
+      "reason": "stored native alignment wrong",
+      "test": "candidate archive merely unaligned"
+    },
+    {
+      "reason": "not one isolated target",
+      "test": "wrong declared change set"
+    }
+  ],
+  "new_cryptographic_signing_test": false,
+  "signer_report_fixture_only": true,
+  "synthetic_archive_payload_verification": true,
+  "synthetic_crc_normalization": true,
+  "synthetic_stored_alignment_verified": true,
+  "source_only": true,
+  "public_status_exit_code": 0,
+  "public_build_without_verified_evidence_exit_code": 1,
+  "public_build_refused_before_path_access": true,
+  "actual_vendor_native_written": false,
+  "actual_keys_accessed": false,
+  "actual_signer_executed": false,
+  "actual_android": false,
+  "implementation_note": "Current hard gate blocked. No artifact receipt generated."
+}
