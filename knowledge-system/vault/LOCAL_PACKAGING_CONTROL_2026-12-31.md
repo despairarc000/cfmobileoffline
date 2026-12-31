@@ -35,3 +35,7 @@ Run the same pinned [local packaging guide](https://github.com/despairarc000/cfm
 ## Subsequent owner report (same date)
 
 The owner subsequently reported that the signed unchanged-gameplay control entered and played a match on the phone. Label: **user-observation** only. The unsigned receipt above is unchanged. No signed-output hash/receipt, independent signature or alignment verification, exact displayed map/mode, complete round/re-entry, controller trace or behavior/telemetry was supplied to this research wave. The report supports a playable control but not a verified bot-system or performance result. See [the canonical original architecture map and open acceptance gates](ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md).
+
+## Subsequent exact original native layout receipt
+
+See [owner-local ELF receipt](OWNER_ELF_LAYOUT_2026-12-31.md): original ELF page geometry and liblog relocation are now owner-reported static findings, original stored .so ZIP offsets are not page aligned, original exception-index order remains unresolved. No signed-control receipt or Android loader proof was added.

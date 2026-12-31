@@ -1,0 +1,235 @@
+{
+  "schema": "cf-owner-elf-layout-receipt-v1",
+  "evidence": "owner_local_static_metadata",
+  "page_bytes": 4096,
+  "page_source": "owner_argument",
+  "device_page_independently_measured": false,
+  "original": {
+    "apk_bytes": 1062994494,
+    "apk_sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+    "native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+    "native_bytes": 16776768,
+    "source_sha_rechecked": true,
+    "native_entries": [
+      {
+        "entry": "lib/armeabi-v7a/libMonoPosixHelper.so",
+        "stored": true,
+        "bytes": 326948,
+        "data_offset": 1014004052,
+        "offset_mod_reported_page": 2388,
+        "stored_page_aligned": false
+      },
+      {
+        "entry": "lib/armeabi-v7a/libUnityPlugin.so",
+        "stored": true,
+        "bytes": 1908576,
+        "data_offset": 1014331100,
+        "offset_mod_reported_page": 1756,
+        "stored_page_aligned": false
+      },
+      {
+        "entry": "lib/armeabi-v7a/libil2cpp.so",
+        "stored": true,
+        "bytes": 16776768,
+        "data_offset": 1016239772,
+        "offset_mod_reported_page": 1692,
+        "stored_page_aligned": false
+      },
+      {
+        "entry": "lib/armeabi-v7a/libmain.so",
+        "stored": true,
+        "bytes": 18464,
+        "data_offset": 1033016632,
+        "offset_mod_reported_page": 1336,
+        "stored_page_aligned": false
+      },
+      {
+        "entry": "lib/armeabi-v7a/libmonobdwgc-2.0.so",
+        "stored": true,
+        "bytes": 16219160,
+        "data_offset": 1033035200,
+        "offset_mod_reported_page": 3520,
+        "stored_page_aligned": false
+      },
+      {
+        "entry": "lib/armeabi-v7a/libunity.so",
+        "stored": true,
+        "bytes": 13448448,
+        "data_offset": 1049254456,
+        "offset_mod_reported_page": 2616,
+        "stored_page_aligned": false
+      }
+    ],
+    "stored_native_count": 6,
+    "stored_native_entries_all_page_aligned": false,
+    "all_native_entries_direct_map_geometry": false,
+    "android_extract_native_libs_setting_verified": false,
+    "android_signature_verified": false,
+    "elf": {
+      "elf_class": "ELF32",
+      "endianness": "little",
+      "machine": "ARM",
+      "elf_type": "ET_DYN",
+      "elf_flags": 83886592,
+      "program_headers_offset": 52,
+      "program_header_entry_bytes": 32,
+      "program_header_count": 8,
+      "program_headers": [
+        {
+          "index": 0,
+          "type": 6,
+          "offset": 52,
+          "vaddr": 52,
+          "paddr": 52,
+          "filesz": 256,
+          "memsz": 256,
+          "flags": 4,
+          "align": 4,
+          "kind": "PHDR"
+        },
+        {
+          "index": 1,
+          "type": 1,
+          "offset": 0,
+          "vaddr": 0,
+          "paddr": 0,
+          "filesz": 16121904,
+          "memsz": 16121904,
+          "flags": 5,
+          "align": 4096,
+          "kind": "LOAD"
+        },
+        {
+          "index": 2,
+          "type": 1,
+          "offset": 16125648,
+          "vaddr": 16129744,
+          "paddr": 16129744,
+          "filesz": 649244,
+          "memsz": 1169968,
+          "flags": 6,
+          "align": 4096,
+          "kind": "LOAD"
+        },
+        {
+          "index": 3,
+          "type": 2,
+          "offset": 16338676,
+          "vaddr": 16342772,
+          "paddr": 16342772,
+          "filesz": 264,
+          "memsz": 264,
+          "flags": 6,
+          "align": 4,
+          "kind": "DYNAMIC"
+        },
+        {
+          "index": 4,
+          "type": 4,
+          "offset": 308,
+          "vaddr": 308,
+          "paddr": 308,
+          "filesz": 188,
+          "memsz": 188,
+          "flags": 4,
+          "align": 4,
+          "kind": "NOTE"
+        },
+        {
+          "index": 5,
+          "type": 1685382481,
+          "offset": 0,
+          "vaddr": 0,
+          "paddr": 0,
+          "filesz": 0,
+          "memsz": 0,
+          "flags": 6,
+          "align": 16,
+          "kind": "GNU_STACK"
+        },
+        {
+          "index": 6,
+          "type": 1879048193,
+          "offset": 13789028,
+          "vaddr": 13789028,
+          "paddr": 13789028,
+          "filesz": 391432,
+          "memsz": 391432,
+          "flags": 4,
+          "align": 4,
+          "kind": "ARM_EXIDX"
+        },
+        {
+          "index": 7,
+          "type": 1685382482,
+          "offset": 16125648,
+          "vaddr": 16129744,
+          "paddr": 16129744,
+          "filesz": 213296,
+          "memsz": 213296,
+          "flags": 6,
+          "align": 16,
+          "kind": "GNU_RELRO"
+        }
+      ],
+      "phdr_mapped_readable": true,
+      "no_wx_loads": true,
+      "load_page_ranges": [
+        {
+          "start": 0,
+          "end_exclusive": 16125952
+        },
+        {
+          "start": 16125952,
+          "end_exclusive": 17301504
+        }
+      ],
+      "reported_page_load_congruence": true,
+      "reported_page_vm_ranges_disjoint": true,
+      "next_page_aligned_file_offset": 16777216,
+      "next_page_aligned_vm_address": 17301504,
+      "arm_exidx": {
+        "status": "unresolved",
+        "reason": "exidx_unsorted_or_duplicate_start"
+      },
+      "liblog_import": {
+        "status": "verified_import_relocation",
+        "needed_liblog_so": true,
+        "plt_rel_count": 1089,
+        "logger_relocations": [
+          {
+            "symbol": "__android_log_print",
+            "symbol_index": 569,
+            "relocation_index": 77,
+            "relocation_type": 22,
+            "relocation_rva": 1064264,
+            "target_rva": 16774940,
+            "target_writable_nonexec": true,
+            "undefined_import": true,
+            "symbol_binding": 1,
+            "symbol_type": 2
+          }
+        ],
+        "resolved_executable_stub_verified": false,
+        "actual_logger_abi_verified": false
+      }
+    }
+  },
+  "original_payload_written": false,
+  "raw_native_bytes_exported": false,
+  "elf_reported_page_geometry_pass": true,
+  "original_static_prerequisites": {
+    "program_headers_and_reported_page_geometry": true,
+    "exception_index_extent_and_start_encoding": false,
+    "existing_liblog_import_relocation": true,
+    "new_wrapper_unwind_verified": false,
+    "resolved_logger_stub_verified": false
+  },
+  "diagnostic_native_integration_authorized_by_receipt": false,
+  "actual_android_load_verified": false,
+  "limitations": [
+    "Final exception-index range and unwind instructions are not classified as wrapper coverage.",
+    "Dynamic import relocation is not resolved executable PLT stub or logger ABI.",
+    "ZIP offsets are not Android extraction settings, cryptographic signature or loader proof."
+  ]
+}

@@ -107,6 +107,15 @@
         "knowledge-system/vault/TERMUX_APK_UPDATE_WORKFLOW.md",
         "knowledge-system/vault/INDEX.md"
       ]
+    },
+    {
+      "topic": "owner actual ELF32 ARM program header PHDR native ZIP 4096 page alignment liblog android log print JUMP_SLOT exception indexing PREL31 ARM_EXIDX unwind unresolved ordering observer",
+      "files": [
+        "knowledge-system/vault/OWNER_ELF_LAYOUT_2026-12-31.md",
+        "knowledge-system/evidence/manifests/OWNER_ELF_LAYOUT_RECEIPT_2026-12-31.json",
+        "knowledge-system/vault/LOCAL_PACKAGING_CONTROL_2026-12-31.md",
+        "knowledge-system/vault/TERMUX_APK_UPDATE_WORKFLOW.md"
+      ]
     }
   ]
 }

@@ -92,6 +92,13 @@
       "label": "Dynamic bot contract and design review (separate synthetic host models only)",
       "path": "knowledge-system/vault/TEAM_BOT_DYNAMIC_DESIGN_REVIEW_2026-12-31.md",
       "evidence": "proposed"
+    },
+    {
+      "id": "owner_elf_layout_20261231",
+      "kind": "experiment",
+      "label": "Owner-local exact ELF layout and unresolved exception-index ordering",
+      "path": "knowledge-system/vault/OWNER_ELF_LAYOUT_2026-12-31.md",
+      "evidence": "user-observation"
     }
   ],
   "edges": [
@@ -219,6 +226,11 @@
       "from": "team_bot_dynamic_design_review_20261231",
       "to": "local_packaging_control_20261231",
       "relation": "requires-verified-control-before-native-acceptance"
+    },
+    {
+      "from": "owner_elf_layout_20261231",
+      "to": "local_packaging_control_20261231",
+      "relation": "separates-original-elf-geometry-from-archive-signature-and-device-proof"
     }
   ]
 }
