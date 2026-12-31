@@ -7,3 +7,19 @@ The experiment reuses the original identity/stored-entry guards from b139b8e and
 Validation: run host synthetic fixtures of LZ4, ZIP and UnityFS metadata, compare hashes across block boundaries, malformed input, ambiguous paths, resource scope, budget, wrong hash/size/CRC, unreadable selected ranges and unchanged input. The only genuine old APK receipt is the owner-run tool output; host synthetic tests do not demonstrate game/world loading or precise objects. Share only a small JSON report. No APK, signing materials, extracted bytes or proprietary game content committed.
 
 The proposed next gate after successful exact-owner scene metadata is a separately scoped, independently verified serialized object/layout audit; no authoring or runtime test is part of this branch.
+
+## Phase 2 — bounded serialized-file metadata (owner menu node)
+
+The owner reported the first pilot successfully hashed all five requested nodes and resource siblings with normal liblz4. The level0 node was 782304 bytes, SHA-256 59e47ed58186404030408b73cc3212e09b78acdc156afd3180c84289198e7845. This is owner-reported node integrity only, not a verified object table or scene load.
+
+Retain the original collector unchanged. The reviewed next experiment reads the same exact input and normal UnityFS directory and only level0 plus explicitly named globalgamemanagers / globalgamemanagers.assets companions when small and uniquely present. The level0 node has an additional expected digest; no other build or menu node accepted. No raw bytes written, copied outside memory or exported. Verify original digest again. Distinguish missing, ambiguous, bounded, unreadable, unsupported and structurally valid metadata. Inspect the inner SerializedFile header; support version 22 little-endian metadata, known 2020.3.12f1/c1 revision strings, checked file/metadata/data extents, bounded type/object/script/external/reference tables and class/type ID separation. Embedded type-tree blobs may be structurally skipped after bounding their nodes, local string offsets, hierarchy and dependencies; they are not object-layout proof. Validate duplicate path IDs, invalid offsets and overlapping nonempty object extents. Expose class counts, bounded MonoBehaviour type-index groups and serialized script references, exact numeric file index/path ID pairs, and existence/class of targets only if local or exact companion path was identified. Preserve unresolved states and distinguish basename hints from resolved targets. No MonoScript class-name guessing and no managed-memory-offset decoding.
+
+This is a metadata-only readiness step, not the full MapItem-to-BuildSettings join. Source review of archived inspect_original_melee_rigs.py found only optional/unverified managed type-tree generation and native rig field decoding, not a general byte schema. Menu reviewer recovered MapItem declarations and archived count but no exact C1 body schema or scene path list. Do not output MapItem names, BuildSettings paths, parent chains, coordinates or references that are not decoded and verified. Native BuildSettings, MonoScript and TagManager class IDs may be identified and counted from object table. No asset or music payload extraction.
+
+Format references, read for structural layout only (not copied as source): 
+- https://github.com/K0lb3/UnityPy/blob/master/UnityPy/files/SerializedFile.py
+- https://github.com/K0lb3/UnityPy/blob/master/UnityPy/files/ObjectReader.py
+- https://github.com/K0lb3/UnityPy/blob/master/UnityPy/helpers/TypeTreeNode.py
+- https://docs.unity3d.com/cn/2021.3/Manual/ClassIDReference.html
+
+Validation adds wholly synthetic version-22 table fixtures and synthetic bundle pipeline; reject unexpected layouts, truncations, bounds, duplicate paths/types confusion, unresolved external/local identities, same-ID cross-file false joins, and wrong source. Outputs intentionally limited to metadata; owner phone results are independent of host tests.
