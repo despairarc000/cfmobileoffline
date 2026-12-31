@@ -1,0 +1,3 @@
+# Narrow next step
+
+Prove the specific intended replacement transaction through an observed old Destroy-request iterator, pre-manager-overwrite identity, matching original side/slot and manager entry, binder entry/clone/root, original normal binder return, and normal manager return. Require the expected original caller frames and scope, prevent premature branch publication. Restore distinct replacement witness only within this explicit synthetic contract; on any unknown or interrupted path, withhold fresh identity. Retain actual original initial binder behavior and no LIVE_READY. Check exact pinned original windows and compare displaced instructions to the authored wrapper in original-site host execution.
