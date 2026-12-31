@@ -2,6 +2,7 @@
 
 All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`.
 
+- [Original presentation and interface mechanics atlas (2026-12-31)](ORIGINAL_PRESENTATION_ATLAS_2026-12-31.md) — menu/room/loading, human input, camera, HUD, settings/rendering and audiovisual lifecycle; 7 systems, 30 subgroups, exact source links and 32 bounded native reference ranges.
 - [Team bot death-system research (2026-12-31)](TEAM_BOT_DEATH_SYSTEM_2026-12-31.md) — authoritative death admission, async owner, presentation and round-transition host receipts; proposed repair and native acceptance gates, no game fix verified.
 - [Dynamic team bot design review (2026-12-31)](TEAM_BOT_DYNAMIC_DESIGN_REVIEW_2026-12-31.md) — new synthetic counterexamples, interface contracts and phased single-bot acceptance; no native implementation.
 - [Original maps and scene architecture (2026-12-31)](ORIGINAL_MAP_ARCHITECTURE_2026-12-31.md) — current map research: source-qualified scene catalog and loading, geometry/collision gaps, navigation/spawn evidence, mode ownership, and authoring readiness.

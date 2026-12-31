@@ -1,0 +1,2752 @@
+{
+  "schema": "cf-original-presentation-atlas-v1",
+  "scope": "docs-only original presentation and UI. No gameplay changes.",
+  "source": {
+    "repository": "despairarc000/cfmobileoffline",
+    "commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+    "apk_sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+    "native_manifest_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+    "native_git_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+    "dump_path": "source-evidence/raw/dump.cs",
+    "native_path": "source-evidence/raw/libil2cpp.so"
+  },
+  "census": {
+    "first_index": 3848,
+    "last_index": 4592,
+    "first_line": 178851,
+    "last_line": 205770,
+    "types": 745,
+    "assembly_csharp": 726,
+    "firstpass": 19,
+    "ienumerator_declarations": 261
+  },
+  "native_reference_method": {
+    "description": "Connector returned base64 lines of 60 chars (45 raw bytes). For each selected method use original ELF mapped RX RVA=file offset and exact source Git blob receipt. Scan aligned words in [declared RVA,next-known distinct RVA), at most 12288 bytes. For condition <15 and op nibble B/BL calculate target = PC+8+4*sign_extend24; retain matching known declared RVA; omit B targets within range. Known target names indexed from split recovered declarations lines 139000–156999, 162000–175999, 178000–205770. Does NOT resolve all methods, literal pools, indirect control flow, runtime branches or actual operand values.",
+    "ranges": [
+      {
+        "method": "FP_Input.MoveInput",
+        "start_rva": "0xd10b68",
+        "end_rva_exclusive": "0xd10bd0",
+        "bytes": 104,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 304444,
+        "line_end": 304446,
+        "BL": [
+          {
+            "site": "0xd10ba0",
+            "target": "0xd11c78",
+            "declared_target": "FP_Joystick.get_Coordinates"
+          },
+          {
+            "site": "0xd10bb0",
+            "target": "0xd11c78",
+            "declared_target": "FP_Joystick.get_Coordinates"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "FP_Input.LookInput",
+        "start_rva": "0xd0e2b8",
+        "end_rva_exclusive": "0xd0e3c0",
+        "bytes": 264,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 304212,
+        "line_end": 304218,
+        "BL": [
+          {
+            "site": "0xd0e340",
+            "target": "0x569fd0",
+            "declared_target": "Object.op_Inequality"
+          },
+          {
+            "site": "0xd0e378",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xd0e39c",
+            "target": "0x423c4c",
+            "declared_target": "Vector2.get_zero"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "FP_Input.Shoot",
+        "start_rva": "0xd0e6d8",
+        "end_rva_exclusive": "0xd0e7a4",
+        "bytes": 204,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 304236,
+        "line_end": 304240,
+        "BL": [
+          {
+            "site": "0xd0e758",
+            "target": "0x569fd0",
+            "declared_target": "Object.op_Inequality"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "FP_Input.Reload",
+        "start_rva": "0xd115cc",
+        "end_rva_exclusive": "0xd11698",
+        "bytes": 204,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 304503,
+        "line_end": 304507,
+        "BL": [
+          {
+            "site": "0xd1164c",
+            "target": "0x569fd0",
+            "declared_target": "Object.op_Inequality"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "FP_Input.Jump",
+        "start_rva": "0xd10c9c",
+        "end_rva_exclusive": "0xd10d68",
+        "bytes": 204,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 304451,
+        "line_end": 304455,
+        "BL": [
+          {
+            "site": "0xd10d1c",
+            "target": "0x569fd0",
+            "declared_target": "Object.op_Inequality"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "FP_Input.Run",
+        "start_rva": "0xd10a9c",
+        "end_rva_exclusive": "0xd10b68",
+        "bytes": 204,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 304439,
+        "line_end": 304444,
+        "BL": [
+          {
+            "site": "0xd10b1c",
+            "target": "0x569fd0",
+            "declared_target": "Object.op_Inequality"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "FP_Input.Crouch",
+        "start_rva": "0xd10bd0",
+        "end_rva_exclusive": "0xd10c9c",
+        "bytes": 204,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 304446,
+        "line_end": 304451,
+        "BL": [
+          {
+            "site": "0xd10c50",
+            "target": "0x569fd0",
+            "declared_target": "Object.op_Inequality"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "FP_CameraLook.Update",
+        "start_rva": "0xd0dccc",
+        "end_rva_exclusive": "0xd0e2b8",
+        "bytes": 1516,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 304179,
+        "line_end": 304212,
+        "BL": [
+          {
+            "site": "0xd0dd60",
+            "target": "0xcbe394",
+            "declared_target": "Input.get_gyro"
+          },
+          {
+            "site": "0xd0dd80",
+            "target": "0xcbd7f8",
+            "declared_target": "Gyroscope.get_rotationRateUnbiased"
+          },
+          {
+            "site": "0xd0dda0",
+            "target": "0xcbe394",
+            "declared_target": "Input.get_gyro"
+          },
+          {
+            "site": "0xd0ddc0",
+            "target": "0xcbd7f8",
+            "declared_target": "Gyroscope.get_rotationRateUnbiased"
+          },
+          {
+            "site": "0xd0dde0",
+            "target": "0xcbdab8",
+            "declared_target": "Input.GetAxis"
+          },
+          {
+            "site": "0xd0de04",
+            "target": "0xcbdab8",
+            "declared_target": "Input.GetAxis"
+          },
+          {
+            "site": "0xd0de34",
+            "target": "0xd0e2b8",
+            "declared_target": "FP_Input.LookInput"
+          },
+          {
+            "site": "0xd0de54",
+            "target": "0xd0e3c0",
+            "declared_target": "FP_Input.ShotInput"
+          },
+          {
+            "site": "0xd0de74",
+            "target": "0xd0e4c8",
+            "declared_target": "FP_Input.TkiInput"
+          },
+          {
+            "site": "0xd0de94",
+            "target": "0xd0e5d0",
+            "declared_target": "FP_Input.JumpInput"
+          },
+          {
+            "site": "0xd0dec8",
+            "target": "0xd0e2b8",
+            "declared_target": "FP_Input.LookInput"
+          },
+          {
+            "site": "0xd0dee8",
+            "target": "0xd0e3c0",
+            "declared_target": "FP_Input.ShotInput"
+          },
+          {
+            "site": "0xd0df08",
+            "target": "0xd0e4c8",
+            "declared_target": "FP_Input.TkiInput"
+          },
+          {
+            "site": "0xd0df28",
+            "target": "0xd0e5d0",
+            "declared_target": "FP_Input.JumpInput"
+          },
+          {
+            "site": "0xd0df58",
+            "target": "0xd0e6d8",
+            "declared_target": "FP_Input.Shoot"
+          },
+          {
+            "site": "0xd0df8c",
+            "target": "0x4324b8",
+            "declared_target": "Transform.get_localPosition"
+          },
+          {
+            "site": "0xd0dfb8",
+            "target": "0x4324b8",
+            "declared_target": "Transform.get_localPosition"
+          },
+          {
+            "site": "0xd0dfec",
+            "target": "0xcb3d2c",
+            "declared_target": "CharacterController.get_center"
+          },
+          {
+            "site": "0xd0e01c",
+            "target": "0xcb3c84",
+            "declared_target": "CharacterController.get_height"
+          },
+          {
+            "site": "0xd0e044",
+            "target": "0x4324b8",
+            "declared_target": "Transform.get_localPosition"
+          },
+          {
+            "site": "0xd0e074",
+            "target": "0x56e040",
+            "declared_target": "Mathf.Clamp01"
+          },
+          {
+            "site": "0xd0e0b4",
+            "target": "0x432590",
+            "declared_target": "Transform.set_localPosition"
+          },
+          {
+            "site": "0xd0e0c8",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xd0e0e4",
+            "target": "0x57dc14",
+            "declared_target": "Mathf.Lerp"
+          },
+          {
+            "site": "0xd0e0fc",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xd0e118",
+            "target": "0x57dc14",
+            "declared_target": "Mathf.Lerp"
+          },
+          {
+            "site": "0xd0e128",
+            "target": "0xcbe394",
+            "declared_target": "Input.get_gyro"
+          },
+          {
+            "site": "0xd0e14c",
+            "target": "0xcbd894",
+            "declared_target": "Gyroscope.get_attitude"
+          },
+          {
+            "site": "0xd0e15c",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xd0e180",
+            "target": "0x57dc14",
+            "declared_target": "Mathf.Lerp"
+          },
+          {
+            "site": "0xd0e190",
+            "target": "0x570184",
+            "declared_target": "Component.get_transform"
+          },
+          {
+            "site": "0xd0e1cc",
+            "target": "0x433a3c",
+            "declared_target": "Transform.Rotate"
+          },
+          {
+            "site": "0xd0e1d4",
+            "target": "0xcbe394",
+            "declared_target": "Input.get_gyro"
+          },
+          {
+            "site": "0xd0e1f4",
+            "target": "0xcbd894",
+            "declared_target": "Gyroscope.get_attitude"
+          },
+          {
+            "site": "0xd0e238",
+            "target": "0x57dbe4",
+            "declared_target": "Mathf.Clamp"
+          },
+          {
+            "site": "0xd0e264",
+            "target": "0x432840",
+            "declared_target": "Transform.get_localEulerAngles"
+          },
+          {
+            "site": "0xd0e290",
+            "target": "0x43295c",
+            "declared_target": "Transform.set_localEulerAngles"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "FP_CameraLook.FixedUpdate",
+        "start_rva": "0xd0e7a4",
+        "end_rva_exclusive": "0xd0ed68",
+        "bytes": 1476,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 304240,
+        "line_end": 304273,
+        "BL": [
+          {
+            "site": "0xd0e7d4",
+            "target": "0x570184",
+            "declared_target": "Component.get_transform"
+          },
+          {
+            "site": "0xd0e7f4",
+            "target": "0x432328",
+            "declared_target": "Transform.get_position"
+          },
+          {
+            "site": "0xd0e818",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xd0e86c",
+            "target": "0x570184",
+            "declared_target": "Component.get_transform"
+          },
+          {
+            "site": "0xd0e890",
+            "target": "0x432328",
+            "declared_target": "Transform.get_position"
+          },
+          {
+            "site": "0xd0e8dc",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xd0e904",
+            "target": "0x57dbe4",
+            "declared_target": "Mathf.Clamp"
+          },
+          {
+            "site": "0xd0e960",
+            "target": "0x4389f4",
+            "declared_target": "Vector3.get_magnitude"
+          },
+          {
+            "site": "0xd0e9a4",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xd0ea44",
+            "target": "0x4389f4",
+            "declared_target": "Vector3.get_magnitude"
+          },
+          {
+            "site": "0xd0ea6c",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xd0ea80",
+            "target": "0x57dc14",
+            "declared_target": "Mathf.Lerp"
+          },
+          {
+            "site": "0xd0ebcc",
+            "target": "0x432590",
+            "declared_target": "Transform.set_localPosition"
+          },
+          {
+            "site": "0xd0ebf8",
+            "target": "0x41f284",
+            "declared_target": "Quaternion.Euler"
+          },
+          {
+            "site": "0xd0ec34",
+            "target": "0x4329d0",
+            "declared_target": "Transform.set_localRotation"
+          },
+          {
+            "site": "0xd0ec80",
+            "target": "0x41f284",
+            "declared_target": "Quaternion.Euler"
+          },
+          {
+            "site": "0xd0ecb4",
+            "target": "0x4329d0",
+            "declared_target": "Transform.set_localRotation"
+          },
+          {
+            "site": "0xd0ecfc",
+            "target": "0xd0eef0",
+            "declared_target": "FP_FootSteps.PlayFootstepSounds"
+          },
+          {
+            "site": "0xd0ed38",
+            "target": "0xd0ed68",
+            "declared_target": "FP_FootSteps.ResetFootstepSounds"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "FP_FootSteps.PlayFootstepSounds",
+        "start_rva": "0xd0eef0",
+        "end_rva_exclusive": "0xd0f290",
+        "bytes": 928,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 304282,
+        "line_end": 304302,
+        "BL": [
+          {
+            "site": "0xd0eff8",
+            "target": "0x41f964",
+            "declared_target": "Random.Range"
+          },
+          {
+            "site": "0xd0f080",
+            "target": "0xcc0e68",
+            "declared_target": "AudioSource.set_clip"
+          },
+          {
+            "site": "0xd0f098",
+            "target": "0xcc0e68",
+            "declared_target": "AudioSource.set_clip"
+          },
+          {
+            "site": "0xd0f0a8",
+            "target": "0xcc0ec0",
+            "declared_target": "AudioSource.Play"
+          },
+          {
+            "site": "0xd0f1f8",
+            "target": "0xcc0e18",
+            "declared_target": "AudioSource.get_clip"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "seu.lingmin",
+        "start_rva": "0x96a45c",
+        "end_rva_exclusive": "0x96a7bc",
+        "bytes": 864,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 219389,
+        "line_end": 219408,
+        "BL": [
+          {
+            "site": "0x96a50c",
+            "target": "0x571764",
+            "declared_target": "Cursor.set_visible"
+          },
+          {
+            "site": "0x96a518",
+            "target": "0x571764",
+            "declared_target": "Cursor.set_visible"
+          },
+          {
+            "site": "0x96a664",
+            "target": "0x41deec",
+            "declared_target": "PlayerPrefs.SetFloat"
+          },
+          {
+            "site": "0x96a684",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          },
+          {
+            "site": "0x96a6c0",
+            "target": "0x41deec",
+            "declared_target": "PlayerPrefs.SetFloat"
+          },
+          {
+            "site": "0x96a6fc",
+            "target": "0x41deec",
+            "declared_target": "PlayerPrefs.SetFloat"
+          },
+          {
+            "site": "0x96a738",
+            "target": "0x41deec",
+            "declared_target": "PlayerPrefs.SetFloat"
+          },
+          {
+            "site": "0x96a750",
+            "target": "0x41dd10",
+            "declared_target": "PlayerPrefs.SetInt"
+          }
+        ],
+        "external_B": [
+          {
+            "site": "0x96a784",
+            "target": "0xcc0438",
+            "declared_target": "AudioListener.set_volume"
+          }
+        ]
+      },
+      {
+        "method": "seu.fpse",
+        "start_rva": "0x96a184",
+        "end_rva_exclusive": "0x96a34c",
+        "bytes": 456,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 219373,
+        "line_end": 219383,
+        "BL": [
+          {
+            "site": "0x96a1f8",
+            "target": "0x41dd10",
+            "declared_target": "PlayerPrefs.SetInt"
+          },
+          {
+            "site": "0x96a218",
+            "target": "0x41dd10",
+            "declared_target": "PlayerPrefs.SetInt"
+          },
+          {
+            "site": "0x96a238",
+            "target": "0x41dd10",
+            "declared_target": "PlayerPrefs.SetInt"
+          },
+          {
+            "site": "0x96a258",
+            "target": "0x41dd10",
+            "declared_target": "PlayerPrefs.SetInt"
+          },
+          {
+            "site": "0x96a264",
+            "target": "0x568624",
+            "declared_target": "Application.set_targetFrameRate"
+          },
+          {
+            "site": "0x96a2b4",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          },
+          {
+            "site": "0x96a2d8",
+            "target": "0x41de98",
+            "declared_target": "PlayerPrefs.GetInt"
+          }
+        ],
+        "external_B": [
+          {
+            "site": "0x96a32c",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          }
+        ]
+      },
+      {
+        "method": "seu.setrg",
+        "start_rva": "0x969bd0",
+        "end_rva_exclusive": "0x969d14",
+        "bytes": 324,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 219340,
+        "line_end": 219347,
+        "BL": [],
+        "external_B": [
+          {
+            "site": "0x969cf0",
+            "target": "0x41dd10",
+            "declared_target": "PlayerPrefs.SetInt"
+          }
+        ]
+      },
+      {
+        "method": "seu.setzx",
+        "start_rva": "0x969d14",
+        "end_rva_exclusive": "0x969fa0",
+        "bytes": 652,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 219347,
+        "line_end": 219362,
+        "BL": [
+          {
+            "site": "0x969d7c",
+            "target": "0x41de98",
+            "declared_target": "PlayerPrefs.GetInt"
+          },
+          {
+            "site": "0x969dc8",
+            "target": "0x41dd10",
+            "declared_target": "PlayerPrefs.SetInt"
+          },
+          {
+            "site": "0x969e30",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          },
+          {
+            "site": "0x969ea8",
+            "target": "0x41dd10",
+            "declared_target": "PlayerPrefs.SetInt"
+          },
+          {
+            "site": "0x969f10",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          }
+        ],
+        "external_B": [
+          {
+            "site": "0x969f74",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          }
+        ]
+      },
+      {
+        "method": "seu.wesiz",
+        "start_rva": "0x96a02c",
+        "end_rva_exclusive": "0x96a184",
+        "bytes": 344,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 219365,
+        "line_end": 219373,
+        "BL": [
+          {
+            "site": "0x96a080",
+            "target": "0x5748c0",
+            "declared_target": "GameObject.get_transform"
+          },
+          {
+            "site": "0x96a0a8",
+            "target": "0x432f78",
+            "declared_target": "Transform.get_localScale"
+          },
+          {
+            "site": "0x96a0c8",
+            "target": "0x5748c0",
+            "declared_target": "GameObject.get_transform"
+          },
+          {
+            "site": "0x96a0f0",
+            "target": "0x433050",
+            "declared_target": "Transform.set_localScale"
+          },
+          {
+            "site": "0x96a104",
+            "target": "0x432f78",
+            "declared_target": "Transform.get_localScale"
+          },
+          {
+            "site": "0x96a124",
+            "target": "0x5748c0",
+            "declared_target": "GameObject.get_transform"
+          },
+          {
+            "site": "0x96a150",
+            "target": "0x433050",
+            "declared_target": "Transform.set_localScale"
+          },
+          {
+            "site": "0x96a168",
+            "target": "0x41dd10",
+            "declared_target": "PlayerPrefs.SetInt"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "seu.jifen",
+        "start_rva": "0x969fa0",
+        "end_rva_exclusive": "0x96a02c",
+        "bytes": 140,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 219362,
+        "line_end": 219365,
+        "BL": [
+          {
+            "site": "0x969fd0",
+            "target": "0x574ab0",
+            "declared_target": "GameObject.get_activeInHierarchy"
+          },
+          {
+            "site": "0x96a008",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          }
+        ],
+        "external_B": [
+          {
+            "site": "0x969fe8",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          },
+          {
+            "site": "0x96a028",
+            "target": "0xcd9548",
+            "declared_target": "lists.shua"
+          }
+        ]
+      },
+      {
+        "method": "newMainUI.switchUI",
+        "start_rva": "0x9609e0",
+        "end_rva_exclusive": "0x960d10",
+        "bytes": 816,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 218510,
+        "line_end": 218528,
+        "BL": [
+          {
+            "site": "0x960a44",
+            "target": "0x961ab4",
+            "declared_target": "newMainUI.lodinPlayerIcon"
+          },
+          {
+            "site": "0x960b00",
+            "target": "0xb42e20",
+            "declared_target": "Image.set_sprite"
+          },
+          {
+            "site": "0x960b74",
+            "target": "0x41de98",
+            "declared_target": "PlayerPrefs.GetInt"
+          },
+          {
+            "site": "0x960b88",
+            "target": "0x96209c",
+            "declared_target": "newMainUI.switchType"
+          },
+          {
+            "site": "0x960ba0",
+            "target": "0x960e90",
+            "declared_target": "newMainUI.shuacS"
+          },
+          {
+            "site": "0x960bb8",
+            "target": "0x960d10",
+            "declared_target": "newMainUI.shuac"
+          },
+          {
+            "site": "0x960bc0",
+            "target": "0x96218c",
+            "declared_target": "newMainUI.bgui"
+          },
+          {
+            "site": "0x960c0c",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          },
+          {
+            "site": "0x960c54",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          },
+          {
+            "site": "0x960c9c",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          }
+        ],
+        "external_B": [
+          {
+            "site": "0x960cec",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          }
+        ]
+      },
+      {
+        "method": "newMainUI.switchMap",
+        "start_rva": "0x961160",
+        "end_rva_exclusive": "0x9612a4",
+        "bytes": 324,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 218553,
+        "line_end": 218560,
+        "BL": [
+          {
+            "site": "0x9611d4",
+            "target": "0xcc0ec0",
+            "declared_target": "AudioSource.Play"
+          },
+          {
+            "site": "0x961240",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          },
+          {
+            "site": "0x961298",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "newMainUI.player",
+        "start_rva": "0x961914",
+        "end_rva_exclusive": "0x961ab4",
+        "bytes": 416,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 218597,
+        "line_end": 218606,
+        "BL": [
+          {
+            "site": "0x9619cc",
+            "target": "0xcc0ec0",
+            "declared_target": "AudioSource.Play"
+          },
+          {
+            "site": "0x961a0c",
+            "target": "0x41dd10",
+            "declared_target": "PlayerPrefs.SetInt"
+          },
+          {
+            "site": "0x961a4c",
+            "target": "0x41dd10",
+            "declared_target": "PlayerPrefs.SetInt"
+          }
+        ],
+        "external_B": [
+          {
+            "site": "0x961a8c",
+            "target": "0x42910c",
+            "declared_target": "SceneManager.LoadScene"
+          }
+        ]
+      },
+      {
+        "method": "MapItem.click",
+        "start_rva": "0x4e6c78",
+        "end_rva_exclusive": "0x4e6dd8",
+        "bytes": 352,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 114213,
+        "line_end": 114221,
+        "BL": [
+          {
+            "site": "0x4e6d18",
+            "target": "0x41e048",
+            "declared_target": "PlayerPrefs.SetString"
+          },
+          {
+            "site": "0x4e6d6c",
+            "target": "0x41e048",
+            "declared_target": "PlayerPrefs.SetString"
+          }
+        ],
+        "external_B": [
+          {
+            "site": "0x4e6d54",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          },
+          {
+            "site": "0x4e6dac",
+            "target": "0x42910c",
+            "declared_target": "SceneManager.LoadScene"
+          }
+        ]
+      },
+      {
+        "method": "logse.Start",
+        "start_rva": "0xcda764",
+        "end_rva_exclusive": "0xcda894",
+        "bytes": 304,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 299506,
+        "line_end": 299512,
+        "BL": [
+          {
+            "site": "0xcda7d8",
+            "target": "0x41e150",
+            "declared_target": "PlayerPrefs.GetString"
+          },
+          {
+            "site": "0xcda7ec",
+            "target": "0x41e150",
+            "declared_target": "PlayerPrefs.GetString"
+          },
+          {
+            "site": "0xcda7f8",
+            "target": "0xcda894",
+            "declared_target": "logse.imgss"
+          }
+        ],
+        "external_B": [
+          {
+            "site": "0xcda864",
+            "target": "0x583ea0",
+            "declared_target": "MonoBehaviour.StartCoroutine"
+          }
+        ]
+      },
+      {
+        "method": "logse.<LoadScene>d__14.MoveNext",
+        "start_rva": "0xcf0a80",
+        "end_rva_exclusive": "0xcf0c80",
+        "bytes": 512,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 301526,
+        "line_end": 301537,
+        "BL": [
+          {
+            "site": "0xcf0b1c",
+            "target": "0x4292ec",
+            "declared_target": "SceneManager.LoadSceneAsync"
+          },
+          {
+            "site": "0xcf0b40",
+            "target": "0x56928c",
+            "declared_target": "AsyncOperation.set_allowSceneActivation"
+          },
+          {
+            "site": "0xcf0b78",
+            "target": "0x5691ec",
+            "declared_target": "AsyncOperation.get_isDone"
+          },
+          {
+            "site": "0xcf0b9c",
+            "target": "0x56923c",
+            "declared_target": "AsyncOperation.get_progress"
+          },
+          {
+            "site": "0xcf0bcc",
+            "target": "0x56923c",
+            "declared_target": "AsyncOperation.get_progress"
+          },
+          {
+            "site": "0xcf0c44",
+            "target": "0x56928c",
+            "declared_target": "AsyncOperation.set_allowSceneActivation"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "lists.shua",
+        "start_rva": "0xcd9548",
+        "end_rva_exclusive": "0xcd95c4",
+        "bytes": 124,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 299403,
+        "line_end": 299405,
+        "BL": [
+          {
+            "site": "0xcd95ac",
+            "target": "0x97268c",
+            "declared_target": "slisse.ts"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "slisse.ts",
+        "start_rva": "0x97268c",
+        "end_rva_exclusive": "0x972870",
+        "bytes": 484,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 220129,
+        "line_end": 220140,
+        "BL": [],
+        "external_B": []
+      },
+      {
+        "method": "audioss.play",
+        "start_rva": "0xa3b398",
+        "end_rva_exclusive": "0xa3b3f8",
+        "bytes": 96,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 238408,
+        "line_end": 238410,
+        "BL": [],
+        "external_B": [
+          {
+            "site": "0xa3b3f4",
+            "target": "0xcc0f18",
+            "declared_target": "AudioSource.PlayOneShot"
+          }
+        ]
+      },
+      {
+        "method": "gose.play",
+        "start_rva": "0xcc8928",
+        "end_rva_exclusive": "0xcc8988",
+        "bytes": 96,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 297877,
+        "line_end": 297879,
+        "BL": [],
+        "external_B": [
+          {
+            "site": "0xcc8984",
+            "target": "0xcc0f18",
+            "declared_target": "AudioSource.PlayOneShot"
+          }
+        ]
+      },
+      {
+        "method": "GyroscopeControl.ApplyGyroRotation",
+        "start_rva": "0xa0636c",
+        "end_rva_exclusive": "0xa06504",
+        "bytes": 408,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 233583,
+        "line_end": 233592,
+        "BL": [
+          {
+            "site": "0xa063ac",
+            "target": "0x41e468",
+            "declared_target": "Quaternion.Inverse"
+          },
+          {
+            "site": "0xa063cc",
+            "target": "0xcbe394",
+            "declared_target": "Input.get_gyro"
+          },
+          {
+            "site": "0xa063f0",
+            "target": "0xcbd894",
+            "declared_target": "Gyroscope.get_attitude"
+          },
+          {
+            "site": "0xa06428",
+            "target": "0x41ee34",
+            "declared_target": "Quaternion..ctor"
+          },
+          {
+            "site": "0xa06450",
+            "target": "0x41eea0",
+            "declared_target": "Quaternion.op_Multiply"
+          },
+          {
+            "site": "0xa06464",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xa064ac",
+            "target": "0x41ee34",
+            "declared_target": "Quaternion..ctor"
+          },
+          {
+            "site": "0xa064ec",
+            "target": "0x4327d8",
+            "declared_target": "Transform.set_rotation"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "Resolution.Start",
+        "start_rva": "0x4ee804",
+        "end_rva_exclusive": "0x4ee844",
+        "bytes": 64,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 114916,
+        "line_end": 114918,
+        "BL": [
+          {
+            "site": "0x4ee814",
+            "target": "0x56d014",
+            "declared_target": "Camera.get_main"
+          }
+        ],
+        "external_B": [
+          {
+            "site": "0x4ee840",
+            "target": "0x56baf0",
+            "declared_target": "Camera.set_aspect"
+          }
+        ]
+      },
+      {
+        "method": "fps.Update",
+        "start_rva": "0xa04d98",
+        "end_rva_exclusive": "0xa05510",
+        "bytes": 1912,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 233459,
+        "line_end": 233501,
+        "BL": [
+          {
+            "site": "0xa04e18",
+            "target": "0x56b7b0",
+            "declared_target": "Camera.get_fieldOfView"
+          },
+          {
+            "site": "0xa04e48",
+            "target": "0x56b7b0",
+            "declared_target": "Camera.get_fieldOfView"
+          },
+          {
+            "site": "0xa04e54",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xa04e78",
+            "target": "0x57dc14",
+            "declared_target": "Mathf.Lerp"
+          },
+          {
+            "site": "0xa04e98",
+            "target": "0x56b800",
+            "declared_target": "Camera.set_fieldOfView"
+          },
+          {
+            "site": "0xa04ec8",
+            "target": "0x570184",
+            "declared_target": "Component.get_transform"
+          },
+          {
+            "site": "0xa04eec",
+            "target": "0x4324b8",
+            "declared_target": "Transform.get_localPosition"
+          },
+          {
+            "site": "0xa04f34",
+            "target": "0x56b7b0",
+            "declared_target": "Camera.get_fieldOfView"
+          },
+          {
+            "site": "0xa04f78",
+            "target": "0x570184",
+            "declared_target": "Component.get_transform"
+          },
+          {
+            "site": "0xa04f9c",
+            "target": "0x4324b8",
+            "declared_target": "Transform.get_localPosition"
+          },
+          {
+            "site": "0xa04fd4",
+            "target": "0x570184",
+            "declared_target": "Component.get_transform"
+          },
+          {
+            "site": "0xa04ff4",
+            "target": "0x5701d4",
+            "declared_target": "Component.get_gameObject"
+          },
+          {
+            "site": "0xa05014",
+            "target": "0x5748c0",
+            "declared_target": "GameObject.get_transform"
+          },
+          {
+            "site": "0xa05034",
+            "target": "0x4324b8",
+            "declared_target": "Transform.get_localPosition"
+          },
+          {
+            "site": "0xa05044",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xa0507c",
+            "target": "0x437dac",
+            "declared_target": "Vector3.MoveTowards"
+          },
+          {
+            "site": "0xa050b0",
+            "target": "0x432590",
+            "declared_target": "Transform.set_localPosition"
+          },
+          {
+            "site": "0xa050e0",
+            "target": "0x56b7b0",
+            "declared_target": "Camera.get_fieldOfView"
+          },
+          {
+            "site": "0xa05110",
+            "target": "0x56b7b0",
+            "declared_target": "Camera.get_fieldOfView"
+          },
+          {
+            "site": "0xa0511c",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xa05140",
+            "target": "0x57dc14",
+            "declared_target": "Mathf.Lerp"
+          },
+          {
+            "site": "0xa05160",
+            "target": "0x56b800",
+            "declared_target": "Camera.set_fieldOfView"
+          },
+          {
+            "site": "0xa05174",
+            "target": "0xcbde60",
+            "declared_target": "Input.GetKeyDown"
+          },
+          {
+            "site": "0xa051a8",
+            "target": "0x970c64",
+            "declared_target": "shui.seec"
+          },
+          {
+            "site": "0xa051c4",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xa052ec",
+            "target": "0x56b7b0",
+            "declared_target": "Camera.get_fieldOfView"
+          },
+          {
+            "site": "0xa05328",
+            "target": "0x56b7b0",
+            "declared_target": "Camera.get_fieldOfView"
+          },
+          {
+            "site": "0xa05334",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xa05358",
+            "target": "0x57dc14",
+            "declared_target": "Mathf.Lerp"
+          },
+          {
+            "site": "0xa05378",
+            "target": "0x56b800",
+            "declared_target": "Camera.set_fieldOfView"
+          },
+          {
+            "site": "0xa05398",
+            "target": "0x570184",
+            "declared_target": "Component.get_transform"
+          },
+          {
+            "site": "0xa053b8",
+            "target": "0x5701d4",
+            "declared_target": "Component.get_gameObject"
+          },
+          {
+            "site": "0xa053d8",
+            "target": "0x5748c0",
+            "declared_target": "GameObject.get_transform"
+          },
+          {
+            "site": "0xa053f8",
+            "target": "0x4324b8",
+            "declared_target": "Transform.get_localPosition"
+          },
+          {
+            "site": "0xa05408",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xa0543c",
+            "target": "0x437dac",
+            "declared_target": "Vector3.MoveTowards"
+          },
+          {
+            "site": "0xa05470",
+            "target": "0x432590",
+            "declared_target": "Transform.set_localPosition"
+          },
+          {
+            "site": "0xa05490",
+            "target": "0x56b7b0",
+            "declared_target": "Camera.get_fieldOfView"
+          },
+          {
+            "site": "0xa0549c",
+            "target": "0x4314c0",
+            "declared_target": "Time.get_deltaTime"
+          },
+          {
+            "site": "0xa054c0",
+            "target": "0x57dc14",
+            "declared_target": "Mathf.Lerp"
+          },
+          {
+            "site": "0xa054e0",
+            "target": "0x56b800",
+            "declared_target": "Camera.set_fieldOfView"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "kisui.jia",
+        "start_rva": "0xcd43b8",
+        "end_rva_exclusive": "0xcd4528",
+        "bytes": 368,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 298939,
+        "line_end": 298947,
+        "BL": [
+          {
+            "site": "0xcd441c",
+            "target": "0x570184",
+            "declared_target": "Component.get_transform"
+          }
+        ],
+        "external_B": [
+          {
+            "site": "0xcd4508",
+            "target": "0x585410",
+            "declared_target": "Object.Destroy"
+          }
+        ]
+      },
+      {
+        "method": "martk.killss",
+        "start_rva": "0xcd36d8",
+        "end_rva_exclusive": "0xcd383c",
+        "bytes": 356,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 298865,
+        "line_end": 298873,
+        "BL": [
+          {
+            "site": "0xcd3744",
+            "target": "0x4285cc",
+            "declared_target": "Resources.Load"
+          },
+          {
+            "site": "0xcd3790",
+            "target": "0xb42e20",
+            "declared_target": "Image.set_sprite"
+          },
+          {
+            "site": "0xcd37c4",
+            "target": "0x574a08",
+            "declared_target": "GameObject.SetActive"
+          }
+        ],
+        "external_B": []
+      },
+      {
+        "method": "HideAndroidButtons.TurnImmersiveModeOn",
+        "start_rva": "0xa06d64",
+        "end_rva_exclusive": "0xa06e90",
+        "bytes": 300,
+        "source_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+        "line_start": 233640,
+        "line_end": 233646,
+        "BL": [],
+        "external_B": []
+      }
+    ],
+    "matched_direct_BL": 183,
+    "matched_external_B": 15,
+    "range_count": 32,
+    "matched_ranges": 30,
+    "full_original_file_rehashed": false,
+    "executed": false,
+    "android": false
+  },
+  "systems": [
+    {
+      "id": "P01",
+      "title": "Front end and match-entry interface",
+      "subsystems": [
+        {
+          "id": "P01.01",
+          "title": "Panel and scene navigation",
+          "declared_leaves": [
+            {
+              "type_def_index": 4406,
+              "declaration": "public class newMainUI : MonoBehaviour",
+              "source_line": 199270
+            },
+            {
+              "type_def_index": 4173,
+              "declaration": "public class logins : MonoBehaviour",
+              "source_line": 191350
+            },
+            {
+              "type_def_index": 3895,
+              "declaration": "public class MIS : MonoBehaviour",
+              "source_line": 180798
+            },
+            {
+              "type_def_index": 4187,
+              "declaration": "public class manui : MonoBehaviour",
+              "source_line": 191824
+            },
+            {
+              "type_def_index": 4204,
+              "declaration": "public class pubui : MonoBehaviour",
+              "source_line": 192517
+            },
+            {
+              "type_def_index": 4440,
+              "declaration": "public class switeui1 : MonoBehaviour",
+              "source_line": 200529
+            },
+            {
+              "type_def_index": 3926,
+              "declaration": "public class DragUIs : MonoBehaviour, IDragHandler, IEventSystemHandler, IPointerDownHandler",
+              "source_line": 181743
+            }
+          ],
+          "description": "newMainUI.switchUI(index) updates top button images, invokes player-icon and inventory/type refresh paths and activates panels (direct edges in receipt). RoomUI, Maps, GameUI, UIPlanel and RootIndex distinguish front-end choices from match rules. logins/MIS declare startup/input/UI and network-related routines, but no successful login or online mode inferred.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P01.02",
+          "title": "Map/room selectors",
+          "declared_leaves": [
+            {
+              "type_def_index": 3896,
+              "declaration": "public class MapItem : MonoBehaviour",
+              "source_line": 180917
+            },
+            {
+              "type_def_index": 4304,
+              "declaration": "public class TDs : MonoBehaviour",
+              "source_line": 196143
+            },
+            {
+              "type_def_index": 4406,
+              "declaration": "public class newMainUI : MonoBehaviour",
+              "source_line": 199270
+            },
+            {
+              "type_def_index": 4231,
+              "declaration": "public class stt : MonoBehaviour",
+              "source_line": 193440
+            }
+          ],
+          "description": "MapItem.click stores two strings and tail-branches to SceneManager.LoadScene; newMainUI.player plays audio, stores two integers and tail-loads scene. TDs.pus prior documented preference bls/grs/type writes. Actual selected map from serialized target not established; separate stt.sa/jm gameplay configuration (match lane).",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P01.03",
+          "title": "Mode-dependent active panels",
+          "declared_leaves": [
+            {
+              "type_def_index": 4199,
+              "declaration": "public class moskket : MonoBehaviour",
+              "source_line": 192384
+            },
+            {
+              "type_def_index": 3971,
+              "declaration": "public class TD : MonoBehaviour",
+              "source_line": 183385
+            },
+            {
+              "type_def_index": 4004,
+              "declaration": "public class TZ : MonoBehaviour",
+              "source_line": 184750
+            },
+            {
+              "type_def_index": 4315,
+              "declaration": "public class ZJ : MonoBehaviour",
+              "source_line": 196521
+            }
+          ],
+          "description": "See archived OFFLINE_AI_MODE_WIRING: native stt.sa branch selects GameObjects timees/timui/重生/vipui/wes/tiss/shbgm/tdui/ttls, independent of match state. This is activation-prefix evidence, not a resolved displayed-label catalog.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P01.04",
+          "title": "Loading/progress/activation",
+          "declared_leaves": [
+            {
+              "type_def_index": 4175,
+              "declaration": "public class logse : MonoBehaviour",
+              "source_line": 191508
+            },
+            {
+              "type_def_index": 4174,
+              "declaration": "private sealed class logse.<LoadScene>d__14 : IEnumerator<object>, IEnumerator, IDisposable",
+              "source_line": 191470
+            }
+          ],
+          "description": "Start reads strings and starts coroutine; MoveNext directly calls LoadSceneAsync, progress, isDone, two allowSceneActivation sites. progress Text, slider, nextSceneName, illustrations/type labels in declarations. Runtime scene paths, loading delay/error/recovery, actual progress formula and scene readiness still unknown.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "title": "Equipment and front-end presentation",
+      "subsystems": [
+        {
+          "id": "P02.01",
+          "title": "Inventory / filter / detail widgets",
+          "declared_leaves": [
+            {
+              "type_def_index": 4263,
+              "declaration": "public class uis : MonoBehaviour",
+              "source_line": 194517
+            },
+            {
+              "type_def_index": 4121,
+              "declaration": "public class itemli : wens",
+              "source_line": 189337
+            },
+            {
+              "type_def_index": 4123,
+              "declaration": "public class itemss : MonoBehaviour",
+              "source_line": 189445
+            },
+            {
+              "type_def_index": 4126,
+              "declaration": "public class itess : MonoBehaviour",
+              "source_line": 189537
+            },
+            {
+              "type_def_index": 4380,
+              "declaration": "public class itejson : MonoBehaviour",
+              "source_line": 198520
+            },
+            {
+              "type_def_index": 4382,
+              "declaration": "public class itemui : MonoBehaviour",
+              "source_line": 198563
+            },
+            {
+              "type_def_index": 4039,
+              "declaration": "public class autoce : MonoBehaviour",
+              "source_line": 186400
+            },
+            {
+              "type_def_index": 4040,
+              "declaration": "public class autos : MonoBehaviour",
+              "source_line": 186425
+            },
+            {
+              "type_def_index": 4347,
+              "declaration": "public class deswens : MonoBehaviour",
+              "source_line": 197554
+            },
+            {
+              "type_def_index": 4124,
+              "declaration": "public class iten : MonoBehaviour",
+              "source_line": 189488
+            },
+            {
+              "type_def_index": 4122,
+              "declaration": "public class items : MonoBehaviour",
+              "source_line": 189416
+            },
+            {
+              "type_def_index": 4352,
+              "declaration": "public class edititem : MonoBehaviour",
+              "source_line": 197712
+            },
+            {
+              "type_def_index": 4411,
+              "declaration": "public class pins : MonoBehaviour",
+              "source_line": 199486
+            }
+          ],
+          "description": "uis stores grid/list state and item classes, loaditems/loaditemsS, tsii and panel actions; itemli.ConfigureCell + textures/text/category/price fields; itemss has category/slot arrays; itejson declares item database arrays. Visual binding is distinct from actual equipped actor/weapon state. Economy, entitlement and persistence belong to item/progression analysis.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P02.02",
+          "title": "Character preview / renderer variants",
+          "declared_leaves": [
+            {
+              "type_def_index": 4414,
+              "declaration": "public class role : MonoBehaviour",
+              "source_line": 199543
+            },
+            {
+              "type_def_index": 4385,
+              "declaration": "public class jueit : MonoBehaviour",
+              "source_line": 198618
+            },
+            {
+              "type_def_index": 4406,
+              "declaration": "public class newMainUI : MonoBehaviour",
+              "source_line": 199270
+            },
+            {
+              "type_def_index": 4205,
+              "declaration": "public class qanimayor : MonoBehaviour",
+              "source_line": 192532
+            },
+            {
+              "type_def_index": 3858,
+              "declaration": "public class SmoothCameraOrbit : MonoBehaviour",
+              "source_line": 179139
+            },
+            {
+              "type_def_index": 3957,
+              "declaration": "public class CameraRotate : MonoBehaviour",
+              "source_line": 182845
+            },
+            {
+              "type_def_index": 4491,
+              "declaration": "public class AutoRotation : MonoBehaviour",
+              "source_line": 202237
+            }
+          ],
+          "description": "role stores hand materials/textures/third-person skin/name arrays plus set; jueit declares ID/name and UI reference; qanimayor holds AnimatorOverrideController arrays, wepds, qv/yins. CameraOrbit/Rotate are declared candidates; exact use on preview scenes not established.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P02.03",
+          "title": "Scrollable grids and reusable controls",
+          "declared_leaves": [
+            {
+              "type_def_index": 3871,
+              "declaration": "public class LoopScrollView : MonoBehaviour",
+              "source_line": 179685
+            },
+            {
+              "type_def_index": 4312,
+              "declaration": "public class UIHorizontal : MonoBehaviour",
+              "source_line": 196393
+            },
+            {
+              "type_def_index": 4459,
+              "declaration": "public class ScrollGridHorizontal : MonoBehaviour",
+              "source_line": 201155
+            },
+            {
+              "type_def_index": 4461,
+              "declaration": "public class ScrollGridVertical : MonoBehaviour",
+              "source_line": 201224
+            },
+            {
+              "type_def_index": 4546,
+              "declaration": "public class RecyclableScrollRect : ScrollRect",
+              "source_line": 204546
+            },
+            {
+              "type_def_index": 4551,
+              "declaration": "public class HorizontalRecyclingSystem : RecyclingSystem",
+              "source_line": 204697
+            },
+            {
+              "type_def_index": 4557,
+              "declaration": "public class VerticalRecyclingSystem : RecyclingSystem",
+              "source_line": 204867
+            },
+            {
+              "type_def_index": 4504,
+              "declaration": "public class ExpandCircularScrollView : UICircularScrollView",
+              "source_line": 202766
+            },
+            {
+              "type_def_index": 4510,
+              "declaration": "public class UICircularScrollView : MonoBehaviour, IBeginDragHandler, IEventSystemHandler, IEndDragHandler, IDragHandler",
+              "source_line": 202936
+            },
+            {
+              "type_def_index": 4542,
+              "declaration": "public class Slideshow : UIBehaviour, IPointerDownHandler, IEventSystemHandler, IPointerUpHandler",
+              "source_line": 204357
+            },
+            {
+              "type_def_index": 4426,
+              "declaration": "public class shuffling : MonoBehaviour",
+              "source_line": 199973
+            },
+            {
+              "type_def_index": 4287,
+              "declaration": "public class EmojiText : Text",
+              "source_line": 195517
+            }
+          ],
+          "description": "Reusable list/recycling, click/drag, slideshow and custom text capabilities exist. Demos/test subclasses are not proof of production usage. Scene/prefab binding and actual list performance unverified.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P02.04",
+          "title": "Ancillary menus/content",
+          "declared_leaves": [
+            {
+              "type_def_index": 4436,
+              "declaration": "public class siteui : MonoBehaviour",
+              "source_line": 200378
+            },
+            {
+              "type_def_index": 4429,
+              "declaration": "public class site : MonoBehaviour",
+              "source_line": 200095
+            },
+            {
+              "type_def_index": 4364,
+              "declaration": "public class gos : MonoBehaviour",
+              "source_line": 198026
+            },
+            {
+              "type_def_index": 4173,
+              "declaration": "public class logins : MonoBehaviour",
+              "source_line": 191350
+            },
+            {
+              "type_def_index": 4362,
+              "declaration": "public class geturl : MonoBehaviour",
+              "source_line": 197967
+            },
+            {
+              "type_def_index": 4468,
+              "declaration": "public class urlimgs : MonoBehaviour",
+              "source_line": 201458
+            },
+            {
+              "type_def_index": 4478,
+              "declaration": "public class wwwimg : MonoBehaviour",
+              "source_line": 201816
+            },
+            {
+              "type_def_index": 4424,
+              "declaration": "public class shou : MonoBehaviour",
+              "source_line": 199915
+            },
+            {
+              "type_def_index": 4359,
+              "declaration": "public class gethuos : MonoBehaviour",
+              "source_line": 197889
+            }
+          ],
+          "description": "Fields show chatScrollBar/InputField/URL/image and VideoPlayer capabilities. Their local versus network behavior is unresolved; no connection attempt, service changes, authentication bypass or remote content retrieval performed.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "title": "Human input / control-facing interface",
+      "subsystems": [
+        {
+          "id": "P03.01",
+          "title": "Input routing contract",
+          "declared_leaves": [
+            {
+              "type_def_index": 3878,
+              "declaration": "public class FP_Input : MonoBehaviour",
+              "source_line": 180046
+            },
+            {
+              "type_def_index": 3879,
+              "declaration": "public class Inputs",
+              "source_line": 180104
+            },
+            {
+              "type_def_index": 4199,
+              "declaration": "public class moskket : MonoBehaviour",
+              "source_line": 192384
+            },
+            {
+              "type_def_index": 4137,
+              "declaration": "public class keys : MonoBehaviour",
+              "source_line": 189905
+            }
+          ],
+          "description": "FP_Input exposes UseMobileInput, MoveInput, LookInput, ShotInput, TkiInput, JumpInput and Shoot/Reload/Run/Jump/Crouch/Miao/Tki; Inputs holds moveJoystick/lookPad/buttons. Direct FP_Input.MoveInput calls joystick get_Coordinates twice. FP_CameraLook consumes separate motion inputs and Shoot. FP_Controller owns physics separately; exact per-prefab input binds and button semantics not established.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P03.02",
+          "title": "Touch motion and press/release",
+          "declared_leaves": [
+            {
+              "type_def_index": 3883,
+              "declaration": "public class FP_Joystick : MonoBehaviour, IPointerDownHandler, IEventSystemHandler, IDragHandler, IPointerUpHandler",
+              "source_line": 180279
+            },
+            {
+              "type_def_index": 3885,
+              "declaration": "public class FP_Lookpad : MonoBehaviour",
+              "source_line": 180386
+            },
+            {
+              "type_def_index": 3882,
+              "declaration": "public class FP_Button : MonoBehaviour",
+              "source_line": 180205
+            },
+            {
+              "type_def_index": 4494,
+              "declaration": "public class Fpss : MonoBehaviour",
+              "source_line": 202338
+            },
+            {
+              "type_def_index": 3884,
+              "declaration": "public class AlphaControll",
+              "source_line": 180371
+            }
+          ],
+          "description": "Joystick has pointer-down/drag/up handlers, dragRadius/returnRate, Coordinates/Enable/Rotate, press state. Lookpad has EventTrigger listeners and delta fields. FP_Button/Fpss expose held/press/release/toggle state, alpha and dynamic position plus click/release coroutines. Independent handlers do not prove a multi-touch bug or simultaneous-input behavior.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P03.03",
+          "title": "Layout editing",
+          "declared_leaves": [
+            {
+              "type_def_index": 3925,
+              "declaration": "public class DragUI : MonoBehaviour, IBeginDragHandler, IEventSystemHandler, IDragHandler, IEndDragHandler",
+              "source_line": 181712
+            },
+            {
+              "type_def_index": 3926,
+              "declaration": "public class DragUIs : MonoBehaviour, IDragHandler, IEventSystemHandler, IPointerDownHandler",
+              "source_line": 181743
+            },
+            {
+              "type_def_index": 4226,
+              "declaration": "public class sou1 : MonoBehaviour, IBeginDragHandler, IEventSystemHandler, IDragHandler, IEndDragHandler",
+              "source_line": 193286
+            },
+            {
+              "type_def_index": 4227,
+              "declaration": "public class soui : MonoBehaviour, IPointerDownHandler, IEventSystemHandler, IDragHandler, IPointerUpHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler",
+              "source_line": 193315
+            },
+            {
+              "type_def_index": 4464,
+              "declaration": "public class getui : MonoBehaviour, IBeginDragHandler, IEventSystemHandler, IDragHandler, IEndDragHandler",
+              "source_line": 201361
+            },
+            {
+              "type_def_index": 4186,
+              "declaration": "public class mans : MonoBehaviour",
+              "source_line": 191794
+            }
+          ],
+          "description": "Drag/pointer handlers, RectTransform/canvas/sizing and slider arrays are declared. Which controls can be repositioned, scaling/persistence, collision with camera gestures and safe-area behavior require actual scene/UI tests.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P03.04",
+          "title": "Gyroscope and quick-turn",
+          "declared_leaves": [
+            {
+              "type_def_index": 4496,
+              "declaration": "public class GyroscopeControl : MonoBehaviour",
+              "source_line": 202449
+            },
+            {
+              "type_def_index": 3876,
+              "declaration": "public class FP_FastTurn : MonoBehaviour",
+              "source_line": 179991
+            },
+            {
+              "type_def_index": 3872,
+              "declaration": "public class FP_CameraLook : MonoBehaviour",
+              "source_line": 179745
+            }
+          ],
+          "description": "GyroscopeControl.ApplyGyroRotation reads Input.gyro/attitude, Quaternion and deltaTime, writes rotation; has GyroEnabled/smoothing/speed/Recalibrate. Camera update also reads gyro. FastTurn declares left/right buttons, turnAngle/speed and target rotation. Device gyro availability and touch-vs-gyro arbitration unresolved.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P03.05",
+          "title": "Platform/window interface",
+          "declared_leaves": [
+            {
+              "type_def_index": 3869,
+              "declaration": "public class HideAndroidButtons : MonoBehaviour",
+              "source_line": 179620
+            },
+            {
+              "type_def_index": 4416,
+              "declaration": "public class ToolControlTaskBar",
+              "source_line": 199609
+            },
+            {
+              "type_def_index": 4199,
+              "declaration": "public class moskket : MonoBehaviour",
+              "source_line": 192384
+            }
+          ],
+          "description": "HideAndroidButtons declares Android decorView and immersive/hide navigation/fullscreen flags; focus/on-destroy callbacks. Taskbar helper declares desktop Win32 calls; pc/pcs and FP_Input fields in moskket. Desktop support, focus recovery and immersive appearance not confirmed on owner's device.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "title": "Camera and first/third-person presentation",
+      "subsystems": [
+        {
+          "id": "P04.01",
+          "title": "View rotation and sensitivity",
+          "declared_leaves": [
+            {
+              "type_def_index": 3872,
+              "declaration": "public class FP_CameraLook : MonoBehaviour",
+              "source_line": 179745
+            },
+            {
+              "type_def_index": 3878,
+              "declaration": "public class FP_Input : MonoBehaviour",
+              "source_line": 180046
+            },
+            {
+              "type_def_index": 4496,
+              "declaration": "public class GyroscopeControl : MonoBehaviour",
+              "source_line": 202449
+            }
+          ],
+          "description": "Update directly reads gyro and axes plus Look/Shot/Tki/Jump input and Shoot, lerps by Time.deltaTime, clamps, sets Transform local Euler angles; declared LookSensitivity/ShootSensitivity distinguish look and shooting settings. Exact branch outcomes, sensitivity ratios and FOV coupling are not established.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P04.02",
+          "title": "Head / stride / landing feedback",
+          "declared_leaves": [
+            {
+              "type_def_index": 3873,
+              "declaration": "public class HeadBob",
+              "source_line": 179826
+            },
+            {
+              "type_def_index": 3872,
+              "declaration": "public class FP_CameraLook : MonoBehaviour",
+              "source_line": 179745
+            },
+            {
+              "type_def_index": 3877,
+              "declaration": "public class FP_FootSteps : MonoBehaviour",
+              "source_line": 180021
+            }
+          ],
+          "description": "FixedUpdate reads transform position, magnitude/deltaTime, clamps/lerps, sets local position & rotation and calls footsteps; fields describe spring/bob/stride/velocity. HeadBob fields frequency,height,sway,landing move/tilt. Camera offsets must not be equated with actor movement or physical collision.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P04.03",
+          "title": "Zoom, switching, pause link",
+          "declared_leaves": [
+            {
+              "type_def_index": 4463,
+              "declaration": "public class fps : MonoBehaviour",
+              "source_line": 201313
+            },
+            {
+              "type_def_index": 4224,
+              "declaration": "public class shui : MonoBehaviour",
+              "source_line": 193234
+            },
+            {
+              "type_def_index": 4137,
+              "declaration": "public class keys : MonoBehaviour",
+              "source_line": 189905
+            },
+            {
+              "type_def_index": 3958,
+              "declaration": "public class FPSCamera : MonoBehaviour",
+              "source_line": 182865
+            },
+            {
+              "type_def_index": 4269,
+              "declaration": "public class we3p : MonoBehaviour",
+              "source_line": 194882
+            }
+          ],
+          "description": "fps.Update directly gets/sets Camera.fieldOfView and lerp/MoveTowards with deltaTime and weapon/transform offset calls; input key path calls shui.seec. keys holds controller/input/camera Animator, ss3p and we3p; we3p has animator/IK and third-person object refs. Do not assume all variants are active or camera state equals actor state.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P04.04",
+          "title": "Sway and alternate player camera components",
+          "declared_leaves": [
+            {
+              "type_def_index": 3927,
+              "declaration": "public class ArmedWeapon : MonoBehaviour",
+              "source_line": 181761
+            },
+            {
+              "type_def_index": 4330,
+              "declaration": "public class Sway : MonoBehaviour",
+              "source_line": 196992
+            },
+            {
+              "type_def_index": 4513,
+              "declaration": "public class FPCtrl : MonoBehaviour",
+              "source_line": 203143
+            },
+            {
+              "type_def_index": 4514,
+              "declaration": "public class MLook",
+              "source_line": 203220
+            },
+            {
+              "type_def_index": 4515,
+              "declaration": "public class CurveCtrlBob",
+              "source_line": 203261
+            },
+            {
+              "type_def_index": 4518,
+              "declaration": "public class FOVZoom",
+              "source_line": 203368
+            },
+            {
+              "type_def_index": 4520,
+              "declaration": "public class LerpCtrlBob",
+              "source_line": 203444
+            },
+            {
+              "type_def_index": 4199,
+              "declaration": "public class moskket : MonoBehaviour",
+              "source_line": 192384
+            }
+          ],
+          "description": "ArmedWeapon references FPSCamera; Sway references FP_Lookpad/FP_Input. FPCtrl/MLook/FOVZoom/Curve/Lerp helpers expose a distinct camera/controller implementation. No evidence all are mounted in ordinary TDM; keep as declared alternative until prefab join.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P04.05",
+          "title": "Preview/world camera helpers",
+          "declared_leaves": [
+            {
+              "type_def_index": 3858,
+              "declaration": "public class SmoothCameraOrbit : MonoBehaviour",
+              "source_line": 179139
+            },
+            {
+              "type_def_index": 3898,
+              "declaration": "public class MoveCamera : MonoBehaviour",
+              "source_line": 180963
+            },
+            {
+              "type_def_index": 3957,
+              "declaration": "public class CameraRotate : MonoBehaviour",
+              "source_line": 182845
+            },
+            {
+              "type_def_index": 4178,
+              "declaration": "public class lookplayer : MonoBehaviour",
+              "source_line": 191569
+            },
+            {
+              "type_def_index": 4179,
+              "declaration": "public class looks : MonoBehaviour",
+              "source_line": 191587
+            },
+            {
+              "type_def_index": 4180,
+              "declaration": "public class lookss : MonoBehaviour",
+              "source_line": 191607
+            },
+            {
+              "type_def_index": 4264,
+              "declaration": "public class viewzn : MonoBehaviour",
+              "source_line": 194663
+            },
+            {
+              "type_def_index": 4587,
+              "declaration": "public class CameraGizmoListener : MonoBehaviour",
+              "source_line": 205536
+            },
+            {
+              "type_def_index": 4588,
+              "declaration": "public class CameraMovement : MonoBehaviour",
+              "source_line": 205578
+            },
+            {
+              "type_def_index": 4590,
+              "declaration": "public class SceneGizmoController : MonoBehaviour",
+              "source_line": 205614
+            },
+            {
+              "type_def_index": 4592,
+              "declaration": "public class SceneGizmoRenderer : MonoBehaviour, IPointerClickHandler, IEventSystemHandler, IDragHandler, IPointerDownHandler, IPointerUpHandler",
+              "source_line": 205705
+            }
+          ],
+          "description": "Orbit, pan, zoom, target following and scene gizmo capabilities are declared. Active gameplay vs preview/editor/demo status unresolved; not a verified spectator system.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "title": "In-match HUD / feedback / result presentation",
+      "subsystems": [
+        {
+          "id": "P05.01",
+          "title": "Health, ammo and equipped-item visuals",
+          "declared_leaves": [
+            {
+              "type_def_index": 4237,
+              "declaration": "public class tdhps : MonoBehaviour",
+              "source_line": 193631
+            },
+            {
+              "type_def_index": 4371,
+              "declaration": "public class grhp : MonoBehaviour",
+              "source_line": 198330
+            },
+            {
+              "type_def_index": 4452,
+              "declaration": "public class tzhp : MonoBehaviour",
+              "source_line": 200857
+            },
+            {
+              "type_def_index": 4240,
+              "declaration": "public class thps : MonoBehaviour",
+              "source_line": 193703
+            },
+            {
+              "type_def_index": 4481,
+              "declaration": "public class yinyong : MonoBehaviour",
+              "source_line": 201944
+            },
+            {
+              "type_def_index": 4273,
+              "declaration": "public class wusile : MonoBehaviour",
+              "source_line": 195046
+            },
+            {
+              "type_def_index": 4382,
+              "declaration": "public class itemui : MonoBehaviour",
+              "source_line": 198563
+            },
+            {
+              "type_def_index": 4046,
+              "declaration": "public class bens : MonoBehaviour",
+              "source_line": 186670
+            }
+          ],
+          "description": "Mode-specific health UI references Text/Slider; tdhps.hptx, wusile.amme21/amme22/ammers and yinyong label/slider refs, itemui.setitem and RawImage[]; bens Animator and item UI. Health/damage and weapon actions own the state, these are display contracts; no player/bot health parity inferred.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P05.02",
+          "title": "Timer and score",
+          "declared_leaves": [
+            {
+              "type_def_index": 3971,
+              "declaration": "public class TD : MonoBehaviour",
+              "source_line": 183385
+            },
+            {
+              "type_def_index": 4004,
+              "declaration": "public class TZ : MonoBehaviour",
+              "source_line": 184750
+            },
+            {
+              "type_def_index": 4315,
+              "declaration": "public class ZJ : MonoBehaviour",
+              "source_line": 196521
+            },
+            {
+              "type_def_index": 4009,
+              "declaration": "public class TestTimeBegin : MonoBehaviour",
+              "source_line": 185066
+            },
+            {
+              "type_def_index": 4453,
+              "declaration": "public class tztims : MonoBehaviour",
+              "source_line": 200892
+            },
+            {
+              "type_def_index": 4082,
+              "declaration": "public class daojishi : MonoBehaviour",
+              "source_line": 187986
+            },
+            {
+              "type_def_index": 4133,
+              "declaration": "public class jishiq : MonoBehaviour",
+              "source_line": 189787
+            },
+            {
+              "type_def_index": 4092,
+              "declaration": "public class fens : MonoBehaviour",
+              "source_line": 188350
+            },
+            {
+              "type_def_index": 4389,
+              "declaration": "public class lists : MonoBehaviour",
+              "source_line": 198735
+            },
+            {
+              "type_def_index": 4438,
+              "declaration": "public class slisse : MonoBehaviour",
+              "source_line": 200495
+            }
+          ],
+          "description": "TD UI includes hptx/sis/sl/tim/SPR/wins/simg and winst; TZ text/timer/scrollbar; ZJ times/hps panels. TestTimeBegin.CountDown/times, tztims.star/guan and Text timer fields. lists names/activation/score/status arrays and lists.shua→slisse.ts direct edge; row renderer declares name/text/img slots. Match manager—not HUD—owns wins, score and reset truth.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P05.03",
+          "title": "Kill/event feedback",
+          "declared_leaves": [
+            {
+              "type_def_index": 4189,
+              "declaration": "public class martk : MonoBehaviour",
+              "source_line": 191905
+            },
+            {
+              "type_def_index": 4144,
+              "declaration": "public class kisui : MonoBehaviour",
+              "source_line": 190167
+            },
+            {
+              "type_def_index": 4145,
+              "declaration": "public class kisuic : MonoBehaviour",
+              "source_line": 190192
+            },
+            {
+              "type_def_index": 4142,
+              "declaration": "public class kilui : MonoBehaviour",
+              "source_line": 190108
+            },
+            {
+              "type_def_index": 4138,
+              "declaration": "public class killse : MonoBehaviour",
+              "source_line": 189950
+            },
+            {
+              "type_def_index": 4386,
+              "declaration": "public class killui : MonoBehaviour",
+              "source_line": 198645
+            },
+            {
+              "type_def_index": 4232,
+              "declaration": "public class tans : MonoBehaviour",
+              "source_line": 193460
+            },
+            {
+              "type_def_index": 4129,
+              "declaration": "public class jiance : MonoBehaviour",
+              "source_line": 189636
+            },
+            {
+              "type_def_index": 4442,
+              "declaration": "public class tise : MonoBehaviour",
+              "source_line": 200565
+            }
+          ],
+          "description": "martk.killss loads resource, sets sprite and activates object; Animator, sprites, audio and counters declared. kisui.jia has strings and int, object transform and Destroy tail edge; coroutine/row classes carry names/icon. Transient notifications tans/tise text/time candidates, exact icon meanings/ordering/duration unverified.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P05.04",
+          "title": "Damage direction and world-space labels",
+          "declared_leaves": [
+            {
+              "type_def_index": 4219,
+              "declaration": "public class shang : MonoBehaviour",
+              "source_line": 193089
+            },
+            {
+              "type_def_index": 4100,
+              "declaration": "public class flstt : MonoBehaviour",
+              "source_line": 188696
+            },
+            {
+              "type_def_index": 3932,
+              "declaration": "public class uigest : MonoBehaviour",
+              "source_line": 181937
+            },
+            {
+              "type_def_index": 4261,
+              "declaration": "public class ui3d : MonoBehaviour",
+              "source_line": 194453
+            },
+            {
+              "type_def_index": 4405,
+              "declaration": "public class UI_FollowObj : MonoBehaviour",
+              "source_line": 199243
+            },
+            {
+              "type_def_index": 4447,
+              "declaration": "public class trak : MonoBehaviour",
+              "source_line": 200698
+            },
+            {
+              "type_def_index": 3944,
+              "declaration": "public class LookAtCamera : MonoBehaviour",
+              "source_line": 182321
+            },
+            {
+              "type_def_index": 3943,
+              "declaration": "public class HealthBar : MonoBehaviour",
+              "source_line": 182291
+            }
+          ],
+          "description": "Target/self/direction and rotation fields suggest directional-display candidates. World-follow classes hold Camera, RectTransform, Canvas and object; UpdateNamePosition. HealthBar/LookAtCamera have illustrative health methods; actual gameplay attachment not established (do not substitute demo health for native HP).",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P05.05",
+          "title": "End/between-round display",
+          "declared_leaves": [
+            {
+              "type_def_index": 3971,
+              "declaration": "public class TD : MonoBehaviour",
+              "source_line": 183385
+            },
+            {
+              "type_def_index": 4004,
+              "declaration": "public class TZ : MonoBehaviour",
+              "source_line": 184750
+            },
+            {
+              "type_def_index": 4315,
+              "declaration": "public class ZJ : MonoBehaviour",
+              "source_line": 196521
+            },
+            {
+              "type_def_index": 4131,
+              "declaration": "public class jie : MonoBehaviour",
+              "source_line": 189719
+            },
+            {
+              "type_def_index": 4384,
+              "declaration": "public class jies : MonoBehaviour",
+              "source_line": 198606
+            },
+            {
+              "type_def_index": 4175,
+              "declaration": "public class logse : MonoBehaviour",
+              "source_line": 191508
+            },
+            {
+              "type_def_index": 4201,
+              "declaration": "public class ovees : MonoBehaviour",
+              "source_line": 192462
+            },
+            {
+              "type_def_index": 4224,
+              "declaration": "public class shui : MonoBehaviour",
+              "source_line": 193234
+            }
+          ],
+          "description": "TD wins sprites/audio and result state; TZ and ZJ end panels; jie score/text fields. Prior map/death docs distinguish local round reset and result-scene load. No claim completed animation on death/result, menu return or preserved statistics without runtime test.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "title": "Settings and rendering-facing performance",
+      "subsystems": [
+        {
+          "id": "P06.01",
+          "title": "Settings panel / persistence",
+          "declared_leaves": [
+            {
+              "type_def_index": 4218,
+              "declaration": "public class seu : MonoBehaviour",
+              "source_line": 193010
+            },
+            {
+              "type_def_index": 4224,
+              "declaration": "public class shui : MonoBehaviour",
+              "source_line": 193234
+            },
+            {
+              "type_def_index": 4463,
+              "declaration": "public class fps : MonoBehaviour",
+              "source_line": 201313
+            },
+            {
+              "type_def_index": 3872,
+              "declaration": "public class FP_CameraLook : MonoBehaviour",
+              "source_line": 179745
+            },
+            {
+              "type_def_index": 4389,
+              "declaration": "public class lists : MonoBehaviour",
+              "source_line": 198735
+            }
+          ],
+          "description": "seu.lingmin contains Cursor visibility, 4 PlayerPrefs.SetFloat and SetInt edges plus AudioListener.set_volume tail edge; seu.setzx GetInt/SetInt and activation; setrg SetInt tail; seu.wesiz transforms localScale, writes Int; seu.jifen checks panel activation, toggles and tail-calls lists.shua. Actual preference keys and ranges, save timing, per-device defaults and UX behavior unknown.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P06.02",
+          "title": "Frame pacing and aspect",
+          "declared_leaves": [
+            {
+              "type_def_index": 4218,
+              "declaration": "public class seu : MonoBehaviour",
+              "source_line": 193010
+            },
+            {
+              "type_def_index": 4463,
+              "declaration": "public class fps : MonoBehaviour",
+              "source_line": 201313
+            },
+            {
+              "type_def_index": 3897,
+              "declaration": "public class FPS : MonoBehaviour",
+              "source_line": 180943
+            },
+            {
+              "type_def_index": 4498,
+              "declaration": "public class Resolution : MonoBehaviour",
+              "source_line": 202534
+            }
+          ],
+          "description": "seu.fpse records integer settings, explicitly calls Application.set_targetFrameRate, then active panel/GetInt. fps has FPS counters/measurement and camera logic; FPS.Update/OnGUI with Fontsize/TextColor is separate. Resolution.Start calls Camera.get_main and tail Camera.set_aspect; target frame-rate choices/aspect numeric target, display scaling and measured FPS independent.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P06.03",
+          "title": "Geometry/visibility optimization",
+          "declared_leaves": [
+            {
+              "type_def_index": 4295,
+              "declaration": "public static class LODMaker",
+              "source_line": 195724
+            },
+            {
+              "type_def_index": 4296,
+              "declaration": "public class LODSwitcher : MonoBehaviour",
+              "source_line": 195874
+            },
+            {
+              "type_def_index": 4497,
+              "declaration": "public class CombineOpMesh : MonoBehaviour",
+              "source_line": 202519
+            },
+            {
+              "type_def_index": 4531,
+              "declaration": "public static class GameObjectExtensions",
+              "source_line": 203749
+            },
+            {
+              "type_def_index": 4533,
+              "declaration": "public static class MeshExtensions",
+              "source_line": 203965
+            },
+            {
+              "type_def_index": 4278,
+              "declaration": "public class yu : MonoBehaviour",
+              "source_line": 195310
+            },
+            {
+              "type_def_index": 4299,
+              "declaration": "public class RuntimeDecalCombiner",
+              "source_line": 195989
+            }
+          ],
+          "description": "Declared per-LOD screen-size/distance and frame interval, mesh simplification, combination, visibility and decal aggregation. Exact scene usage and perf gain unknown; map lane owns collision, mesh/navmesh and geometry authority, not this render tier.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P06.04",
+          "title": "Water and lighting visuals",
+          "declared_leaves": [
+            {
+              "type_def_index": 3899,
+              "declaration": "public class WaterScroll : MonoBehaviour",
+              "source_line": 180984
+            },
+            {
+              "type_def_index": 4576,
+              "declaration": "public class Water : MonoBehaviour",
+              "source_line": 205202
+            },
+            {
+              "type_def_index": 4577,
+              "declaration": "public class Displace : MonoBehaviour",
+              "source_line": 205262
+            },
+            {
+              "type_def_index": 4578,
+              "declaration": "public class GerstnerDisplace : Displace",
+              "source_line": 205282
+            },
+            {
+              "type_def_index": 4580,
+              "declaration": "public class PlanarReflection : MonoBehaviour",
+              "source_line": 205310
+            },
+            {
+              "type_def_index": 4581,
+              "declaration": "public class SpecularLighting : MonoBehaviour",
+              "source_line": 205374
+            },
+            {
+              "type_def_index": 4583,
+              "declaration": "public class WaterBase : MonoBehaviour",
+              "source_line": 205404
+            },
+            {
+              "type_def_index": 4584,
+              "declaration": "public class WaterTile : MonoBehaviour",
+              "source_line": 205428
+            },
+            {
+              "type_def_index": 3918,
+              "declaration": "public class CFX_LightIntensityFade : MonoBehaviour",
+              "source_line": 181485
+            },
+            {
+              "type_def_index": 3922,
+              "declaration": "public class WFX_LightFlicker : MonoBehaviour",
+              "source_line": 181626
+            }
+          ],
+          "description": "Declared material UV scrolling, reflection/refraction cameras/render textures, hardware water support, edge-blend/quality, shader and lights. No verified per-map active reflect camera, measured GPU budget or settings-to-water binding.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "title": "Audio, effect resources and animation presentation",
+      "subsystems": [
+        {
+          "id": "P07.01",
+          "title": "Sound routing and volume",
+          "declared_leaves": [
+            {
+              "type_def_index": 4322,
+              "declaration": "public class audioss : MonoBehaviour",
+              "source_line": 196760
+            },
+            {
+              "type_def_index": 4365,
+              "declaration": "public class gose : MonoBehaviour",
+              "source_line": 198057
+            },
+            {
+              "type_def_index": 4037,
+              "declaration": "public class audios : MonoBehaviour",
+              "source_line": 186338
+            },
+            {
+              "type_def_index": 4377,
+              "declaration": "public class ite3p : MonoBehaviour",
+              "source_line": 198460
+            },
+            {
+              "type_def_index": 3877,
+              "declaration": "public class FP_FootSteps : MonoBehaviour",
+              "source_line": 180021
+            },
+            {
+              "type_def_index": 3874,
+              "declaration": "public class Footsteps",
+              "source_line": 179855
+            },
+            {
+              "type_def_index": 4218,
+              "declaration": "public class seu : MonoBehaviour",
+              "source_line": 193010
+            }
+          ],
+          "description": "audioss.play and gose.play tail AudioSource.PlayOneShot. FP_FootSteps.PlayFootstepSounds directly uses Random.Range, clip get/set, AudioSource.Play; SurfaceTag and stepSounds; JumpLandSource in FP_Controller; master volume tail from seu.lingmin. Grouped weapon and mode sound fields are metadata; actual audio asset assignment and clipping/spatialization unknown.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P07.02",
+          "title": "Combat event audiovisual binding",
+          "declared_leaves": [
+            {
+              "type_def_index": 4099,
+              "declaration": "public class fire : MonoBehaviour",
+              "source_line": 188623
+            },
+            {
+              "type_def_index": 4025,
+              "declaration": "public class as1 : MonoBehaviour",
+              "source_line": 185630
+            },
+            {
+              "type_def_index": 4033,
+              "declaration": "public class as3 : MonoBehaviour",
+              "source_line": 186094
+            },
+            {
+              "type_def_index": 4036,
+              "declaration": "public class as4 : MonoBehaviour",
+              "source_line": 186300
+            },
+            {
+              "type_def_index": 4260,
+              "declaration": "public class twe : MonoBehaviour",
+              "source_line": 194359
+            },
+            {
+              "type_def_index": 4269,
+              "declaration": "public class we3p : MonoBehaviour",
+              "source_line": 194882
+            },
+            {
+              "type_def_index": 4205,
+              "declaration": "public class qanimayor : MonoBehaviour",
+              "source_line": 192532
+            },
+            {
+              "type_def_index": 4206,
+              "declaration": "public class qiangxian : MonoBehaviour",
+              "source_line": 192562
+            },
+            {
+              "type_def_index": 4189,
+              "declaration": "public class martk : MonoBehaviour",
+              "source_line": 191905
+            },
+            {
+              "type_def_index": 4388,
+              "declaration": "public class knifeFX : MonoBehaviour",
+              "source_line": 198710
+            },
+            {
+              "type_def_index": 4116,
+              "declaration": "public class huoguang : MonoBehaviour",
+              "source_line": 189203
+            },
+            {
+              "type_def_index": 4118,
+              "declaration": "public class huohua : MonoBehaviour",
+              "source_line": 189268
+            }
+          ],
+          "description": "Weapon/actor classes declare effect GameObjects, AudioSource/Clip, animator references and presentation callbacks. Cross-link mechanics lane for action/damage/weapon transitions; do not infer a sound or muzzle flash proves a gameplay hit. Existing bot/death documents describe score/animation/retirement paths separately.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        },
+        {
+          "id": "P07.03",
+          "title": "Particle/decal lifecycle",
+          "declared_leaves": [
+            {
+              "type_def_index": 3917,
+              "declaration": "public class CFX_AutoDestructShuriken : MonoBehaviour",
+              "source_line": 181465
+            },
+            {
+              "type_def_index": 3918,
+              "declaration": "public class CFX_LightIntensityFade : MonoBehaviour",
+              "source_line": 181485
+            },
+            {
+              "type_def_index": 3920,
+              "declaration": "public class WFX_BulletHoleDecal : MonoBehaviour",
+              "source_line": 181552
+            },
+            {
+              "type_def_index": 3922,
+              "declaration": "public class WFX_LightFlicker : MonoBehaviour",
+              "source_line": 181626
+            },
+            {
+              "type_def_index": 3923,
+              "declaration": "public class WFX_ParticleMeshBillboard : MonoBehaviour",
+              "source_line": 181647
+            },
+            {
+              "type_def_index": 3924,
+              "declaration": "public class CFX_SpawnSystem : MonoBehaviour",
+              "source_line": 181667
+            },
+            {
+              "type_def_index": 4300,
+              "declaration": "public class SparksExecutioner : MonoBehaviour",
+              "source_line": 196007
+            },
+            {
+              "type_def_index": 4521,
+              "declaration": "public class AdvancedBulletHoles : MonoBehaviour",
+              "source_line": 203465
+            },
+            {
+              "type_def_index": 4522,
+              "declaration": "public class BasicBulletHoles : MonoBehaviour",
+              "source_line": 203485
+            },
+            {
+              "type_def_index": 4569,
+              "declaration": "public class LightningBoltScript : MonoBehaviour",
+              "source_line": 205083
+            },
+            {
+              "type_def_index": 4446,
+              "declaration": "public class trail_test : MonoBehaviour",
+              "source_line": 200666
+            },
+            {
+              "type_def_index": 3857,
+              "declaration": "public class EffectSelfDestruct : MonoBehaviour",
+              "source_line": 179126
+            }
+          ],
+          "description": "CFX_SpawnSystem has PreloadObject/GetNextObject/UnloadObjects and pool dictionaries: visual pooling capability, not actor lifetime recycling. WFX decal lifetime/fade and particle billboarding, effect destruction/light fade, decals and line/trail components. Scene usage/lifetime conjunction and real frame costs unresolved.",
+          "evidence": "Declared-static; where description cites direct edges they are bounded native-reference matches; prior mode wiring separately archived."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No player-visible runtime validation or complete asset/prefab inventory.",
+    "Not every recovered class is active. Alternate controller, demos, effects and platform helpers are candidates until a scene binding proves use.",
+    "Raw original bytes, proprietary music, assets and media not included.",
+    "No APK or gameplay change."
+  ]
+}
