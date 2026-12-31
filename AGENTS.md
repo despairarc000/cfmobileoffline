@@ -1,3 +1,7 @@
+# Original bot lifetime deep audit — analysis only
+
+Branch: `work/original-bot-lifetime-deep-audit-2026-12-31` from main `72530fa4d22490b59a408657837ad0e427b9d9e7`. Owner: independent Dot lifetime audit lane. Read current gameplay atlas, death/round research and held candidate QA before starting. Preserve archived originals and candidate branches; do not modify any game, patch, APK or build recipe. Branch owns a research plan and evidence-only documents/replay tests with bounded original windows from the exact authorized archive. No raw vendor bytes, APKs, signing material, external game downloads or device actions. New evidence must identify fixture assumptions and whether behavior is static/host/observed; no inference promoted to device proof. Scope is fictional local actor lifecycle, not changes to combat targeting or weapons. Main remains docs-only.
+
 # CrossFire Mobile Offline — main branch entry point
 
 `main` is the protected documentation backup, return point, and clean branch source. Documentation and knowledge-system updates may be pushed here. Implementation code, working copies, technical plans, APK patchers, native modifications, and generated gameplay artifacts must not be pushed to `main`.
