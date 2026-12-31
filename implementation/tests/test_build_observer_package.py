@@ -1,0 +1,313 @@
+"""Synthetic ZIP/ELF only. No protected payloads, signing keys or actual game input."""
+import hashlib
+import io
+from pathlib import Path
+import struct
+import sys
+import types
+import unittest
+from unittest import mock
+import warnings
+import zipfile
+import zlib
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import build_observer_package as a
+import build_packaging_control as c
+
+def h(x):return hashlib.sha256(x).hexdigest()
+WRAPPER=b"fictional data: never instruction bytes"
+def native_fixture():
+    b=bytearray(0x1e40)
+    struct.pack_into(a.ELF_HEADER,b,0,b"\x7fELF\x01\x01\x01"+b"\0"*9,3,40,1,0,52,0,0,52,32,8,0,0,0)
+    rows=[(6,52,52,52,256,256,4,4),(1,0,0,0,0x1000,0x1000,5,4096),
+          (1,0x1000,0x2000,0x2000,0x600,0x1000,6,4096),
+          (2,0x1100,0x2100,0x2100,80,80,6,4),
+          (4,0x180,0x180,0x180,4,4,4,4),
+          (0x6474e551,0,0,0,0,0,6,16),
+          (0x70000001,0x200,0x200,0x200,24,24,4,4),
+          (0x6474e552,0x1000,0x2000,0x2000,0x100,0x100,6,16)]
+    for i,row in enumerate(rows):struct.pack_into("<8I",b,52+i*32,*row)
+    b[0x400:0x404]=b"OLD!"
+    return bytes(b)
+BEFORE=native_fixture()
+RX=(1,0x2000,0x4000,0x4000,4096,4096,5,4096)
+RW=(1,0x3000,0x6000,0x6000,4096,4096,6,4096)
+P=a.Policy(h(BEFORE),len(BEFORE),0x4000,0x400,h(b"OLD!"),h(b"NEW!"),RX,RW,0x4200,len(WRAPPER),h(WRAPPER),"a"*64)
+def candidate(b=BEFORE,p=P):
+    result=bytearray(b+b"\0"*(p.candidate_size-len(b)))
+    struct.pack_into("<I",result,28,p.rx[1])
+    struct.pack_into("<H",result,44,10)
+    result[p.entry:p.entry+4]=b"NEW!"
+    off,rows=a.phdrs(b,8)
+    rows[0]=(6,p.rx[1],p.rx[2],p.rx[2],320,320,4,4)
+    rows += [p.rx,p.rw]
+    for i,row in enumerate(rows):struct.pack_into("<8I",result,p.rx[1]+i*32,*row)
+    code=p.rx[1]+p.code_rva-p.rx[2]
+    result[code:code+len(WRAPPER)]=WRAPPER
+    return bytes(result)
+AFTER=candidate()
+def proof(b,x,p=P):
+    spans=[{"offset":28,"length":4},{"offset":44,"length":2},{"offset":p.entry,"length":4}]
+    changed=sum(sum(u!=v for u,v in zip(b[s["offset"]:s["offset"]+s["length"]],
+                                x[s["offset"]:s["offset"]+s["length"]])) for s in spans)
+    return {"native_sha256":h(b),"candidate_sha256":h(x),"candidate_bytes":len(x),
+            "approved_prefix_spans":spans,"prefix_changed_bytes":changed,
+            "append_bytes":len(x)-len(b),"wrapper_sha256":p.wrapper_sha,"manifest_sha256":p.manifest_sha,
+            "original_prefix_elsewhere_identical":True,"old_BSS_RELRO_GOT_EXIDX_unchanged":True,
+            "mapped_relocated_phdr":True,"separate_RX_RW_no_RWX":True,"original_log_import_verified":True,
+            "debug_only":True,"new_unwind_coverage":False,"actual_Android_loader_verified":False,
+            "gameplay_verified":False,"apk_built":False,"install_action":"none"}
+TOOL=types.SimpleNamespace(build_native=candidate,verify_native=proof)
+BUNDLE=b"fictional unchanged bundle"*10
+REC=(c.BUNDLE,c.OLD_CRC,zlib.crc32(BUNDLE),h(BUNDLE))
+KEPT={a.NATIVE:BEFORE,c.BUNDLE:BUNDLE,"AndroidManifest.xml":b"fictional",
+      "lib/armeabi-v7a/other.so":b"not a real library","META-INF/NOTICE.txt":b"unchanged"}
+def zip_fixture(stale=True,entries=KEPT):
+    buf=io.BytesIO()
+    with zipfile.ZipFile(buf,"w") as z:
+        for name,body in {**entries,"META-INF/OLD.SF":b"placeholder"}.items():
+            z.writestr(name,body,compress_type=zipfile.ZIP_STORED if name in (c.BUNDLE,a.NATIVE,"lib/armeabi-v7a/other.so") else zipfile.ZIP_DEFLATED)
+    if stale:
+        with zipfile.ZipFile(buf) as z:
+            local=z.getinfo(c.BUNDLE).header_offset;cd=z.start_dir
+        b=bytearray(buf.getvalue())
+        struct.pack_into("<I",b,local+14,c.OLD_CRC)
+        while b[cd:cd+4]==b"PK\x01\x02":
+            nl,el,cl=struct.unpack_from("<HHH",b,cd+28)
+            if b[cd+46:cd+46+nl]==c.BUNDLE.encode():
+                struct.pack_into("<I",b,cd+16,c.OLD_CRC);break
+            cd+=46+nl+el+cl
+        buf=io.BytesIO(b)
+    return buf
+def rebuild(src=None,tool=TOOL):
+    out=io.BytesIO()
+    src=src if src is not None else zip_fixture()
+    values=a.variant_rebuild(src,out,REC,c,tool,P,len(KEPT))
+    return out,values
+def verify(out,values,tool=TOOL):
+    old,new,methods,b,x,_=values
+    return a.verify_variant(out,old,new,methods,b,x,c,tool,P)
+def change(b,idx,val=None):
+    data=bytearray(b);data[idx]=data[idx]^1 if val is None else val;return bytes(data)
+
+class NativeTests(unittest.TestCase):
+    def test_independent_expected_single_entry_and_append(self):
+        self.assertEqual(a.independent_native(BEFORE,AFTER,P),h(AFTER))
+        self.assertEqual(a.inspect_candidate(BEFORE,AFTER,TOOL,P)[0],h(AFTER))
+    def test_wrong_source_refused(self):
+        with self.assertRaises(ValueError):a.independent_native(change(BEFORE,400),AFTER,P)
+    def test_wrong_candidate_size(self):
+        with self.assertRaises(ValueError):a.independent_native(BEFORE,AFTER[:-1],P)
+    def test_unrelated_original_prefix_byte_refused(self):
+        with self.assertRaises(ValueError):a.independent_native(BEFORE,change(AFTER,500),P)
+    def test_old_unwind_table_change_refused(self):
+        with self.assertRaises(ValueError):a.independent_native(BEFORE,change(AFTER,0x200),P)
+    def test_entry_word_mismatch_refused(self):
+        with self.assertRaises(ValueError):a.independent_native(BEFORE,change(AFTER,P.entry+1),P)
+    def test_original_program_header_change_refused(self):
+        with self.assertRaises(ValueError):a.independent_native(BEFORE,change(AFTER,RX[1]+32+20),P)
+    def test_rwx_refused(self):
+        with self.assertRaises(ValueError):a.independent_native(BEFORE,change(AFTER,RX[1]+8*32+24,7),P)
+    def test_rw_overlap_refused(self):
+        b=bytearray(AFTER);struct.pack_into("<I",b,RX[1]+9*32+8,RX[2])
+        with self.assertRaises(ValueError):a.independent_native(BEFORE,bytes(b),P)
+    def test_ro_gaps_refused(self):
+        for offset in (len(BEFORE),RX[1]+350,RW[1]-1,RW[1]):
+            with self.assertRaises(ValueError):a.independent_native(BEFORE,change(AFTER,offset),P)
+    def test_wrapper_change_refused(self):
+        with self.assertRaises(ValueError):a.independent_native(BEFORE,change(AFTER,RX[1]+0x200),P)
+    def test_transformer_receipt_must_be_debug_only(self):
+        for field,value in (("debug_only",False),("actual_Android_loader_verified",True),
+                            ("new_unwind_coverage",True),("native_sha256","0"*64),("candidate_sha256","0"*64),
+                            ("original_log_import_verified",False),("install_action","install"),
+                            ("approved_prefix_spans",[]),("prefix_changed_bytes",0)):
+            tool=types.SimpleNamespace(verify_native=lambda b,x:{**proof(b,x),field:value})
+            with self.assertRaises(ValueError):a.inspect_candidate(BEFORE,AFTER,tool,P)
+
+class ZipTests(unittest.TestCase):
+    def test_only_one_native_changed_and_original_unchanged(self):
+        src=zip_fixture();saved=src.getvalue()
+        out,values=rebuild(src)
+        self.assertEqual(src.getvalue(),saved)
+        old,new,methods,b,x,_=values
+        self.assertEqual([k for k in old if old[k]!=new[k]],[a.NATIVE])
+        self.assertEqual(new[a.NATIVE]["bytes"],len(AFTER))
+        self.assertEqual(verify(out,values)["candidate_sha256"],h(AFTER))
+        with zipfile.ZipFile(out) as z:
+            self.assertEqual(z.read(a.NATIVE),AFTER)
+            self.assertEqual(z.read(c.BUNDLE),BUNDLE)
+            self.assertEqual(z.testzip(),None)
+    def test_zip_stored_native_and_other_payload_alignment(self):
+        out,_=rebuild()
+        self.assertEqual(a.geometry(out,c),{"all_stored_aligned":True,"native_stored_count":2,"misaligned_count":0})
+    def test_non_signature_meta_inf_kept(self):
+        out,_=rebuild()
+        with zipfile.ZipFile(out) as z:
+            self.assertEqual(z.read("META-INF/NOTICE.txt"),b"unchanged")
+            self.assertNotIn("META-INF/OLD.SF",z.namelist())
+    def test_unexpected_crc_refused(self):
+        with self.assertRaises(ValueError):rebuild(zip_fixture(stale=False))
+    def test_duplicate_native_refused(self):
+        src=zip_fixture()
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            with zipfile.ZipFile(src,"a") as z:z.writestr(a.NATIVE,BEFORE)
+        with self.assertRaises(ValueError):rebuild(src)
+    def test_unexpected_non_target_inventory_refused(self):
+        with self.assertRaises(ValueError):rebuild(zip_fixture(entries={**KEPT,"extra":b"x"}))
+    def test_new_signing_metadata_allowed_but_not_claimed_signed(self):
+        out,values=rebuild()
+        with zipfile.ZipFile(out,"a") as z:z.writestr("META-INF/LOCAL.SF",b"fake signature metadata")
+        self.assertEqual(verify(out,values)["candidate_sha256"],h(AFTER))
+    def test_after_signing_extra_unrelated_member_refused(self):
+        out,values=rebuild()
+        with zipfile.ZipFile(out,"a") as z:z.writestr("META-INF/extra.txt",b"fake")
+        with self.assertRaises(ValueError):verify(out,values)
+    def rewrite(self,mutate=None,change_method=False):
+        out,values=rebuild()
+        replacement=io.BytesIO()
+        with zipfile.ZipFile(out) as this,zipfile.ZipFile(replacement,"w") as new:
+            for i in this.infolist():
+                body=this.read(i)
+                if mutate==i.filename:body=change(body,0)
+                method=zipfile.ZIP_DEFLATED if change_method and i.filename==a.NATIVE else i.compress_type
+                new.writestr(i.filename,body,compress_type=method)
+        return replacement,values
+    def test_same_length_postsign_asset_mutation_refused(self):
+        out,values=self.rewrite("AndroidManifest.xml")
+        with self.assertRaises(ValueError):verify(out,values)
+    def test_same_length_postsign_native_mutation_refused(self):
+        out,values=self.rewrite(a.NATIVE)
+        with self.assertRaises(ValueError):verify(out,values)
+    def test_compression_method_change_refused(self):
+        out,values=self.rewrite(change_method=True)
+        with self.assertRaises(ValueError):verify(out,values)
+    def test_postsign_rewrite_alignment_is_separate_check(self):
+        out,values=self.rewrite()
+        self.assertTrue(verify(out,values))
+        self.assertFalse(a.geometry(out,c)["all_stored_aligned"])
+    def test_local_header_inconsistent_refused(self):
+        out,_=rebuild()
+        raw=bytearray(out.getvalue());raw[30]^=1
+        with self.assertRaises(ValueError):a.geometry(io.BytesIO(raw),c)
+
+def fake_signed_zip(include_cert=True,stream=False):
+    # Signature placeholders deliberately not real signing; only ZIP geometry/payload tests.
+    class NonSeek(io.BytesIO):
+        def seek(self,*args): raise io.UnsupportedOperation("not seekable")
+    buf=NonSeek() if stream else io.BytesIO()
+    files={**KEPT,a.NATIVE:AFTER,"META-INF/MANIFEST.MF":b"fake manifest",
+           "META-INF/LOCAL.SF":b"fake .SF",**({"META-INF/LOCAL.RSA":b"fake certificate"} if include_cert else {})}
+    with zipfile.ZipFile(buf,"w") as z:
+        for name,body in files.items():
+            z.writestr(name,body,compress_type=zipfile.ZIP_STORED if name.endswith(".so") else zipfile.ZIP_DEFLATED)
+    return io.BytesIO(buf.getvalue())
+def gap_before_central(src,gap):
+    raw=src.getvalue()
+    with zipfile.ZipFile(src) as z:off=z.start_dir
+    b=bytearray(raw[:off]+gap+raw[off:])
+    e=b.rfind(b"PK\x05\x06")
+    struct.pack_into("<I",b,e+16,off+len(gap))
+    return io.BytesIO(b)
+
+class V1AlignmentTests(unittest.TestCase):
+    def test_plain_zip_realign_preserves_all_signature_records_and_payloads(self):
+        src=fake_signed_zip()
+        self.assertFalse(a.geometry(src,c)["all_stored_aligned"])
+        aligned=io.BytesIO()
+        a.ordinary_v1_realign(src,aligned,c)
+        with zipfile.ZipFile(src) as old,zipfile.ZipFile(aligned) as new:
+            self.assertEqual({n:old.read(n) for n in old.namelist()},
+                             {n:new.read(n) for n in new.namelist()})
+        self.assertTrue(a.geometry(aligned,c)["all_stored_aligned"])
+    def test_streaming_data_descriptors_verified(self):
+        src=fake_signed_zip(stream=True);aligned=io.BytesIO()
+        a.ordinary_v1_realign(src,aligned,c)
+        self.assertTrue(a.geometry(aligned,c)["all_stored_aligned"])
+    def test_missing_signature_records_refused(self):
+        with self.assertRaisesRegex(ValueError,"Missing ordinary JAR signature"):
+            a.ordinary_v1_realign(fake_signed_zip(False),io.BytesIO(),c)
+    def test_modern_apk_block_refused(self):
+        with self.assertRaisesRegex(ValueError,"Modern APK signing block"):
+            a.ordinary_v1_realign(gap_before_central(fake_signed_zip(),b"placeholderAPK Sig Block 42"),io.BytesIO(),c)
+    def test_unknown_signing_or_padding_gap_refused(self):
+        with self.assertRaisesRegex(ValueError,"Unknown extra bytes"):
+            a.ordinary_v1_realign(gap_before_central(fake_signed_zip(),b"unknown extra data"),io.BytesIO(),c)
+    def test_unknown_trailing_bytes_refused(self):
+        raw=fake_signed_zip().getvalue()
+        with self.assertRaisesRegex(ValueError,"trailer"):
+            a.ordinary_v1_realign(io.BytesIO(raw+b"unknown trailer"),io.BytesIO(),c)
+    def test_detached_signing_sidecar_refused(self):
+        with mock.patch.object(a.shutil,"which",return_value=None),mock.patch.object(a.Path,"exists",return_value=True),mock.patch.object(a,"geometry",return_value={"all_stored_aligned":False,"native_stored_count":6,"misaligned_count":1}):
+            with self.assertRaisesRegex(ValueError,"Detached signing sidecar"):
+                a.signed_alignment(Path("mock.apk"),Path("mockdir"),c)
+
+class IntegrationTests(unittest.TestCase):
+    def test_published_transformer_synthetic_fixture_through_packaging(self):
+        # Exact authored fixture from pinned 5f8717c test module.
+        import transform_debug_elf as actual
+        from test_transform_debug_elf import make_fake
+        b,spec=make_fake()
+        x=actual._build(b,spec)
+        rxoff=a.up(len(b));rwoff=rxoff+4096
+        rx=(1,rxoff,spec["rx"],spec["rx"],4096,4096,5,4096)
+        rw=(1,rwoff,spec["rw"],spec["rw"],4096,4096,6,4096)
+        p=a.Policy(h(b),len(b),rwoff+4096,spec["entry"],
+                   h(b[spec["entry"]:spec["entry"]+4]),
+                   h(x[spec["entry"]:spec["entry"]+4]),rx,rw,spec["code"],
+                   spec["wrapper_len"],spec["wrapper_sha256"],"b"*64)
+        def verified(raw,output):
+            return {**actual._verify(raw,output,spec),"manifest_sha256":p.manifest_sha}
+        t=types.SimpleNamespace(build_native=lambda raw:actual._build(raw,spec),verify_native=verified)
+        source=zip_fixture(entries={**KEPT,a.NATIVE:b})
+        out=io.BytesIO()
+        old,new,methods,raw,result,_=a.variant_rebuild(source,out,REC,c,t,p,len(KEPT))
+        self.assertEqual(result,x)
+        self.assertEqual(a.verify_variant(out,old,new,methods,raw,result,c,t,p)["candidate_sha256"],h(x))
+        with zipfile.ZipFile(out,"a") as z:z.writestr("META-INF/LOCAL.SF",b"mock signing metadata only")
+        self.assertEqual(a.verify_variant(out,old,new,methods,raw,result,c,t,p)["candidate_sha256"],h(x))
+        # Separate real transformer verifier must still be called for tampered candidates.
+        with self.assertRaises(ValueError):a.inspect_candidate(b,change(x,rwoff+0x200),t,p)
+
+class SignTests(unittest.TestCase):
+    def test_signature_missing_or_unsigned_refused(self):
+        for output in ("no verification","jar verified. Warning: unsigned entries"):
+            with mock.patch.object(a.subprocess,"run",return_value=types.SimpleNamespace(stdout=output,stderr="")):
+                with self.assertRaises(ValueError):a.jarsigner_verify(Path("mock.apk"))
+    def test_apksigner_fingerprint_standard(self):
+        fingerprint="a"*64
+        with mock.patch.object(a.shutil,"which",return_value="/mock"),mock.patch.object(a.subprocess,"run",return_value=types.SimpleNamespace(stdout="Signer #1 certificate SHA-256 digest: "+fingerprint+"\n")):
+            self.assertEqual(a.signer_fingerprint(Path("mock.apk")),(fingerprint,"apksigner_verified"))
+    def test_wrong_or_multiple_apk_signers_refused(self):
+        with mock.patch.object(a.shutil,"which",return_value="/mock"),mock.patch.object(a.subprocess,"run",return_value=types.SimpleNamespace(stdout="Signer #1 certificate SHA-256 digest: "+"a"*64+"\nSigner #2 certificate SHA-256 digest: "+"b"*64+"\n")):
+            with self.assertRaises(ValueError):a.signer_fingerprint(Path("mock.apk"))
+    def test_keytool_fingerprint_without_apksigner_standard(self):
+        text="Signer #1:\nCertificate #1:\n SHA256: "+":".join(["AB"]*32)+"\n"
+        with mock.patch.object(a.shutil,"which",side_effect=[None,"/mock"]),mock.patch.object(a.subprocess,"run",return_value=types.SimpleNamespace(stdout=text)):
+            self.assertEqual(a.signer_fingerprint(Path("mock.apk")),("ab"*32,"jar_verified_keytool_certificate"))
+    def test_no_certificate_detector_labeled_unavailable(self):
+        with mock.patch.object(a.shutil,"which",return_value=None):
+            self.assertEqual(a.signer_fingerprint(Path("mock.apk")),(None,"android_signer_verification_unavailable"))
+    def test_no_zipalign_realign_requires_preexisting_valid_signature(self):
+        with mock.patch.object(a.shutil,"which",return_value=None),mock.patch.object(a,"geometry",return_value={"all_stored_aligned":False,"native_stored_count":6,"misaligned_count":1}),mock.patch.object(a,"jarsigner_verify",side_effect=ValueError("not signed")),mock.patch.object(a,"ordinary_v1_realign") as repack:
+            with self.assertRaises(ValueError):a.signed_alignment(Path("mock.apk"),Path("mockdir"),c)
+            repack.assert_not_called()
+    def test_no_zipalign_uses_only_verified_ordinary_v1_fallback(self):
+        bad={"all_stored_aligned":False,"native_stored_count":6,"misaligned_count":1}
+        good={"all_stored_aligned":True,"native_stored_count":6,"misaligned_count":0}
+        with mock.patch.object(a.shutil,"which",return_value=None),mock.patch.object(a,"geometry",side_effect=[bad,good]),mock.patch.object(a,"jarsigner_verify") as sig,mock.patch.object(a,"ordinary_v1_realign") as repack,mock.patch.object(a.os.path,"lexists",return_value=False):
+            path,g=a.signed_alignment(Path("mock.apk"),Path("mockdir"),c)
+            self.assertEqual(sig.call_count,2)
+            repack.assert_called_once()
+            self.assertTrue(g["ordinary_v1_repack_alignment"])
+            self.assertEqual(g["zipalign_check"],"unavailable")
+    def test_aligned_without_sdk_check_explicit(self):
+        with mock.patch.object(a.shutil,"which",return_value=None),mock.patch.object(a,"geometry",return_value={"all_stored_aligned":True,"native_stored_count":6,"misaligned_count":0}):
+            _,g=a.signed_alignment(Path("mock"),Path("mockdir"),c)
+            self.assertEqual(g["zipalign_check"],"unavailable")
+    def test_existing_output_refused_before_native_read(self):
+        with mock.patch.object(a,"load_fixed_tools",return_value=(c,TOOL,P)),mock.patch.object(a.os.path,"lexists",return_value=True),mock.patch.object(c,"checked_original") as v:
+            with self.assertRaises(ValueError):a.run(Path("src.apk"),Path("out.apk"),Path("key.jks"),"owner")
+            v.assert_not_called()
+
+if __name__=="__main__":unittest.main()

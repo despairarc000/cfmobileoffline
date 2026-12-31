@@ -1,0 +1,507 @@
+#!/usr/bin/env python3
+"""Owner-local exact-build pass-through debug observer APK packaging. No install."""
+import argparse
+from dataclasses import dataclass
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import types
+import zipfile
+
+PAGE=4096
+NATIVE="lib/armeabi-v7a/libil2cpp.so"
+NATIVE_SHA="ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e"
+NATIVE_SIZE=16776768
+CANDIDATE_SIZE=16785408
+CONTROL_TOOL_SHA="a7c4747d92d5742103965a0cb71d6d8a71eea2542cfc8e47e38a822dff2d144c"
+TRANSFORMER_SHA="2260791bab590b7cd7b3cc1da948277be1ec097bb0ecb3246c6bacfa4b559ee7"
+MANIFEST_SHA="b5421bd998e601721d2b7cdbfbc7c5b1b303c78bec5341525dd6af64a93a96dc"
+ENTRY=13731760
+ENTRY_BEFORE_SHA="22c3e6c6f5e09b8b8b48fdf71daf6556605838fea4a72c1e4d22c9678e4e848e"
+ENTRY_AFTER_SHA="c3d8535edabcb7451a6169f59ffc6df6b5e316b4226c42ad8f03f9ed907d4f61"
+WRAPPER_SHA="d0b04d83457de4783084275d5862a663c2c27f130aa8a1ee1801b3c2ffea9085"
+RX=(1,16777216,17305600,17305600,4096,4096,5,4096)
+RW=(1,16781312,17321984,17321984,4096,4096,6,4096)
+ELF_HEADER="<16sHHIIIIIHHHHHH"
+
+
+def need(condition,reason):
+    if not condition: raise ValueError(reason)
+
+
+def digest_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def up(a,p=PAGE):
+    return ((a+p-1)//p)*p
+
+
+def verified_module(path,expected,name):
+    source=path.read_bytes()
+    need(digest_bytes(source)==expected,"Pinned authored tool SHA mismatch")
+    mod=types.ModuleType(name)
+    mod.__file__=str(path)
+    sys.modules[name]=mod
+    exec(compile(source,str(path),"exec"),mod.__dict__)
+    return mod
+
+
+@dataclass(frozen=True)
+class Policy:
+    before_sha:str
+    original_size:int
+    candidate_size:int
+    entry:int
+    entry_before_sha:str
+    entry_after_sha:str
+    rx:tuple
+    rw:tuple
+    code_rva:int
+    wrapper_len:int
+    wrapper_sha:str
+    manifest_sha:str
+
+
+def load_fixed_tools():
+    here=Path(__file__).resolve().parent
+    c=verified_module(here/"build_packaging_control.py",CONTROL_TOOL_SHA,"_fixed_packaging_control")
+    raw=(here/"manifest.json").read_bytes()
+    need(digest_bytes(raw)==MANIFEST_SHA,"Observer manifest SHA mismatch")
+    spec=json.loads(raw)
+    need((spec["entry"],spec["native_size"],spec["native_sha256"],spec["wrapper_sha256"],spec["wrapper_len"])
+         ==(ENTRY,NATIVE_SIZE,NATIVE_SHA,WRAPPER_SHA,141),"Observer recipe identity mismatch")
+    x=verified_module(here/"transform_debug_elf.py",TRANSFORMER_SHA,"_fixed_observer_transformer")
+    p=Policy(NATIVE_SHA,NATIVE_SIZE,CANDIDATE_SIZE,ENTRY,ENTRY_BEFORE_SHA,ENTRY_AFTER_SHA,
+             RX,RW,spec["code"],141,WRAPPER_SHA,MANIFEST_SHA)
+    return c,x,p
+
+
+def phdrs(data,count):
+    need(len(data)>=52,"Truncated native ELF")
+    e=struct.unpack_from(ELF_HEADER,data)
+    need(e[0][:7]==b"\x7fELF\x01\x01\x01" and e[1:4]==(3,40,1)
+         and e[8:11]==(52,32,count),"Unexpected ARM32 ELF header")
+    off=e[5]
+    need(off>=52 and off%4==0 and off+32*count<=len(data),"Truncated program header table")
+    rows=[struct.unpack_from("<8I",data,off+i*32) for i in range(count)]
+    prior=0
+    for t,o,v,pa,fs,ms,f,a in rows:
+        need(o+fs<=len(data) and v+ms<=2**32,"ELF header range overflow")
+        if t==1:
+            need(fs<=ms and ms>0 and f in (4,5,6) and a>=PAGE and a&(a-1)==0
+                 and o%a==v%a and v//PAGE*PAGE>=prior,"Unsafe or overlapping ELF LOAD")
+            prior=up(v+ms)
+    return off,rows
+
+
+def independent_native(original,candidate,p):
+    need(type(original) is bytes and type(candidate) is bytes,"Native transform must return bytes")
+    need(len(original)==p.original_size and digest_bytes(original)==p.before_sha,
+         "Native source identity mismatch")
+    need(len(candidate)==p.candidate_size and len(candidate)>len(original),"Unexpected candidate extent")
+    ranges=[(28,32),(44,46),(p.entry,p.entry+4)]
+    prior=0
+    for left,right in ranges:
+        need(prior<=left<right<=len(original),"Approved prefix range invalid")
+        need(original[prior:left]==candidate[prior:left],"Unexpected original-prefix modification")
+        need(original[left:right]!=candidate[left:right],"Expected original-prefix field unchanged")
+        prior=right
+    need(original[prior:]==candidate[prior:len(original)],"Unexpected original-prefix tail change")
+    need(digest_bytes(original[p.entry:p.entry+4])==p.entry_before_sha
+         and digest_bytes(candidate[p.entry:p.entry+4])==p.entry_after_sha,"Entry transfer identity mismatch")
+    old_off,old=phdrs(original,8)
+    new_off,new=phdrs(candidate,10)
+    need(old_off==52 and new_off==p.rx[1] and old[0][0]==6 and old[1:]==new[1:8],
+         "Old program headers changed")
+    need(new[0]==(6,new_off,p.rx[2],p.rx[2],320,320,4,4)
+         and new[8]==p.rx and new[9]==p.rw,"New PHDR/RX/RW geometry mismatch")
+    rx,rw=p.rx,p.rw
+    need(rx[1]==up(len(original)) and rx[2]>=up(max(r[2]+r[5] for r in old if r[0]==1))
+         and rx[6:]==(5,PAGE) and rw[6:]==(6,PAGE)
+         and rx[1]+rx[4]==rw[1] and rw[1]+rw[4]==len(candidate)
+         and rx[4]==rx[5]==rw[4]==rw[5]==PAGE
+         and rx[2]+PAGE<=rw[2],"Appended file/VM placement invalid")
+    need(not any(candidate[len(original):rx[1]]) and not any(candidate[rw[1]:]),
+         "Unexpected nonzero padding or state")
+    code_offset=p.code_rva-rx[2]
+    need(320<=code_offset and code_offset+p.wrapper_len<=PAGE,"Wrapper placement invalid")
+    wrapper_start=rx[1]+code_offset
+    wrapper=candidate[wrapper_start:wrapper_start+p.wrapper_len]
+    need(digest_bytes(wrapper)==p.wrapper_sha
+         and not any(candidate[rx[1]+320:wrapper_start])
+         and not any(candidate[wrapper_start+p.wrapper_len:rw[1]]),"Wrapper or RX padding identity mismatch")
+    return digest_bytes(candidate)
+
+
+def inspect_candidate(original,candidate,tool,p):
+    expected=independent_native(original,candidate,p)
+    proof=tool.verify_native(original,candidate)
+    need(proof["native_sha256"]==p.before_sha and proof["candidate_sha256"]==expected
+         and proof["candidate_bytes"]==p.candidate_size
+         and proof["append_bytes"]==p.candidate_size-p.original_size
+         and proof["wrapper_sha256"]==p.wrapper_sha and proof["manifest_sha256"]==p.manifest_sha,
+         "Transformer receipt identity mismatch")
+    spans=[{"offset":28,"length":4},{"offset":44,"length":2},{"offset":p.entry,"length":4}]
+    changed=sum(sum(u!=v for u,v in zip(original[s["offset"]:s["offset"]+s["length"]],
+                                      candidate[s["offset"]:s["offset"]+s["length"]])) for s in spans)
+    need(proof["approved_prefix_spans"]==spans and proof["prefix_changed_bytes"]==changed,
+         "Transformer diff receipt disagrees with independent prefix comparison")
+    for field in ("original_prefix_elsewhere_identical","old_BSS_RELRO_GOT_EXIDX_unchanged",
+                  "mapped_relocated_phdr","separate_RX_RW_no_RWX","original_log_import_verified","debug_only"):
+        need(proof[field] is True,"Transformer proof missing: "+field)
+    for field in ("new_unwind_coverage","actual_Android_loader_verified","gameplay_verified","apk_built"):
+        need(proof[field] is False,"Transformer scope mismatch: "+field)
+    need(proof["install_action"]=="none","Transformer scope mismatch")
+    return expected,proof
+
+
+def variant_rebuild(src,dst,recovery,c,tool,p,entry_count=162):
+    with zipfile.ZipFile(src,"r") as zi, zipfile.ZipFile(dst,"w") as zo:
+        rows=c.entries(zi)
+        need(len(rows)==entry_count and sum(i.filename==NATIVE for i in rows)==1,"Unexpected original entry inventory")
+        b=zi.getinfo(recovery[0])
+        need(b.CRC==recovery[1] and b.compress_type==zipfile.ZIP_STORED,"Unexpected bundle metadata")
+        old_native=zi.getinfo(NATIVE)
+        need(old_native.file_size==p.original_size and old_native.compress_type==zipfile.ZIP_STORED,
+             "Unexpected native member metadata")
+        original=zi.read(old_native)
+        need(digest_bytes(original)==p.before_sha,"Unexpected original native digest")
+        candidate=tool.build_native(original)
+        new_sha,proof=inspect_candidate(original,candidate,tool,p)
+        original_manifest={}
+        expected={}
+        methods={}
+        for old in rows:
+            new=zipfile.ZipInfo(old.filename,old.date_time)
+            new.compress_type=old.compress_type
+            new.external_attr=old.external_attr
+            new.internal_attr=old.internal_attr
+            new.create_system=old.create_system
+            target=old.filename==NATIVE
+            new.file_size=len(candidate) if target else old.file_size
+            if new.compress_type==zipfile.ZIP_STORED:
+                align=PAGE if new.filename.startswith("lib/") and new.filename.endswith(".so") else 4
+                encoding="ascii" if new.filename.isascii() else "utf-8"
+                off=zo.fp.tell()+30+len(new.filename.encode(encoding))
+                pad=(-off-4)%align
+                new.extra=struct.pack("<HH",0xd935,pad)+b"\0"*pad
+            with zo.open(new,"w") as out:
+                if target:
+                    original_manifest[old.filename]={"bytes":len(original),"sha256":p.before_sha}
+                    out.write(candidate)
+                    expected[old.filename]={"bytes":len(candidate),"sha256":new_sha}
+                else:
+                    original_manifest[old.filename]=c.record(zi,old,recovery,out)
+                    expected[old.filename]=original_manifest[old.filename]
+            methods[old.filename]=old.compress_type
+    need(original_manifest[recovery[0]]["sha256"]==recovery[3],"Bundle hash mismatch")
+    need(set(original_manifest)==set(expected) and
+         [k for k in original_manifest if original_manifest[k]!=expected[k]]==[NATIVE],
+         "Not exactly one expected modified native member")
+    return original_manifest,expected,methods,original,candidate,proof
+
+
+def verify_variant(archive,original_manifest,expected,methods,original,candidate,c,tool,p):
+    with zipfile.ZipFile(archive,"r") as z:
+        current=c.snapshot(z)
+        need(current==expected,"Variant payload manifest mismatch")
+        need({i.filename:i.compress_type for i in c.entries(z)}==methods,"Unexpected compression method change")
+        need([k for k in original_manifest if original_manifest[k]!=current[k]]==[NATIVE],
+             "Not exactly one modified native member")
+        checked=z.read(NATIVE)
+    need(checked==candidate,"Candidate byte-for-byte readback mismatch")
+    new_sha,proof=inspect_candidate(original,checked,tool,p)
+    need(new_sha==expected[NATIVE]["sha256"],"Unexpected candidate digest")
+    return proof
+
+
+def geometry(archive,c):
+    rows=[]
+    with zipfile.ZipFile(archive,"r") as z:
+        all_rows=z.infolist()
+        offsets=sorted(i.header_offset for i in all_rows)
+        need(len(offsets)==len(set(offsets)),"Duplicate ZIP local entry offsets")
+        for i in c.entries(z):
+            z.fp.seek(i.header_offset)
+            h=z.fp.read(30)
+            need(len(h)==30 and h[:4]==b"PK\x03\x04","Invalid ZIP local header")
+            fl,method=struct.unpack_from("<HH",h,6)
+            crc,cs,us,nl,el=struct.unpack_from("<IIIHH",h,14)
+            encoding="utf-8" if fl&0x800 else "cp437"
+            name=i.filename.encode(encoding)
+            need(fl==i.flag_bits and method==i.compress_type and z.fp.read(nl)==name,
+                 "ZIP local metadata differs")
+            need(fl&8 or (crc,cs,us)==(i.CRC,i.compress_size,i.file_size),
+                 "ZIP local data identity mismatch")
+            pos=i.header_offset+30+nl+el
+            j=offsets.index(i.header_offset)
+            limit=offsets[j+1] if j+1<len(offsets) else z.start_dir
+            need(pos+i.compress_size<=limit,"ZIP native/payload extent overlaps")
+            if method==zipfile.ZIP_STORED:
+                need(i.file_size==i.compress_size,"ZIP stored size differs")
+                native=i.filename.startswith("lib/") and i.filename.endswith(".so")
+                align=PAGE if native else 4
+                rows.append((i.filename,pos%align,align))
+    return {"all_stored_aligned":all(not mod for _,mod,_ in rows),
+            "native_stored_count":sum(align==PAGE for _,_,align in rows),
+            "misaligned_count":sum(bool(mod) for _,mod,_ in rows)}
+
+
+def jarsigner_verify(path):
+    r=subprocess.run(["jarsigner","-J-Duser.language=en","-J-Duser.country=US","-verify","-verbose",str(path)],
+                     capture_output=True,text=True,check=True)
+    output=(r.stdout+r.stderr).lower()
+    need("jar verified." in output and "unsigned entries" not in output,
+         "Ordinary JAR signature not verified or unsigned payloads reported")
+
+
+def signer_fingerprint(path):
+    if shutil.which("apksigner"):
+        r=subprocess.run(["apksigner","verify","--verbose","--print-certs",str(path)],
+                         check=True,capture_output=True,text=True)
+        matches=re.findall(r"(?im)^Signer #\d+ certificate SHA-256 digest:\s*([0-9a-f]{64})\s*$",r.stdout)
+        need(len(matches)==1,"Expected one verified APK signer")
+        return matches[0].lower(),"apksigner_verified"
+    if shutil.which("keytool"):
+        r=subprocess.run(["keytool","-J-Duser.language=en","-J-Duser.country=US","-printcert","-jarfile",str(path)],
+                         check=True,capture_output=True,text=True)
+        need(len(re.findall(r"(?im)^Signer #\d+:",r.stdout))==1,"Expected one JAR signer")
+        matches=re.findall(r"(?im)^\s*SHA256:\s*([0-9a-f:]{95})\s*$",r.stdout)
+        need(len(matches)>=1,"Signer fingerprint unavailable")
+        fingerprint=matches[0].replace(":","").lower()
+        need(len(fingerprint)==64,"Malformed signer fingerprint")
+        return fingerprint,"jar_verified_keytool_certificate"
+    return None,"android_signer_verification_unavailable"
+
+
+def ordinary_v1_layout(z,c):
+    """Require a plain ZIP32 JAR with no unknown data/signing block."""
+    entries=sorted(z.infolist(),key=lambda i:i.header_offset)
+    names=[i.filename for i in entries]
+    need(entries and len(names)==len(set(names)) and entries[0].header_offset==0,
+         "Unsupported JAR layout or duplicate entries")
+    signatures=[i.filename.upper() for i in entries if c.signature(i.filename)]
+    need("META-INF/MANIFEST.MF" in signatures and
+         any(n.endswith(".SF") for n in signatures) and
+         any(n.endswith((".RSA",".DSA",".EC")) for n in signatures),"Missing ordinary JAR signature records")
+    if z.start_dir>=16:
+        z.fp.seek(z.start_dir-16)
+        need(z.fp.read(16)!=b"APK Sig Block 42","Modern APK signing block: ordinary alignment refused")
+    for j,i in enumerate(entries):
+        need(not i.flag_bits&1 and i.compress_type in (zipfile.ZIP_STORED,zipfile.ZIP_DEFLATED),
+             "Unsupported signed JAR compression or encryption")
+        z.fp.seek(i.header_offset)
+        header=z.fp.read(30)
+        need(len(header)==30 and header[:4]==b"PK\x03\x04","Invalid signed JAR local header")
+        flags,method=struct.unpack_from("<HH",header,6)
+        crc,cs,us,nl,el=struct.unpack_from("<IIIHH",header,14)
+        name=i.filename.encode("utf-8" if flags&0x800 else "cp437")
+        need(flags==i.flag_bits and method==i.compress_type and z.fp.read(nl)==name,
+             "JAR local/central metadata differs")
+        end=i.header_offset+30+nl+el+i.compress_size
+        limit=entries[j+1].header_offset if j+1<len(entries) else z.start_dir
+        gap=limit-end
+        if flags&8:
+            need(gap in (12,16) and all(x in (0,y) for x,y in zip((crc,cs,us),(i.CRC,i.compress_size,i.file_size))),
+                 "Unknown archive gap or data-descriptor geometry")
+            z.fp.seek(end);desc=z.fp.read(gap)
+            if gap==16:
+                need(desc[:4]==b"PK\x07\x08","Unknown data-descriptor signature")
+                desc=desc[4:]
+            need(len(desc)==12 and struct.unpack("<III",desc)==(i.CRC,i.compress_size,i.file_size),
+                 "Invalid JAR data descriptor")
+        else:
+            need(gap==0 and (crc,cs,us)==(i.CRC,i.compress_size,i.file_size),
+                 "Unknown extra bytes / signing block or local sizes differ")
+    z.fp.seek(0,2);total=z.fp.tell()
+    tail_len=min(total,65557)
+    z.fp.seek(total-tail_len);tail=z.fp.read(tail_len)
+    pos=tail.rfind(b"PK\x05\x06")
+    need(pos>=0 and len(tail)-pos>=22,"Missing standard ZIP end record")
+    sig,disk,cd_disk,disk_count,count,cdsize,cdoff,clen=struct.unpack_from("<4s4H2IH",tail,pos)
+    need(disk==cd_disk==0 and disk_count==count==len(entries)
+         and z.start_dir==cdoff and cdoff+cdsize==total-tail_len+pos
+         and pos+22+clen==len(tail),"Unknown ZIP64, trailer or central directory layout")
+    return entries
+
+
+def ordinary_v1_realign(src,dst,c):
+    # Called only after signing and ordinary JAR verify of our own fresh APK.
+    # Payload bytes including manifest/.SF/certificate records are *identical*.
+    with zipfile.ZipFile(src,"r") as zi,zipfile.ZipFile(dst,"w") as zo:
+        entries=ordinary_v1_layout(zi,c)
+        expected={}
+        zo.comment=zi.comment
+        for old in entries:
+            new=zipfile.ZipInfo(old.filename,old.date_time)
+            new.compress_type=old.compress_type
+            new.external_attr=old.external_attr
+            new.internal_attr=old.internal_attr
+            new.create_system=old.create_system
+            new.file_size=old.file_size
+            new.comment=old.comment
+            if new.compress_type==zipfile.ZIP_STORED:
+                align=PAGE if new.filename.startswith("lib/") and new.filename.endswith(".so") else 4
+                encoding="ascii" if new.filename.isascii() else "utf-8"
+                off=zo.fp.tell()+30+len(new.filename.encode(encoding))
+                pad=(-off-4)%align
+                new.extra=struct.pack("<HH",0xd935,pad)+b"\0"*pad
+            with zo.open(new,"w") as out:
+                expected[old.filename]=c.record(zi,old,None,out)
+    with zipfile.ZipFile(dst,"r") as z:
+        rows=ordinary_v1_layout(z,c)
+        actual={i.filename:c.record(z,i) for i in rows}
+    need(actual==expected,"Signed-entry payload or signature record changed during alignment")
+    g=geometry(dst,c)
+    need(g["all_stored_aligned"],"Ordinary aligned ZIP geometry failed")
+
+
+def signed_alignment(path,work,c):
+    g=geometry(path,c)
+    aligner=shutil.which("zipalign")
+    official="unavailable"
+    fallback_used=False
+    if aligner:
+        args=[aligner,"-c","-P","4","4",str(path)]
+        check=subprocess.run(args,capture_output=True,text=True).returncode==0
+        if not g["all_stored_aligned"] or not check:
+            aligned=work/"ordinary-aligned.apk"
+            subprocess.run([aligner,"-P","4","4",str(path),str(aligned)],check=True)
+            path=aligned
+            g=geometry(path,c)
+        subprocess.run([aligner,"-c","-P","4","4",str(path)],check=True,capture_output=True)
+        official="verified"
+    elif not g["all_stored_aligned"]:
+        need(not path.with_suffix(path.suffix+".idsig").exists(),"Detached signing sidecar: alignment refused")
+        jarsigner_verify(path)
+        aligned=work/"ordinary-v1-aligned.apk"
+        need(not os.path.lexists(aligned),"Alignment output already exists")
+        ordinary_v1_realign(path,aligned,c)
+        jarsigner_verify(aligned)
+        path=aligned
+        g=geometry(path,c)
+        fallback_used=True
+    need(g["all_stored_aligned"] and g["native_stored_count"]==6,
+         "Signed stored-entry alignment failed; no compatible ordinary alignment result")
+    g["zipalign_check"]=official
+    g["ordinary_v1_repack_alignment"]=fallback_used
+    return path,g
+
+
+def control_fingerprint(control,c,p):
+    with zipfile.ZipFile(control,"r") as z:
+        need(len(c.entries(z))==162 and z.getinfo(NATIVE).file_size==p.original_size
+             and digest_bytes(z.read(NATIVE))==p.before_sha,"Comparator is not same original native")
+    jarsigner_verify(control)
+    fp,status=signer_fingerprint(control)
+    need(fp is not None,"Existing control certificate comparison unavailable")
+    return fp,status
+
+
+def stat_id(path):
+    s=path.stat()
+    return s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns
+
+
+def run(original,output,keystore,alias,control=None):
+    c,tool,p=load_fixed_tools()
+    original,output=original.resolve(),output.absolute()
+    receipt=output.with_suffix(output.suffix+".json")
+    need(original!=output.resolve() and not os.path.lexists(output) and not os.path.lexists(receipt),
+         "Output and receipt must be new, distinct files")
+    need(output.parent.is_dir() and keystore.is_file() and shutil.which("jarsigner"),
+         "Existing output directory, signing key and jarsigner required")
+    if control is not None:
+        control=control.resolve()
+        need(control!=original and control!=output.resolve() and control!=receipt.resolve(),
+             "Comparator must be a distinct existing control")
+    if control is not None:
+        control_before=stat_id(control)
+        control_fp,control_verification=control_fingerprint(control,c,p)
+    else:
+        control_fp,control_verification=None,"not_provided"
+    source_before=stat_id(original)
+    recovery=c.checked_original(original)
+    need(shutil.disk_usage(output.parent).free>=2*c.APK_SIZE+256*1024**2,
+         "Require about 2.4 GB extra free space beside original")
+    owned=[]
+    try:
+        with tempfile.TemporaryDirectory(prefix=".cf-observer-",dir=output.parent) as tmp:
+            work=Path(tmp);packed=work/"observer.apk"
+            old,expected,methods,orig_data,new_data,_=variant_rebuild(original,packed,recovery,c,tool,p)
+            before_proof=verify_variant(packed,old,expected,methods,orig_data,new_data,c,tool,p)
+            g=geometry(packed,c)
+            need(g["all_stored_aligned"] and g["native_stored_count"]==6,"Unsigned ZIP geometry mismatch")
+            c.sign_existing_key(packed,keystore,alias)
+            # Independently verify all payloads immediately after signer, and again after optional zipalign.
+            verify_variant(packed,old,expected,methods,orig_data,new_data,c,tool,p)
+            signed_before_alignment=packed
+            packed,g=signed_alignment(packed,work,c)
+            after_proof=verify_variant(packed,old,expected,methods,orig_data,new_data,c,tool,p)
+            need(before_proof["candidate_sha256"]==after_proof["candidate_sha256"],"Native verifier disagreement")
+            jarsigner_verify(packed)
+            fp,sig_status=signer_fingerprint(packed)
+            if control_fp is not None:
+                need(fp==control_fp and stat_id(control)==control_before,"Control signer/source changed or differs")
+            if packed!=signed_before_alignment:
+                signed_before_alignment.unlink()  # owned temporary only, after complete verification
+            c.checked_original(original)
+            need(stat_id(original)==source_before,"Original file identity changed")
+            with packed.open("rb") as r: result_sha=c.digest(r)
+            with output.open("xb") as f:
+                st=os.fstat(f.fileno());owned.append((output,st.st_dev,st.st_ino))
+                with packed.open("rb") as r: shutil.copyfileobj(r,f,c.CHUNK)
+                f.flush();os.fsync(f.fileno())
+            with output.open("rb") as r: need(c.digest(r)==result_sha,"Final APK readback mismatch")
+            note={"experiment":"GRais pass-through debug observer only","input_apk_sha256":c.APK_SHA,
+                  "output_apk_sha256":result_sha,"native_source_sha256":p.before_sha,
+                  "native_candidate_sha256":after_proof["candidate_sha256"],
+                  "native_candidate_bytes":p.candidate_size,"append_bytes":after_proof["append_bytes"],
+                  "observer_manifest_sha256":p.manifest_sha,"observer_wrapper_sha256":p.wrapper_sha,
+                  "non_signature_payload_count":len(expected),"unchanged_non_target_payloads":len(expected)-1,
+                  "preserved_non_target_payloads_before_and_after_signing":True,
+                  "candidate_readback_verified_before_and_after_signing":True,"original_sha_rechecked":True,
+                  "known_stale_bundle_crc_normalized_after_payload_hash_check":True,
+                  "stored_zip_geometry":g,"jar_signature_verified":True,"apk_signer_check":sig_status,
+                  "signer_certificate_sha256":fp,"control_certificate_match":True if control_fp else None,
+                  "control_certificate_check":control_verification,"control_full_payload_equivalence_verified":False,
+                  "debug_only":True,"new_unwind_coverage_verified":False,
+                  "android_install_verified":False,"actual_android_loader_verified":False,
+                  "gameplay_change_intended":False,"actual_gameplay_verified":False,"install_action":"none"}
+            with receipt.open("x") as f:
+                st=os.fstat(f.fileno());owned.append((receipt,st.st_dev,st.st_ino))
+                json.dump(note,f,indent=2);f.write("\n")
+            return note
+    except BaseException:
+        for path,dev,ino in reversed(owned):
+            try:
+                s=path.lstat()
+                if (s.st_dev,s.st_ino)==(dev,ino): path.unlink()
+            except FileNotFoundError: pass
+        raise
+
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("original",type=Path)
+    ap.add_argument("output",type=Path)
+    ap.add_argument("--keystore",type=Path,default=Path.home()/"cfmobileoffline-control-20261231.keystore")
+    ap.add_argument("--alias",default="cfmobileoffline-control")
+    ap.add_argument("--control",type=Path)
+    args=ap.parse_args()
+    try:
+        print(json.dumps(run(args.original,args.output,args.keystore,args.alias,args.control),indent=2))
+    except (OSError,ValueError,KeyError,struct.error,zipfile.BadZipFile,subprocess.CalledProcessError) as exc:
+        sys.exit("Observer package refused: "+str(exc))
+
+
+if __name__=="__main__":
+    main()
