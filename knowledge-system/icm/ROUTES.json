@@ -9,6 +9,14 @@
   ],
   "routes": [
     {
+      "topic": "original player pointer dispatch native admittance EndDrag versus Up tap without drag cancellation ownership feasibility ClearSelection rebind",
+      "files": [
+        "knowledge-system/vault/PLAYER_POINTER_NATIVE_ADMISSION_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/vault/PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "player pointer ownership proposed capture design multitouch simultaneous controls cancellation ID reuse lost release overlap synthetic adversarial verification",
       "files": [
         "knowledge-system/vault/PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.md",

@@ -2,6 +2,8 @@
 
 **Analysis-only recommendation: capture one authenticated contact per widget, not one contact for the entire game. Keep independent controls independent. Do not change the original game on the basis of this model.** A narrowly scoped pointer filter can be sufficient if the original UI already provides the required lifecycle guarantees. Those guarantees have not been established in the actual active scene.
 
+> **Native feasibility follow-up:** [pointer dispatch admission audit](PLAYER_POINTER_NATIVE_ADMISSION_2026-12-31.md) found that look uses EndDrag rather than PointerUp, press and drag targets are assigned after Down callback, and Unity can send an Up during press-to-drag transfer. No trusted physical lifetime, authoritative route token or complete terminal producer is established. The proposed model remains analysis-only (HOLD).
+
 ## Prior original-code result versus new evidence
 
 [Original multitouch audit](ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md) (65eef476; integrated at 51a41dc) exercised 64 original ARM32 widget histories. Original joystick/look composition succeeded when the events were routed separately. Two contacts routed to one look widget could overwrite the baseline; a real (+3,+1) finger drag became (−97,−59) in the conditional host fixture. The original compiled Unity modules enumerate touch indices into pointer-ID-keyed data, but the active module, real raycast/canvas targets, complete contact delivery and user-reported phone root cause remain open. This follow-up uses no game library or Android. It tests a new authored contract in Python; its coordinates represent abstract intent rather than actual movement or camera integration.

@@ -337,6 +337,13 @@
       "label": "Proposed input pointer ownership contract (synthetic comparative tests)",
       "path": "knowledge-system/vault/PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.md",
       "evidence": "synthetic-host-model-only; real routing and source authority not demonstrated"
+    },
+    {
+      "id": "player_pointer_native_admission_20261231",
+      "kind": "finding",
+      "label": "Original pointer dispatch: EndDrag, early-Up, receiver assignment and lifecycle admission gaps",
+      "path": "knowledge-system/vault/PLAYER_POINTER_NATIVE_ADMISSION_2026-12-31.md",
+      "evidence": "confirmed-scoped-static-native; actual scene delivery unknown"
     }
   ],
   "edges": [
@@ -894,6 +901,16 @@
       "from": "player_pointer_ownership_contract_20261231",
       "to": "original_player_multitouch_ownership_20261231",
       "relation": "tests-proposed-remediation-of-conditional-original-behavior"
+    },
+    {
+      "from": "player_pointer_native_admission_20261231",
+      "to": "original_player_multitouch_ownership_20261231",
+      "relation": "qualifies-terminal-callback-admission"
+    },
+    {
+      "from": "player_pointer_native_admission_20261231",
+      "to": "player_pointer_ownership_contract_20261231",
+      "relation": "constrains-proposed-model-implementation"
     }
   ]
 }

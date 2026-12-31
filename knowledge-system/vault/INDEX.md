@@ -9,6 +9,7 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 - [Owner’s single-match observation card](OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md) — optional text-only game QA on the existing installation, with explicit observation and causation limits.
 - [Player multitouch: move, look and lift ownership](ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md) — original callback replay, conditional wrong-finger case and the first phone observation that distinguishes it.
 - [Proposed player pointer ownership](PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.md) — compares five candidate policies, adversarial synthetic tests, and prerequisites; no actual game correction.
+- [Native pointer admission feasibility](PLAYER_POINTER_NATIVE_ADMISSION_2026-12-31.md) — actual EndDrag versus Up registration, press-to-drag transfer and termination gaps; correction and implementation hold.
 
 - [Original in-game AI deep audit (start here)](ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md) — issue map, new host findings, verified boundaries and follow-up evidence.
 - [State ownership and verification contracts (follow-up)](ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md) — decision, scheduler, mode and visual evidence; what next observation actually resolves.
