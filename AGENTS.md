@@ -19,3 +19,7 @@ Immediately after branching, update the **new branch’s root `AGENTS.md`**. Its
 The new branch’s first work should be review, reverse engineering, research, and study. The branch owner then authors or revises `TECHNICAL_PLAN.md`. Only after the plan is supported or explicitly locked may the branch create `implementation/` and copy original files into it. Record hashes, provenance, expected behavior, rollback, and test status for every implementation change.
 
 Never rewrite `main`’s role to accommodate a branch-specific implementation. If a branch is abandoned, `main` remains the clean place from which to start again.
+
+## Branch-specific review scope
+
+`research/tdm-spawn-end-guard-revalidation-2026-12-31` is a source-only review lane for the pre-existing isolated narrow TDM post-result individual creation guard. Read-only pinned authored source/manifest and archived QA receipts; original vendor data, packaging and all old branches immutable. Plan → exact generator-only check → document source/QA and remaining deployment conditions. No native payload, APK, package creation, installation, game modifications or changes to main. Parent reviews only docs-only integration.
