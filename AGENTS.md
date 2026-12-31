@@ -1,3 +1,3 @@
-# Analysis-only branch: pointer ownership contract
+# Touch observation receiver branch
 
-Scope: compare per-widget pointer ownership alternatives after the original multitouch report. This branch is a separate synthetic investigation from 51a41dcc55da7bf47c667f709b98431b851a233e; production game, artifacts and prior evidence stay unchanged. Read knowledge-system/AGENTS.md, TECHNICAL_PLAN.md and the prior multitouch report first. Preserve exact provenance and evidence boundaries. Store authored models only in diagnostics. Document negative outcomes too. No main edits, no runtime game integration, device, patch, APK, or vendor binaries. The orchestrator may integrate only durable evidence/knowledge/navigation.
+Continuation of confirmed scoped static pointer admission findings at dd18bb98e5470a00720c35277a897131b66b8f94. Evidence-only: test validators against self-authored synthetic receipts. Do not run or modify game, device, Android settings, build, patch, fetch APK, inspect credentials or redistribute assets. Keep model and receipts distinct from actual owner observations. No main edits. Only documentation/evidence files are integration candidates.
