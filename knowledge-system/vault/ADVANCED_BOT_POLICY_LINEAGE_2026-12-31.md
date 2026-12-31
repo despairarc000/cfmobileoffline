@@ -6,6 +6,7 @@ There is no single `advanced` branch. For the **personality and squad design**, 
 
 | If you need… | Start here | What the evidence supports |
 |---|---|---|
+| Measured movement of the C prototype | [Progress and interruption tests](https://github.com/despairarc000/cfmobileoffline/blob/c6190f63d845424a019b5d08873b236b83ed55a2/implementation/README.md) | A single simulated actor navigates, hits obstacles and resumes after a handoff. Android remains unverified. |
 | Baseline, limitations and intended player experience | [Main design review](TEAM_BOT_DYNAMIC_DESIGN_REVIEW_2026-12-31.md) and [model receipts](TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md) | Main separates observed behavior from model assumptions. Older examples expose a bot repeatedly choosing the same destination, acting on desired rather than actual facing, and sharing a damage reaction too broadly. |
 | Adaptive squad/personality concept | [`feat/player-like-bot-policy-v1` · `f17a878`](https://github.com/despairarc000/cfmobileoffline/blob/f17a878c57166f90724e1703099e5784933d0441/research/DYNAMIC_BOT_PERSONALITIES.md) | Executable, deterministic Python model; individual tendencies and team intent. Not a Unity controller. It is not evidence that all features survived subsequent ports. |
 | Exact-original reference and historical experiments | [`version3/implementation3` · `b2a9ec0`](https://github.com/despairarc000/cfmobileoffline/blob/b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f/knowledge-system/decisions/PLAYER_LIKE_POLICY_ARCHITECTURE.md) | Historical codex work includes original-game evidence, proposed decisions and narrow movement/combat experiments, not a completed adaptive system. The [earlier two-parameter slice](https://github.com/despairarc000/cfmobileoffline/blob/44d52cf7440d7dd40f8b51a856ee72e5803da066/integration/NATIVE_POLICY_SLICE.md) is not a Python policy port either. |
@@ -33,6 +34,22 @@ In the [public interface test](https://github.com/despairarc000/cfmobileoffline/
 A bot can visit the same point twice during one life. Both versions ignored all 60 late events replayed with the earlier command number, including when both visits used the same destination and surface. The current command still accepted its own progress and completion. Omitting the command number comparison broke this test.
 
 The fixture supplies correct command numbers. A live callback may lack that information. For the [next motion check](TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md), distinguish a late result from the old route, acceptance of the new route and actual displacement on one normal-speed team bot. The emulator cannot verify those Unity events.
+
+## What actually moved on the test course?
+
+The [movement branch at `c6190f6`](https://github.com/despairarc000/cfmobileoffline/blob/c6190f63d845424a019b5d08873b236b83ed55a2/implementation/README.md) connects the [previous controller](https://github.com/despairarc000/cfmobileoffline/tree/f16418e7127385146c98646ecc495ee06f7d8017/implementation) to an original [Godot navigation and collision course](https://github.com/despairarc000/cfmobileoffline/blob/c6190f63d845424a019b5d08873b236b83ed55a2/implementation/rig/course.gd). This is **host simulation evidence**. The earlier successful route requests completed immediately. Here the rig measures the body’s position after each physics step. It counts progress along the accepted path and checks the goal distance separately.
+
+At 60 Hz the previous policy stopped a clear 10 m trip exactly four seconds after issue with 2.03 m left. Its last accepted progress was only 33 ms earlier. The [timeout change](https://github.com/despairarc000/cfmobileoffline/blob/c6190f63d845424a019b5d08873b236b83ed55a2/implementation/phase4_policy.c) gives a moving command with measured progress up to 16 s from issue. This is a provisional limit. The 0.7 m/s trial finished in 14.283 s and the 0.5 m/s trial still stopped 2.01 m short.
+
+| Test at 60 Hz | Observed with the change |
+|---|---|
+| Clear route and detour | Reached 10 m in 5.000 s and 14 m in 7.000 s |
+| Wall beyond the old deadline | Stopped at 6.067 s, 1.800 s after the last progress report |
+| Early wall | Released the first command, then reached the alternate destination |
+| Recovery at 4.200 s | Resumed the same route at 4.250 s, ignored the first trip’s delayed release at 4.617 s and arrived at 5.067 s |
+| No release after arrival | Remained stationary with no new offer through 7.500 s |
+
+The [reproducible comparison](https://github.com/despairarc000/cfmobileoffline/blob/c6190f63d845424a019b5d08873b236b83ed55a2/implementation/verify_motor.py) covered 12 scenarios at 30, 60 and 90 Hz, two policy revisions and two CPU targets. All 144 runs passed. All 72 desktop and emulated ARM32 pairs matched on command traffic and recorded motion. Removing the serial comparison from a disposable copy broke both delayed-release tests. Godot supplied one stable actor and captured the serial at issue. The original game’s equivalent identity, displacement and release remain open in the [motion observation guide](TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md).
 
 ## What is missing between the policy and a live match?
 

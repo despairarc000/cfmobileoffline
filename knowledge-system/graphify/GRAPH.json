@@ -621,7 +621,7 @@
     {
       "id": "cf_advanced_lineage_20261231",
       "kind": "index",
-      "label": "Advanced bot policy, ARM32 route replay and same-actor movement tests",
+      "label": "Advanced bot policy, ARM32 route replay and Godot motion, collision and release tests",
       "path": "knowledge-system/vault/ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md",
       "evidence": "repository-readback; underlying evidence tier retained in linked record"
     },
