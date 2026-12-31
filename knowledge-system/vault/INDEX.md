@@ -2,7 +2,8 @@
 
 All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`.
 
-- [Bot behavior review](BOT_BEHAVIOR_REVIEW.md)
+- [Historical grAI behavior review](BOT_BEHAVIOR_REVIEW.md)
+- [Team bot deterministic model receipts (2026-12-31)](TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md) — synthetic model evidence, no device verification; use for GRais team mode alternatives and acceptance gates.
 - [Historical patch findings](BOT_PATCH_NOTES.md)
 - [Recovered grAI definitions](../evidence/extracts/grAI_definition.txt)
 - [Recovered grAI ARM disassembly](../evidence/extracts/grAI_key_methods_arm.txt)

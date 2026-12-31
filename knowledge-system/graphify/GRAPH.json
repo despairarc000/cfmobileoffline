@@ -43,6 +43,13 @@
       "label": "Historical parameter patch",
       "path": "knowledge-system/vault/BOT_PATCH_NOTES.md",
       "evidence": "confirmed-static"
+    },
+    {
+      "id": "team_bot_model_receipts_20261231",
+      "kind": "finding",
+      "label": "Team bot deterministic model receipts — no native validation",
+      "path": "knowledge-system/vault/TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md",
+      "evidence": "inferred"
     }
   ],
   "edges": [
@@ -80,6 +87,11 @@
       "from": "botreview",
       "to": "grai",
       "relation": "analyzes"
+    },
+    {
+      "from": "team_bot_model_receipts_20261231",
+      "to": "botreview",
+      "relation": "distinguishes-team-controller-from-historical-review"
     }
   ]
 }
