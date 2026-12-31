@@ -1,0 +1,1628 @@
+{
+  "schema": "cf-original-controller-catalog-join-v1",
+  "evidence": "confirmed-static catalog/serialized join only; not original source or observed gameplay",
+  "source": {
+    "commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+    "catalog": "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json",
+    "catalog_blob": "067514266643ce88bd1957ca2c3a7a871f59f6b7",
+    "wiring": "knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json",
+    "wiring_blob": "44ff816eb108e752af52276a6c40cabf61634287",
+    "apk_sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+    "native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e"
+  },
+  "counts": {
+    "nav_types": 27,
+    "with_recovered_attachment": 14,
+    "zero_recovered_attachment": 13,
+    "records": 171,
+    "enabled": 164,
+    "ordinary_methods": 271,
+    "iterator_types": 66,
+    "named_destination_sites": 45,
+    "named_speed_sites": 73,
+    "with_recovered_destination_sites": 25,
+    "with_recovered_speed_sites": 42
+  },
+  "limitations": [
+    "Recovered attachment counts concern decoded records, not live actors or complete assets.",
+    "Method counts include constructor/factory records; iterator counts distinct generated types, not action count.",
+    "Named direct API sites reflect bounded filtered C catalog, not exhaustiveness, runtime execution or call frequency.",
+    "Raycast sites do not entail use as sensor-only, pure read, target freshness or successful result.",
+    "No inferred map/mode joins based on file names, character appearance, pointer identity or controller spelling."
+  ],
+  "controllers": [
+    {
+      "class": "AIBehaviour",
+      "attachments": 0,
+      "enabled": 0,
+      "nav_fields": [
+        "private NavMeshAgent _agent; // 0x38"
+      ],
+      "ordinary_methods": 11,
+      "iterators": 0,
+      "named_wait_sites": 0,
+      "declared_update_methods": [
+        [
+          "0x77cbec",
+          "private void Awake() { }"
+        ],
+        [
+          "0x77cc74",
+          "private void Start() { }"
+        ],
+        [
+          "0x77cfac",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "get_remainingDistance": 1,
+        "SetDestination": 1,
+        "set_speed": 4,
+        "set_isStopped": 4
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "AIBehaviour.Start",
+          "site": "0x77ccac",
+          "api": "set_speed"
+        },
+        {
+          "method": "AIBehaviour.MoveandRotateAgent",
+          "site": "0x77d0c8",
+          "api": "set_speed"
+        },
+        {
+          "method": "AIBehaviour.MoveandRotateAgent",
+          "site": "0x77d11c",
+          "api": "SetDestination"
+        },
+        {
+          "method": "AIBehaviour.MoveandRotateAgent",
+          "site": "0x77d140",
+          "api": "set_isStopped"
+        },
+        {
+          "method": "AIBehaviour.MoveandRotateAgent",
+          "site": "0x77d2ec",
+          "api": "get_remainingDistance"
+        },
+        {
+          "method": "AIBehaviour.MoveandRotateAgent",
+          "site": "0x77d320",
+          "api": "set_isStopped"
+        },
+        {
+          "method": "AIBehaviour.MoveandRotateAgent",
+          "site": "0x77d340",
+          "api": "set_speed"
+        },
+        {
+          "method": "AIBehaviour.InShootingRange",
+          "site": "0x77d510",
+          "api": "set_isStopped"
+        },
+        {
+          "method": "AIBehaviour.InShootingRange",
+          "site": "0x77d574",
+          "api": "set_speed"
+        },
+        {
+          "method": "AIBehaviour.InShootingRange",
+          "site": "0x77d550",
+          "api": "set_isStopped"
+        }
+      ],
+      "direct_raycast_sites": [
+        {
+          "method": "AIBehaviour.Shoot",
+          "site": "0x77d700"
+        },
+        {
+          "method": "AIBehaviour.InShootingRange",
+          "site": "0x77d448"
+        }
+      ]
+    },
+    {
+      "class": "GRais",
+      "attachments": 20,
+      "enabled": 20,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 16,
+      "iterators": 5,
+      "named_wait_sites": 5,
+      "declared_update_methods": [
+        [
+          "0xd17f88",
+          "private void Start() { }"
+        ],
+        [
+          "0xd187b0",
+          "private void Updates() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "get_isOnOffMeshLink": 1,
+        "SetDestination": 1,
+        "set_speed": 1
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "GRais.jump",
+          "site": "0xd18684",
+          "api": "get_isOnOffMeshLink"
+        },
+        {
+          "method": "GRais.Updates",
+          "site": "0xd188f8",
+          "api": "set_speed"
+        },
+        {
+          "method": "GRais.lus",
+          "site": "0xd18cf4",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "AI_taitan",
+      "attachments": 3,
+      "enabled": 3,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0x14"
+      ],
+      "ordinary_methods": 13,
+      "iterators": 7,
+      "named_wait_sites": 16,
+      "declared_update_methods": [
+        [
+          "0x77e31c",
+          "private void Start() { }"
+        ],
+        [
+          "0x77e4d4",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 3,
+        "set_speed": 2
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "AI_taitan.Update",
+          "site": "0x77e6c0",
+          "api": "set_speed"
+        },
+        {
+          "method": "AI_taitan.Update",
+          "site": "0x77ea08",
+          "api": "SetDestination"
+        },
+        {
+          "method": "AI_taitan.zhui",
+          "site": "0x77f558",
+          "api": "set_speed"
+        },
+        {
+          "method": "AI_taitan.zhui",
+          "site": "0x77f728",
+          "api": "SetDestination"
+        },
+        {
+          "method": "AI_taitan.css1",
+          "site": "0x77ee00",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "GRai",
+      "attachments": 0,
+      "enabled": 0,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0x10"
+      ],
+      "ordinary_methods": 13,
+      "iterators": 4,
+      "named_wait_sites": 7,
+      "declared_update_methods": [
+        [
+          "0xd1604c",
+          "private void Start() { }"
+        ],
+        [
+          "0xd16d60",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 3,
+        "set_speed": 4
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "GRai.sbl",
+          "site": "0xd16858",
+          "api": "SetDestination"
+        },
+        {
+          "method": "GRai.sb2",
+          "site": "0xd16c5c",
+          "api": "SetDestination"
+        },
+        {
+          "method": "GRai.Update",
+          "site": "0xd1785c",
+          "api": "set_speed"
+        },
+        {
+          "method": "GRai.Update",
+          "site": "0xd178d0",
+          "api": "SetDestination"
+        },
+        {
+          "method": "GRai.Update",
+          "site": "0xd17b04",
+          "api": "set_speed"
+        },
+        {
+          "method": "GRai.Update",
+          "site": "0xd1794c",
+          "api": "set_speed"
+        },
+        {
+          "method": "GRai.Update",
+          "site": "0xd170f4",
+          "api": "set_speed"
+        }
+      ],
+      "direct_raycast_sites": [
+        {
+          "method": "GRai.<kidds>d__63.MoveNext",
+          "site": "0xcf6f28"
+        },
+        {
+          "method": "GRai.CanSeePlayer1",
+          "site": "0xd17dd4"
+        }
+      ]
+    },
+    {
+      "class": "bot1",
+      "attachments": 0,
+      "enabled": 0,
+      "nav_fields": [
+        "public NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 16,
+      "iterators": 4,
+      "named_wait_sites": 4,
+      "declared_update_methods": [
+        [
+          "0xa45fec",
+          "private void Start() { }"
+        ],
+        [
+          "0xa46e90",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 1,
+        "set_speed": 3
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "bot1.Update",
+          "site": "0xa46f84",
+          "api": "set_speed"
+        },
+        {
+          "method": "bot1.ut1",
+          "site": "0xa47cc8",
+          "api": "set_speed"
+        },
+        {
+          "method": "bot1.ut1",
+          "site": "0xa47d24",
+          "api": "set_speed"
+        },
+        {
+          "method": "bot1.ut1",
+          "site": "0xa47d98",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": [
+        {
+          "method": "bot1.CanSeePlayer",
+          "site": "0xa47a90"
+        },
+        {
+          "method": "bot1.CanSeePlayer1",
+          "site": "0xa476a4"
+        },
+        {
+          "method": "bot1.kidd",
+          "site": "0xa483a8"
+        },
+        {
+          "method": "bot1.kidd1",
+          "site": "0xa48868"
+        }
+      ]
+    },
+    {
+      "class": "cte",
+      "attachments": 0,
+      "enabled": 0,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 9,
+      "iterators": 2,
+      "named_wait_sites": 2,
+      "declared_update_methods": [
+        [
+          "0xa4be34",
+          "private void Start() { }"
+        ],
+        [
+          "0xa4c480",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 2,
+        "set_speed": 5
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "cte.Update",
+          "site": "0xa4c570",
+          "api": "set_speed"
+        },
+        {
+          "method": "cte.sf",
+          "site": "0xa4cd64",
+          "api": "set_speed"
+        },
+        {
+          "method": "cte.sf",
+          "site": "0xa4ce54",
+          "api": "set_speed"
+        },
+        {
+          "method": "cte.sf",
+          "site": "0xa4cf30",
+          "api": "SetDestination"
+        },
+        {
+          "method": "cte.sf",
+          "site": "0xa4cdf8",
+          "api": "set_speed"
+        },
+        {
+          "method": "cte.sf",
+          "site": "0xa4cf9c",
+          "api": "set_speed"
+        },
+        {
+          "method": "cte.sf",
+          "site": "0xa4d074",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": [
+        {
+          "method": "cte.kidd",
+          "site": "0xa4d36c"
+        }
+      ]
+    },
+    {
+      "class": "fai",
+      "attachments": 0,
+      "enabled": 0,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 8,
+      "iterators": 2,
+      "named_wait_sites": 6,
+      "declared_update_methods": [
+        [
+          "0x9fb7e0",
+          "private void Start() { }"
+        ],
+        [
+          "0x9fbe34",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 3,
+        "set_speed": 1
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "fai.Update",
+          "site": "0x9fc7a4",
+          "api": "SetDestination"
+        },
+        {
+          "method": "fai.zuj",
+          "site": "0x9fd018",
+          "api": "set_speed"
+        },
+        {
+          "method": "fai.zuj",
+          "site": "0x9fd0b0",
+          "api": "SetDestination"
+        },
+        {
+          "method": "fai.zai",
+          "site": "0x9fd450",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "gensui",
+      "attachments": 0,
+      "enabled": 0,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 3,
+      "iterators": 0,
+      "named_wait_sites": 0,
+      "declared_update_methods": [
+        [
+          "0xa0553c",
+          "private void Start() { }"
+        ],
+        [
+          "0xa055d4",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 1
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "gensui.Update",
+          "site": "0xa057bc",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "geren",
+      "attachments": 0,
+      "enabled": 0,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 5,
+      "iterators": 0,
+      "named_wait_sites": 0,
+      "declared_update_methods": [
+        [
+          "0xa057d4",
+          "private void Start() { }"
+        ],
+        [
+          "0xa058fc",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {},
+      "named_nav_method_sites": [],
+      "direct_raycast_sites": [
+        {
+          "method": "geren.CanSeePlayer1",
+          "site": "0xa05c0c"
+        }
+      ]
+    },
+    {
+      "class": "killt",
+      "attachments": 3,
+      "enabled": 3,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 8,
+      "iterators": 2,
+      "named_wait_sites": 4,
+      "declared_update_methods": [
+        [
+          "0xcd2d8c",
+          "private void Start() { }"
+        ],
+        [
+          "0xcd2f04",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 1,
+        "set_speed": 5
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "killt.Update",
+          "site": "0xcd3128",
+          "api": "set_speed"
+        },
+        {
+          "method": "killt.Update",
+          "site": "0xcd346c",
+          "api": "set_speed"
+        },
+        {
+          "method": "killt.Update",
+          "site": "0xcd34e0",
+          "api": "SetDestination"
+        },
+        {
+          "method": "killt.Update",
+          "site": "0xcd3370",
+          "api": "set_speed"
+        },
+        {
+          "method": "killt.Update",
+          "site": "0xcd357c",
+          "api": "set_speed"
+        },
+        {
+          "method": "killt.Update",
+          "site": "0xcd3674",
+          "api": "set_speed"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "knidot",
+      "attachments": 0,
+      "enabled": 0,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0x24"
+      ],
+      "ordinary_methods": 16,
+      "iterators": 4,
+      "named_wait_sites": 8,
+      "declared_update_methods": [
+        [
+          "0xcd52f4",
+          "private void Start() { }"
+        ],
+        [
+          "0xcd54c8",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 3,
+        "set_speed": 6
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "knidot.Update",
+          "site": "0xcd5828",
+          "api": "set_speed"
+        },
+        {
+          "method": "knidot.daoai",
+          "site": "0xcd67d8",
+          "api": "set_speed"
+        },
+        {
+          "method": "knidot.daoai",
+          "site": "0xcd6848",
+          "api": "SetDestination"
+        },
+        {
+          "method": "knidot.daoai",
+          "site": "0xcd6934",
+          "api": "set_speed"
+        },
+        {
+          "method": "knidot.daoai1",
+          "site": "0xcd6a34",
+          "api": "set_speed"
+        },
+        {
+          "method": "knidot.daoai1",
+          "site": "0xcd6aa4",
+          "api": "SetDestination"
+        },
+        {
+          "method": "knidot.daoai1",
+          "site": "0xcd6b90",
+          "api": "set_speed"
+        },
+        {
+          "method": "knidot.xuns",
+          "site": "0xcd6628",
+          "api": "set_speed"
+        },
+        {
+          "method": "knidot.xuns",
+          "site": "0xcd669c",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": [
+        {
+          "method": "knidot.CanSeePlayer1",
+          "site": "0xcd5f14"
+        },
+        {
+          "method": "knidot.CanSeePlayer2",
+          "site": "0xcd6410"
+        }
+      ]
+    },
+    {
+      "class": "lvbot",
+      "attachments": 0,
+      "enabled": 0,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 8,
+      "iterators": 2,
+      "named_wait_sites": 4,
+      "declared_update_methods": [
+        [
+          "0xcdb710",
+          "private void Start() { }"
+        ],
+        [
+          "0xcdb824",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 2,
+        "set_speed": 2
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "lvbot.Update",
+          "site": "0xcdb9d4",
+          "api": "set_speed"
+        },
+        {
+          "method": "lvbot.pps",
+          "site": "0xcdbdec",
+          "api": "SetDestination"
+        },
+        {
+          "method": "lvbot.pps",
+          "site": "0xcdbf78",
+          "api": "SetDestination"
+        },
+        {
+          "method": "lvbot.pps",
+          "site": "0xcdbe18",
+          "api": "set_speed"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "sbot",
+      "attachments": 26,
+      "enabled": 23,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 17,
+      "iterators": 5,
+      "named_wait_sites": 5,
+      "declared_update_methods": [
+        [
+          "0x964edc",
+          "private void Start() { }"
+        ],
+        [
+          "0x965690",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "get_isOnOffMeshLink": 1,
+        "SetDestination": 4,
+        "set_speed": 8
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "sbot.<s1>d__54.MoveNext",
+          "site": "0xcf3808",
+          "api": "set_speed"
+        },
+        {
+          "method": "sbot.<s1>d__54.MoveNext",
+          "site": "0xcf387c",
+          "api": "SetDestination"
+        },
+        {
+          "method": "sbot.jump",
+          "site": "0x96562c",
+          "api": "get_isOnOffMeshLink"
+        },
+        {
+          "method": "sbot.Update",
+          "site": "0x96692c",
+          "api": "set_speed"
+        },
+        {
+          "method": "sbot.Update",
+          "site": "0x9667cc",
+          "api": "set_speed"
+        },
+        {
+          "method": "sbot.Update",
+          "site": "0x96676c",
+          "api": "set_speed"
+        },
+        {
+          "method": "sbot.Update",
+          "site": "0x966618",
+          "api": "set_speed"
+        },
+        {
+          "method": "sbot.xuns",
+          "site": "0x9678dc",
+          "api": "SetDestination"
+        },
+        {
+          "method": "sbot.xuns",
+          "site": "0x96790c",
+          "api": "set_speed"
+        },
+        {
+          "method": "sbot.xuns",
+          "site": "0x967b0c",
+          "api": "set_speed"
+        },
+        {
+          "method": "sbot.xuns",
+          "site": "0x967ab0",
+          "api": "SetDestination"
+        },
+        {
+          "method": "sbot.CanSeePlayer2",
+          "site": "0x967610",
+          "api": "SetDestination"
+        },
+        {
+          "method": "sbot.CanSeePlayer2",
+          "site": "0x967638",
+          "api": "set_speed"
+        }
+      ],
+      "direct_raycast_sites": [
+        {
+          "method": "sbot.CanSeePlayer1",
+          "site": "0x966e5c"
+        },
+        {
+          "method": "sbot.CanSeePlayer2",
+          "site": "0x967388"
+        },
+        {
+          "method": "sbot.kidd1",
+          "site": "0x968c78"
+        }
+      ]
+    },
+    {
+      "class": "tbot",
+      "attachments": 0,
+      "enabled": 0,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 7,
+      "iterators": 1,
+      "named_wait_sites": 2,
+      "declared_update_methods": [
+        [
+          "0x588850",
+          "private void Start() { }"
+        ],
+        [
+          "0x58894c",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 1,
+        "set_speed": 2
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "tbot.pps",
+          "site": "0x588cd0",
+          "api": "SetDestination"
+        },
+        {
+          "method": "tbot.pps",
+          "site": "0x588df8",
+          "api": "set_speed"
+        },
+        {
+          "method": "tbot.pps",
+          "site": "0x588d80",
+          "api": "set_speed"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "tsui",
+      "attachments": 0,
+      "enabled": 0,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 16,
+      "iterators": 4,
+      "named_wait_sites": 4,
+      "declared_update_methods": [
+        [
+          "0x58b8e4",
+          "private void Start() { }"
+        ],
+        [
+          "0x58c75c",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 1,
+        "set_speed": 3
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "tsui.Update",
+          "site": "0x58c840",
+          "api": "set_speed"
+        },
+        {
+          "method": "tsui.ut1",
+          "site": "0x58d574",
+          "api": "set_speed"
+        },
+        {
+          "method": "tsui.ut1",
+          "site": "0x58d5d0",
+          "api": "set_speed"
+        },
+        {
+          "method": "tsui.ut1",
+          "site": "0x58d644",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": [
+        {
+          "method": "tsui.CanSeePlayer",
+          "site": "0x58d33c"
+        },
+        {
+          "method": "tsui.CanSeePlayer1",
+          "site": "0x58cf50"
+        },
+        {
+          "method": "tsui.kidd",
+          "site": "0x58dc54"
+        },
+        {
+          "method": "tsui.kidd1",
+          "site": "0x58e114"
+        }
+      ]
+    },
+    {
+      "class": "TAI",
+      "attachments": 9,
+      "enabled": 9,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 5,
+      "iterators": 2,
+      "named_wait_sites": 3,
+      "declared_update_methods": [
+        [
+          "0x4f8920",
+          "private void Awake() { }"
+        ],
+        [
+          "0x4f8bac",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 1,
+        "set_speed": 3
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "TAI.Update",
+          "site": "0x4f8db4",
+          "api": "SetDestination"
+        },
+        {
+          "method": "TAI.Update",
+          "site": "0x4f8f6c",
+          "api": "set_speed"
+        },
+        {
+          "method": "TAI.Update",
+          "site": "0x4f8efc",
+          "api": "set_speed"
+        },
+        {
+          "method": "TAI.Update",
+          "site": "0x4f91e0",
+          "api": "set_speed"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "TZboom",
+      "attachments": 1,
+      "enabled": 1,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 5,
+      "iterators": 2,
+      "named_wait_sites": 2,
+      "declared_update_methods": [
+        [
+          "0x7f6028",
+          "private void Awake() { }"
+        ],
+        [
+          "0x7f62c8",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 1,
+        "set_speed": 3
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "TZboom.<ove>d__18.MoveNext",
+          "site": "0xd078b4",
+          "api": "set_speed"
+        },
+        {
+          "method": "TZboom.Update",
+          "site": "0x7f64f8",
+          "api": "SetDestination"
+        },
+        {
+          "method": "TZboom.Update",
+          "site": "0x7f6638",
+          "api": "set_speed"
+        },
+        {
+          "method": "TZboom.Update",
+          "site": "0x7f65f0",
+          "api": "set_speed"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "chickenAI",
+      "attachments": 30,
+      "enabled": 30,
+      "nav_fields": [
+        "private NavMeshAgent agent; // 0xC"
+      ],
+      "ordinary_methods": 6,
+      "iterators": 0,
+      "named_wait_sites": 0,
+      "declared_update_methods": [
+        [
+          "0xa49a5c",
+          "private void Start() { }"
+        ],
+        [
+          "0xa49ae4",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "get_pathPending": 1,
+        "get_remainingDistance": 1,
+        "get_stoppingDistance": 1,
+        "get_hasPath": 1,
+        "get_velocity": 1,
+        "SetDestination": 1
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "chickenAI.idle",
+          "site": "0xa49c0c",
+          "api": "get_pathPending"
+        },
+        {
+          "method": "chickenAI.idle",
+          "site": "0xa49c30",
+          "api": "get_remainingDistance"
+        },
+        {
+          "method": "chickenAI.idle",
+          "site": "0xa49c54",
+          "api": "get_stoppingDistance"
+        },
+        {
+          "method": "chickenAI.idle",
+          "site": "0xa49c90",
+          "api": "get_hasPath"
+        },
+        {
+          "method": "chickenAI.idle",
+          "site": "0xa49cb8",
+          "api": "get_velocity"
+        },
+        {
+          "method": "chickenAI.NewDestination",
+          "site": "0xa49e8c",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "dai",
+      "attachments": 27,
+      "enabled": 27,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 17,
+      "iterators": 5,
+      "named_wait_sites": 7,
+      "declared_update_methods": [
+        [
+          "0x9f165c",
+          "private void Start() { }"
+        ],
+        [
+          "0x9f1f34",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "get_hasPath": 1,
+        "SetDestination": 4,
+        "set_speed": 2
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "dai.Update",
+          "site": "0x9f2090",
+          "api": "set_speed"
+        },
+        {
+          "method": "dai.Update",
+          "site": "0x9f2138",
+          "api": "set_speed"
+        },
+        {
+          "method": "dai.killzhu",
+          "site": "0x9f28ac",
+          "api": "SetDestination"
+        },
+        {
+          "method": "dai.killzhu",
+          "site": "0x9f294c",
+          "api": "SetDestination"
+        },
+        {
+          "method": "dai.killai",
+          "site": "0x9f2bb0",
+          "api": "get_hasPath"
+        },
+        {
+          "method": "dai.killai",
+          "site": "0x9f2c28",
+          "api": "SetDestination"
+        },
+        {
+          "method": "dai.killai",
+          "site": "0x9f2cc4",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "fesd",
+      "attachments": 2,
+      "enabled": 1,
+      "nav_fields": [
+        "public NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 2,
+      "iterators": 0,
+      "named_wait_sites": 0,
+      "declared_update_methods": [
+        [
+          "0x9feb60",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 1
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "fesd.Update",
+          "site": "0x9fed4c",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "grAI",
+      "attachments": 25,
+      "enabled": 25,
+      "nav_fields": [
+        "private NavMeshAgent agent; // 0xC"
+      ],
+      "ordinary_methods": 14,
+      "iterators": 3,
+      "named_wait_sites": 4,
+      "declared_update_methods": [
+        [
+          "0xcc8b40",
+          "private void Start() { }"
+        ],
+        [
+          "0xcc90f0",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "get_pathPending": 1,
+        "get_remainingDistance": 1,
+        "get_stoppingDistance": 1,
+        "get_hasPath": 1,
+        "get_velocity": 1,
+        "get_pathEndPosition": 1,
+        "SetDestination": 1,
+        "set_speed": 2
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "grAI.Update",
+          "site": "0xcc926c",
+          "api": "set_speed"
+        },
+        {
+          "method": "grAI.Update",
+          "site": "0xcc94cc",
+          "api": "get_pathPending"
+        },
+        {
+          "method": "grAI.Update",
+          "site": "0xcc94f0",
+          "api": "get_remainingDistance"
+        },
+        {
+          "method": "grAI.Update",
+          "site": "0xcc9514",
+          "api": "get_stoppingDistance"
+        },
+        {
+          "method": "grAI.Update",
+          "site": "0xcc954c",
+          "api": "get_pathEndPosition"
+        },
+        {
+          "method": "grAI.Update",
+          "site": "0xcc9580",
+          "api": "get_hasPath"
+        },
+        {
+          "method": "grAI.Update",
+          "site": "0xcc95a8",
+          "api": "get_velocity"
+        },
+        {
+          "method": "grAI.Update",
+          "site": "0xcc947c",
+          "api": "set_speed"
+        },
+        {
+          "method": "grAI.NewDestination",
+          "site": "0xcc9df0",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": [
+        {
+          "method": "grAI.raw",
+          "site": "0xcca338"
+        }
+      ]
+    },
+    {
+      "class": "guis",
+      "attachments": 1,
+      "enabled": 1,
+      "nav_fields": [
+        "private NavMeshAgent agent; // 0x10"
+      ],
+      "ordinary_methods": 3,
+      "iterators": 0,
+      "named_wait_sites": 0,
+      "declared_update_methods": [
+        [
+          "0xccb684",
+          "private void Start() { }"
+        ],
+        [
+          "0xccb70c",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 1,
+        "set_speed": 1
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "guis.Update",
+          "site": "0xccb924",
+          "api": "SetDestination"
+        },
+        {
+          "method": "guis.Update",
+          "site": "0xccbae0",
+          "api": "set_speed"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "sfai",
+      "attachments": 16,
+      "enabled": 13,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0x24"
+      ],
+      "ordinary_methods": 13,
+      "iterators": 4,
+      "named_wait_sites": 12,
+      "declared_update_methods": [
+        [
+          "0x96aa30",
+          "private void Start() { }"
+        ],
+        [
+          "0x96ac20",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 3,
+        "set_speed": 10
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "sfai.<fus>d__56.MoveNext",
+          "site": "0xb691b8",
+          "api": "set_speed"
+        },
+        {
+          "method": "sfai.<fus>d__56.MoveNext",
+          "site": "0xb696d0",
+          "api": "set_speed"
+        },
+        {
+          "method": "sfai.Update",
+          "site": "0x96af94",
+          "api": "set_speed"
+        },
+        {
+          "method": "sfai.Update",
+          "site": "0x96bd9c",
+          "api": "SetDestination"
+        },
+        {
+          "method": "sfai.Update",
+          "site": "0x96bf78",
+          "api": "set_speed"
+        },
+        {
+          "method": "sfai.Update",
+          "site": "0x96bc1c",
+          "api": "set_speed"
+        },
+        {
+          "method": "sfai.Update",
+          "site": "0x96ba70",
+          "api": "SetDestination"
+        },
+        {
+          "method": "sfai.Update",
+          "site": "0x96b930",
+          "api": "set_speed"
+        },
+        {
+          "method": "sfai.Update",
+          "site": "0x96b230",
+          "api": "set_speed"
+        },
+        {
+          "method": "sfai.Update",
+          "site": "0x96b5a4",
+          "api": "set_speed"
+        },
+        {
+          "method": "sfai.xuns",
+          "site": "0x96c658",
+          "api": "set_speed"
+        },
+        {
+          "method": "sfai.xuns",
+          "site": "0x96c6c8",
+          "api": "SetDestination"
+        },
+        {
+          "method": "sfai.xuns",
+          "site": "0x96c764",
+          "api": "set_speed"
+        }
+      ],
+      "direct_raycast_sites": [
+        {
+          "method": "sfai.CanSeePlayer1",
+          "site": "0x96c4a8"
+        },
+        {
+          "method": "sfai.CanSeePlayer2",
+          "site": "0x96ca00"
+        }
+      ]
+    },
+    {
+      "class": "sfais",
+      "attachments": 5,
+      "enabled": 5,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0x20"
+      ],
+      "ordinary_methods": 18,
+      "iterators": 4,
+      "named_wait_sites": 13,
+      "declared_update_methods": [
+        [
+          "0x96ccfc",
+          "private void Start() { }"
+        ],
+        [
+          "0x96d054",
+          "private void upd() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "get_isOnOffMeshLink": 1,
+        "SetDestination": 2,
+        "set_speed": 3,
+        "get_speed": 2
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "sfais.upd",
+          "site": "0x96d278",
+          "api": "set_speed"
+        },
+        {
+          "method": "sfais.upd",
+          "site": "0x96d724",
+          "api": "get_speed"
+        },
+        {
+          "method": "sfais.upd",
+          "site": "0x96d760",
+          "api": "get_speed"
+        },
+        {
+          "method": "sfais.upd",
+          "site": "0x96d1f0",
+          "api": "set_speed"
+        },
+        {
+          "method": "sfais.jumps",
+          "site": "0x96dd8c",
+          "api": "get_isOnOffMeshLink"
+        },
+        {
+          "method": "sfais.fusd",
+          "site": "0x96e1c8",
+          "api": "set_speed"
+        },
+        {
+          "method": "sfais.ais",
+          "site": "0x96e930",
+          "api": "SetDestination"
+        },
+        {
+          "method": "sfais.zuss",
+          "site": "0x96e70c",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "zuai",
+      "attachments": 3,
+      "enabled": 3,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0x14"
+      ],
+      "ordinary_methods": 4,
+      "iterators": 1,
+      "named_wait_sites": 2,
+      "declared_update_methods": [
+        [
+          "0x59daa8",
+          "private void Start() { }"
+        ],
+        [
+          "0x59dc60",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 1,
+        "set_speed": 2,
+        "get_speed": 2
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "zuai.Update",
+          "site": "0x59ddbc",
+          "api": "set_speed"
+        },
+        {
+          "method": "zuai.Update",
+          "site": "0x59e0a4",
+          "api": "SetDestination"
+        },
+        {
+          "method": "zuai.Update",
+          "site": "0x59de78",
+          "api": "get_speed"
+        },
+        {
+          "method": "zuai.Update",
+          "site": "0x59dea8",
+          "api": "get_speed"
+        },
+        {
+          "method": "zuai.Update",
+          "site": "0x59defc",
+          "api": "set_speed"
+        }
+      ],
+      "direct_raycast_sites": []
+    },
+    {
+      "class": "ctee",
+      "attachments": 0,
+      "enabled": 0,
+      "nav_fields": [
+        "private NavMeshAgent gam; // 0xC"
+      ],
+      "ordinary_methods": 12,
+      "iterators": 3,
+      "named_wait_sites": 3,
+      "declared_update_methods": [
+        [
+          "0xa4d6c8",
+          "private void Start() { }"
+        ],
+        [
+          "0xa4dcec",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 1,
+        "set_speed": 1
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "ctee.jcddf",
+          "site": "0xa4eb80",
+          "api": "set_speed"
+        },
+        {
+          "method": "ctee.jcddf",
+          "site": "0xa4ebf0",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": [
+        {
+          "method": "ctee.kidd",
+          "site": "0xa4ef5c"
+        }
+      ]
+    },
+    {
+      "class": "PathAgent",
+      "attachments": 0,
+      "enabled": 0,
+      "nav_fields": [
+        "private NavMeshAgent agent; // 0x2C"
+      ],
+      "ordinary_methods": 6,
+      "iterators": 0,
+      "named_wait_sites": 0,
+      "declared_update_methods": [
+        [
+          "0x4ec5c8",
+          "private void Start() { }"
+        ],
+        [
+          "0x4ec68c",
+          "private void Update() { }"
+        ]
+      ],
+      "named_nav_sites": {
+        "SetDestination": 1
+      },
+      "named_nav_method_sites": [
+        {
+          "method": "PathAgent.SetTarget",
+          "site": "0x4ece50",
+          "api": "SetDestination"
+        }
+      ],
+      "direct_raycast_sites": [
+        {
+          "method": "PathAgent.SetTarget",
+          "site": "0x4ece04"
+        },
+        {
+          "method": "PathAgent.CreatePath",
+          "site": "0x4ec818"
+        },
+        {
+          "method": "PathAgent.CreatePath",
+          "site": "0x4eca94"
+        }
+      ]
+    }
+  ]
+}

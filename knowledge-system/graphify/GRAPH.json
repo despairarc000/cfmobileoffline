@@ -106,6 +106,13 @@
       "label": "Team death-system evidence, host receipts and proposed native acceptance gates (no device fix)",
       "path": "knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md",
       "evidence": "inferred"
+    },
+    {
+      "id": "original_controller_mechanics_20261231",
+      "kind": "finding",
+      "label": "Cross-mode original character/AI controller mechanics and non-team ownership gaps",
+      "path": "knowledge-system/vault/ORIGINAL_CONTROLLER_MECHANICS_2026-12-31.md",
+      "evidence": "confirmed-static"
     }
   ],
   "edges": [
@@ -268,6 +275,21 @@
       "from": "team_bot_death_system_20261231",
       "to": "local_packaging_control_20261231",
       "relation": "requires-device-death-verification"
+    },
+    {
+      "from": "original_controller_mechanics_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "extends-with-non-team-dependency-census"
+    },
+    {
+      "from": "original_controller_mechanics_20261231",
+      "to": "original_map_architecture_20261231",
+      "relation": "separates-mode-owner-from-map-binding"
+    },
+    {
+      "from": "original_controller_mechanics_20261231",
+      "to": "team_bot_death_system_20261231",
+      "relation": "inherits-reviewed-team-lifetime-ownership"
     }
   ]
 }
