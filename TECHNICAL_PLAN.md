@@ -1,0 +1,2 @@
+# Owner observation card refinement
+Base `7f8fd72f40eb7539d49614a5545be5eb8ddec352`. Produce a minimal revision only to the existing optional one-match card: four short steps (normal motion/defeat, visuals, tap/no drag, two touch press orders). Preserve all earlier evidence/limitations; distinguish static sample from actual selected/rendered effect and no-drag look terminal from physical lift. Explicit stationary variant exclusion. No new owner task, install, game action, tool or main push. Verify updated file and ancestry.
