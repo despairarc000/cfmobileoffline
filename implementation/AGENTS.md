@@ -1,0 +1,2 @@
+# Authored team death ownership experiment
+Only the exact original ARM32 build in manifest.json is in scope. Immutable inputs are not tracked here. Use the normal-speed Phase 2 base; the stationary diagnostic is a separate device test. This directory is a recipe and host replay, not an APK builder. No protocol, signing or external services are changed. Refuse incompatible files or merges; never rebuild/uninstall the existing phone app automatically.
