@@ -113,6 +113,83 @@
       "label": "App system hierarchy and cross-system paths from the two original app assemblies",
       "path": "knowledge-system/vault/APP_SYSTEM_HIERARCHY_2026-12-31.md",
       "evidence": "confirmed-static"
+    },
+    {
+      "id": "original_mechanics_map_world_20261231",
+      "kind": "finding",
+      "label": "Original world mechanics: menu routing, scene rules, navigation consumers and contact interfaces; not runtime confirmation",
+      "path": "knowledge-system/vault/ORIGINAL_MECHANICS_MAP_WORLD_2026-12-31.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "original_controller_mechanics_20261231",
+      "kind": "finding",
+      "label": "Cross-mode original character/AI controller mechanics and non-team ownership gaps",
+      "path": "knowledge-system/vault/ORIGINAL_CONTROLLER_MECHANICS_2026-12-31.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "original_match_lifecycle_atlas_20261231",
+      "kind": "finding",
+      "label": "Original match mode clock/result/round and actor-lifecycle atlas — static",
+      "path": "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "original_match_atlas_static_receipt_20261231",
+      "kind": "experiment",
+      "label": "49 bounded archived original A32 windows — static review only",
+      "path": "knowledge-system/evidence/manifests/ORIGINAL_MATCH_ATLAS_STATIC_RECEIPT_2026-12-31.json",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "original_presentation_atlas_20261231",
+      "kind": "finding",
+      "label": "Original presentation/interface mechanics atlas",
+      "path": "knowledge-system/vault/ORIGINAL_PRESENTATION_ATLAS_2026-12-31.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "original_equipment_progression_20261231",
+      "kind": "finding",
+      "label": "Original player/bot equipment, inventory and rank ownership",
+      "path": "knowledge-system/vault/ORIGINAL_EQUIPMENT_AND_PROGRESSION_2026-12-31.md",
+      "evidence": "original-declarations-native-static-serialized-and-bounded-host-replay"
+    },
+    {
+      "id": "loadout_rank_host_replay_20261231",
+      "kind": "experiment",
+      "label": "Seven-by-four loadout and sampled rank; bounded original ARM host calls",
+      "path": "knowledge-system/vault/ORIGINAL_LOADOUT_AND_RANK_REPLAY_2026-12-31.md",
+      "evidence": "original-arm32-host-replay-not-android"
+    },
+    {
+      "id": "original_gameplay_mechanics_atlas_20261231",
+      "kind": "finding",
+      "label": "Original gameplay mechanics atlas, scoped across six systems",
+      "path": "knowledge-system/vault/ORIGINAL_GAMEPLAY_MECHANICS_ATLAS_2026-12-31.md",
+      "evidence": "confirmed-static-and-bounded-host-and-user-observation"
+    },
+    {
+      "id": "player_avatar_mechanics_20261231",
+      "kind": "finding",
+      "label": "Original player avatar and locomotion; no Android proof",
+      "path": "knowledge-system/vault/PLAYER_AVATAR_MECHANICS_2026-12-31.md",
+      "evidence": "confirmed-static-and-bounded-original-arm32-host-replay"
+    },
+    {
+      "id": "player_avatar_replay_20261231",
+      "kind": "experiment",
+      "label": "Original avatar host replay with substituted Unity boundaries",
+      "path": "knowledge-system/evidence/diagnostics/PLAYER_AVATAR_REPLAY_2026-12-31.md",
+      "evidence": "original-arm32-host-replay-not-android"
+    },
+    {
+      "id": "player_avatar_manifest_20261231",
+      "kind": "finding",
+      "label": "Scoped avatar mechanics taxonomy",
+      "path": "knowledge-system/evidence/manifests/PLAYER_AVATAR_MECHANICS_2026-12-31.json",
+      "evidence": "confirmed-static-and-bounded-host"
     }
   ],
   "edges": [
@@ -295,6 +372,141 @@
       "from": "app_system_hierarchy_20261231",
       "to": "team_bot_death_system_20261231",
       "relation": "connects-health-retirement-and-round-transitions"
+    },
+    {
+      "from": "original_mechanics_map_world_20261231",
+      "to": "original_map_architecture_20261231",
+      "relation": "extends-source-scoped-catalog-with-mechanic-interfaces"
+    },
+    {
+      "from": "original_mechanics_map_world_20261231",
+      "to": "navmesh",
+      "relation": "separates-known-navigation-users-from-path-connectivity"
+    },
+    {
+      "from": "original_controller_mechanics_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "extends-with-non-team-dependency-census"
+    },
+    {
+      "from": "original_controller_mechanics_20261231",
+      "to": "original_map_architecture_20261231",
+      "relation": "separates-mode-owner-from-map-binding"
+    },
+    {
+      "from": "original_controller_mechanics_20261231",
+      "to": "team_bot_death_system_20261231",
+      "relation": "inherits-reviewed-team-lifetime-ownership"
+    },
+    {
+      "from": "original_match_lifecycle_atlas_20261231",
+      "to": "original_match_atlas_static_receipt_20261231",
+      "relation": "qualified-by-bounded-original-ranges"
+    },
+    {
+      "from": "original_match_lifecycle_atlas_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "extends-mode-specific-manager-contract"
+    },
+    {
+      "from": "original_match_lifecycle_atlas_20261231",
+      "to": "original_map_architecture_20261231",
+      "relation": "depends-on-source-qualified-scene-mode-identity"
+    },
+    {
+      "from": "original_match_lifecycle_atlas_20261231",
+      "to": "team_bot_death_system_20261231",
+      "relation": "separates-health-lifetime-and-round-result"
+    },
+    {
+      "from": "original_presentation_atlas_20261231",
+      "to": "original_map_architecture_20261231",
+      "relation": "links-menu-loading-scene-routing"
+    },
+    {
+      "from": "original_presentation_atlas_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "separates-actor-authority-from-presentation"
+    },
+    {
+      "from": "original_presentation_atlas_20261231",
+      "to": "team_bot_death_system_20261231",
+      "relation": "links-death-presentation-to-lifecycle"
+    },
+    {
+      "from": "original_equipment_progression_20261231",
+      "to": "loadout_rank_host_replay_20261231",
+      "relation": "substantiates-slot-and-rank-logic"
+    },
+    {
+      "from": "original_equipment_progression_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "distinguishes-player-loadout-from-bot-registries"
+    },
+    {
+      "from": "original_equipment_progression_20261231",
+      "to": "team_bot_death_system_20261231",
+      "relation": "separates-health-score-and-persistent-rank"
+    },
+    {
+      "from": "player_avatar_mechanics_20261231",
+      "to": "player_avatar_replay_20261231",
+      "relation": "qualified-by-original-host-fixtures"
+    },
+    {
+      "from": "player_avatar_mechanics_20261231",
+      "to": "player_avatar_manifest_20261231",
+      "relation": "indexed-by"
+    },
+    {
+      "from": "original_gameplay_mechanics_atlas_20261231",
+      "to": "original_mechanics_map_world_20261231",
+      "relation": "routes-to-original-mechanics-subsystem"
+    },
+    {
+      "from": "original_gameplay_mechanics_atlas_20261231",
+      "to": "original_controller_mechanics_20261231",
+      "relation": "routes-to-original-mechanics-subsystem"
+    },
+    {
+      "from": "original_gameplay_mechanics_atlas_20261231",
+      "to": "original_match_lifecycle_atlas_20261231",
+      "relation": "routes-to-original-mechanics-subsystem"
+    },
+    {
+      "from": "original_gameplay_mechanics_atlas_20261231",
+      "to": "original_presentation_atlas_20261231",
+      "relation": "routes-to-original-mechanics-subsystem"
+    },
+    {
+      "from": "original_gameplay_mechanics_atlas_20261231",
+      "to": "original_equipment_progression_20261231",
+      "relation": "routes-to-original-mechanics-subsystem"
+    },
+    {
+      "from": "original_gameplay_mechanics_atlas_20261231",
+      "to": "player_avatar_mechanics_20261231",
+      "relation": "routes-to-original-mechanics-subsystem"
+    },
+    {
+      "from": "original_match_lifecycle_atlas_20261231",
+      "to": "original_controller_mechanics_20261231",
+      "relation": "manager-vs-controller-ownership"
+    },
+    {
+      "from": "original_presentation_atlas_20261231",
+      "to": "player_avatar_mechanics_20261231",
+      "relation": "separates-input-presentation-from-avatar-motion"
+    },
+    {
+      "from": "player_avatar_mechanics_20261231",
+      "to": "original_mechanics_map_world_20261231",
+      "relation": "depends-on-scene-geometry-and-contacts"
+    },
+    {
+      "from": "original_gameplay_mechanics_atlas_20261231",
+      "to": "app_system_hierarchy_20261231",
+      "relation": "deepens-full-app-type-inventory-with-native-and-host-evidence"
     }
   ]
 }

@@ -1,0 +1,380 @@
+{
+  "schema": "cf-owner-avatar-mechanics-inventory-v1",
+  "source": {
+    "archive_commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+    "native_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+    "dump_blob": "18e35c9841947b2a511c5f5e0bbf88292ed4a53b",
+    "owner_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+    "span": {
+      "start": 13687332,
+      "end_exclusive": 13703424,
+      "sha256": "e1a09856827fabc82c860cd222b581fb8b2ef93533be7340a2f7361c789f9c67"
+    }
+  },
+  "evidence": {
+    "D": "recovered declaration",
+    "N": "static original-native body",
+    "H": "bounded host execution, fabricated memory and mocked engine",
+    "P": "phone observation of exact capability; none"
+  },
+  "uncertainty": "No verified active controller instance/scene, runtime state coverage, Android motion, Unity physics or presentation proof. Existing patches unchanged.",
+  "host_test_checks": 312,
+  "system": "Player avatar control, locomotion, collision and presentation",
+  "nodes": [
+    {
+      "id": "AV.1",
+      "name": "Avatar admission",
+      "evidence": [
+        "D",
+        "N"
+      ],
+      "owners": [
+        "moskket.Start:0x95E318",
+        "moskket.Update:0x960660",
+        "FP_Controller.Awake:0xD0F328",
+        "FP_Controller.Start:0xD0F404"
+      ],
+      "fields": [
+        "moskket+0x54 FP_Input",
+        "+0x5c FP_Controller",
+        "controller+0x3c CharacterController",
+        "+0x70 input"
+      ],
+      "depends": [
+        "mode routing",
+        "Unity lifecycle"
+      ],
+      "gap": "scene component identity"
+    },
+    {
+      "id": "AV.1.1",
+      "name": "Mobile & desktop sampled control",
+      "evidence": [
+        "D",
+        "N",
+        "H"
+      ],
+      "owners": [
+        "FP_Input.MoveInput:0xD10B68",
+        "Run:0xD10A9C",
+        "Jump:0xD10C9C",
+        "Crouch:0xD10BD0",
+        "FP_Controller.Update:0xD0FF10"
+      ],
+      "fields": [
+        "+0xd canControl",
+        "+0xcc/+0xd0/+0xd4 axes",
+        "+0xb8 runState",
+        "+0xa4..0xa6 requests"
+      ],
+      "depends": [
+        "AV.1",
+        "UI touch owners"
+      ],
+      "gap": "combined input clamp and pause/disconnect"
+    },
+    {
+      "id": "AV.2",
+      "name": "Ground / air movement",
+      "evidence": [
+        "N",
+        "H"
+      ],
+      "owners": [
+        "FP_Controller.FixedUpdate:0xD0F5A4",
+        "CharacterController.Move:0xCB3A54",
+        "TransformDirection:0x433680"
+      ],
+      "fields": [
+        "+0x10 gravity",
+        "+0x14 walk",
+        "+0x18 run",
+        "+0x20 crouch",
+        "+0x40 movement",
+        "+0xa0 playerControl",
+        "+0xa2 grounded",
+        "+0xe8 speed"
+      ],
+      "depends": [
+        "AV.1.1",
+        "AV.3"
+      ],
+      "gap": "actual axis→delta in device physics"
+    },
+    {
+      "id": "AV.2.1",
+      "name": "Jump impulse and timers",
+      "evidence": [
+        "N",
+        "H"
+      ],
+      "owners": [
+        "FP_Controller.scc:0xD0FEF0",
+        "FixedUpdate:0xD0F5A4",
+        "Update:0xD0FF10"
+      ],
+      "fields": [
+        "+0xc jumppe",
+        "+0x1c jumpForce",
+        "+0xa5 request",
+        "+0xa8/+0xac debounce",
+        "+0xb4 jumpState"
+      ],
+      "depends": [
+        "AV.1.1",
+        "AV.2"
+      ],
+      "gap": "presentation vs actual impulse"
+    },
+    {
+      "id": "AV.2.2",
+      "name": "Crouch and stand",
+      "evidence": [
+        "D",
+        "N",
+        "H"
+      ],
+      "owners": [
+        "FP_Controller.CanStand:0xD0FC7C",
+        "IsCrouching:0xD10EE8",
+        "Update:0xD0FF10"
+      ],
+      "fields": [
+        "+0x24 crouchHeight",
+        "+0xa1 resolved",
+        "+0xa4 request",
+        "+0xc8 minHeight",
+        "+0xdc defaultHeight"
+      ],
+      "depends": [
+        "AV.3.1"
+      ],
+      "gap": "actual capsule and pose under overhead obstacles"
+    },
+    {
+      "id": "AV.2.3",
+      "name": "Special hc movement",
+      "evidence": [
+        "D",
+        "N",
+        "H"
+      ],
+      "owners": [
+        "FP_Controller.hc:0xD0FAB0",
+        "Update Move:0xD10110",
+        "fps.Awake:0xA04CBC"
+      ],
+      "fields": [
+        "controller+0xf8 hcflage",
+        "+0xf4 timer",
+        "+0xfc ass",
+        "+0x100 hcmax",
+        "+0x104 hcp",
+        "fps+0x30 fpse",
+        "+0x54 weapon",
+        "+0x58 CameraT"
+      ],
+      "depends": [
+        "AV.2",
+        "AV.4.2",
+        "FPS"
+      ],
+      "gap": "mobile entry, physics moves/duration, interruption"
+    },
+    {
+      "id": "AV.3",
+      "name": "Contact/grounding",
+      "evidence": [
+        "N",
+        "H"
+      ],
+      "owners": [
+        "CharacterController.Move:0xCB3A54",
+        "FP_Controller.OnControllerColliderHit:0xD10E24"
+      ],
+      "fields": [
+        "+0x4c contactPoint",
+        "+0xec surfaceTag",
+        "+0xb0 landTimer",
+        "+0xa2 grounded"
+      ],
+      "depends": [
+        "map collision"
+      ],
+      "gap": "actual layers/contact shape and physics matrix"
+    },
+    {
+      "id": "AV.3.1",
+      "name": "Slope & occupancy clearance",
+      "evidence": [
+        "D",
+        "N"
+      ],
+      "owners": [
+        "FP_Controller.CanSlide:0xD0FBD0",
+        "CanStand:0xD0FC7C",
+        "FixedUpdate:0xD0F5A4"
+      ],
+      "fields": [
+        "+0xc4 slideSpeed",
+        "+0xe0 rayDistance",
+        "+0xe4 slopeLimit-derived",
+        "+0xa3 sliding"
+      ],
+      "depends": [
+        "AV.3"
+      ],
+      "gap": "live ray/sphere queries and current capsule"
+    },
+    {
+      "id": "AV.3.2",
+      "name": "Tag/trigger vertical state",
+      "evidence": [
+        "N",
+        "H"
+      ],
+      "owners": [
+        "FP_Controller.OnTriggerStay:0xD0FDBC",
+        "OnTriggerExit:0xD0FE5C"
+      ],
+      "fields": [
+        "+0xf0 shaa",
+        "+0xa2 grounded",
+        "+0xd4 inputy"
+      ],
+      "depends": [
+        "AV.3",
+        "map trigger tags"
+      ],
+      "gap": "exact accepted string and overlapping callbacks"
+    },
+    {
+      "id": "AV.4",
+      "name": "Camera and locomotion presentation",
+      "evidence": [
+        "D",
+        "N"
+      ],
+      "owners": [
+        "FP_CameraLook.Update:0xD0DCCC",
+        "FixedUpdate:0xD0E7A4",
+        "FP_FootSteps.PlayFootstepSounds:0xD0EEF0"
+      ],
+      "fields": [
+        "+0x10 PlayerHead",
+        "+0x48 sensitivity",
+        "+0x4c rotationY",
+        "+0x50 HeadBob",
+        "+0x6c/+0x70 spring",
+        "+0x84..0xa8 velocity history"
+      ],
+      "depends": [
+        "AV.2",
+        "AV.2.2",
+        "AV.3"
+      ],
+      "gap": "actual transform hierarchy"
+    },
+    {
+      "id": "AV.4.1",
+      "name": "Look composition",
+      "evidence": [
+        "N"
+      ],
+      "owners": [
+        "FP_CameraLook.Update:0xD0DCCC",
+        "FP_Input.LookInput:0xD0E2B8",
+        "ShotInput:0xD0E3C0",
+        "TkiInput:0xD0E4C8",
+        "JumpInput:0xD0E5D0"
+      ],
+      "fields": [
+        "+0x2c/+0x30 sensitivity",
+        "+0x3c Smooth",
+        "+0x34/+0x38 pitch bounds"
+      ],
+      "depends": [
+        "UI event state",
+        "shooting flag"
+      ],
+      "gap": "exact signs, scaling, sensitivity and device path"
+    },
+    {
+      "id": "AV.4.2",
+      "name": "Avatar animator and weapon view handoff",
+      "evidence": [
+        "D",
+        "N"
+      ],
+      "owners": [
+        "FP_CameraLook",
+        "dous.Update:0x9F9074",
+        "fps.Update:0xA04D98"
+      ],
+      "fields": [
+        "FP_CameraLook+0x24 Animator",
+        "fps+0x54 weapon",
+        "+0x58 CameraT"
+      ],
+      "depends": [
+        "AV.2.3",
+        "weapon controller"
+      ],
+      "gap": "actual animator/state graph, pose conflicts"
+    },
+    {
+      "id": "AV.4.3",
+      "name": "Alternative package",
+      "evidence": [
+        "D"
+      ],
+      "owners": [
+        "FPCtrl.Start:0xD0BBC0",
+        "Update:0xD0BD30",
+        "FixedUpdate:0xD0BEC8",
+        "GetInput:0xD0C268"
+      ],
+      "fields": [
+        "FPCtrl+0x64 CharacterController",
+        "+0x48 m_Jump",
+        "+0x84 m_Jumping",
+        "+0x44 Camera"
+      ],
+      "depends": [
+        "serialized component routing"
+      ],
+      "gap": "active scene membership unknown"
+    },
+    {
+      "id": "AV.5",
+      "name": "Player life/presentation handoff",
+      "evidence": [
+        "D",
+        "N"
+      ],
+      "owners": [
+        "tdhps.sdew:0x589524",
+        "tdhps.shang:0x5887B0",
+        "hp.Update:0xCCC388",
+        "grhp.Update:0xCCB2E8",
+        "tzhp.Update:0x591104"
+      ],
+      "fields": [
+        "tdhps+0x10 hp",
+        "+0x28 respawn",
+        "+0x38 shuai",
+        "+0x39 wudi",
+        "+0x40 ahss",
+        "+0x44 sss",
+        "hp+0xc hps"
+      ],
+      "depends": [
+        "mode owners",
+        "AV.1",
+        "AV.2",
+        "combat damage/retirement"
+      ],
+      "gap": "actual death-to-control disable and fresh reset"
+    }
+  ]
+}

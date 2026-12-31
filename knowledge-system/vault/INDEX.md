@@ -3,6 +3,18 @@
 All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`.
 
 - [App system hierarchy](APP_SYSTEM_HIERARCHY_2026-12-31.md) covers the full script inventory, 14 systems, mode-specific owners and eight paths from menus to combat and round reset. Start here for cross-system questions.
+
+## Original gameplay mechanics deep-dive (2026-12-31)
+
+- [Original gameplay mechanics atlas (start here)](ORIGINAL_GAMEPLAY_MECHANICS_ATLAS_2026-12-31.md)
+- [Original maps, navigation and environment](ORIGINAL_MECHANICS_MAP_WORLD_2026-12-31.md)
+- [Original cross-mode character controllers](ORIGINAL_CONTROLLER_MECHANICS_2026-12-31.md)
+- [Original match, rules, death, spawn and lifecycle](ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md)
+- [Original presentation/interface and camera](ORIGINAL_PRESENTATION_ATLAS_2026-12-31.md)
+- [Original equipment, inventory and progression](ORIGINAL_EQUIPMENT_AND_PROGRESSION_2026-12-31.md)
+- [Original player avatar and locomotion](PLAYER_AVATAR_MECHANICS_2026-12-31.md)
+- [Original loadout and rank replay](ORIGINAL_LOADOUT_AND_RANK_REPLAY_2026-12-31.md)
+
 - [Team bot death-system research (2026-12-31)](TEAM_BOT_DEATH_SYSTEM_2026-12-31.md) — authoritative death admission, async owner, presentation and round-transition host receipts; proposed repair and native acceptance gates, no game fix verified.
 - [Dynamic team bot design review (2026-12-31)](TEAM_BOT_DYNAMIC_DESIGN_REVIEW_2026-12-31.md) — new synthetic counterexamples, interface contracts and phased single-bot acceptance; no native implementation.
 - [Original maps and scene architecture (2026-12-31)](ORIGINAL_MAP_ARCHITECTURE_2026-12-31.md) — current map research: source-qualified scene catalog and loading, geometry/collision gaps, navigation/spawn evidence, mode ownership, and authoring readiness.
