@@ -1,0 +1,265 @@
+{
+  "schema": "cf-cross-component-redteam-v1",
+  "baseline_main": "51a41dcc55da7bf47c667f709b98431b851a233e",
+  "test_source_commit": "94ae8fd2851e9b3bdd6ddad0c99d029c7688372a",
+  "reference_contract": {
+    "disjoint_completion_interleavings": 120,
+    "explicit_vectors": 11,
+    "intentionally_weakened_models": {
+      "close_frees_physical": [
+        "route_generation_not_physical_release"
+      ],
+      "drop_old_ledger": [
+        "late_proof_old_ledger_not_new_round"
+      ],
+      "old_completion_effect": [
+        "route_generation_not_physical_release",
+        "closed_epoch_cannot_be_reopened",
+        "late_up_cannot_release_reused_pointer_receiver",
+        "latest_visual_refresh_stale_finish_no_effect",
+        "visual_binding_reuse_and_ordinary_new_finish",
+        "independent_authority_not_global_close"
+      ],
+      "ordinal_only": [
+        "route_generation_not_physical_release",
+        "foreign_scope_proof_not_terminal",
+        "closed_epoch_cannot_be_reopened",
+        "late_proof_old_ledger_not_new_round",
+        "different_pointers_and_producer_ids_do_not_alias",
+        "late_up_cannot_release_reused_pointer_receiver",
+        "visual_binding_reuse_and_ordinary_new_finish",
+        "independent_authority_not_global_close",
+        "terminal_receipt_must_be_typed"
+      ],
+      "reopen_scope": [
+        "closed_epoch_cannot_be_reopened"
+      ],
+      "wrong_receiver_consumes": [
+        "different_pointers_and_producer_ids_do_not_alias",
+        "late_up_cannot_release_reused_pointer_receiver"
+      ]
+    },
+    "reference_event_rows": 97,
+    "runtime_claim": "none; fixture authorities and old-ledger proof are requirements, not produced by this model",
+    "scenario_names": [
+      "route_generation_not_physical_release",
+      "foreign_scope_proof_not_terminal",
+      "closed_epoch_cannot_be_reopened",
+      "late_proof_old_ledger_not_new_round",
+      "different_pointers_and_producer_ids_do_not_alias",
+      "late_up_cannot_release_reused_pointer_receiver",
+      "latest_visual_refresh_stale_finish_no_effect",
+      "visual_binding_reuse_and_ordinary_new_finish",
+      "independent_authority_not_global_close",
+      "terminal_receipt_must_be_typed",
+      "unknown_binding_cannot_admit_or_consume"
+    ],
+    "schema": "cross-component-synthetic-witness-v1"
+  },
+  "independent_sibling_probes": {
+    "specs": [
+      {
+        "name": "team",
+        "ref": "8b5b612091295294f7342143bf54ea0a4034e614",
+        "path": "research-models/team_state_ownership_contract.js",
+        "blob": "0825e28f81170addd8f9ccbf5f6e1513d19dee82"
+      },
+      {
+        "name": "lifetime",
+        "ref": "f31f64d20cd015c2d9758bf65c93b995481f5cd5",
+        "path": "knowledge-system/evidence/diagnostics/compare_character_lifetime_contracts_2026_12_31.cjs",
+        "blob": "efe559e73d5051537cf812b422a565eb1bb159c8"
+      },
+      {
+        "name": "pointer",
+        "ref": "7b35ecbfff4f20a02b90f3a9285213c6adc1a3a4",
+        "path": "knowledge-system/evidence/diagnostics/PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.md",
+        "blob": "67a22b5f4aafa39772aade25f2f9a6e97c6e1d92"
+      },
+      {
+        "name": "visual",
+        "ref": "c3e2241d5eea212e5ec3b0194428f2556ff7c4e0",
+        "path": "knowledge-system/evidence/diagnostics/compare_synthetic_visual_pulses.js",
+        "blob": "9ff2f9010939ade28ba618296a4af44cfda7e53b"
+      }
+    ],
+    "team": {
+      "sameLifeDelayedCancel": {
+        "before": {
+          "route": "B",
+          "valid": true,
+          "serial": 2
+        },
+        "after": {
+          "route": "B",
+          "valid": false,
+          "serial": 2
+        },
+        "follow": {
+          "advanceReady": false,
+          "phase": "HOLD"
+        }
+      },
+      "typedTerminalLane": {
+        "fromIndependentSequence": "NONE",
+        "alive": true,
+        "thenExplicitEnd": false
+      },
+      "boundary": "requires current synchronous control-call authority; events are authored synthetic, not stock callbacks"
+    },
+    "lifetime": {
+      "repeatedRegistration": {
+        "first": "ALLOW",
+        "duplicateBefore": "REJECT",
+        "duplicateRegister": "ALLOW"
+      },
+      "beforeHealth": {
+        "readiness": "UNRESOLVED",
+        "ordinaryWork": "ALLOW"
+      },
+      "afterHealth": {
+        "readiness": "ALLOW",
+        "ordinaryWork": "ALLOW"
+      },
+      "originalStreamDistinctFullKeys": {
+        "fullKeys": [
+          "m1/r1/s0/p0/a0",
+          "m0/r2/s8/p8/a0"
+        ],
+        "distinctReported": 1,
+        "anomalies": 1
+      }
+    },
+    "pointer": {
+      "duplicate_old_lifecycle_disable_no_origin_parameter": {
+        "after": {
+          "button": {
+            "epoch": 1,
+            "held": false,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          "joystick": {
+            "epoch": 3,
+            "held": false,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          "look": {
+            "epoch": 1,
+            "held": true,
+            "pos": [
+              40,
+              30
+            ]
+          }
+        },
+        "before": {
+          "button": {
+            "epoch": 1,
+            "held": false,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          "joystick": {
+            "epoch": 2,
+            "held": true,
+            "pos": [
+              20,
+              12
+            ]
+          },
+          "look": {
+            "epoch": 1,
+            "held": true,
+            "pos": [
+              40,
+              30
+            ]
+          }
+        }
+      },
+      "scope": "Unqualified model public lifecycle calls; not a replayed Unity callback."
+    },
+    "visual": {
+      "latest": {
+        "newSceneReusesLocalIdentity": {
+          "active": [],
+          "starts": 1,
+          "maxActive": 1,
+          "refusals": 2,
+          "visibility": "unobserved"
+        },
+        "authenticatedTerminalArrivesBeforeRequest": {
+          "active": [
+            [
+              "A",
+              1,
+              1,
+              "x",
+              1
+            ]
+          ],
+          "starts": 1,
+          "maxActive": 1,
+          "refusals": 1,
+          "visibility": "unobserved"
+        },
+        "ordinaryOrderedControl": {
+          "active": [],
+          "starts": 1,
+          "maxActive": 1,
+          "refusals": 0,
+          "visibility": "unobserved"
+        }
+      },
+      "isolated": {
+        "newSceneReusesLocalIdentity": {
+          "active": [],
+          "starts": 1,
+          "maxActive": 1,
+          "refusals": 2,
+          "visibility": "unobserved"
+        },
+        "authenticatedTerminalArrivesBeforeRequest": {
+          "active": [
+            [
+              "A",
+              1,
+              1,
+              "x",
+              1
+            ]
+          ],
+          "starts": 1,
+          "maxActive": 1,
+          "refusals": 1,
+          "visibility": "unobserved"
+        },
+        "ordinaryOrderedControl": {
+          "active": [],
+          "starts": 1,
+          "maxActive": 1,
+          "refusals": 0,
+          "visibility": "unobserved"
+        }
+      }
+    },
+    "claim": "Synthetic interface-boundary probes; invocation ordering and caller proof assumptions out of scope for original runtime."
+  },
+  "explicit_boundary_families": 8,
+  "device_tests": 0,
+  "original_executions": 0,
+  "limitations": [
+    "All input facts, terminal receipts and epoch authorities are supplied by fixtures.",
+    "Archived score/ledger policy here is a conditional option requiring separate authority, not a stock guarantee.",
+    "Probe extensions intentionally exceed some siblings' documented fixture assumptions.",
+    "No gameplay changes, Android, APK or source assets; no new original code analysis."
+  ]
+}

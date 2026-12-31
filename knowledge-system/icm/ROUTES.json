@@ -9,6 +9,14 @@
   ],
   "routes": [
     {
+      "topic": "cross-component red-team repair contracts synthetic stale scope reordered terminal duplicate registration cancel readiness old ledger pointer visual authority",
+      "files": [
+        "knowledge-system/vault/CROSS_COMPONENT_SYNTHETIC_REPAIR_REDTEAM_2026-12-31.md",
+        "knowledge-system/evidence/manifests/CROSS_COMPONENT_SYNTHETIC_REPAIR_REDTEAM_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "player movement multi-touch multitouch can’t move and look at same time joystick HUD drag release pointer finger ownership OS Unity",
       "files": [
         "knowledge-system/vault/ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md",

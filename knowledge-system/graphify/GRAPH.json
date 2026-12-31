@@ -330,6 +330,20 @@
       "label": "Owner single-match observation card (proposed, not executed)",
       "path": "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md",
       "evidence": "proposed"
+    },
+    {
+      "id": "cross_component_synthetic_repair_redteam_20261231",
+      "kind": "finding",
+      "label": "Synthetic cross-component repair interface red-team",
+      "path": "knowledge-system/vault/CROSS_COMPONENT_SYNTHETIC_REPAIR_REDTEAM_2026-12-31.md",
+      "evidence": "synthetic contract observations only; no original runtime"
+    },
+    {
+      "id": "cross_component_synthetic_repair_redteam_20261231_receipt",
+      "kind": "evidence",
+      "label": "Pinned reference fixtures and boundary probe receipt",
+      "path": "knowledge-system/evidence/manifests/CROSS_COMPONENT_SYNTHETIC_REPAIR_REDTEAM_2026-12-31.json",
+      "evidence": "authored model replay"
     }
   ],
   "edges": [
@@ -882,6 +896,16 @@
       "from": "owner_single_match_observation_card_20261231",
       "to": "original_bot_visual_binding_coverage_20261231",
       "relation": "effect-observation-and-cause-boundary"
+    },
+    {
+      "from": "cross_component_synthetic_repair_redteam_20261231",
+      "to": "cross_component_synthetic_repair_redteam_20261231_receipt",
+      "relation": "backed-by-synthetic-probes"
+    },
+    {
+      "from": "cross_component_synthetic_repair_redteam_20261231",
+      "to": "original_state_ownership_verification_20261231",
+      "relation": "guards-feasibility-before-repair"
     }
   ]
 }
