@@ -260,6 +260,20 @@
       "label": "Original in-game bot AI deep audit and reported issue map",
       "path": "knowledge-system/vault/ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md",
       "evidence": "confirmed-static-and-bounded-original-host-not-android"
+    },
+    {
+      "id": "team_lifetime_scheduler_ownership_20261231",
+      "kind": "finding",
+      "label": "Separate team actor life, coroutine owner, scheduling family and actual teardown",
+      "path": "knowledge-system/vault/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md",
+      "evidence": "confirmed-scoped-static-derived-catalog-and-documented-unity-contract-not-android"
+    },
+    {
+      "id": "team_lifetime_scheduler_ownership_20261231_census",
+      "kind": "experiment",
+      "label": "Original-derived team scheduler declaration census and sensitivity controls",
+      "path": "knowledge-system/evidence/manifests/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.json",
+      "evidence": "metadata-crosscheck-not-an-engine-or-android-run"
     }
   ],
   "edges": [
@@ -692,6 +706,26 @@
       "from": "original_ai_deep_audit_20261231",
       "to": "team_bot_behavior_20261231",
       "relation": "routes-evidence-by-reported-issue"
+    },
+    {
+      "from": "team_lifetime_scheduler_ownership_20261231",
+      "to": "team_lifetime_scheduler_ownership_20261231_census",
+      "relation": "supported-by"
+    },
+    {
+      "from": "team_lifetime_scheduler_ownership_20261231",
+      "to": "original_match_lifecycle_atlas_20261231",
+      "relation": "refines"
+    },
+    {
+      "from": "team_lifetime_scheduler_ownership_20261231",
+      "to": "team_decision_callback_20261231",
+      "relation": "separates-retirement-from-waypoint-callback"
+    },
+    {
+      "from": "team_lifetime_scheduler_ownership_20261231",
+      "to": "original_retained_lifetime_replay_20261231",
+      "relation": "contrasts-replacement-with-retained-life"
     }
   ]
 }

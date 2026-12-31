@@ -6,6 +6,8 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 
 ## Original in-game AI deep audit
 
+- [Team actor life and scheduler ownership](TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md) — two same-name callbacks, two same-name timers, five owners, and what actually stops each.
+
 - [Original in-game AI deep audit (start here)](ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md) — issue map, new host findings, verified boundaries and follow-up evidence.
 - [Team scheduling and wait ownership](TEAM_DECISION_CALLBACK_2026-12-31.md)
 - [Team navigation/motor order](TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md)
