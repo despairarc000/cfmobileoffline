@@ -330,6 +330,15 @@
         "knowledge-system/evidence/diagnostics/TEAM_DECISION_CALLBACK_REPLAY_2026-12-31.md",
         "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md"
       ]
+    },
+    {
+      "topic": "TDM movement evidence receipt read-only observation coverage source order admission actor lifetime route operation ack unknown actual position pose synthetic classification",
+      "files": [
+        "knowledge-system/vault/TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md",
+        "knowledge-system/evidence/manifests/TEAM_MOTION_OBSERVATION_ORACLE_2026-12-31.json",
+        "knowledge-system/vault/TEAM_STATE_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/vault/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md"
+      ]
     }
   ]
 }

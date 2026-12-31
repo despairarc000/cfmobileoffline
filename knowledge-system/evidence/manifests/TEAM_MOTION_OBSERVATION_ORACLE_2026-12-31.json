@@ -1,0 +1,51 @@
+{
+  "schema": "synthetic-tdm-observation-oracle-v1",
+  "cases": {
+    "complete": "PASS",
+    "decision_gap": "PASS",
+    "reorder": "PASS",
+    "source_open": "PASS",
+    "explicit_loss": "PASS",
+    "foreign_birth": "PASS",
+    "old_route_origin": "PASS",
+    "wrong_owner": "PASS",
+    "mismatched_cause": "PASS",
+    "removed_motion": "PASS",
+    "wrong_spatial_frame": "PASS",
+    "zero_delta": "PASS",
+    "missing_pose": "PASS",
+    "wrong_source_kind": "PASS",
+    "wrong_pose_evidence": "PASS",
+    "duplicate_event": "PASS",
+    "skip_with_events": "PASS",
+    "skip_complete": "PASS",
+    "cross_source_delivery": "PASS",
+    "duplicate_terminal_ticket": "PASS",
+    "partial_ack": "PASS",
+    "fake_device_promotion": "PASS",
+    "foreign_rule": "PASS",
+    "unproved_terminal": "PASS"
+  },
+  "count": 24,
+  "originalRuns": 0,
+  "androidRuns": 0,
+  "gameplayChanges": false,
+  "base": "51a41dcc55da7bf47c667f709b98431b851a233e",
+  "plan": "c9bb0391f5895f885dabfe0eedcae7000035198f",
+  "checker": "research-models/team_motion_observation_oracle.js",
+  "sourceTiers": "synthetic fixture only, trusted flags stand for hypothetical independently validated provenance; no live receipt authentication",
+  "casesInterpretation": "PASS means expected classification in synthetic checker; not game correctness or observed phone result",
+  "dependencies": [
+    "d3c2d0a5d99d65f5b24933b6756aa8f7b294775d",
+    "d4c88878a89eede5b736d35ca75679b6560eb5ee",
+    "c65f348aaa93bad4893a3443f76163137ae6f885",
+    "9cb8e9c74d88fbe4cbb0464b52a744bbcb634290"
+  ],
+  "limitations": [
+    "fixture authority cannot authenticate its own producer",
+    "strict source-local contiguous sequence window; cross-source causal link must be certified externally",
+    "not a full runtime parser or universal engine event model",
+    "net displacement not equivalent to continuous movement, actual pose sample not a renderer trace, command acknowledgement not caused effect",
+    "closed per-callback no-request not evidence of no older pending work"
+  ]
+}

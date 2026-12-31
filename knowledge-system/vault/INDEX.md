@@ -2,6 +2,7 @@
 
 All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`.
 
+- [Read-only TDM motion observation receipt](TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md) — synthetic receipt-quality acceptance oracle, source-local coverage, requests versus actual motion; no live telemetry or gameplay.
 - [App system hierarchy](APP_SYSTEM_HIERARCHY_2026-12-31.md) covers the full script inventory, 14 systems, mode-specific owners and eight paths from menus to combat and round reset. Start here for cross-system questions.
 
 ## Original in-game AI deep audit

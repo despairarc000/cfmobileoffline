@@ -330,6 +330,20 @@
       "label": "Owner single-match observation card (proposed, not executed)",
       "path": "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md",
       "evidence": "proposed"
+    },
+    {
+      "id": "team_motion_observation_schema_20261231",
+      "kind": "proposal",
+      "label": "Read-only TDM movement observation receipt and evidence classifier",
+      "path": "knowledge-system/vault/TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md",
+      "evidence": "proposed-synthetic-fixture-no-device-data"
+    },
+    {
+      "id": "team_motion_observation_oracle_20261231",
+      "kind": "experiment",
+      "label": "Synthetic TDM motion observation acceptance oracle result",
+      "path": "knowledge-system/evidence/manifests/TEAM_MOTION_OBSERVATION_ORACLE_2026-12-31.json",
+      "evidence": "authored-js-read-only-synthetic-no-gameplay"
     }
   ],
   "edges": [
@@ -882,6 +896,16 @@
       "from": "owner_single_match_observation_card_20261231",
       "to": "original_bot_visual_binding_coverage_20261231",
       "relation": "effect-observation-and-cause-boundary"
+    },
+    {
+      "from": "team_state_ownership_20261231",
+      "to": "team_motion_observation_schema_20261231",
+      "relation": "motivates-proposed-observation-contract"
+    },
+    {
+      "from": "team_motion_observation_schema_20261231",
+      "to": "team_motion_observation_oracle_20261231",
+      "relation": "synthetically-tested-by"
     }
   ]
 }
