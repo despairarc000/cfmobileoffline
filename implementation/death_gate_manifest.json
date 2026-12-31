@@ -1,6 +1,6 @@
 {
   "schema": "cf-owned-team-respawn-death-gate-review-v1",
-  "status": "host-opcode-subset-verified_not_android_approved",
+  "status": "host-opcode-subset-verified_explicit-selector_not-Android-proven",
   "source": {
     "apu": "owner-provided",
     "apk_sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
@@ -16,32 +16,56 @@
   "authored_branch_hex": "f8a20dea",
   "authored_branch_sha256": "8bbc0e80a37d4fbcb1db530c97c59de90a4597f0e9900aaee5962af637dcc3ad",
   "guard_rva": 17306624,
-  "guard_len": 216,
-  "guard_hex": "075df20a0f502de900c00fe1500094e5000050e32c00000a0c1090e5000051e3290000ca1010d0e5010051e32600001a301090e5000051e32300000a4c2094e5010052e12000001a201090e5000051e31d00000a98250fe3f62f4fe302208fe0002092e5000052e31700000a002092e5000052e31400000a5c2092e5000052e31100000a002092e5010052e10e00001aa430d1e5000053e30b00001abb30d1e5000053e30800001a0c1094e5000051e30500000a481094e5000051e30200000a0cf02ce10f50bde81c5df2ea0cf02ce10f50bde8d05cf2ea",
-  "guard_sha256": "f02b774c4e0a24c9b5722e0095d5424a07eab8bb6befc98e4fdcad44badbb91a",
+  "guard_len": 412,
+  "guard_hex": "075df20a0f502de900c00fe1000054e35e00000a030014e35c00001a500094e5000050e35900000a030010e35700001a0c1090e5000051e3540000ca1010d0e5010051e35100001a301090e5000051e34e00000a030011e34c00001a4c2094e5010052e14900001a201090e5000051e34600000a030011e34400001a70250fe3f62f4fe302208fe0002092e5000052e33e00000a030012e33c00001a002092e5000052e33900000a030012e33700001a5c2092e5000052e33400000a030012e33200001a002092e5010052e12f00001aa430d1e5000053e32c00001abb30d1e5000053e32900001a0c1094e5000051e32600000a030011e32400001a481094e5000051e32100000a030011e31f00001a482b00e3f72f4fe302208fe0002092e5000052e31900000a030012e31700001a002092e5000052e31400000a030012e31200001a5c2092e5000052e30f00000a030012e30d00001a002092e5000052e30a00000a030012e30800001a103092e5010053e30500001a0c30d2e5000053e30200001a0cf02ce10f50bde8eb5cf2ea0cf02ce10f50bde89f5cf2ea",
+  "guard_sha256": "cb3608f57b601b00e2192a5bf6e102e065b7399f2f691cd785bdbd15e6387f78",
   "tdss_slot_rva": 16714236,
   "externals": {
     "original_admitted": 13731876,
     "original_epilogue": 13731868,
     "original_death_path": 13732160
   },
-  "guarded_mode": "respawn_only",
+  "guarded_mode": "stt_sa1_jm_false_and_matching_current_TD_jm_false_only",
   "extra_rw_size": 0,
   "extra_imports": 0,
   "game_data_writes": 0,
   "wrapper_calls": 0,
   "stack_scratch_bytes": 24,
   "verification": {
-    "pairs": 13680,
-    "admitted_identity": 6840,
+    "pairs": 30960,
+    "admitted_identity": 15480,
     "missed_redirect": 216,
-    "missed_unchanged": 6624,
-    "opcode_sites_exercised": 55,
+    "missed_unchanged": 15264,
+    "opcode_sites_exercised": 104,
     "negative_wrong_admission_detected": true,
     "negative_missing_status_restore_detected": true,
     "actual_Android": false,
     "actual_Unity_liveness": false,
     "new_unwind_coverage": false,
     "actual_gameplay": false
-  }
+  },
+  "selector_slot_rva": 16719976,
+  "selector_mode": 1,
+  "selector_jm": false,
+  "authored_instruction_bytes": 412,
+  "external_branches": [
+    {
+      "site": 17306624,
+      "condition": 0,
+      "link": false,
+      "target": 13731876
+    },
+    {
+      "site": 17307020,
+      "condition": 14,
+      "link": false,
+      "target": 13732160
+    },
+    {
+      "site": 17307032,
+      "condition": 14,
+      "link": false,
+      "target": 13731868
+    }
+  ]
 }

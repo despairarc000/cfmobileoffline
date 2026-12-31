@@ -10,3 +10,6 @@ Owner reports a playable ordinary signed control. Earlier exact host replay esta
 
 ## Limitations
 Non-null matching managed caches are not proof that every Unity native object is still alive. The observer does not prove actor lifetime. Existing verified metadata offsets may only be used on the pinned original. The native enabled setter is a voluntary locomotion control, not proof of body-root freeze or correction of mesh animation/physics. Elimination, other controllers, pending callbacks, aim/shot behavior and respawn changes are excluded. If identity assumptions fail, refuse the exception instead of modifying an actor. Keep the signed control and original APK preserved.
+
+## Strict mode addition
+Before integration, require exact active selector `stt.sa==1` and `stt.jm==false` in addition to matching current cached TD, TD.jm false and no cleanup, with null and alignment guards. Prior 216-byte authored guard is superseded by 412-byte strict candidate.
