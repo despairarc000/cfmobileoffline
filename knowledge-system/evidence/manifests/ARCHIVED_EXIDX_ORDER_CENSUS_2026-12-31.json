@@ -1,0 +1,185 @@
+{
+  "source": "authorized_commit_range",
+  "range_offset": 13789028,
+  "range_bytes": 391432,
+  "range_sha256": "5042ec9062e9c2aaaf76d699abc5f91ee7d5bcdfe4f031c4902545dc6b457d5a",
+  "counts": {
+    "entries": 48929,
+    "first_word_reserved_bit": 0,
+    "odd_decoded_target": 0,
+    "target_outside_original_rx_load": 0,
+    "descriptor_cantunwind": 5593,
+    "descriptor_external": 34687,
+    "raw_decreases": 0,
+    "raw_equal": 9,
+    "normalized_decreases": 0,
+    "normalized_equal": 9,
+    "same_normalized_distinct_thumb": 0,
+    "descriptor_compact": 8649,
+    "normalized_equal_descriptor_equal": 0,
+    "normalized_equal_descriptor_different": 9
+  },
+  "first_anomalies": [
+    {
+      "index": 9349,
+      "previous_target_rva": 2008932,
+      "target_rva": 2008932,
+      "raw_relation": "equal",
+      "normalized_relation": "equal",
+      "previous_descriptor_kind": "cantunwind",
+      "descriptor_kind": "compact",
+      "descriptor_identity_equal": false
+    },
+    {
+      "index": 9418,
+      "previous_target_rva": 2022992,
+      "target_rva": 2022992,
+      "raw_relation": "equal",
+      "normalized_relation": "equal",
+      "previous_descriptor_kind": "cantunwind",
+      "descriptor_kind": "external",
+      "descriptor_identity_equal": false
+    },
+    {
+      "index": 9433,
+      "previous_target_rva": 2025700,
+      "target_rva": 2025700,
+      "raw_relation": "equal",
+      "normalized_relation": "equal",
+      "previous_descriptor_kind": "cantunwind",
+      "descriptor_kind": "external",
+      "descriptor_identity_equal": false
+    },
+    {
+      "index": 9455,
+      "previous_target_rva": 2027860,
+      "target_rva": 2027860,
+      "raw_relation": "equal",
+      "normalized_relation": "equal",
+      "previous_descriptor_kind": "cantunwind",
+      "descriptor_kind": "external",
+      "descriptor_identity_equal": false
+    },
+    {
+      "index": 9537,
+      "previous_target_rva": 2046896,
+      "target_rva": 2046896,
+      "raw_relation": "equal",
+      "normalized_relation": "equal",
+      "previous_descriptor_kind": "cantunwind",
+      "descriptor_kind": "external",
+      "descriptor_identity_equal": false
+    },
+    {
+      "index": 9568,
+      "previous_target_rva": 2049704,
+      "target_rva": 2049704,
+      "raw_relation": "equal",
+      "normalized_relation": "equal",
+      "previous_descriptor_kind": "cantunwind",
+      "descriptor_kind": "external",
+      "descriptor_identity_equal": false
+    },
+    {
+      "index": 9594,
+      "previous_target_rva": 2063772,
+      "target_rva": 2063772,
+      "raw_relation": "equal",
+      "normalized_relation": "equal",
+      "previous_descriptor_kind": "cantunwind",
+      "descriptor_kind": "compact",
+      "descriptor_identity_equal": false
+    },
+    {
+      "index": 11151,
+      "previous_target_rva": 2456744,
+      "target_rva": 2456744,
+      "raw_relation": "equal",
+      "normalized_relation": "equal",
+      "previous_descriptor_kind": "cantunwind",
+      "descriptor_kind": "external",
+      "descriptor_identity_equal": false
+    }
+  ],
+  "terminal_entries": [
+    {
+      "index": 48925,
+      "target_rva": 13787536,
+      "descriptor_kind": "external"
+    },
+    {
+      "index": 48926,
+      "target_rva": 13787756,
+      "descriptor_kind": "external"
+    },
+    {
+      "index": 48927,
+      "target_rva": 13788352,
+      "descriptor_kind": "external"
+    },
+    {
+      "index": 48928,
+      "target_rva": 13789028,
+      "descriptor_kind": "cantunwind"
+    }
+  ],
+  "raw_bytes_exported": false,
+  "provenance": {
+    "repository": "despairarc000/cfmobileoffline",
+    "commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+    "member": "source-evidence/raw/libil2cpp.so",
+    "git_blob_sha": "2401fc1c29241fdfddc91938141e3197adf004a2",
+    "expected_native_sha256_from_historical_manifest_and_owner_receipt": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+    "archived_native_size": 16776768,
+    "http_status": 206,
+    "http_content_range": "bytes 13789028-14180459/16776768",
+    "full_vendor_file_retrieved": false,
+    "whole_native_sha_recomputed_this_pass": false
+  },
+  "exact_match_lookup_simulation": {
+    "implementation": "AOSP Android 12 libunwindstack ElfInterfaceArm::FindEntry, equality exits immediately",
+    "evidence": "modeled lookup using count and actual duplicate indices; not device invocation",
+    "bounded_first_eight_pairs": [
+      {
+        "target_rva": 2008932,
+        "exact_match_selected_index": 9348,
+        "descriptor": "cantunwind"
+      },
+      {
+        "target_rva": 2022992,
+        "exact_match_selected_index": 9417,
+        "descriptor": "cantunwind"
+      },
+      {
+        "target_rva": 2025700,
+        "exact_match_selected_index": 9432,
+        "descriptor": "cantunwind"
+      },
+      {
+        "target_rva": 2027860,
+        "exact_match_selected_index": 9455,
+        "descriptor": "external"
+      },
+      {
+        "target_rva": 2046896,
+        "exact_match_selected_index": 9537,
+        "descriptor": "external"
+      },
+      {
+        "target_rva": 2049704,
+        "exact_match_selected_index": 9568,
+        "descriptor": "external"
+      },
+      {
+        "target_rva": 2063772,
+        "exact_match_selected_index": 9593,
+        "descriptor": "cantunwind"
+      },
+      {
+        "target_rva": 2456744,
+        "exact_match_selected_index": 11151,
+        "descriptor": "external"
+      }
+    ]
+  }
+}

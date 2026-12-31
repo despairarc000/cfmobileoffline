@@ -15,8 +15,37 @@ Actual PT_ARM_EXIDX RVA/file offset 13,789,028, length 391,432 (48,929 records).
 
 The Arm EHABI [index ordering requirement](https://github.com/ARM-software/abi-aa/blob/main/ehabi32/ehabi32.rst) requires increasing function addresses; [AAELF32 PREL31](https://github.com/ARM-software/abi-aa/blob/main/aaelf32/aaelf32.rst) permits a Thumb bit in its relocated target. The cited [AOSP ARM unwinder](https://android.googlesource.com/platform/system/unwinding/+/refs/heads/android12-mainline-conscrypt-release/libunwindstack/ElfInterfaceArm.cpp) decodes sign-extended relative targets and binary-searches those values. Hence distinguish raw duplicate, raw descending, normalized duplicate with differing Thumb bit, and conflicting unwind descriptor classification before interpreting the error. A terminal CANTUNWIND entry or mapped range alone cannot prove safe unwinding through a newly added wrapper.
 
-**Next falsifiable check, only if needed:** one focused read-only EXIDX metadata census against the same exact authenticated native member. Count raw order decreases/equalities and normalized alias/equality cases; distinguish identical descriptor signatures from competing ones and report the first bounded metadata-only anomalies plus final entry classifications. No complete APK rehash, no export of vendor bytes, no re-download, no alteration of the receipt. Even an apparently harmless duplicate leaves new-wrapper actual unwind validation separate.
+**Follow-up completed without another phone test.** See [bounded archived EXIDX census](#bounded-archived-exidx-census-and-diagnosis) below. The original owner's v1 receipt is unchanged; its refusal has an independently characterized cause.
 
 ## Native experiment gate
 
 Keep original RW ownership unchanged. Isolated RX and RW are a proposed placement architecture, not a shipped observer. The exact linked wrapper, correct logger dispatch/interworking, unwind and unchanged dependency analysis, ordinary signed APK package integrity, verified native ZIP alignment and loading mechanism, and actual runtime evidence remain separately necessary. A successful static receipt does not authorize modification, execution, signing or app installation. No 16KiB support claimed.
+
+## Bounded archived EXIDX census and diagnosis
+
+**Evidence level: confirmed-static, bounded archived metadata range only.** The original Git blob at the immutable [historical Version 3 manifest commit](https://github.com/despairarc000/cfmobileoffline/blob/b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f/knowledge-system/evidence/manifests/MANIFEST.json) identifies the same native length and SHA reported by the owner. The authorized archive returned **HTTP 206** with exactly the requested 391,432-byte exception-index range (13,789,028 through 14,180,459 inclusive; total file length 16,776,768). Only that range was read; no whole native/APK was retrieved or independently rehashed in this pass. Range SHA-256: `5042ec9062e9c2aaaf76d699abc5f91ee7d5bcdfe4f031c4902545dc6b457d5a`. The [metadata-only census](../evidence/manifests/ARCHIVED_EXIDX_ORDER_CENSUS_2026-12-31.json) exports counts, bounded start addresses and descriptor classes, not raw index words or executable bytes.
+
+Method: interpret each eight-byte record's first word as a signed 31-bit relative value at its own virtual location. Compare the resulting raw targets and their low-bit-cleared addresses separately; classify the second word as CANTUNWIND, compact form or an external table reference (external identity compares its decoded address, not raw relative bits). This is an encoding/order census, not executable unwind semantics.
+
+| Metric | Count |
+|---|---:|
+| Total entries | 48,929 |
+| Raw descending adjacent pairs | 0 |
+| Raw equal adjacent pairs | 9 |
+| Normalized descending adjacent pairs | 0 |
+| Normalized equal adjacent pairs | 9 |
+| Distinct Thumb-bit aliases | 0 |
+| Odd decoded targets | 0 |
+| First-word reserved-bit violations | 0 |
+| Targets outside original mapped RX LOAD | 0 |
+| CANTUNWIND entries | 5,593 |
+| Compact encodings | 8,649 |
+| External references | 34,687 |
+| Equal-address adjacent pairs with identical descriptor identity | 0 |
+| Equal-address adjacent pairs with differing descriptor identity | 9 |
+
+**Diagnosis:** The v1 receipt is correctly refusing strict uniqueness, but its combined error obscures the specific cause. It is not a falling address sequence or Thumb-bit normalization alias. There are nine actual repeated-start pairs. All nine have differing encoded descriptor identity, not proven semantically different unwind behavior. Every one of the first eight bounded examples has a CANTUNWIND record immediately followed at the same start by a compact or external encoding. The final entry is index 48,928, CANTUNWIND, target RVA 13,789,028 (same as the original index-table RVA), consistent with the independently observed terminal boundary. It is not the earlier equality failure.
+
+Using the cited AOSP equality-returning binary-search logic and just the recorded table count and indices, modeled exact-address searches of the first eight duplicate pairs select the earlier CANTUNWIND member in four and the later non-CANTUNWIND member in four. This is an algorithmic consequence of those recorded indices under that implementation, **not** a statement that a physical Android unwinder followed those paths or that normal original gameplay is broken. No attempt to normalize, sort, delete or modify native entries was made. Do not silently deduplicate or certify the original entries as semantically interchangeable.
+
+This resolves the ordering discrepancy without requiring the owner to run another scan. Original ELF/ZIP geometry conclusions are unchanged; original EHABI duplicate semantics, correct future wrapper-specific exception/unwind behavior, actual Android loader, package signing and runtime remain separate gates. The original terminal CANTUNWIND is not a verified unwind recipe for an appended wrapper.
