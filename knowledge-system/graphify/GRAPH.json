@@ -512,6 +512,20 @@
       "label": "44 synthetic lifetime receipt example cases, zero game passes",
       "path": "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_RECEIPT_ORACLE_2026-12-31.json",
       "evidence": "synthetic-receipt-example-only"
+    },
+    {
+      "id": "ffa_marker_candidate_20261231",
+      "kind": "proposal",
+      "label": "FFA marker bound candidate — HOLD stable-list prerequisite",
+      "path": "knowledge-system/vault/FFA_MARKER_RANGE_CANDIDATE_2026-12-31.md",
+      "evidence": "bounded-original-encoded-subset-model-not-android"
+    },
+    {
+      "id": "ffa_marker_candidate_receipt_20261231",
+      "kind": "experiment",
+      "label": "FFA read-only candidate encoded comparison",
+      "path": "knowledge-system/evidence/manifests/FFA_MARKER_RANGE_CANDIDATE_2026-12-31.json",
+      "evidence": "original-instruction-windows-with-authored-variant-and-supplied-memory"
     }
   ],
   "edges": [
@@ -1364,6 +1378,16 @@
       "from": "common_observation_receipt_envelope_20261231",
       "to": "character_lifetime_observation_receipt_20261231",
       "relation": "routes-scoped-evidence-contract"
+    },
+    {
+      "from": "original_bot_lifetime_deep_audit_20261231",
+      "to": "ffa_marker_candidate_20261231",
+      "relation": "motivates-isolated-marker-candidate"
+    },
+    {
+      "from": "ffa_marker_candidate_20261231",
+      "to": "ffa_marker_candidate_receipt_20261231",
+      "relation": "bounded-comparison"
     }
   ]
 }

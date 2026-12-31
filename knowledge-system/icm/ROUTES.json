@@ -484,6 +484,14 @@
         "knowledge-system/evidence/diagnostics/TEAM_DECISION_CALLBACK_REPLAY_2026-12-31.md",
         "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md"
       ]
+    },
+    {
+      "topic": "FFA sa8 original spawn marker Range exclusive final Count candidate isolated stable list initial rebirth host encoded comparison no-go",
+      "files": [
+        "knowledge-system/vault/FFA_MARKER_RANGE_CANDIDATE_2026-12-31.md",
+        "knowledge-system/evidence/manifests/FFA_MARKER_RANGE_CANDIDATE_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_BOT_LIFETIME_DEEP_AUDIT_2026-12-31.md"
+      ]
     }
   ]
 }
