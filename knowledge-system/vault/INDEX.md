@@ -2,6 +2,7 @@
 
 All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`.
 
+- [Original maps and scene architecture (2026-12-31)](ORIGINAL_MAP_ARCHITECTURE_2026-12-31.md) — current map research: source-qualified scene catalog and loading, geometry/collision gaps, navigation/spawn evidence, mode ownership, and authoring readiness.
 - [Team bot behavior and target loss (2026-12-31)](TEAM_BOT_BEHAVIOR_2026-12-31.md) covers team assignment, patrol recovery, sight, firing, health and round transitions. Read it after the controller map for updated decision rules.
 - [Team bot evidence and scene inventory (2026-12-31)](TEAM_BOT_EVIDENCE_2026-12-31.md) records the scope of 8,833 controlled cases, a separate box-intersection comparison and the limits of phone evidence.
 - [Canonical original bot architecture (2026-12-31)](ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md) — start with mode/roster identity, then read state owners, evidence and unknowns before implementation.

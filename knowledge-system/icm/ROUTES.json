@@ -9,6 +9,15 @@
   ],
   "routes": [
     {
+      "topic": "map maps scene inventory names aliases Shanxi internal level indices MapItem BuildSettings load logse navigation NavMesh geometry collision terrain renderer lighting spawns patrol markers objectives modes map authoring ready scene editor",
+      "files": [
+        "knowledge-system/vault/ORIGINAL_MAP_ARCHITECTURE_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md",
+        "knowledge-system/vault/TEAM_BOT_EVIDENCE_2026-12-31.md",
+        "knowledge-system/vault/LOCAL_PACKAGING_CONTROL_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "team bot target loss GRais.type state exit fdis.sd se pl visibility collider waypoint recovery goji1 ammo player hitbox scoring replacement round cleanup evidence",
       "files": [
         "knowledge-system/vault/TEAM_BOT_BEHAVIOR_2026-12-31.md",

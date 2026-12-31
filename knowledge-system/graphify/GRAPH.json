@@ -78,6 +78,13 @@
       "label": "Team behavior fixtures, Softonic scene inventory and modeled collider priorities",
       "path": "knowledge-system/vault/TEAM_BOT_EVIDENCE_2026-12-31.md",
       "evidence": "inferred"
+    },
+    {
+      "id": "original_map_architecture_20261231",
+      "kind": "finding",
+      "label": "Original map architecture, scene identity and source-specific geometry/navigation gaps",
+      "path": "knowledge-system/vault/ORIGINAL_MAP_ARCHITECTURE_2026-12-31.md",
+      "evidence": "confirmed-static"
     }
   ],
   "edges": [
@@ -160,6 +167,26 @@
       "from": "team_bot_behavior_20261231",
       "to": "local_packaging_control_20261231",
       "relation": "distinguishes-playable-control-from-gameplay-telemetry"
+    },
+    {
+      "from": "original_map_architecture_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "extends-mode-ownership-to-scene-catalog"
+    },
+    {
+      "from": "original_map_architecture_20261231",
+      "to": "team_bot_evidence_20261231",
+      "relation": "distinguishes-separate-bundle-marker-evidence"
+    },
+    {
+      "from": "original_map_architecture_20261231",
+      "to": "local_packaging_control_20261231",
+      "relation": "distinguishes-owner-playability-report-from-map-identity"
+    },
+    {
+      "from": "original_map_architecture_20261231",
+      "to": "navmesh",
+      "relation": "distinguishes-agent-settings-from-baked-navigation"
     }
   ]
 }
