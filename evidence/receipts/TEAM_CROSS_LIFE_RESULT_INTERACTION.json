@@ -1,0 +1,393 @@
+{
+  "counts": {
+    "histories": 48,
+    "spawn_only_comparisons": 24,
+    "scenario_groups": 12,
+    "second_death_awarded_after_result_latch": 32
+  },
+  "scenarios": {
+    "split_resume": {
+      "(False, False)": {
+        "score": [
+          1,
+          1,
+          4
+        ],
+        "credit": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "replacement_owners": [
+          0,
+          1
+        ]
+      },
+      "(False, True)": {
+        "score": [
+          1,
+          1,
+          4
+        ],
+        "credit": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "replacement_owners": [
+          0
+        ]
+      },
+      "(True, False)": {
+        "score": [
+          1,
+          1,
+          2
+        ],
+        "credit": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "replacement_owners": [
+          0,
+          1
+        ]
+      },
+      "(True, True)": {
+        "score": [
+          1,
+          1,
+          2
+        ],
+        "credit": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "replacement_owners": [
+          0
+        ]
+      }
+    },
+    "second_repeat_after_latch": {
+      "(False, False)": {
+        "score": [
+          1,
+          1,
+          4
+        ],
+        "credit": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "replacement_owners": [
+          0,
+          1
+        ]
+      },
+      "(False, True)": {
+        "score": [
+          1,
+          1,
+          4
+        ],
+        "credit": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "replacement_owners": []
+      },
+      "(True, False)": {
+        "score": [
+          1,
+          1,
+          3
+        ],
+        "credit": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "replacement_owners": [
+          0,
+          1
+        ]
+      },
+      "(True, True)": {
+        "score": [
+          1,
+          1,
+          3
+        ],
+        "credit": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "replacement_owners": []
+      }
+    },
+    "second_death_after_latch": {
+      "(False, False)": {
+        "score": [
+          1,
+          1,
+          4
+        ],
+        "credit": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "replacement_owners": [
+          0,
+          1
+        ]
+      },
+      "(False, True)": {
+        "score": [
+          1,
+          1,
+          4
+        ],
+        "credit": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "replacement_owners": [
+          0
+        ]
+      },
+      "(True, False)": {
+        "score": [
+          1,
+          1,
+          2
+        ],
+        "credit": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "replacement_owners": [
+          0,
+          1
+        ]
+      },
+      "(True, True)": {
+        "score": [
+          1,
+          1,
+          2
+        ],
+        "credit": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "deaths": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "replacement_owners": [
+          0
+        ]
+      }
+    }
+  },
+  "evidence": "original_ARM_with_mocked_engine_and_order",
+  "actual_android": false,
+  "source_native": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "source_native_scope": "bounded exact archived windows; complete digest not recomputed in this run",
+  "prior_credit": "a9d7a338c69d4471f87d43f19c52a60f889b08f2",
+  "prior_retirement": "e99c99b951c5e6604801d8547e553e1cd7a38796",
+  "spawn_manifest": "f3e94fe119c63a3f72dfd44dc4bb66cc9f342f49",
+  "adaptive_post_rebind": {
+    "source": "b45e61b8da790db3206b4b760e153f3a2fc5cc0f",
+    "rejected_old_receipts": 30,
+    "rejected_old_lifecycle": 4,
+    "valid_completion": 2,
+    "optimized_and_ubsan": true,
+    "game_execution": false
+  }
+}
