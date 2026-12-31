@@ -9,6 +9,14 @@
   ],
   "routes": [
     {
+      "topic": "player movement multi-touch multitouch can’t move and look at same time joystick HUD drag release pointer finger ownership OS Unity",
+      "files": [
+        "knowledge-system/vault/ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/evidence/manifests/ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.json",
+        "knowledge-system/evidence/diagnostics/ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "original gameplay state ownership verification contracts mode manager lifecycle identity observation discriminators callback requests final snapshots visible animation movement effect binding six open issues",
       "files": [
         "knowledge-system/vault/ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md",

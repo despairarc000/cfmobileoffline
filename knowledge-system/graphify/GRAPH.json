@@ -316,6 +316,13 @@
       "label": "Original state ownership and verification contracts (analysis-only continuation)",
       "path": "knowledge-system/vault/ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md",
       "evidence": "integrated-bounded-static-derived-archived-findings-without-new-runtime"
+    },
+    {
+      "id": "original_player_multitouch_ownership_20261231",
+      "kind": "finding",
+      "label": "Original player multitouch ownership: per-contact dispatch vs per-widget state",
+      "path": "knowledge-system/vault/ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md",
+      "evidence": "bounded-original-arm32-host-and-static-dispatch; actual device cause unknown"
     }
   ],
   "edges": [
@@ -833,6 +840,16 @@
       "from": "original_state_ownership_verification_20261231",
       "to": "original_bot_visual_binding_coverage_20261231",
       "relation": "integrates-scoped-research"
+    },
+    {
+      "from": "original_player_multitouch_ownership_20261231",
+      "to": "player_avatar_mechanics_20261231",
+      "relation": "narrows-player-input-boundary"
+    },
+    {
+      "from": "original_player_multitouch_ownership_20261231",
+      "to": "original_presentation_atlas_20261231",
+      "relation": "narrows-player-input-boundary"
     }
   ]
 }

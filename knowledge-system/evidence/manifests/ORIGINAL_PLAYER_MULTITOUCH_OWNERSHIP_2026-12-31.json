@@ -1,0 +1,117 @@
+{
+  "schema": "cf-original-input-witness-v1",
+  "scope": "player GUI input acquisition; admitted event callback original ARM32 host replay and independent static Unity dispatcher read",
+  "base_main": "aba61bb8cb5cb172f069bdf57f1dfafeef7450af",
+  "archive": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "source": {
+    "native_git_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+    "native_sha256_from_archive": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+    "apk_sha256_from_owner": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+    "full_native_sha256_recomputed_in_this_bounded_read": false,
+    "original_slice_sha256_computed": true
+  },
+  "slices": [
+    {
+      "start_rva": "0xd11d90",
+      "end_exclusive": "0xd11dc0",
+      "sha256": "1c95ae5354542fd79e43f019149ccdee3409b0670dc22d352779624b14ee4a1d"
+    },
+    {
+      "start_rva": "0xd12038",
+      "end_exclusive": "0xd12060",
+      "sha256": "7dfe9a4bb0d9c2823872a5b54a6bcdf1d497cccf62e68e63a975d17af9302a29"
+    },
+    {
+      "start_rva": "0xd12100",
+      "end_exclusive": "0xd1210c",
+      "sha256": "54f8c2ca3073ee14030033473c03f12fe2c9c992edc8c9891636954be05cd316"
+    },
+    {
+      "start_rva": "0xd12e10",
+      "end_exclusive": "0xd12e3c",
+      "sha256": "ac8170417bcb5ea636e96cbcd6fd413fce234f9b1e6483db6bd0b6da3b8ddbac"
+    },
+    {
+      "start_rva": "0xd12efc",
+      "end_exclusive": "0xd12f0c",
+      "sha256": "f8bc6b383c311d68dc73e5ba96cc922a1598d6669f63638fcfca0a96117a1314"
+    },
+    {
+      "start_rva": "0xd12f48",
+      "end_exclusive": "0xd12f54",
+      "sha256": "8156d3ac23c35d275a176928510f3474630b609ae0953704e4795ba41da98891"
+    },
+    {
+      "start_rva": "0xd12d08",
+      "end_exclusive": "0xd12d64",
+      "sha256": "b67bf803f7c0ecb21cc78b507ccdfecd6a2af42edb9c85ee15d7641bac660cd5"
+    },
+    {
+      "start_rva": "0xd11590",
+      "end_exclusive": "0xd115cc",
+      "sha256": "5121b6de1d19607053d8fdbbcb36f366ef9604af65a652b7b24d038d67291355"
+    },
+    {
+      "start_rva": "0xd0d860",
+      "end_exclusive": "0xd0d89c",
+      "sha256": "df7ddfe597dc8eb33568c9a1e5f26097328d040ae8eb376eca20bfa4171a02ff"
+    },
+    {
+      "start_rva": "0xd0d9f0",
+      "end_exclusive": "0xd0d9fc",
+      "sha256": "53831fce5ebb76025c9b47e2b05952ef331139a792b2bee8135da90683ed3f16"
+    }
+  ],
+  "replay": {
+    "engine": "unicorn 2.1.4",
+    "biases": [
+      "0x200000",
+      "0x500000"
+    ],
+    "test_histories": {
+      "release_after_sample": 4,
+      "release_before_sample": 4,
+      "same_widget_B": 8,
+      "same_widget_J": 8,
+      "same_widget_L": 8,
+      "separate_button_look": 16,
+      "separate_joystick_look": 16
+    },
+    "total": 64,
+    "all_expected": true
+  },
+  "repeat_identical": true,
+  "device_observation": "General user report only; model/map/build/touch pair/order not supplied for this failure.",
+  "isolated_counterexample": {
+    "routing": "two distinct events to same lookpad",
+    "first_down": [
+      10,
+      8
+    ],
+    "second_down": [
+      110,
+      68
+    ],
+    "first_drag": [
+      13,
+      9
+    ],
+    "actual_first_finger_displacement": [
+      3,
+      1
+    ],
+    "look_delta": [
+      -97,
+      -59
+    ]
+  },
+  "not_exercised": [
+    "device input",
+    "runtime active input module",
+    "Graphics raycast, active canvas geometry and actual touch-target assignment",
+    "original GetJoystickOffset geometry in host model (identity substitute)",
+    "Unity frame order and camera/character movement",
+    "gameplay/APK changes"
+  ],
+  "summary": "Original admitted widgets compose for separately routed controls under test. Incorrect shared-receiver behavior and release timing demonstrated conditionally; no phone diagnosis."
+}

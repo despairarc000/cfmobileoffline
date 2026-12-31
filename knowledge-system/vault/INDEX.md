@@ -4,6 +4,8 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 
 - [App system hierarchy](APP_SYSTEM_HIERARCHY_2026-12-31.md) covers the full script inventory, 14 systems, mode-specific owners and eight paths from menus to combat and round reset. Start here for cross-system questions.
 
+- [Player multitouch: move, look and lift ownership](ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md) — original callback replay, a conditional wrong-finger case and the single phone check that distinguishes it.
+
 ## Original in-game AI deep audit
 
 - [Original in-game AI deep audit (start here)](ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md) — issue map, new host findings, verified boundaries and follow-up evidence.
