@@ -1,0 +1,6 @@
+# Compare the meaning of state across game modes
+
+1. Start from the pinned original-game AI, match, controller, non-team and retained-life audits on main. Read their evidence tiers and negative controls; do not rerun the old path, contact, movement or shot experiments.
+2. Assign each mode a scoped owner for identity, match phase, target memory, pending work, death-to-birth, and visual evidence. Distinguish verified owners from missing mode joins.
+3. Exercise a new offline observation-oracle challenge. Construct paired histories with matching public observations but different legal source-supported owner/phase contexts. Prefer mechanically checking derived originals (authored source records, metadata or callable code) where available. Expected classification is per observable, not a game result. Include controls that prevent the trivial always-pass/always-abstain solution.
+4. Publish a compact mode compatibility table, actor-isolation and callback acceptance matrix, reproducible non-game QA methods and limitations. Route records through vault, graph and ICM. Report exact branch readback and identify the smallest decisive phone-only observation. No gameplay implementation or new device request.
