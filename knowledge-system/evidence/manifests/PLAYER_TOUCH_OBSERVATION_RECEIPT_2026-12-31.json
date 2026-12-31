@@ -15,6 +15,7 @@
           "axes": {
             "consumer": "UNKNOWN",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "PASS",
             "scope_reset": "UNKNOWN",
             "termination": "PASS",
@@ -39,6 +40,7 @@
           "axes": {
             "consumer": "PASS",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "PASS",
             "scope_reset": "UNKNOWN",
             "termination": "PASS",
@@ -62,6 +64,7 @@
           "axes": {
             "consumer": "PASS",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "PASS",
             "scope_reset": "UNKNOWN",
             "termination": "PASS",
@@ -85,6 +88,7 @@
           "axes": {
             "consumer": "PASS",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "PASS",
             "scope_reset": "UNKNOWN",
             "termination": "PASS",
@@ -108,6 +112,7 @@
           "axes": {
             "consumer": "PASS",
             "os_contacts": "PASS",
+            "press_transfer": "PASS",
             "recipient_binding": "PASS",
             "scope_reset": "UNKNOWN",
             "termination": "PASS",
@@ -122,7 +127,8 @@
             "unity_delivery",
             "recipient_binding",
             "termination",
-            "consumer"
+            "consumer",
+            "press_transfer"
           ],
           "status": "PASS"
         }
@@ -133,6 +139,7 @@
           "axes": {
             "consumer": "UNKNOWN",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "PASS",
             "scope_reset": "PASS",
             "termination": "UNKNOWN",
@@ -157,6 +164,7 @@
           "axes": {
             "consumer": "UNKNOWN",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "PASS",
             "scope_reset": "UNKNOWN",
             "termination": "FAIL",
@@ -181,6 +189,7 @@
           "axes": {
             "consumer": "UNKNOWN",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "PASS",
             "scope_reset": "UNKNOWN",
             "termination": "UNKNOWN",
@@ -205,6 +214,7 @@
           "axes": {
             "consumer": "PASS",
             "os_contacts": "PASS",
+            "press_transfer": "PASS",
             "recipient_binding": "PASS",
             "scope_reset": "UNKNOWN",
             "termination": "PASS",
@@ -219,7 +229,8 @@
             "unity_delivery",
             "recipient_binding",
             "termination",
-            "consumer"
+            "consumer",
+            "press_transfer"
           ],
           "status": "PASS"
         }
@@ -230,6 +241,7 @@
           "axes": {
             "consumer": "PASS",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "FAIL",
             "scope_reset": "UNKNOWN",
             "termination": "PASS",
@@ -253,6 +265,7 @@
           "axes": {
             "consumer": "PASS",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "FAIL",
             "scope_reset": "UNKNOWN",
             "termination": "PASS",
@@ -276,6 +289,7 @@
           "axes": {
             "consumer": "PASS",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "UNKNOWN",
             "scope_reset": "UNKNOWN",
             "termination": "PASS",
@@ -299,6 +313,7 @@
           "axes": {
             "consumer": "PASS",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "UNKNOWN",
             "scope_reset": "UNKNOWN",
             "termination": "PASS",
@@ -322,6 +337,7 @@
           "axes": {
             "consumer": "UNKNOWN",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "PASS",
             "scope_reset": "UNKNOWN",
             "termination": "UNKNOWN",
@@ -346,6 +362,7 @@
           "axes": {
             "consumer": "UNKNOWN",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "PASS",
             "scope_reset": "FAIL",
             "termination": "UNKNOWN",
@@ -370,6 +387,7 @@
           "axes": {
             "consumer": "FAIL",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "PASS",
             "scope_reset": "UNKNOWN",
             "termination": "PASS",
@@ -393,6 +411,7 @@
           "axes": {
             "consumer": "UNKNOWN",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "UNKNOWN",
             "scope_reset": "UNKNOWN",
             "termination": "UNKNOWN",
@@ -416,6 +435,7 @@
           "axes": {
             "consumer": "UNKNOWN",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "UNKNOWN",
             "scope_reset": "UNKNOWN",
             "termination": "UNKNOWN",
@@ -439,6 +459,7 @@
           "axes": {
             "consumer": "UNKNOWN",
             "os_contacts": "UNKNOWN",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "UNKNOWN",
             "scope_reset": "UNKNOWN",
             "termination": "UNKNOWN",
@@ -462,6 +483,7 @@
           "axes": {
             "consumer": "UNKNOWN",
             "os_contacts": "UNKNOWN",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "UNKNOWN",
             "scope_reset": "UNKNOWN",
             "termination": "UNKNOWN",
@@ -513,6 +535,7 @@
           "axes": {
             "consumer": "UNKNOWN",
             "os_contacts": "UNKNOWN",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "UNKNOWN",
             "scope_reset": "UNKNOWN",
             "termination": "UNKNOWN",
@@ -536,6 +559,7 @@
           "axes": {
             "consumer": "UNKNOWN",
             "os_contacts": "UNKNOWN",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "UNKNOWN",
             "scope_reset": "UNKNOWN",
             "termination": "UNKNOWN",
@@ -558,6 +582,7 @@
           "axes": {
             "consumer": "PASS",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "PASS",
             "scope_reset": "UNKNOWN",
             "termination": "AMBIGUOUS",
@@ -581,6 +606,7 @@
           "axes": {
             "consumer": "UNKNOWN",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "PASS",
             "scope_reset": "UNKNOWN",
             "termination": "UNKNOWN",
@@ -626,6 +652,7 @@
           "axes": {
             "consumer": "PASS",
             "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
             "recipient_binding": "PASS",
             "scope_reset": "UNKNOWN",
             "termination": "PASS",
@@ -642,9 +669,59 @@
           ],
           "status": "INCONCLUSIVE"
         }
+      },
+      {
+        "name": "unobserved_press_transfer_not_pass",
+        "result": {
+          "axes": {
+            "consumer": "PASS",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "PASS",
+            "unity_delivery": "PASS"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer",
+            "press_transfer"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      },
+      {
+        "name": "reset_after_lift_not_discriminating",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "UNKNOWN",
+            "unity_delivery": "PASS"
+          },
+          "facts": [
+            "No look EndDrag in complete UI window; does not by itself prove erroneous release"
+          ],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "scope_reset"
+          ],
+          "status": "INCONCLUSIVE"
+        }
       }
     ],
-    "count": 32,
+    "count": 34,
     "passed_all_expectations": true
   },
   "blank_receipt": {

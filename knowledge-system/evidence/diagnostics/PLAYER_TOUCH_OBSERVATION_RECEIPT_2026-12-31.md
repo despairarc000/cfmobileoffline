@@ -58,7 +58,7 @@ def evaluate(r,attested=None):
     def ready(stage):return (evidence!="owner_visual" and scope_known and "scope" in attested and "order" in attested and stage in attested and r["coverage"].get(stage)=="complete")
     def stage_rows(k):return [x for x in rows if x["stage"]==k]
     os,ui,widget,consumer,life=map(stage_rows,STAGES)
-    axes={k:U for k in ("os_contacts","unity_delivery","recipient_binding","termination","consumer","scope_reset")}
+    axes={k:U for k in ("os_contacts","unity_delivery","recipient_binding","termination","consumer","scope_reset","press_transfer")}
     facts=[]; terminal={}; active=set(); live_at={}; downs={}; os_valid=False; overlapped=False
     if ready("os"):
         for x in rows:
@@ -104,6 +104,11 @@ def evaluate(r,attested=None):
                 c=byui[x["contact"]]["os"]
                 if c in live_at.get(x["seq"],set()):facts.append("UI PointerUp while correlated OS contact still active; not a physical lift")
         axes["recipient_binding"]=F if wrong else (U if unknown_route or not known else P)
+        if r["scenario"]=="press_transfer":
+            same=[x for x in known if x["contact"]==byrole["look"]["unity"]]
+            c=byrole["look"]["os"]
+            witnesses=[x for x in same if x["kind"]=="up" and x["role"]=="button" and c in live_at[x["seq"]] and any(y["kind"]=="down" and y["role"]=="button" and y["seq"]<x["seq"] for y in same) and any(y["kind"]=="drag" and y["role"]=="look" and y["seq"]>x["seq"] and c in live_at[y["seq"]] for y in same)]
+            axes["press_transfer"]= P if witnesses else U
         look=byrole.get("look")
         if look and not any(x["contact"]==look["unity"] and x["kind"]=="end_drag" for x in known):
             facts.append("No look EndDrag in complete UI window; does not by itself prove erroneous release")
@@ -130,18 +135,19 @@ def evaluate(r,attested=None):
                 if x["response"] is not None:vals.add(x["response"])
             states.append(A if len(vals)>1 else (grade(next(iter(vals))) if vals else U))
         axes["consumer"]=F if F in states else (A if A in states else (P if all(v==P for v in states) else U))
-    if scenario["reset"] and ready("lifecycle") and "binding" in attested and ready("widget"):
+    if scenario["reset"] and linked and ready("lifecycle") and "binding" in attested and ready("widget"):
         b=r.get("bindings",{}).get("look")
         transitions=[x for x in life if b and x.get("kind")=="deactivate" and x.get("receiver")==b["receiver"] and x.get("binding")==b["epoch"] and x.get("completed") is True]
         if len(transitions)==1:
             tr=transitions[0]
             before=[x for x in widget if x["role"]=="look" and x["receiver"]==b["receiver"] and x["binding"]==b["epoch"] and x["seq"]<tr["seq"] and x["window"]=="before_reset" and x["held"] is True]
-            states={x["held"] for x in widget if x["role"]=="look" and x["receiver"]==b["receiver"] and x["binding"]==b["epoch"] and x["seq"]>tr["seq"] and x["window"]=="terminal_settled" and x["held"] is not None}
+            states={x["held"] for x in widget if x["role"]=="look" and x["receiver"]==b["receiver"] and x["binding"]==b["epoch"] and x["seq"]>tr["seq"] and x["window"]=="terminal_settled" and byrole["look"]["os"] in live_at[x["seq"]] and byrole["look"]["os"] in live_at[tr["seq"]] and x["held"] is not None}
             axes["scope_reset"]=A if len(states)>1 else grade(not next(iter(states))) if states and before else U
     required=["os_contacts","unity_delivery","recipient_binding"]
     if scenario["release"] is not None:required+=["termination"]
     if scenario["windows"]:required+=["consumer"]
     if scenario["reset"]:required+=["scope_reset"]
+    if r["scenario"]=="press_transfer":required+=["press_transfer"]
     # Only scenario-scoped conclusion; actual producer attestation is out of band.
     statuses=[axes[k] for k in required]
     verdict="FAIL" if F in statuses else "PASS" if all(v==P for v in statuses) else ("UNEXERCISED" if not rows else "INCONCLUSIVE")
@@ -223,6 +229,8 @@ def tests():
     r=fixture("drag");r["bindings"]["look"].pop("epoch");case("incomplete_binding_shape",r,"INVALID")
     r=fixture("drag");r["observations"][1]["record_id"]=r["observations"][0]["record_id"];r["observations"][1]["stage"]="os";case("duplicate_source_record",r,"INVALID")
     r=fixture("drag");z=next(x for x in r["observations"] if x["stage"]=="ui" and x["kind"]=="drag");r["observations"].remove(z);z["seq"]=100;r["observations"].append(z);case("late_drag_not_coactive",r,"INCONCLUSIVE","unity_delivery",A)
+    r=fixture("press_transfer");r["observations"]=[x for x in r["observations"] if not (x["stage"]=="ui" and x["kind"]=="up")];case("unobserved_press_transfer_not_pass",r,"INCONCLUSIVE","press_transfer",U)
+    r=fixture("deactivation");z=next(x for x in r["observations"] if x["stage"]=="lifecycle");i=r["observations"].index(z);r["observations"].insert(i,dict(z,stage="os",kind="up",contact="os:look",record_id="lift-first"));[(x.update(seq=k+1)) for k,x in enumerate(r["observations"])];case("reset_after_lift_not_discriminating",r,"INCONCLUSIVE","scope_reset",U)
     return {"count":len(suite),"passed_all_expectations":True,"cases":suite}
 if __name__=="__main__":print(json.dumps(tests(),indent=2,sort_keys=True))
 ```
