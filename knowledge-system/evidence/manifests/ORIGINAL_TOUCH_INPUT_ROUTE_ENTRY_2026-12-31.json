@@ -1,0 +1,30 @@
+{
+  "schema": "cf-original-touch-input-route-entry-v1",
+  "owner_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "input_bytes": 16776768,
+  "archive_commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "native_git_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+  "method": "original ARM32 entry dispatch; supplied getter/interface/engine results; terminal bodies substituted",
+  "unicorn": "2.1.4",
+  "counts": {
+    "0x1400000:legacy": 2,
+    "0x1400000:standalone": 32,
+    "0x200000:legacy": 2,
+    "0x200000:standalone": 32
+  },
+  "original_slice_sha256": [
+    {
+      "start": "0xb61880",
+      "end_exclusive": "0xb618ec",
+      "sha256": "a58865e2ed2771b74e57747b0548578c558892b79c9d368c166a3b62a9550b0b"
+    },
+    {
+      "start": "0xb5a588",
+      "end_exclusive": "0xb5a64c",
+      "sha256": "658c6abde9fdb456c122c57a334fd98c68e8cfd9e39e30351520ec019ca8fa32"
+    }
+  ],
+  "active_hud_bindings_verified": false,
+  "actual_device": false,
+  "game_modified": false
+}
