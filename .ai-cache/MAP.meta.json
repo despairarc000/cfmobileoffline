@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "despairarc000/cfmobileoffline",
-  "source_commit": "4c9dd01938b7f3d1d16613884716859e4210be5b",
-  "fingerprint": "bda3273e825b03e7e3e553dc64cc0aecc2cdf2f0211dcffc318307efaeaec077",
+  "source_commit": "61ef70ade47053de6691365331b8f4a993e4c390",
+  "fingerprint": "73056f5f29c88e5ce4b6de887a27f51212673eb104e4c4f10d25d7d2ffda1243",
   "evidence_paths": [
     "AGENTS.md",
     "IDEA_PLAN.md",
@@ -11,7 +11,14 @@
     "knowledge-system/NATIVE_IL2CPP_PROJECT_CONTRACT.md",
     "knowledge-system/icm/ROUTES.json",
     "knowledge-system/vault/BOT_PATCH_NOTES.md",
-    "knowledge-system/vault/TERMUX_APK_UPDATE_WORKFLOW.md"
+    "knowledge-system/vault/TERMUX_APK_UPDATE_WORKFLOW.md",
+    "knowledge-system/vault/INDEX.md",
+    "knowledge-system/graphify/GRAPH.json",
+    "knowledge-system/vault/TEAM_BOT_BEHAVIOR_2026-12-31.md",
+    "knowledge-system/vault/TEAM_BOT_EVIDENCE_2026-12-31.md",
+    "knowledge-system/vault/ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md",
+    "knowledge-system/vault/LOCAL_PACKAGING_CONTROL_2026-12-31.md",
+    "knowledge-system/vault/TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md"
   ],
-  "map_digest": "5bae2bb0875c9d9dacd990032b885ee2d907bd946261790bee0c7b15f949f5a4"
+  "map_digest": "c269e0da5247fa9d72f72984d958fb627619ecb61ad08a7d6a31f59758d614a6"
 }
