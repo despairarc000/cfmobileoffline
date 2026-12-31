@@ -100,15 +100,23 @@ class Lease:
     last_receipt_at: int = -1
 
 class Executor:
-    """Single serialized fixture port. Adapter supplies monotonic owner stamps and receipts."""
+    """One persistent scene/round/slot port; adapter supplies the trusted clock and receipts."""
     def __init__(self, owner):
         self.owner = owner
+        self.slot = owner[:3]  # immutable scene, round and actor slot boundary
+        self.now = 0          # survives controller death/ownership replacement
         self.lease = None
         self.counter = 0
         self.stock = False
         self.dead = False
         self.claim = None
         self.stop_requests = []
+    def advance(self, now):
+        """Advance independent serialized adapter time, even with no live policy."""
+        if type(now) is not int or now < self.now:
+            return False
+        self.now = now
+        return True
     def register(self, owner):
         if owner != self.owner or self.dead or self.stock or self.claim is not None:
             return None
@@ -117,10 +125,10 @@ class Executor:
     def authoritative(self, claim):
         return claim is not None and claim is self.claim and not self.dead and not self.stock
     def bind(self, expected, new):
-        if self.owner != expected or new.ownership <= expected.ownership or self.stock:
+        if (self.owner != expected or new[:3] != self.slot or
+                new.ownership <= expected.ownership or self.stock):
             return False
-        same_slot = new[:3] == expected[:3]
-        if same_slot and (new.birth < expected.birth or self.dead and new.birth == expected.birth):
+        if new.birth < expected.birth or self.dead and new.birth == expected.birth:
             return False
         self.owner = new
         self.claim = None
@@ -129,7 +137,7 @@ class Executor:
             self._drain()
         return True
     def offer(self, owner, goal, now, claim=None, evidence=None, encounter=None):
-        if owner != self.owner or self.lease or not self.authoritative(claim):
+        if owner != self.owner or self.lease or not self.authoritative(claim) or not self.advance(now):
             return None
         self.counter += 1
         offer = Offer(Token(owner, self.counter, 'intent'), goal, now,evidence,encounter)
@@ -160,8 +168,12 @@ class Executor:
         return True
     def receipt(self, r):
         lease = self.lease
-        if lease is None or lease.offer.token != r.token or r.at < max(lease.offer.at,lease.last_receipt_at):
+        if (lease is None or lease.offer.token != r.token or type(r.at) is not int or
+                r.at < max(lease.offer.at,lease.last_receipt_at)):
             return 'ignored'
+        # Never let the receipt's claimed timestamp advance its own arrival horizon.
+        if r.at > self.now:
+            return 'future'
         was_running = lease.phase == 'running' and self.owner == r.token.owner and not self.dead
         if r.kind == 'accepted' and lease.phase == 'pending' and self.owner == r.token.owner and not self.dead:
             lease.phase = 'running'
@@ -319,11 +331,16 @@ class Policy:
     def active(self):
         return self.life and not self.handoff and self.executor.authoritative(self.claim)
     def receive(self,r):
-        if r.at>self.now:
-            return 'future'
         l=self.executor.lease
-        if l is None or l.offer.token!=r.token or l.claim is not self.claim:
+        if l is None or l.offer.token!=r.token or l.claim is not self.claim or type(r.at) is not int:
             return 'ignored'
+        if self.active():
+            # Live fixture policy can relay its observed clock. Only the surviving executor's
+            # adapter clock is authoritative once this policy loses ownership.
+            if r.at>self.now:
+                return 'future'
+            if self.now>=self.executor.now:
+                self.executor.advance(self.now)
         g=l.offer.goal
         result=self.executor.receipt(r)
         if not self.active() or (g.kind in ('notice','respond') and l.offer.encounter!=self.belief.encounter_revision):
@@ -410,7 +427,7 @@ class Policy:
     def tick(self,snap):
         if not self.active():
             return None
-        if snap.now<self.now:
+        if type(snap.now) is not int or snap.now<self.now or not self.executor.advance(snap.now):
             self.stop()
             self.status='blocked_clock'
             return None
