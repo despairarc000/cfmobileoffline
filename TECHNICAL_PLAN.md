@@ -1,0 +1,7 @@
+# Team route-wait and movement ownership — design-only branch
+
+Base: 51a41dcc55da7bf47c667f709b98431b851a233e. This proposal addresses original GRais/TD split ownership findings; it is not a gameplay implementation. Source: TEAM_STATE_OWNERSHIP, TEAM_DECISION_CALLBACK and TEAM_NAVIGATION_MOTOR_ORDER. No original runtime/patch, packages, byte changes, combat behaviors or device changes authorized.
+
+Investigate alternatives: timeout/flag fix; cancel by presumed owner; genuine generation-qualified single physical outstanding wait combined with one locomotion intent/result owner. Preserve ordinary stable waypoint progress and original timing when underlying engine operations are confirmed. Disprove alternatives with adversarial synthetic histories and explicit readiness conditions; distinguish missing observation versus confirmed negative, stale callback versus genuine completion, admission versus retained state, logical invalidation versus underlying operation quiescence, active hold versus engine-owned transition. Any unsupported original-engine behavior remains a native-design blocker.
+
+Deliver a proposed design/evidence-boundary report, dependency-free authored abstract test model with deterministic receipt on this branch only, and related knowledge routing. Model source lives outside knowledge-system as isolated analysis/testing, not in implementation/. Preserve original evidence. Read back branch commit and notify root; integration of documentation-only findings remains root responsibility.
