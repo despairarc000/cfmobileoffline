@@ -1,0 +1,3 @@
+# Independent cross-life interaction regression
+
+Compare existing original death-credit and full retirement traces inside one emulator on two disjoint actor lifetimes sharing their TD and ledger objects. Exercise the four combinations of authored credit / replacement guards as experimental host controls only and vary result admission relative to the second lethal repeat, death publication and retirement resume. Assert preserved stock behavior and exact expected guard changes; no inferred runtime ordering. Also retain the finished separate adaptive callable regression for delayed old-life receipt replay after a fresh lease has begun, pinned to b45e61b. Do not change either upstream implementation or build any game package. Report any residual score boundary explicitly.
