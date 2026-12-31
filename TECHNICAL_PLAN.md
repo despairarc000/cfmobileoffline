@@ -1,0 +1,3 @@
+# Read-only TDM movement observation contract
+
+Base 51a41dcc55da7bf47c667f709b98431b851a233e, previous original ownership sources integrated; new feasibility review and red-team records cited by exact pins. Analyze receipt design, not gameplay behavior. Establish trustworthy receipt scope, separate actual observation from commands, source-local ordering, completeness, terminal correlation and unknowns. Use isolated authored metadata checker with synthetic observations only to reject misclassification; never infer missing events or generate gameplay/native instrumentation. Deliver schema + bounded QA oracle and report; keep tests under research-models on this branch only, never alter implementation/ or main. No game access, APK, source assets, native patch or execution.
