@@ -1,0 +1,453 @@
+{
+  "histories": 24,
+  "results": {
+    "no_late:0:0": {
+      "trace": [
+        [
+          "sprite",
+          0
+        ],
+        [
+          "audio",
+          3
+        ],
+        [
+          "result-request",
+          1
+        ],
+        [
+          "activate"
+        ],
+        [
+          "wait-five"
+        ],
+        [
+          "persist",
+          9999
+        ],
+        [
+          "scene",
+          0
+        ]
+      ],
+      "final_fens": 9999,
+      "requests": 1
+    },
+    "late_below_threshold:0:0": {
+      "trace": [
+        [
+          "sprite",
+          0
+        ],
+        [
+          "audio",
+          3
+        ],
+        [
+          "result-request",
+          1
+        ],
+        [
+          "activate"
+        ],
+        [
+          "wait-five"
+        ],
+        [
+          "persist",
+          10000
+        ],
+        [
+          "scene",
+          1
+        ]
+      ],
+      "final_fens": 10000,
+      "requests": 1
+    },
+    "late_threshold:0:0": {
+      "trace": [
+        [
+          "sprite",
+          0
+        ],
+        [
+          "audio",
+          3
+        ],
+        [
+          "result-request",
+          1
+        ],
+        [
+          "activate"
+        ],
+        [
+          "wait-five"
+        ],
+        [
+          "audio",
+          1
+        ],
+        [
+          "sprite",
+          1
+        ],
+        [
+          "result-request",
+          2
+        ],
+        [
+          "activate"
+        ],
+        [
+          "wait-five"
+        ],
+        [
+          "persist",
+          10000
+        ],
+        [
+          "scene",
+          1
+        ],
+        [
+          "persist",
+          10000
+        ],
+        [
+          "scene",
+          1
+        ]
+      ],
+      "final_fens": 10000,
+      "requests": 2
+    },
+    "no_late:0:1": {
+      "trace": [
+        [
+          "sprite",
+          1
+        ],
+        [
+          "audio",
+          0
+        ],
+        [
+          "result-request",
+          1
+        ],
+        [
+          "activate"
+        ],
+        [
+          "wait-five"
+        ],
+        [
+          "persist",
+          9999
+        ],
+        [
+          "scene",
+          0
+        ]
+      ],
+      "final_fens": 9999,
+      "requests": 1
+    },
+    "late_below_threshold:0:1": {
+      "trace": [
+        [
+          "sprite",
+          1
+        ],
+        [
+          "audio",
+          0
+        ],
+        [
+          "result-request",
+          1
+        ],
+        [
+          "activate"
+        ],
+        [
+          "wait-five"
+        ],
+        [
+          "persist",
+          10000
+        ],
+        [
+          "scene",
+          1
+        ]
+      ],
+      "final_fens": 10000,
+      "requests": 1
+    },
+    "late_threshold:0:1": {
+      "trace": [
+        [
+          "sprite",
+          1
+        ],
+        [
+          "audio",
+          0
+        ],
+        [
+          "result-request",
+          1
+        ],
+        [
+          "activate"
+        ],
+        [
+          "wait-five"
+        ],
+        [
+          "sprite",
+          0
+        ],
+        [
+          "audio",
+          2
+        ],
+        [
+          "result-request",
+          2
+        ],
+        [
+          "activate"
+        ],
+        [
+          "wait-five"
+        ],
+        [
+          "persist",
+          10000
+        ],
+        [
+          "scene",
+          1
+        ],
+        [
+          "persist",
+          10000
+        ],
+        [
+          "scene",
+          1
+        ]
+      ],
+      "final_fens": 10000,
+      "requests": 2
+    },
+    "no_late:1:0": {
+      "trace": [
+        [
+          "sprite",
+          0
+        ],
+        [
+          "audio",
+          3
+        ],
+        [
+          "result-request",
+          1
+        ],
+        [
+          "activate"
+        ],
+        [
+          "wait-five"
+        ],
+        [
+          "persist",
+          9999
+        ],
+        [
+          "scene",
+          0
+        ]
+      ],
+      "final_fens": 9999,
+      "requests": 1
+    },
+    "late_below_threshold:1:0": {
+      "trace": [
+        [
+          "sprite",
+          0
+        ],
+        [
+          "audio",
+          3
+        ],
+        [
+          "result-request",
+          1
+        ],
+        [
+          "activate"
+        ],
+        [
+          "wait-five"
+        ],
+        [
+          "persist",
+          10000
+        ],
+        [
+          "scene",
+          1
+        ]
+      ],
+      "final_fens": 10000,
+      "requests": 1
+    },
+    "late_threshold:1:0": {
+      "trace": [
+        [
+          "sprite",
+          0
+        ],
+        [
+          "audio",
+          3
+        ],
+        [
+          "result-request",
+          1
+        ],
+        [
+          "activate"
+        ],
+        [
+          "wait-five"
+        ],
+        [
+          "persist",
+          10000
+        ],
+        [
+          "scene",
+          1
+        ]
+      ],
+      "final_fens": 10000,
+      "requests": 1
+    },
+    "no_late:1:1": {
+      "trace": [
+        [
+          "sprite",
+          1
+        ],
+        [
+          "audio",
+          0
+        ],
+        [
+          "result-request",
+          1
+        ],
+        [
+          "activate"
+        ],
+        [
+          "wait-five"
+        ],
+        [
+          "persist",
+          9999
+        ],
+        [
+          "scene",
+          0
+        ]
+      ],
+      "final_fens": 9999,
+      "requests": 1
+    },
+    "late_below_threshold:1:1": {
+      "trace": [
+        [
+          "sprite",
+          1
+        ],
+        [
+          "audio",
+          0
+        ],
+        [
+          "result-request",
+          1
+        ],
+        [
+          "activate"
+        ],
+        [
+          "wait-five"
+        ],
+        [
+          "persist",
+          10000
+        ],
+        [
+          "scene",
+          1
+        ]
+      ],
+      "final_fens": 10000,
+      "requests": 1
+    },
+    "late_threshold:1:1": {
+      "trace": [
+        [
+          "sprite",
+          1
+        ],
+        [
+          "audio",
+          0
+        ],
+        [
+          "result-request",
+          1
+        ],
+        [
+          "activate"
+        ],
+        [
+          "wait-five"
+        ],
+        [
+          "persist",
+          10000
+        ],
+        [
+          "scene",
+          1
+        ]
+      ],
+      "final_fens": 10000,
+      "requests": 1
+    }
+  },
+  "actual_engine_or_android": false,
+  "score_receipt_is_mock": true,
+  "source_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "source_native_window_identity_only_in_this_run": true,
+  "source_prior": "a9d7a338c69d4471f87d43f19c52a60f889b08f2",
+  "case_counts": {
+    "no_late": 8,
+    "late": 16,
+    "duplicate_result_request": 4,
+    "opposite_side_threshold_nonduplicate": 4,
+    "late_below_faction_threshold": 8
+  }
+}
