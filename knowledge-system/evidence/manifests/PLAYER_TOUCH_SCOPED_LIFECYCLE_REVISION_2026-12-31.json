@@ -1,0 +1,27 @@
+{
+  "schema": "cf-touch-lifecycle-host-r1",
+  "base_main": "b646772d8004bd74cb5d9bfddc9b1895f3adb25e",
+  "baseline_source_sha256": "e0186d53ef3b5908a45e9e07e6749e2922b47f29898205a269a603d6e9b10183",
+  "evidence": "authored_python_host_only",
+  "rerun": "python3 -B implementation/touch_lifecycle/verify.py",
+  "archived_reference": {
+    "histories": 2391,
+    "matched_after_revision": 2391
+  },
+  "old_stale_close_cleared_fresh_capture": 3,
+  "new_histories": {
+    "stale_lifecycle_permutations": 144,
+    "scene_rebind_histories": 6,
+    "raw_vs_contact_terminal_histories": 24,
+    "unobservable_origin_controls": 3
+  },
+  "source_assumptions": [
+    "single serialized producer session",
+    "acquisition-time verified immutable scene, widget generation, contact lifetime and route",
+    "consecutive transition/generation, no missing lifecycle handoff",
+    "complete snapshots only when genuinely available"
+  ],
+  "game_modified": false,
+  "android_input_observed": false,
+  "release_eligible": false
+}
