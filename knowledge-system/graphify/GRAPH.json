@@ -64,6 +64,20 @@
       "label": "Original controller ownership and mode architecture (static qualified map)",
       "path": "knowledge-system/vault/ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md",
       "evidence": "confirmed-static"
+    },
+    {
+      "id": "team_bot_behavior_20261231",
+      "kind": "finding",
+      "label": "TD team state transitions, sight and action ownership with controlled replay",
+      "path": "knowledge-system/vault/TEAM_BOT_BEHAVIOR_2026-12-31.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "team_bot_evidence_20261231",
+      "kind": "experiment",
+      "label": "Team behavior fixtures, Softonic scene inventory and modeled collider priorities",
+      "path": "knowledge-system/vault/TEAM_BOT_EVIDENCE_2026-12-31.md",
+      "evidence": "inferred"
     }
   ],
   "edges": [
@@ -126,6 +140,26 @@
       "from": "original_bot_architecture_20261231",
       "to": "local_packaging_control_20261231",
       "relation": "distinguishes-owner-runtime-report-from-static-claims"
+    },
+    {
+      "from": "team_bot_behavior_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "refines-team-state-and-action-predicates"
+    },
+    {
+      "from": "team_bot_behavior_20261231",
+      "to": "team_bot_evidence_20261231",
+      "relation": "documents-bounded-replay-and-geometry-limits-in"
+    },
+    {
+      "from": "team_bot_evidence_20261231",
+      "to": "team_bot_model_receipts_20261231",
+      "relation": "separates-method-replay-from-earlier-abstract-models"
+    },
+    {
+      "from": "team_bot_behavior_20261231",
+      "to": "local_packaging_control_20261231",
+      "relation": "distinguishes-playable-control-from-gameplay-telemetry"
     }
   ]
 }

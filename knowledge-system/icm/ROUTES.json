@@ -9,9 +9,19 @@
   ],
   "routes": [
     {
+      "topic": "team bot target loss GRais.type state exit fdis.sd se pl visibility collider waypoint recovery goji1 ammo player hitbox scoring replacement round cleanup evidence",
+      "files": [
+        "knowledge-system/vault/TEAM_BOT_BEHAVIOR_2026-12-31.md",
+        "knowledge-system/vault/TEAM_BOT_EVIDENCE_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "canonical original bot architecture mode routing GRais grAI dai state fields schedules perception movement action lifecycle ownership",
       "files": [
         "knowledge-system/vault/ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md",
+        "knowledge-system/vault/TEAM_BOT_BEHAVIOR_2026-12-31.md",
+        "knowledge-system/vault/TEAM_BOT_EVIDENCE_2026-12-31.md",
         "knowledge-system/vault/TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md",
         "knowledge-system/vault/LOCAL_PACKAGING_CONTROL_2026-12-31.md"
       ]
@@ -20,6 +30,8 @@
       "topic": "bot movement navigation pathfinding roaming",
       "files": [
         "knowledge-system/vault/ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md",
+        "knowledge-system/vault/TEAM_BOT_BEHAVIOR_2026-12-31.md",
+        "knowledge-system/vault/TEAM_BOT_EVIDENCE_2026-12-31.md",
         "knowledge-system/evidence/extracts/grAI_definition.txt",
         "knowledge-system/evidence/extracts/grAI_key_methods_arm.txt",
         "knowledge-system/vault/BOT_BEHAVIOR_REVIEW.md",
@@ -30,6 +42,8 @@
       "topic": "bot targeting shooting fire timing",
       "files": [
         "knowledge-system/vault/ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md",
+        "knowledge-system/vault/TEAM_BOT_BEHAVIOR_2026-12-31.md",
+        "knowledge-system/vault/TEAM_BOT_EVIDENCE_2026-12-31.md",
         "knowledge-system/evidence/extracts/grAI_key_methods_arm.txt",
         "knowledge-system/vault/BOT_PATCH_NOTES.md",
         "knowledge-system/vault/TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md"
@@ -39,6 +53,8 @@
       "topic": "team bot GRais decision cadence perception navigation interaction evidence lifecycle synthetic validation",
       "files": [
         "knowledge-system/vault/ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md",
+        "knowledge-system/vault/TEAM_BOT_BEHAVIOR_2026-12-31.md",
+        "knowledge-system/vault/TEAM_BOT_EVIDENCE_2026-12-31.md",
         "knowledge-system/vault/TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md",
         "knowledge-system/vault/INDEX.md",
         "knowledge-system/vault/TERMUX_APK_UPDATE_WORKFLOW.md"
