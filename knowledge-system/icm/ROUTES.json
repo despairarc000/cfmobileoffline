@@ -3,11 +3,22 @@
   "entrypoint": "AGENTS.md",
   "default": [
     "IDEA_PLAN.md",
+    "CURRENT_STATE.md",
     "TECHNICAL_PLAN.md",
     "knowledge-system/README.md",
     "knowledge-system/vault/INDEX.md"
   ],
   "routes": [
+    {
+      "topic": "current state main all branches advanced branch workflow project status phase guide six gameplay bugs consolidation lineage implementation archive old hourly",
+      "files": [
+        "CURRENT_STATE.md",
+        "knowledge-system/vault/ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md",
+        "knowledge-system/vault/BRANCH_CATALOG_2026-12-31.md",
+        "knowledge-system/vault/HISTORICAL_BRANCH_HANDOFF_2026-12-31.md",
+        "knowledge-system/vault/ISOLATED_REPAIR_SOURCE_AND_TRIAL_HANDOFF_2026-12-31.md"
+      ]
+    },
     {
       "topic": "isolated repair source trial handoff death guard timed scope ffa marker shrink TDM spawn input alternative local signing small patch release HOLD",
       "files": [

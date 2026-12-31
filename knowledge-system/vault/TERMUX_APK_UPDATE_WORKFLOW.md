@@ -12,9 +12,9 @@
 - Read-only runtime tracing and phone test reports: distinguish static findings from verified observations.
 - Adaptive AI architecture: **proposal only**, not implemented by existing parameter patches.
 
-## Current packaging-only gate (2026-12-31)
+## Current delivery gate (2026-12-31)
 
-The owner-reported [unsigned no-gameplay-change control receipt](LOCAL_PACKAGING_CONTROL_2026-12-31.md) records 162 matched payload entries on the exact older local base. Next is a separate signed packaging control, normal signature/alignment verification, and only separately authorized installation. The pinned control tool lives on a dedicated branch; do not treat the historical native modification workflow below as current permission to install, patch or change game behavior.
+The [unchanged-control record](LOCAL_PACKAGING_CONTROL_2026-12-31.md) contains an unsigned receipt matching all 162 retained non-signature payloads **and** a separate owner report that a signed control played a match. The owner also observed the deliberate zero-speed effect in a different diagnostic. Neither identifies a currently installed normal-speed rollback build or verifies a repair. Use the [isolated local-delivery decision](ISOLATED_LOCAL_DELIVERY_ADMISSION_2026-12-31.md): new gameplay trials remain **HOLD**. The general historical procedure below is not an instruction to rebuild, install or uninstall anything now. The owner keeps the original locally as `cf.apk`; `cf_original.apk` below is a historical name for an immutable base, not a required rename.
 
 ## Exact local patch/rebuild procedure
 

@@ -4,6 +4,8 @@
 
 This is the acceptance companion to the [single-match observation card](OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md), [state ownership contracts](ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md) and [issue index](ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md). Read one relevant row below after an observation; do not rerun every earlier replay. Selecting a *hypothesis* is not accepting its cause.
 
+**Later scoped revision:** The [timed-result lethal-credit revision](TEAM_LETHAL_CREDIT_TIMED_END_SCOPE_REVISION_2026-12-31.md) supersedes the narrow `c342c3e` candidate discussed below. The revised authored guard passed its scoped host cases; the full original receiver/score path was not rerun. Both records remain **HOLD** for a phone trial. See the [current trial handoff](ISOLATED_REPAIR_SOURCE_AND_TRIAL_HANDOFF_2026-12-31.md).
+
 **Triage in one minute:** AI irregularity → stale wait vs existing path; visual “off” → name the mismatch; streak missing → verify the selected emitter; death → name whether motion, credit or retirement is wrong; spawn → distinguish timing, marker choice and identity; multitouch → identify which action stops on second press, drag or lift. No observation supplied for one row blocks only that row, not the others.
 
 ## Baselines are not interchangeable

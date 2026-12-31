@@ -61,7 +61,7 @@ Exact original seam context is already recorded in [team callback audit](TEAM_DE
 
 ## 4. Authored synthetic evidence-classification challenge
 
-[Machine receipt](../evidence/manifests/TEAM_MOTION_OBSERVATION_ORACLE_2026-12-31.json). The isolated JavaScript checker at `research-models/team_motion_observation_oracle.js` remains solely on this design branch; it has no dependencies, actual telemetry collection, file access or game interface. Executed in V8 over authored events.
+[Machine receipt](../evidence/manifests/TEAM_MOTION_OBSERVATION_ORACLE_2026-12-31.json). The isolated JavaScript checker at [the pinned design branch](https://github.com/despairarc000/cfmobileoffline/blob/cb58f2c191acf88665a0883553cdb4cee473e58d/research-models/team_motion_observation_oracle.js) remains branch-only; it has no dependencies, actual telemetry collection, file access or game interface. Executed in V8 over authored events.
 
 **24/24 named classification cases pass.** The nominal fixture has a positively qualified admission and four distinct requests, separate motor accepted/animation applied/route-arrived/wait-completed receipts, independently sampled displacement and pose. Receipt PASS does not assert that any of these events happened in the game. The tests include:
 

@@ -1,5 +1,7 @@
 # Native vault index — main
 
+**Start here:** [Project status and six bugs](../../CURRENT_STATE.md) · [Advanced bot lineage](ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md) · [Branch catalog](BRANCH_CATALOG_2026-12-31.md) · [Historical handoff](HISTORICAL_BRANCH_HANDOFF_2026-12-31.md).
+
 All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`.
 
 - [App system hierarchy](APP_SYSTEM_HIERARCHY_2026-12-31.md) covers the full script inventory, 14 systems, mode-specific owners and eight paths from menus to combat and round reset. Start here for cross-system questions.

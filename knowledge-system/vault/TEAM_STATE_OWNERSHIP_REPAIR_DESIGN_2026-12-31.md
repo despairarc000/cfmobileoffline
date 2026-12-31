@@ -33,7 +33,7 @@ Proposed partial ordering: authenticate scope, inspect independent manager bound
 
 ## What the new experiments establish
 
-New authored dependency-free JavaScript contract model, `research-models/team_state_ownership_contract.js` on this design branch, run twice in a V8 isolate with identical result JSON. Reproduce with a compatible Node/JS runtime; the script imports nothing and does not read original files. [Receipt](../evidence/manifests/TEAM_STATE_OWNERSHIP_DESIGN_MODEL_2026-12-31.json).
+New authored dependency-free JavaScript contract model, [pinned team state-ownership model](https://github.com/despairarc000/cfmobileoffline/blob/9cb8e9c74d88fbe4cbb0464b52a744bbcb634290/research-models/team_state_ownership_contract.js) on the original design branch, run twice in a V8 isolate with identical result JSON. Reproduce with a compatible Node/JS runtime; the script imports nothing and does not read original files. [Receipt](../evidence/manifests/TEAM_STATE_OWNERSHIP_DESIGN_MODEL_2026-12-31.json).
 
 **Candidate:** 15/15 named scenario families passed (stable travel→wait→next route; old route reset; cancellation request; timeout/uncertain terminal; late duplicate; wrong scope/generation/epoch; hold and matured wait; death/round; engine link; skipped and duplicate admissions; proximity/receipt freshness; partial application; stale rebinding; partial hold+independent terminal; rejected start). **48/48** bounded additional histories passed (three terminal outcomes × proved/unproved × before/after route reset × zero-to-three intervening observations). The latter checks include repeated delivery, physical reservation bound, no stale advance and independent current wait progression after valid proof.
 

@@ -603,6 +603,34 @@
       "label": "12 exact nonzero scope pairs + 28 matched pairs + 12 authored mutants",
       "path": "knowledge-system/evidence/manifests/TEAM_LETHAL_CREDIT_TIMED_END_SCOPE_REVISION_2026-12-31.json",
       "evidence": "synthetic-authored-wrapper-guard-only-not-original-runtime"
+    },
+    {
+      "id": "cf_current_state_20261231",
+      "kind": "index",
+      "label": "Current project state: scope and next evidence by bug",
+      "path": "CURRENT_STATE.md",
+      "evidence": "repository-readback; underlying evidence tier retained in linked record"
+    },
+    {
+      "id": "cf_branch_catalog_20261231",
+      "kind": "index",
+      "label": "All remote branch pins and dispositions at the inspection baseline",
+      "path": "knowledge-system/vault/BRANCH_CATALOG_2026-12-31.md",
+      "evidence": "repository-readback; underlying evidence tier retained in linked record"
+    },
+    {
+      "id": "cf_advanced_lineage_20261231",
+      "kind": "index",
+      "label": "Advanced policy prototypes, host proof and missing game evidence",
+      "path": "knowledge-system/vault/ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md",
+      "evidence": "repository-readback; underlying evidence tier retained in linked record"
+    },
+    {
+      "id": "cf_history_20261231",
+      "kind": "index",
+      "label": "Historical native vs portable research, local patch workflow and controls",
+      "path": "knowledge-system/vault/HISTORICAL_BRANCH_HANDOFF_2026-12-31.md",
+      "evidence": "repository-readback; underlying evidence tier retained in linked record"
     }
   ],
   "edges": [
@@ -1600,6 +1628,31 @@
       "from": "isolated_repair_source_trial_handoff_20261231",
       "to": "team_lethal_credit_timed_scope_revision_20261231",
       "relation": "integrates-isolated-source-and-readiness"
+    },
+    {
+      "from": "cf_current_state_20261231",
+      "to": "cf_branch_catalog_20261231",
+      "relation": "indexes-branch-snapshot"
+    },
+    {
+      "from": "cf_current_state_20261231",
+      "to": "cf_advanced_lineage_20261231",
+      "relation": "distinguishes-host-from-game"
+    },
+    {
+      "from": "cf_current_state_20261231",
+      "to": "cf_history_20261231",
+      "relation": "separates-history-from-current"
+    },
+    {
+      "from": "cf_current_state_20261231",
+      "to": "isolated_repair_source_trial_handoff_20261231",
+      "relation": "preserves-trial-hold"
+    },
+    {
+      "from": "cf_advanced_lineage_20261231",
+      "to": "team_bot_dynamic_design_review_20261231",
+      "relation": "qualifies-design-with-host-evidence"
     }
   ]
 }

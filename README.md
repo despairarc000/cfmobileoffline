@@ -1,18 +1,20 @@
-> **Current layout (2026-10-18):** All findings, historical patch documentation, recovered extracts, source-evidence records, Graphify relationships and ICM routes are under `knowledge-system/`. `implementation/` is reserved and contains documentation only. Version 3 additionally retains its four unchanged raw recovered artifacts under `source-evidence/raw/`. The top-level `knowledge-system/evidence/extracts/`, `knowledge-system/vault/`, and `knowledge-system/evidence/` directories were migrated. See `knowledge-system/README.md` for authoritative paths.
+# CrossFire Mobile Offline
 
-# CrossFire Mobile Offline — clean documentation foundation
+**Start here:** [Current state and six gameplay bugs](CURRENT_STATE.md) · [Where the advanced AI lives](knowledge-system/vault/ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md) · [All 77 side branches, pinned and classified](knowledge-system/vault/BRANCH_CATALOG_2026-12-31.md) · [Earlier implementation work](knowledge-system/vault/HISTORICAL_BRANCH_HANDOFF_2026-12-31.md).
+
+`main` is the shared entry point for findings and decisions. It is not a combined APK or one merged gameplay implementation.
 
 `main` is the project’s documentation-only backup and return point. It preserves the shared bot vision, knowledge-system navigation, curated evidence conventions, and research documentation. It is not an implementation branch.
 
 When starting a new AI approach, branch from `main`. The new branch inherits the documentation and knowledge system but begins with an empty `TECHNICAL_PLAN.md` and empty `implementation/` directory. The branch author then reviews the evidence, chooses an architecture, writes the plan, and creates editable working copies only after the design is justified.
 
-The current Codex branch is [`version3/implementation3`](https://github.com/despairarc000/cfmobileoffline/tree/version3/implementation3). It is one approach, not a permanent definition of the project. Other agents or future approaches should use separate branches from `main` rather than modifying the backup point.
+The historical Version 3 Codex approach is [`version3/implementation3`](https://github.com/despairarc000/cfmobileoffline/tree/version3/implementation3). It is one approach, not a permanent definition of the project. Other agents or future approaches should use separate branches from `main` rather than modifying the backup point.
 
-This private repository contains static-analysis notes and reversible patch documentation for an offline Unity/IL2CPP Android build. The focus is the `grAI` bot behavior: movement, target selection, aiming, firing, and coroutine state transitions.
+This private repository contains static-analysis notes and reversible patch documentation for an offline Unity/IL2CPP Android build. The initial experiments studied `grAI`; current work distinguishes ordinary team `TD`/`GRais`, FFA `GR`/`grAI`, melee `dz`/`dai`, and the player input and presentation systems. Do not treat the old grAI parameter experiments below as current team AI.
 
 The repository intentionally does **not** contain the original or patched APK, signing keystore, credentials, or private Google Drive material. The APK is approximately 1 GB and should be transferred privately when needed. Native binaries and full IL2CPP dumps remain on the appropriate approach branch or local evidence workspace, not on this backup point.
 
-The initial experimental patch is documented in [`knowledge-system/vault/BOT_PATCH_NOTES.md`](knowledge-system/vault/BOT_PATCH_NOTES.md). It changes two values in a copy of `libil2cpp.so`: the fire-timing increment from `0.35` to `0.15`, and the random destination radius from `30.0` to `12.0`. These changes are unvalidated until tested on an Android device.
+The historical initial parameter patch is documented in [`knowledge-system/vault/BOT_PATCH_NOTES.md`](knowledge-system/vault/BOT_PATCH_NOTES.md). It changes two values in a copy of `libil2cpp.so`: the fire-timing increment from `0.35` to `0.15`, and the random destination radius from `30.0` to `12.0`. These changes are unvalidated until tested on an Android device.
 
 ## Analysis files
 
