@@ -1,3 +1,7 @@
+# Analysis branch
+This is a documentation-only research branch derived from main.
+Scope and workflow: `TECHNICAL_PLAN.md`; retain `IDEA_PLAN.md`, `knowledge-system/AGENTS.md`, scoped instructions, and all provenance. No software changes, APK, raw assets, tests requiring app/device access, or main edits. Commit/read back the plan before authoring the observation protocol.
+
 # CrossFire Mobile Offline — main branch entry point
 
 `main` is the protected documentation backup, return point, and clean branch source. Documentation and knowledge-system updates may be pushed here. Implementation code, working copies, technical plans, APK patchers, native modifications, and generated gameplay artifacts must not be pushed to `main`.
