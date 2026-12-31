@@ -1,0 +1,2 @@
+# Temporary diagnostic implementation scope
+Publish only original authored source, fixed recipe, synthetic tests and evidence. No actual owner vendor library, APK, generated candidate, private key, data, credentials, installation, or device control. Preserve old Phase2 and main, use exact owner original only, no stacking. No external protected downloads, auth/DRM/security changes, forced weapon swap, or physical jump logic. Evidence remains host-only pending owner-local testing.
