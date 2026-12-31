@@ -316,6 +316,13 @@
       "label": "Original state ownership and verification contracts (analysis-only continuation)",
       "path": "knowledge-system/vault/ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md",
       "evidence": "integrated-bounded-static-derived-archived-findings-without-new-runtime"
+    },
+    {
+      "id": "owner_single_match_observation_card_20261231",
+      "kind": "document",
+      "label": "Owner single-match observation card (proposed, not executed)",
+      "path": "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md",
+      "evidence": "proposed"
     }
   ],
   "edges": [
@@ -833,6 +840,21 @@
       "from": "original_state_ownership_verification_20261231",
       "to": "original_bot_visual_binding_coverage_20261231",
       "relation": "integrates-scoped-research"
+    },
+    {
+      "from": "original_state_ownership_verification_20261231",
+      "to": "owner_single_match_observation_card_20261231",
+      "relation": "proposed-owner-observation-route"
+    },
+    {
+      "from": "owner_single_match_observation_card_20261231",
+      "to": "cross_mode_state_ownership_oracles_20261231",
+      "relation": "mode-specific-interpretation"
+    },
+    {
+      "from": "owner_single_match_observation_card_20261231",
+      "to": "original_bot_visual_binding_coverage_20261231",
+      "relation": "effect-observation-and-cause-boundary"
     }
   ]
 }
