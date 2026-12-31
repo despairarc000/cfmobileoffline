@@ -1,0 +1,3 @@
+# Input candidate eligibility
+
+Check existing source for look-pad listener/receiver selection, pressed-state consumers, release and drag ownership, and disable/reset handling. Test narrow existing source contracts if required. Compare possible minimal EndDrag/PointerUp correction and pointer filtering against original paths; do not silently discard drag or early-release behavior. Require exact original identity and reproducible host tests for any repair proposal. If safe admission cannot be established, document precise missing authority and smallest next observation; no implementation by default.
