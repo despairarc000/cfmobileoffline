@@ -106,6 +106,20 @@
       "label": "Team death-system evidence, host receipts and proposed native acceptance gates (no device fix)",
       "path": "knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md",
       "evidence": "inferred"
+    },
+    {
+      "id": "original_equipment_progression_20261231",
+      "kind": "finding",
+      "label": "Original player/bot equipment, inventory and rank ownership",
+      "path": "knowledge-system/vault/ORIGINAL_EQUIPMENT_AND_PROGRESSION_2026-12-31.md",
+      "evidence": "original-declarations-native-static-serialized-and-bounded-host-replay"
+    },
+    {
+      "id": "loadout_rank_host_replay_20261231",
+      "kind": "experiment",
+      "label": "Seven-by-four loadout and sampled rank; bounded original ARM host calls",
+      "path": "knowledge-system/vault/ORIGINAL_LOADOUT_AND_RANK_REPLAY_2026-12-31.md",
+      "evidence": "original-arm32-host-replay-not-android"
     }
   ],
   "edges": [
@@ -268,6 +282,21 @@
       "from": "team_bot_death_system_20261231",
       "to": "local_packaging_control_20261231",
       "relation": "requires-device-death-verification"
+    },
+    {
+      "from": "original_equipment_progression_20261231",
+      "to": "loadout_rank_host_replay_20261231",
+      "relation": "substantiates-slot-and-rank-logic"
+    },
+    {
+      "from": "original_equipment_progression_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "distinguishes-player-loadout-from-bot-registries"
+    },
+    {
+      "from": "original_equipment_progression_20261231",
+      "to": "team_bot_death_system_20261231",
+      "relation": "separates-health-score-and-persistent-rank"
     }
   ]
 }

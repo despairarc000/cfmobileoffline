@@ -127,6 +127,14 @@
         "knowledge-system/vault/LOCAL_PACKAGING_CONTROL_2026-12-31.md",
         "knowledge-system/vault/TERMUX_APK_UPDATE_WORKFLOW.md"
       ]
+    },
+    {
+      "topic": "original equipment items player inventory loadout banks bgs1 itemss loadout restore selected item appearance itemli bbg itejson prices progression rewards rank score catch-up no save Android proof",
+      "files": [
+        "knowledge-system/vault/ORIGINAL_EQUIPMENT_AND_PROGRESSION_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_LOADOUT_AND_RANK_REPLAY_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md"
+      ]
     }
   ]
 }
