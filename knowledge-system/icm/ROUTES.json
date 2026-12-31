@@ -330,6 +330,16 @@
         "knowledge-system/evidence/diagnostics/TEAM_DECISION_CALLBACK_REPLAY_2026-12-31.md",
         "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md"
       ]
+    },
+    {
+      "topic": "team wait motor ownership repair design qualified token reservation generation hold terminal coherent locomotion intent synthetic alternatives No-Go",
+      "files": [
+        "knowledge-system/vault/TEAM_STATE_OWNERSHIP_REPAIR_DESIGN_2026-12-31.md",
+        "knowledge-system/evidence/manifests/TEAM_STATE_OWNERSHIP_DESIGN_MODEL_2026-12-31.json",
+        "knowledge-system/vault/TEAM_STATE_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/vault/TEAM_DECISION_CALLBACK_2026-12-31.md",
+        "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md"
+      ]
     }
   ]
 }

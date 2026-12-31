@@ -330,6 +330,20 @@
       "label": "Owner single-match observation card (proposed, not executed)",
       "path": "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md",
       "evidence": "proposed"
+    },
+    {
+      "id": "team_state_repair_design_20261231",
+      "kind": "proposal",
+      "label": "Team route wait and motion ownership repair contract — proposed",
+      "path": "knowledge-system/vault/TEAM_STATE_OWNERSHIP_REPAIR_DESIGN_2026-12-31.md",
+      "evidence": "proposed-and-authored-synthetic-model-only"
+    },
+    {
+      "id": "team_state_repair_model_20261231",
+      "kind": "experiment",
+      "label": "Synthetic ownership design variants and receipt",
+      "path": "knowledge-system/evidence/manifests/TEAM_STATE_OWNERSHIP_DESIGN_MODEL_2026-12-31.json",
+      "evidence": "authored-js-synthetic-no-original-native-or-android"
     }
   ],
   "edges": [
@@ -882,6 +896,26 @@
       "from": "owner_single_match_observation_card_20261231",
       "to": "original_bot_visual_binding_coverage_20261231",
       "relation": "effect-observation-and-cause-boundary"
+    },
+    {
+      "from": "team_state_ownership_20261231",
+      "to": "team_state_repair_design_20261231",
+      "relation": "motivates-proposed-state-ownership-contract"
+    },
+    {
+      "from": "team_state_repair_design_20261231",
+      "to": "team_state_repair_model_20261231",
+      "relation": "synthetically-checked-by"
+    },
+    {
+      "from": "team_state_repair_design_20261231",
+      "to": "team_decision_callback_20261231",
+      "relation": "addresses-wait-overlap-design-only"
+    },
+    {
+      "from": "team_state_repair_design_20261231",
+      "to": "team_navigation_motor_order_20261231",
+      "relation": "addresses-motor-writer-disagreement-design-only"
     }
   ]
 }
