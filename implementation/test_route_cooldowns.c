@@ -1,13 +1,26 @@
 /* Host only. Construct every history via the public ABI, including every
  * successful completion and failure. Never seed or edit the retry table. */
 #include "phase4_callable_abi.h"
-#include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
+/* The native executable and the independent ARM caller use the same tests.
+ * Only the dispatcher and reporting differ. */
+#ifdef ROUTE_FREESTANDING
+static p4_call_fn dispatch;
+static uint32_t *failed_line;
+#define CHECK(expr) do { if (!(expr)) { *failed_line=__LINE__; __builtin_trap(); } } while (0)
+#else
+#include <stdio.h>
+#include <stdlib.h>
+#define dispatch p4_call_v1
 #define CHECK(expr) do { if (!(expr)) { \
     fprintf(stderr, "line %d: %s\n", __LINE__, #expr); exit(1); \
 } } while (0)
+#endif
+
+enum { RECORD_BYTES=40, MAX_STEPS=20000 };
+static uint8_t *trace;
+static uint32_t calls, steps;
 
 typedef struct {
     pc_port port;
@@ -33,7 +46,9 @@ static p4_request request(fixture *f, p4_operation op) {
 
 static p4_response call(p4_request q) {
     p4_response r;
-    CHECK(p4_call_v1(&q, &r) == P4_OK);
+    CHECK(dispatch(&q, &r) == P4_OK);
+    CHECK(r.version==P4_ABI_VERSION && r.size==sizeof r);
+    ++calls;
     return r;
 }
 
@@ -52,6 +67,29 @@ static void put32(uint8_t *p, uint32_t n) {
 static void put64(uint8_t *p, uint64_t n) {
     put32(p, (uint32_t)n);
     put32(p+4, (uint32_t)(n >> 32));
+}
+
+/* Compare logical decisions, never native struct padding or pointers. */
+static void record_step(int64_t now, const pco_step_result *r) {
+    CHECK(steps<MAX_STEPS && now>=0 && now<=UINT32_MAX);
+    const pc_offer *o=&r->offer;
+    if (r->offered) {
+        pc_scope s=o->token.owner;
+        CHECK(s.scene==self.scene && s.round==self.round && s.slot==self.slot &&
+              s.birth==self.birth && s.epoch==self.epoch);
+        CHECK(o->at==now && o->token.serial!=0);
+    }
+    if (trace) {
+        uint8_t *p=trace+steps*RECORD_BYTES;
+        put32(p, (uint32_t)now);
+        put32(p+4, r->offered ? (uint32_t)o->goal.kind : UINT32_MAX);
+        put32(p+8, r->offered ? o->goal.cue.id : 0);
+        put32(p+12, r->offered ? o->goal.cue.surface : 0);
+        put64(p+16, r->offered ? o->token.serial : 0);
+        put64(p+24, r->offered ? (uint64_t)o->evidence_at : 0);
+        put64(p+32, r->offered ? o->encounter : 0);
+    }
+    ++steps;
 }
 
 /* A fresh, complete, single-route grant independent of the scan. */
@@ -94,6 +132,7 @@ static pco_step_result step(fixture *f, int64_t now, pc_cue cue, pco_kind scan, 
     q.route_bytes=sizeof route;
     pco_step_result r=call(q).step;
     CHECK(r.routes_valid && r.observation==expected);
+    record_step(now, &r);
     if (r.offered && (r.offer.goal.kind==PC_ROAM || r.offer.goal.kind==PC_INSPECT)) {
         CHECK(r.offer.goal.cue.id==cue.id && r.offer.goal.cue.surface==cue.surface);
     }
@@ -136,8 +175,11 @@ static void long_session(void) {
     pco_step_result urgent=step(&f,258000,next,PCO_UNKNOWN,true);
     if (baseline) CHECK(!urgent.offered);
     else CHECK(finish(&f,urgent,false)==PC_RECOVER);
-    printf("roam=%u/256 sight=%s,%s urgent=%s\n", moved,pc_kind_name(first),
-           pc_kind_name(second),urgent.offered ? pc_kind_name(urgent.offer.goal.kind) : "none");
+    CHECK(moved==(baseline ? PC_FAILURE_CAP : 256));
+#ifndef ROUTE_FREESTANDING
+    if (!trace) printf("roam=%u/256 sight=%s,%s urgent=%s\n", moved,pc_kind_name(first),
+                       pc_kind_name(second),urgent.offered ? pc_kind_name(urgent.offer.goal.kind) : "none");
+#endif
 }
 
 static void deadlines(void) {
@@ -219,15 +261,93 @@ static void bursts(void) {
     }
 }
 
-int main(int argc, char **argv) {
-    baseline=argc==2 && !strcmp(argv[1],"--baseline");
-    CHECK(argc==1 || baseline);
+/* The actor stays alive. Even the same surface can be issued again, so only
+ * the offer serial separates a stale receipt from a current one. */
+static void reject_old_receipts(fixture *f, pc_offer old) {
+    static const pc_receipt_kind kinds[]={PC_ACK,PC_PROGRESS,PC_DONE,PC_FAILED,PC_RELEASED};
+    for (unsigned port_only=0; port_only<2; ++port_only) {
+        for (size_t i=0; i<sizeof kinds/sizeof kinds[0]; ++i) {
+            p4_request q=request(f,port_only ? P4_PORT_RECEIPT : P4_POLICY_RECEIPT);
+            q.receipt=(pc_receipt){.token=old.token, .kind=kinds[i], .at=f->now,
+                .route=old.goal.cue, .along_mm=100, .quiet=true};
+            CHECK(call(q).value==PC_IGNORED);
+        }
+    }
+}
+
+static void late_route(bool same_destination) {
+    fixture f;
+    start(&f);
+    pc_cue initial={41,1}, next={same_destination ? 41u : 42u,1};
+    pco_step_result old=step(&f,0,initial,PCO_UNKNOWN,false);
+    CHECK(old.offered && old.offer.goal.kind==PC_ROAM);
+    CHECK(send_receipt(&f,old.offer,PC_ACK,false)==PC_ACCEPTED);
+    CHECK(send_receipt(&f,old.offer,PC_DONE,false)==PC_COMPLETED);
+    CHECK(!step(&f,600,next,PCO_UNKNOWN,false).offered);
+    CHECK(send_receipt(&f,old.offer,PC_RELEASED,true)==PC_OBSOLETE);
+
+    pco_step_result now=step(&f,601,next,PCO_UNKNOWN,false);
+    CHECK(now.offered && now.offer.goal.kind==PC_ROAM);
+    CHECK(old.offer.token.serial!=now.offer.token.serial);
+    reject_old_receipts(&f,old.offer);
+    CHECK(send_receipt(&f,now.offer,PC_ACK,false)==PC_ACCEPTED);
+    CHECK(!step(&f,650,next,PCO_UNKNOWN,false).offered);
+    reject_old_receipts(&f,old.offer);
+    p4_request progress=request(&f,P4_POLICY_RECEIPT);
+    progress.receipt=(pc_receipt){.token=now.offer.token, .kind=PC_PROGRESS,
+        .at=f.now, .route=next, .along_mm=100};
+    CHECK(call(progress).value==PC_ADVANCED);
+    CHECK(send_receipt(&f,now.offer,PC_DONE,false)==PC_COMPLETED);
+    reject_old_receipts(&f,old.offer);
+    CHECK(send_receipt(&f,now.offer,PC_RELEASED,true)==PC_OBSOLETE);
+    CHECK(travel(&f,1250,next.id,false)==PC_ROAM);
+}
+
+static void suite(void) {
+    calls=steps=0;
     long_session();
     deadlines();
     failures();
     inspection();
     release_required();
     bursts();
-    puts("PASS route history, cooldowns, failure budgets, inspection, quiet release and bursts");
+    late_route(true);
+    late_route(false);
+}
+
+#ifdef ROUTE_FREESTANDING
+/* Result header is four little-endian words, followed by the decisions. */
+uint32_t route_entry(p4_call_fn fn, uint32_t *out, uint32_t old, uint32_t bytes) {
+    if (bytes<16+RECORD_BYTES*MAX_STEPS) return 1;
+    dispatch=fn;
+    baseline=old!=0;
+    failed_line=out;
+    *failed_line=0;
+    trace=(uint8_t *)(out+4);
+    suite();
+    out[1]=calls;
+    out[2]=steps;
+    out[3]=RECORD_BYTES;
     return 0;
 }
+#else
+int main(int argc, char **argv) {
+    baseline=argc>1 && !strcmp(argv[1],"--baseline");
+    int arg=baseline ? 2 : 1;
+    if (argc==arg+1 && !strcmp(argv[arg],"--trace")) {
+        trace=malloc(MAX_STEPS*RECORD_BYTES);
+        CHECK(trace!=NULL);
+    } else CHECK(argc==arg);
+    suite();
+    if (trace) {
+        uint8_t header[16]={0};
+        put32(header+4,calls);
+        put32(header+8,steps);
+        put32(header+12,RECORD_BYTES);
+        CHECK(fwrite(header,1,sizeof header,stdout)==sizeof header);
+        CHECK(fwrite(trace,RECORD_BYTES,steps,stdout)==steps);
+        free(trace);
+    } else puts("PASS route history, cooldowns, failure budgets, inspection, release, bursts and late receipts");
+    return 0;
+}
+#endif
