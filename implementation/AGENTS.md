@@ -1,0 +1,2 @@
+# Implementation scope
+Original source and synthetic tests only; do not run the transformer on actual owner data from a shared/cloud environment. The private owner-local candidate is a debug diagnostic, not a gameplay patch; no native/APK artifact or credentials belong in Git. Preserve manifest/source hashes and stop on mismatches. Device packaging and installation need independent review and owner approval.
