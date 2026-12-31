@@ -1,0 +1,3 @@
+# Scope
+
+From the already-published initial/replacement provisional birth, observe both original controller and health Start entry, exact returned GameObject and normal terminal. At each step correlate component, incarnation/round, original frame and caller return. Validate both cached controller/health links at the second terminal. Distinguish late/early/missing/interrupted Start, mismatched roots and caches, duplicate callbacks, and stale/replaced lives. Never mint LIVE_READY or act on game; raw identity cannot prove actual registration or frame reuse after unwind. Check original narrow source hashes and bounded original-displacement ABI, flags and private-write constraints. No vendor bytes published.
