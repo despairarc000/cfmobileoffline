@@ -1,0 +1,32 @@
+{
+  "biases": [
+    "0x0",
+    "0x30000000"
+  ],
+  "counts": {
+    "actualStoreThenLateCallback": 4,
+    "dead_positive_preserved": 96,
+    "deathGuardIgnoresTimedEndOrUnknownLatch": 12,
+    "different_manager_preserved": 16,
+    "invalid_scope_fallback": 50,
+    "other_hit_unchanged": 224,
+    "sentinel_checks": 12,
+    "spawn_skip": 16,
+    "spawn_unchanged": 1008,
+    "two_hits_then_respawn_decisions": 16
+  },
+  "emulator": "Unicorn 2.1.4 ARM/A32",
+  "normalSlotsDisjoint": true,
+  "proofBoundary": "Exact local method slices, authored candidate words, supplied engine state. No device, caller frequency, in-game credit, score routine, final result or map load observed.",
+  "realAndroid": false,
+  "stationaryDeclaredCapacityConflicts": [
+    [
+      "stationary_guard",
+      "respawn_bl"
+    ],
+    [
+      "stationary_guard",
+      "respawn_gr"
+    ]
+  ]
+}
