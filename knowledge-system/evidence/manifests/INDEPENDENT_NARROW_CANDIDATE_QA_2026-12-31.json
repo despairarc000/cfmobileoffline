@@ -1,0 +1,69 @@
+{
+  "encoded_external_branches": {
+    "respawn_bl": [
+      [
+        14,
+        false,
+        5223760
+      ],
+      [
+        14,
+        false,
+        5224308
+      ]
+    ],
+    "respawn_gr": [
+      [
+        14,
+        false,
+        17308264
+      ]
+    ]
+  },
+  "manifest_exact": true,
+  "new_android": 0,
+  "new_native_executions": 0,
+  "original_bytes_independently_checked": false,
+  "payload_lengths": [
+    12,
+    400
+  ],
+  "previous_external_QA_counts": {
+    "actualStoreThenLateCallback": 4,
+    "dead_positive_preserved": 96,
+    "deathGuardIgnoresTimedEndOrUnknownLatch": 12,
+    "different_manager_preserved": 16,
+    "invalid_scope_fallback": 50,
+    "other_hit_unchanged": 224,
+    "sentinel_checks": 12,
+    "spawn_skip": 16,
+    "spawn_unchanged": 1008,
+    "two_hits_then_respawn_decisions": 16
+  },
+  "source_pins": [
+    "f9dee539fd719d62569073df411e701603b809a4",
+    "025df0260448dd7334dd7004d9cbadd8f666df6f",
+    "c3a1588a5b7e739460ffc1477836e7a1d21c6f13",
+    "852499604f5f54a9201536a35872e482db97fb83"
+  ],
+  "stationary_emitted_byte_conflicts": [],
+  "stationary_reserved_capacity_conflicts": [
+    [
+      "stationary_guard",
+      "respawn_gr"
+    ],
+    [
+      "stationary_guard",
+      "respawn_bl"
+    ]
+  ],
+  "base": "5e3756d572c3679337734c5bbffd4affbe9dc336",
+  "source_commit": "361f57c6518a9280c7e5aa097f6bc8089bcc2ad2",
+  "decisions": {
+    "tdm_existing_recipe": "verified_source_only_HOLD_runtime",
+    "ffa": "candidate_receipt_pending_independent_review",
+    "touch": "HOLD"
+  },
+  "touch_owner_source": "cf1b285854e7b2d66b0b7f4b0836d71d728193e5",
+  "scope": "authored-only audit; no original/device/patch"
+}

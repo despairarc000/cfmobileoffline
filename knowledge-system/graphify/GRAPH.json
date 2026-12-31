@@ -512,6 +512,20 @@
       "label": "44 synthetic lifetime receipt example cases, zero game passes",
       "path": "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_RECEIPT_ORACLE_2026-12-31.json",
       "evidence": "synthetic-receipt-example-only"
+    },
+    {
+      "id": "independent_narrow_candidate_qa_20261231",
+      "kind": "finding",
+      "label": "Independent narrow repair candidate QA and holds",
+      "path": "knowledge-system/vault/INDEPENDENT_NARROW_CANDIDATE_QA_2026-12-31.md",
+      "evidence": "authored source/recipe comparison and prior scoped evidence only"
+    },
+    {
+      "id": "independent_narrow_candidate_qa_20261231_receipt",
+      "kind": "evidence",
+      "label": "Authored manifest and layout recheck",
+      "path": "knowledge-system/evidence/manifests/INDEPENDENT_NARROW_CANDIDATE_QA_2026-12-31.json",
+      "evidence": "no original/native/device run"
     }
   ],
   "edges": [
@@ -1364,6 +1378,16 @@
       "from": "common_observation_receipt_envelope_20261231",
       "to": "character_lifetime_observation_receipt_20261231",
       "relation": "routes-scoped-evidence-contract"
+    },
+    {
+      "from": "independent_narrow_candidate_qa_20261231",
+      "to": "independent_narrow_candidate_qa_20261231_receipt",
+      "relation": "verified-authored-source"
+    },
+    {
+      "from": "independent_narrow_candidate_qa_20261231",
+      "to": "original_state_ownership_verification_20261231",
+      "relation": "conditional-candidate-admission"
     }
   ]
 }
