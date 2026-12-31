@@ -1,0 +1,29 @@
+{
+  "actual_android": false,
+  "counts": {
+    "before_first": 4,
+    "destroy_return": 4,
+    "during_wait": 4,
+    "elimination": 4,
+    "foreign_manager": 4,
+    "never": 4,
+    "pairs": 32,
+    "post_result_requests_omitted": 12,
+    "stock_preserved": 20,
+    "unknown2": 4,
+    "unknown255": 4
+  },
+  "iterator_state0_and_state1_original": true,
+  "real_scheduler_or_destruction": false,
+  "repeat_completion_original": true,
+  "replacement_body_executed": false,
+  "source_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "spawn_manifest_sha256": "7cf5a0a9e13c3874d43088305f3a1dcd15f44dff60746590746393841f7fbdf6",
+  "source_native_commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "candidate_commit": "f3e94fe119c63a3f72dfd44dc4bb66cc9f342f49",
+  "environment": "Python 3.12.16; Unicorn 2.1.4",
+  "interval": "0x59e3b8..0x59e7ec incl literals",
+  "stock_latch": "0x4fab6c..0x4fab74",
+  "paired_trajectories": 64,
+  "callback_order": "state0->supplied wait interval->state1->completed repeat; mocked engine; not match chronology"
+}
