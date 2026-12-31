@@ -1,0 +1,3 @@
+# One narrow correction
+
+The original binder does not preserve a manager argument in r0. Use source-mapped initial caller r10 (restored from the parent TD.chus frame), and confirm the original r0 aliases the appropriate stack word for each side. Require the existing current manager, selected slot, mode, initial round, root/pending checks. For replacement caller r0/r1 both contain the clone; no preserved manager register at that call is established. Fail closed for replacement. The prior witness branch is immutable. Verify original pinned ranges, exact displaced-site comparisons, and source-shaped caller fixtures. Mark all live actor authority false.
