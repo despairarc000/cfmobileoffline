@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "repository": "despairarc000/cfmobileoffline",
+  "source_commit": "4c9dd01938b7f3d1d16613884716859e4210be5b",
+  "fingerprint": "bda3273e825b03e7e3e553dc64cc0aecc2cdf2f0211dcffc318307efaeaec077",
+  "evidence_paths": [
+    "AGENTS.md",
+    "IDEA_PLAN.md",
+    "README.md",
+    "knowledge-system/README.md",
+    "knowledge-system/NATIVE_IL2CPP_PROJECT_CONTRACT.md",
+    "knowledge-system/icm/ROUTES.json",
+    "knowledge-system/vault/BOT_PATCH_NOTES.md",
+    "knowledge-system/vault/TERMUX_APK_UPDATE_WORKFLOW.md"
+  ],
+  "map_digest": "5bae2bb0875c9d9dacd990032b885ee2d907bd946261790bee0c7b15f949f5a4"
+}
