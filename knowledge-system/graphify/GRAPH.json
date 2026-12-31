@@ -99,6 +99,13 @@
       "label": "Owner-local exact ELF layout and unresolved exception-index ordering",
       "path": "knowledge-system/vault/OWNER_ELF_LAYOUT_2026-12-31.md",
       "evidence": "user-observation"
+    },
+    {
+      "id": "team_bot_death_system_20261231",
+      "kind": "finding",
+      "label": "Team death-system evidence, host receipts and proposed native acceptance gates (no device fix)",
+      "path": "knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md",
+      "evidence": "inferred"
     }
   ],
   "edges": [
@@ -231,6 +238,36 @@
       "from": "owner_elf_layout_20261231",
       "to": "local_packaging_control_20261231",
       "relation": "separates-original-elf-geometry-from-archive-signature-and-device-proof"
+    },
+    {
+      "from": "team_bot_death_system_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "inherits-mode-specific-lifetime-ownership"
+    },
+    {
+      "from": "team_bot_death_system_20261231",
+      "to": "team_bot_behavior_20261231",
+      "relation": "extends-death-boundary-and-round-acceptance"
+    },
+    {
+      "from": "team_bot_death_system_20261231",
+      "to": "team_bot_evidence_20261231",
+      "relation": "distinguishes-new-subset-replays-from-prior-fixtures"
+    },
+    {
+      "from": "team_bot_death_system_20261231",
+      "to": "team_bot_model_receipts_20261231",
+      "relation": "extends-with-new-lifecycle-composition-models"
+    },
+    {
+      "from": "team_bot_death_system_20261231",
+      "to": "team_bot_dynamic_design_review_20261231",
+      "relation": "qualifies-policy-ownership-and-quiescence"
+    },
+    {
+      "from": "team_bot_death_system_20261231",
+      "to": "local_packaging_control_20261231",
+      "relation": "requires-device-death-verification"
     }
   ]
 }
