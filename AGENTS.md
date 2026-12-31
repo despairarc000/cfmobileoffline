@@ -19,3 +19,7 @@ Immediately after branching, update the **new branch’s root `AGENTS.md`**. Its
 The new branch’s first work should be review, reverse engineering, research, and study. The branch owner then authors or revises `TECHNICAL_PLAN.md`. Only after the plan is supported or explicitly locked may the branch create `implementation/` and copy original files into it. Record hashes, provenance, expected behavior, rollback, and test status for every implementation change.
 
 Never rewrite `main`’s role to accommodate a branch-specific implementation. If a branch is abandoned, `main` remains the clean place from which to start again.
+
+## Branch-specific source experiment
+
+`work/team-lethal-credit-end-scope-revision-2026-12-31` is a source-only experimental correction lane. Prior pinned lethal-credit candidate c342c3e, original method evidence and independent QA 5d0a19a remain immutable. Review, plan, minimum exact latch check, authored generator/fixture tests, source identity receipts and independent review. Only authored candidate, manifest, tests and audit docs are allowed. No game files, original vendor content, device, APK, package adapter, release, hook deployment, credentials or changes to main. All live and packaging HOLD conditions remain.
