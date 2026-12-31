@@ -1,0 +1,411 @@
+{
+  "schema": "synthetic-character-lifetime-receipt-validation-v1",
+  "evidence": "synthetic receipts only; actual game not certified",
+  "cases": 44,
+  "counts": {
+    "PASS": 15,
+    "INCONCLUSIVE": 18,
+    "UNEXERCISED": 3,
+    "FAIL": 5,
+    "INVALID": 3
+  },
+  "actualGamePasses": 0,
+  "results": [
+    {
+      "case": "synthetic positive shape TDM_REPLACE",
+      "claim": "TDM_REPLACE",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "synthetic positive shape TDM_CLOSED_NO_REPLACE",
+      "claim": "TDM_CLOSED_NO_REPLACE",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "synthetic positive shape ELIM_INTERMEDIATE",
+      "claim": "ELIM_INTERMEDIATE",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "synthetic positive shape ELIM_TERMINAL",
+      "claim": "ELIM_TERMINAL",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "synthetic positive shape FFA_REACTIVATE",
+      "claim": "FFA_REACTIVATE",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "synthetic positive shape MELEE_REACTIVATE",
+      "claim": "MELEE_REACTIVATE",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "not a runtime receipt",
+      "claim": "TDM_REPLACE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "external provenance/order not independently authenticated by this checker",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "no old-life admission trigger in complete sampled episode",
+      "claim": "TDM_REPLACE",
+      "expected": "UNEXERCISED",
+      "shapeVerdict": "UNEXERCISED",
+      "reason": "covered history contains no death-admission trigger",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "duplicate retirement completion notice same effect remains one",
+      "claim": "TDM_REPLACE",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "additional distinct retirement effect is not a notice",
+      "claim": "TDM_REPLACE",
+      "expected": "FAIL",
+      "shapeVerdict": "FAIL",
+      "reason": "distinct old-life retirement completion effects",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "second manager request without outcome reconciliation",
+      "claim": "TDM_REPLACE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "a disposition request lacks independent completed or denied outcome",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "late effect receiver identity not proved",
+      "claim": "FFA_REACTIVATE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "late effect's actual receiver lifetime/order not corroborated",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "unknown absence is not unexercised",
+      "claim": "TDM_REPLACE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "death trigger absent and history incomplete",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "single retirement request is not removal",
+      "claim": "TDM_REPLACE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "retirement request or its observed completion missing",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "new birth not same as ready",
+      "claim": "FFA_REACTIVATE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "new birth occurrence and independent operational readiness not established",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "fresh actor merely reuses object identity",
+      "claim": "TDM_REPLACE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "object continuity contradicts expected fresh/retained lifecycle; no authorized identity inference",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "changing pointer is not retained-object permission",
+      "claim": "MELEE_REACTIVATE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "object continuity contradicts expected fresh/retained lifecycle; no authorized identity inference",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "retained pointer may be same and birth epoch distinct",
+      "claim": "MELEE_REACTIVATE",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "proven reused pointer only after old removal, still distinct birth/object",
+      "claim": "TDM_REPLACE",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "incomplete event stream cannot exclude duplicates",
+      "claim": "TDM_REPLACE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "incomplete observation coverage cannot prove no missing/duplicate event",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "same notice repeated unchanged is not repeated commit",
+      "claim": "TDM_REPLACE",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "contradictory reuse of event receipt ID",
+      "claim": "TDM_REPLACE",
+      "expected": "INVALID",
+      "shapeVerdict": "INVALID",
+      "reason": "conflicting same event receipt",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "actual duplicate distinct disposition effect",
+      "claim": "TDM_REPLACE",
+      "expected": "FAIL",
+      "shapeVerdict": "FAIL",
+      "reason": "multiple distinct committed effects for one disposition obligation",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "two real score effects remain visible",
+      "claim": "MELEE_REACTIVATE",
+      "expected": "FAIL",
+      "shapeVerdict": "FAIL",
+      "reason": "distinct committed fixture score effects for one old-life death obligation",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "actual late old-life mutation on fresh object",
+      "claim": "FFA_REACTIVATE",
+      "expected": "FAIL",
+      "shapeVerdict": "FAIL",
+      "reason": "confirmed old-life effect applied to authenticated new life",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "late work request without actual outcome",
+      "claim": "MELEE_REACTIVATE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "late cross-life action requested; outcome not observed",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "closed match no actual disposition opportunity",
+      "claim": "TDM_CLOSED_NO_REPLACE",
+      "expected": "UNEXERCISED",
+      "shapeVerdict": "UNEXERCISED",
+      "reason": "no observed late individual-disposition opportunity",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "actual new TDM admission after confirmed result admission",
+      "claim": "TDM_CLOSED_NO_REPLACE",
+      "expected": "FAIL",
+      "shapeVerdict": "FAIL",
+      "reason": "forbidden late individual admission observed after admitted result",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "request alone after result is not admitted or proven denied",
+      "claim": "TDM_CLOSED_NO_REPLACE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "a disposition request lacks independent completed or denied outcome",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "request after result with actual denied admission",
+      "claim": "TDM_CLOSED_NO_REPLACE",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "result request/panel not terminal scene",
+      "claim": "ELIM_TERMINAL",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "terminal persistence, original scene request and actual destination activation not jointly observed",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "intermediate cleanup not terminal evidence",
+      "claim": "ELIM_TERMINAL",
+      "expected": "UNEXERCISED",
+      "shapeVerdict": "UNEXERCISED",
+      "reason": "different elimination branch observed",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "absence of score cannot establish non-scoring rule",
+      "claim": "FFA_REACTIVATE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "independent score/ledger and presentation receipts missing",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "explicit FFA non-applicable rule observed",
+      "claim": "FFA_REACTIVATE",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "unproven gate not a non-scoring receipt",
+      "claim": "FFA_REACTIVATE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "unproven non-scoring applicability",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "late ingest reordered but authoritative seq unchanged",
+      "claim": "TDM_REPLACE",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "missing qualified new round receipt",
+      "claim": "ELIM_INTERMEDIATE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "new round scope receipt absent",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "same full birth key on distinct actor records",
+      "claim": "TDM_REPLACE",
+      "expected": "INVALID",
+      "shapeVerdict": "INVALID",
+      "reason": "distinct actor records reuse full life key",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "scope absent from actual attested observation",
+      "claim": "TDM_REPLACE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "current mode/rule/scene/manager/round not independently attested in fixture",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "typed committed event without actual positive observation",
+      "claim": "TDM_REPLACE",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "event labeled observed/completed without positive observation",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "new request not implied by pre-admitted request completing after result",
+      "claim": "TDM_REPLACE",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "whole-round operation incorrectly keyed to corpse",
+      "claim": "ELIM_INTERMEDIATE",
+      "expected": "INVALID",
+      "shapeVerdict": "INVALID",
+      "reason": "manager-only whole-round obligation must not use corpse identity",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "terminal scene request missing",
+      "claim": "ELIM_TERMINAL",
+      "expected": "INCONCLUSIVE",
+      "shapeVerdict": "INCONCLUSIVE",
+      "reason": "terminal persistence, original scene request and actual destination activation not jointly observed",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    },
+    {
+      "case": "late work positively cancelled rather than inferred from silence",
+      "claim": "MELEE_REACTIVATE",
+      "expected": "PASS",
+      "shapeVerdict": "PASS",
+      "reason": "synthetic fixture meets declared scoped observation shape only",
+      "actualGameVerdict": "INCONCLUSIVE",
+      "runtimeCertified": false
+    }
+  ]
+}
