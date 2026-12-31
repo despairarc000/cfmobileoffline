@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "scope": "authored_fictional_game_policy_only",
+  "original_game_runtime_tested": false,
+  "android_tested": false,
+  "upstream": "db49695aae299bf1b010af906fdc54944b93953d",
+  "plan_commit": "f2d56720cb9f9301efd4dce32d8051274965a80f",
+  "matrix": {
+    "cross_owner_histories": 160,
+    "legitimate_histories": 9,
+    "assertions_per_variant": 553,
+    "baseline": {
+      "cross_owner_failed": 140,
+      "legitimate_failed": 0,
+      "assertions_passed": 193
+    },
+    "candidate": {
+      "cross_owner_failed": 0,
+      "legitimate_failed": 0,
+      "assertions_passed": 553
+    },
+    "source_checks": [
+      "x86_64-gcc14.2.0-O2",
+      "x86_64-gcc14.2.0-ubsan",
+      "ARMv7-A32-unicorn-bias-0x900000",
+      "ARMv7-A32-unicorn-bias-0x1400000"
+    ]
+  },
+  "mutation_controls": {
+    "omitted_scene": 28,
+    "omitted_round": 28,
+    "omitted_slot": 28,
+    "omitted_birth": 28,
+    "omitted_epoch": 28
+  },
+  "archived_single_bot_replay": {
+    "biases": [
+      "0x900000",
+      "0x1400000"
+    ],
+    "all_fixture_words_identical": true,
+    "fixture_words": 128,
+    "checks_per_bias": 553,
+    "preserved_calls_per_bias": 820,
+    "offer_events": 21,
+    "visible_episodes": 4,
+    "first_inspected_empty_ms": 3000,
+    "revealed_cue_ms": 3100,
+    "first_response_ms": 3500,
+    "completed_fixture_actions": 8,
+    "hidden_truth_differences": 45,
+    "paired_decision_differences": 0,
+    "request_size_arm32": 184,
+    "response_size_arm32": 176,
+    "observed_nested_api_stack_bytes": 800,
+    "artifact_instructions_per_whole_scenario": 2675298
+  }
+}
