@@ -1,0 +1,123 @@
+{
+  "scope": "host-only passive witness; no APK/native installation; no policy time/target-life validity",
+  "original_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "original_native_size": 16776768,
+  "original_ranges": [
+    [
+      10475728,
+      10476180,
+      "79c14694ab8757b8878824465725256f685ff0b4d29312895ab1f8d2123eeb5c"
+    ],
+    [
+      10476180,
+      10476908,
+      "34b5f871ac33d4ab61c0f67f7305687fc04fadf7ad6a5e41de688d61081a8eec"
+    ]
+  ],
+  "rx": 17305600,
+  "rw": 17322752,
+  "rw_length": 128,
+  "blocks": [
+    {
+      "base": 17307648,
+      "bytes": 304,
+      "instruction_bytes": 296,
+      "sha256": "13af6677437cbda4cc44c1c711f15a3cc6fcf80875e54c13bac6e66d06a66b7d"
+    },
+    {
+      "base": 17308160,
+      "bytes": 452,
+      "instruction_bytes": 436,
+      "sha256": "9a5e85375858202c1aa7028329f9d4a40932418ac32a7eddc621035ae7f76cdf"
+    },
+    {
+      "base": 17308928,
+      "bytes": 596,
+      "instruction_bytes": 588,
+      "sha256": "97508a47f1af375402fc9f079ea8a7d26e987a96b9b0e163eccdc56f3d9196eb"
+    }
+  ],
+  "sites": [
+    {
+      "site": 10475784,
+      "target": 17307648,
+      "original_word_sha256": "ee5a82b1f4a8d8330c93009a4bed7c7c678e1849317437a91e26aeedd9b20509",
+      "candidate_branch_sha256": "022e6031aa84d9cc1718ca08672a0d8ef17e9408552a40da405363135a9e836f"
+    },
+    {
+      "site": 10476876,
+      "target": 17308160,
+      "original_word_sha256": "0b1ce9d825c30dbf72e1868926f7c39a84bd47b1a65339727422b9e36fb6e454",
+      "candidate_branch_sha256": "3477a176e936feb46ce17e83a0384ffde9535ec7d96d2d92fff1c2f14c3b6f44"
+    },
+    {
+      "site": 10476084,
+      "target": 17308928,
+      "original_word_sha256": "0af329a81f77144d0262681e54b732a1ba6f73cf0d26651fa023ab9ffa015409",
+      "candidate_branch_sha256": "c9577aa04749a44b20c0c53f69ece2b98a8705bdaf1d5a5565f31ceef2414732"
+    },
+    {
+      "site": 10476144,
+      "target": 17308948,
+      "original_word_sha256": "0af329a81f77144d0262681e54b732a1ba6f73cf0d26651fa023ab9ffa015409",
+      "candidate_branch_sha256": "974865f983077afeea1e5ba746e9cfcc2bf7a77fb580dccda91db87034c8ecec"
+    },
+    {
+      "site": 10476164,
+      "target": 17308968,
+      "original_word_sha256": "0af329a81f77144d0262681e54b732a1ba6f73cf0d26651fa023ab9ffa015409",
+      "candidate_branch_sha256": "974865f983077afeea1e5ba746e9cfcc2bf7a77fb580dccda91db87034c8ecec"
+    }
+  ],
+  "private_offsets": {
+    "MAGIC": 0,
+    "FDS": 4,
+    "LIFE0": 8,
+    "LIFE1": 12,
+    "STATE": 16,
+    "SEQ": 20,
+    "ACTOR": 24,
+    "ACTIVE0": 28,
+    "ACTIVE1": 32,
+    "ROSTER": 36,
+    "LEN": 40,
+    "COUNT": 44,
+    "VALID": 48,
+    "KIND": 52,
+    "INDEX": 56,
+    "TARGET": 60,
+    "X": 64,
+    "Y": 68,
+    "Z": 72,
+    "CLASS": 76,
+    "PUBSEQ": 80,
+    "PUBKIND": 84,
+    "PUBINDEX": 88,
+    "PUBTARGET": 92,
+    "PUBX": 96,
+    "PUBY": 100,
+    "PUBZ": 104,
+    "TIMEVALID": 108,
+    "PUBLIFE0": 112,
+    "PUBLIFE1": 116,
+    "PUBSENSOR": 120,
+    "PUBFORMAT": 124
+  },
+  "existing_phase2_slots": [
+    [
+      17306112,
+      144
+    ],
+    [
+      17306624,
+      412
+    ],
+    [
+      17307136,
+      380
+    ]
+  ],
+  "existing_phase2_rw_flag": 17322496,
+  "configuration_default_zero": true,
+  "publisher_timestamp_valid": false
+}
