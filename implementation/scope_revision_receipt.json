@@ -1,0 +1,278 @@
+{
+  "schema": "authored-lethal-credit-timed-scope-wrapper-check-v1",
+  "old_commit": "c342c3e10d576f370d0757e0d8d750069b3e9f3e",
+  "old_guard_sha256": "96b64d254b0236b3f42d074295a2f6f03f552ed45fb52b74399efd2b22061c30",
+  "new_guard_sha256": "eef37f22a4cb9a3321b8268ff3602e036c51a4d995d90d73b6562fc02f42b913",
+  "old_bytes": 616,
+  "new_bytes": 628,
+  "new_predicate_assembly_delta": [
+    "ldrb r1,[r0,#156]",
+    "cmp r1,#0",
+    "bne stock"
+  ],
+  "versions": {
+    "unicorn": "2.1.4",
+    "capstone": "5.0.6",
+    "keystone": "0.9.2"
+  },
+  "counts": {
+    "targeted_scope_pairs": 12,
+    "prior_wrong_early_exit_reproduced": 12,
+    "revised_stock_transfer": 12,
+    "bypass_mutant_caught": 12,
+    "matched_control_pairs": 28,
+    "active_prior_nonpositive": 4,
+    "living_first_hit": 4,
+    "zero_amount": 4,
+    "elimination": 4,
+    "other_mode": 4,
+    "different_td": 4,
+    "cleanup": 4
+  },
+  "targeted_cases": [
+    {
+      "bias": "0x0",
+      "side": 0,
+      "kes": 1,
+      "old": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      },
+      "revised": {
+        "continuation": "stock",
+        "registers_restored": true,
+        "fixture_heap_writes": 1
+      },
+      "bypass_mutant": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      }
+    },
+    {
+      "bias": "0x0",
+      "side": 0,
+      "kes": 2,
+      "old": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      },
+      "revised": {
+        "continuation": "stock",
+        "registers_restored": true,
+        "fixture_heap_writes": 1
+      },
+      "bypass_mutant": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      }
+    },
+    {
+      "bias": "0x0",
+      "side": 0,
+      "kes": 255,
+      "old": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      },
+      "revised": {
+        "continuation": "stock",
+        "registers_restored": true,
+        "fixture_heap_writes": 1
+      },
+      "bypass_mutant": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      }
+    },
+    {
+      "bias": "0x0",
+      "side": 1,
+      "kes": 1,
+      "old": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      },
+      "revised": {
+        "continuation": "stock",
+        "registers_restored": true,
+        "fixture_heap_writes": 1
+      },
+      "bypass_mutant": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      }
+    },
+    {
+      "bias": "0x0",
+      "side": 1,
+      "kes": 2,
+      "old": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      },
+      "revised": {
+        "continuation": "stock",
+        "registers_restored": true,
+        "fixture_heap_writes": 1
+      },
+      "bypass_mutant": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      }
+    },
+    {
+      "bias": "0x0",
+      "side": 1,
+      "kes": 255,
+      "old": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      },
+      "revised": {
+        "continuation": "stock",
+        "registers_restored": true,
+        "fixture_heap_writes": 1
+      },
+      "bypass_mutant": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      }
+    },
+    {
+      "bias": "0x40000000",
+      "side": 0,
+      "kes": 1,
+      "old": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      },
+      "revised": {
+        "continuation": "stock",
+        "registers_restored": true,
+        "fixture_heap_writes": 1
+      },
+      "bypass_mutant": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      }
+    },
+    {
+      "bias": "0x40000000",
+      "side": 0,
+      "kes": 2,
+      "old": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      },
+      "revised": {
+        "continuation": "stock",
+        "registers_restored": true,
+        "fixture_heap_writes": 1
+      },
+      "bypass_mutant": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      }
+    },
+    {
+      "bias": "0x40000000",
+      "side": 0,
+      "kes": 255,
+      "old": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      },
+      "revised": {
+        "continuation": "stock",
+        "registers_restored": true,
+        "fixture_heap_writes": 1
+      },
+      "bypass_mutant": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      }
+    },
+    {
+      "bias": "0x40000000",
+      "side": 1,
+      "kes": 1,
+      "old": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      },
+      "revised": {
+        "continuation": "stock",
+        "registers_restored": true,
+        "fixture_heap_writes": 1
+      },
+      "bypass_mutant": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      }
+    },
+    {
+      "bias": "0x40000000",
+      "side": 1,
+      "kes": 2,
+      "old": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      },
+      "revised": {
+        "continuation": "stock",
+        "registers_restored": true,
+        "fixture_heap_writes": 1
+      },
+      "bypass_mutant": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      }
+    },
+    {
+      "bias": "0x40000000",
+      "side": 1,
+      "kes": 255,
+      "old": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      },
+      "revised": {
+        "continuation": "stock",
+        "registers_restored": true,
+        "fixture_heap_writes": 1
+      },
+      "bypass_mutant": {
+        "continuation": "old-credit-preserved",
+        "registers_restored": true,
+        "fixture_heap_writes": 0
+      }
+    }
+  ],
+  "actual_original_instruction_replay": false,
+  "actual_original_score_credit_presentation_verified": false,
+  "actual_android": false,
+  "scope": "Executable authored A32 wrapper only; original method spans empty, old and new stop before original continuation. No gameplay binaries, actual game or actual stock-score execution."
+}

@@ -1,0 +1,3 @@
+# Timed-end credit scope source experiment
+
+This branch contains only the authored one-latch revision of the prior ordinary-TDM lethal-credit guard, manifest, prior original-host harness with new scope controls, and a source-only wrapper test. Exact original method/native hashes and old candidate are immutable; no original material, patch installation, APK, signing, package adapter, release, game operation or unrelated changes. Full original receiver/death/credit harness needs separately authorized exact native evidence; absent in this revision. The source-only test is not original-game execution or owner-ready.
