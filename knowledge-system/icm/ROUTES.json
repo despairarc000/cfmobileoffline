@@ -484,6 +484,16 @@
         "knowledge-system/evidence/diagnostics/TEAM_DECISION_CALLBACK_REPLAY_2026-12-31.md",
         "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md"
       ]
+    },
+    {
+      "topic": "TDM post-result respawn guard f3e94fe source exact manifest generator revalidation stationary reserved overlap package feasibility HOLD current runtime manager end scope",
+      "files": [
+        "knowledge-system/vault/TDM_POST_RESULT_SPAWN_GUARD_REVALIDATION_2026-12-31.md",
+        "knowledge-system/evidence/manifests/TDM_POST_RESULT_SPAWN_GUARD_REVALIDATION_2026-12-31.json",
+        "knowledge-system/vault/CHARACTER_LIFETIME_CONTRACT_FEASIBILITY_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md",
+        "knowledge-system/vault/CHARACTER_LIFETIME_OBSERVATION_RECEIPT_2026-12-31.md"
+      ]
     }
   ]
 }

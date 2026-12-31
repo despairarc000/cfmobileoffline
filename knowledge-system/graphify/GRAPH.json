@@ -512,6 +512,20 @@
       "label": "44 synthetic lifetime receipt example cases, zero game passes",
       "path": "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_RECEIPT_ORACLE_2026-12-31.json",
       "evidence": "synthetic-receipt-example-only"
+    },
+    {
+      "id": "tdm_post_result_spawn_guard_revalidation_20261231",
+      "kind": "finding",
+      "label": "Pinned narrow TDM post-result spawn recipe source revalidation with HOLD",
+      "path": "knowledge-system/vault/TDM_POST_RESULT_SPAWN_GUARD_REVALIDATION_2026-12-31.md",
+      "evidence": "authored-generator-reproduction-prior-host-and-no-game-runtime"
+    },
+    {
+      "id": "tdm_post_result_spawn_guard_revalidation_20261231_receipt",
+      "kind": "experiment",
+      "label": "Two exact authored generator rows and reservation manifest crosscheck",
+      "path": "knowledge-system/evidence/manifests/TDM_POST_RESULT_SPAWN_GUARD_REVALIDATION_2026-12-31.json",
+      "evidence": "source-only-no-native-or-android"
     }
   ],
   "edges": [
@@ -1364,6 +1378,21 @@
       "from": "common_observation_receipt_envelope_20261231",
       "to": "character_lifetime_observation_receipt_20261231",
       "relation": "routes-scoped-evidence-contract"
+    },
+    {
+      "from": "tdm_post_result_spawn_guard_revalidation_20261231",
+      "to": "tdm_post_result_spawn_guard_revalidation_20261231_receipt",
+      "relation": "supported-by"
+    },
+    {
+      "from": "tdm_post_result_spawn_guard_revalidation_20261231",
+      "to": "character_lifetime_contract_feasibility_20261231",
+      "relation": "retains-feasibility-hold"
+    },
+    {
+      "from": "tdm_post_result_spawn_guard_revalidation_20261231",
+      "to": "original_match_lifecycle_atlas_20261231",
+      "relation": "uses-existing-source-evidence"
     }
   ]
 }

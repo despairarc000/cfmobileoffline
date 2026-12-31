@@ -1,0 +1,132 @@
+{
+  "schema": "tdm-post-result-authored-recipe-revalidation-v1",
+  "baseline": "5e3756d572c3679337734c5bbffd4affbe9dc336",
+  "source_commit": "f3e94fe119c63a3f72dfd44dc4bb66cc9f342f49",
+  "qa_commit": "5d0a19a9c1b9dad053cc4f140f4e66fdf58daaa6",
+  "exact_authored_source": {
+    "source_git_blob": "f9dee539fd719d62569073df411e701603b809a4",
+    "source_sha256": "4f2b29963cbbaf2d9d0efb2f58927d7ef5f05d18569ad62bbaa2725903407194",
+    "manifest_git_blob": "025df0260448dd7334dd7004d9cbadd8f666df6f",
+    "manifest_sha256": "7cf5a0a9e13c3874d43088305f3a1dcd15f44dff60746590746393841f7fbdf6",
+    "actual_python_generator_rows": 2,
+    "exact_manifest_match": true,
+    "payload_lengths": [
+      12,
+      400
+    ],
+    "reserved_capacities": [
+      32,
+      416
+    ]
+  },
+  "prior_host_reports": {
+    "atlas": {
+      "pairs": 624,
+      "withheld": 64,
+      "unchanged": 560,
+      "harness_committed": false
+    },
+    "independent_qa": {
+      "pairs": 1024,
+      "withheld": 16,
+      "unchanged": 1008,
+      "additional_different_manager_controls": 16,
+      "additional_original_result_store_then_late_cases": 4,
+      "source": "implementation/candidates_receipt.json"
+    }
+  },
+  "manifest_comparison": {
+    "candidateSlots": [
+      {
+        "name": "respawn_gr",
+        "start": 2624,
+        "endExclusive": 2656,
+        "payloadEnd": 2636
+      },
+      {
+        "name": "respawn_bl",
+        "start": 2656,
+        "endExclusive": 3072,
+        "payloadEnd": 3056
+      }
+    ],
+    "normalSlots": [
+      {
+        "name": "observer",
+        "start": 512,
+        "endExclusive": 1024,
+        "payloadEnd": 656
+      },
+      {
+        "name": "death_gate",
+        "start": 1024,
+        "endExclusive": 1536,
+        "payloadEnd": 1436
+      },
+      {
+        "name": "stale_guard",
+        "start": 1536,
+        "endExclusive": 2048,
+        "payloadEnd": 1916
+      }
+    ],
+    "stationarySlots": [
+      {
+        "name": "observer",
+        "start": 512,
+        "endExclusive": 1024,
+        "payloadEnd": 664
+      },
+      {
+        "name": "death_gate",
+        "start": 1024,
+        "endExclusive": 1536,
+        "payloadEnd": 1436
+      },
+      {
+        "name": "stale_guard",
+        "start": 1536,
+        "endExclusive": 2048,
+        "payloadEnd": 1916
+      },
+      {
+        "name": "stationary_guard",
+        "start": 2048,
+        "endExclusive": 3072,
+        "payloadEnd": 2564
+      }
+    ],
+    "candidateVsNormal": [],
+    "candidateVsStationary": [
+      [
+        "respawn_gr",
+        "stationary_guard"
+      ],
+      [
+        "respawn_bl",
+        "stationary_guard"
+      ]
+    ],
+    "nativeHashesAgree": true,
+    "manifestEnvelopeNotPresent": [
+      "apk_sha256",
+      "apk_size",
+      "native_size",
+      "expected_elf",
+      "expected_phdr",
+      "page",
+      "exidx_count",
+      "rw"
+    ]
+  },
+  "hold": {
+    "applies_to": "isolated normal-speed TDM late individual replacement after result admission",
+    "scope": "original author-generated recipe only; no new native replay",
+    "source_mismatch_detected": false,
+    "spawn_only_transformer_and_package_adapter_verified": false,
+    "owner_bound_current_manager_round_and_late_actual_call": false,
+    "owner_normal_speed_signed_baseline_exact_identity": false,
+    "new_actual_android_evidence": false,
+    "source_correction_or_delivery_authorized": false
+  }
+}
