@@ -330,6 +330,20 @@
       "label": "Owner single-match observation card (proposed, not executed)",
       "path": "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md",
       "evidence": "proposed"
+    },
+    {
+      "id": "character_lifetime_contract_comparison_20261231",
+      "kind": "finding",
+      "label": "Synthetic comparison of actor-life vs callback and manager disposition authorities",
+      "path": "knowledge-system/vault/CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.md",
+      "evidence": "synthetic-contract-counterexamples-not-original-game-runtime"
+    },
+    {
+      "id": "character_lifetime_contract_comparison_20261231_receipt",
+      "kind": "experiment",
+      "label": "277 synthetic character-life histories and 1312 contract probes per candidate",
+      "path": "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.json",
+      "evidence": "synthetic-fixture-comparison-only"
     }
   ],
   "edges": [
@@ -882,6 +896,21 @@
       "from": "owner_single_match_observation_card_20261231",
       "to": "original_bot_visual_binding_coverage_20261231",
       "relation": "effect-observation-and-cause-boundary"
+    },
+    {
+      "from": "character_lifetime_contract_comparison_20261231",
+      "to": "character_lifetime_contract_comparison_20261231_receipt",
+      "relation": "supported-by"
+    },
+    {
+      "from": "character_lifetime_contract_comparison_20261231",
+      "to": "team_lifetime_scheduler_ownership_20261231",
+      "relation": "models-contract-without-game-execution"
+    },
+    {
+      "from": "character_lifetime_contract_comparison_20261231",
+      "to": "cross_mode_state_ownership_oracles_20261231",
+      "relation": "uses-mode-specific-observation-criteria"
     }
   ]
 }

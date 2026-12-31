@@ -330,6 +330,16 @@
         "knowledge-system/evidence/diagnostics/TEAM_DECISION_CALLBACK_REPLAY_2026-12-31.md",
         "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md"
       ]
+    },
+    {
+      "topic": "death respawn repair contract alternatives synthetic operation ownership life identity manager disposition authorization old round closure separate original score retirement callback delivery duplicate ticket cancelled readiness",
+      "files": [
+        "knowledge-system/vault/CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.md",
+        "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.json",
+        "knowledge-system/evidence/diagnostics/compare_character_lifetime_contracts_2026_12_31.cjs",
+        "knowledge-system/vault/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/vault/CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.md"
+      ]
     }
   ]
 }

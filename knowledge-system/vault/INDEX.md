@@ -6,6 +6,8 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 
 ## Original in-game AI deep audit
 
+- [Death/respawn candidate contracts](CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.md) — 277 synthetic scenarios comparing cancellation, lifetime keys, readiness and mode-specific disposition; no original-game integration.
+
 - [Owner’s single-match observation card](OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md) — optional text-only game QA on the existing installation, with explicit observation and causation limits.
 - [Player multitouch: move, look and lift ownership](ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md) — original callback replay, conditional wrong-finger case and the first phone observation that distinguishes it.
 

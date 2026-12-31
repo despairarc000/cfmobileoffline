@@ -1,0 +1,362 @@
+{
+  "schema": "fictional-character-lifecycle-contract-comparison-v1",
+  "evidence": "synthetic model only; no original game execution",
+  "scenarios": 277,
+  "probes": 1312,
+  "byFamily": {
+    "ordering": {
+      "scenarios": 96,
+      "probes": 480,
+      "expected": {
+        "allow": 264,
+        "reject": 216,
+        "unresolved": 0
+      },
+      "mismatches": {
+        "roleSeparated": 0,
+        "blanketDeadGate": 192,
+        "slotOnly": 8,
+        "addressOnly": 8,
+        "lifeOnly": 168,
+        "fixedWait": 0
+      }
+    },
+    "alias": {
+      "scenarios": 64,
+      "probes": 384,
+      "expected": {
+        "allow": 120,
+        "reject": 240,
+        "unresolved": 24
+      },
+      "mismatches": {
+        "roleSeparated": 0,
+        "blanketDeadGate": 64,
+        "slotOnly": 80,
+        "addressOnly": 80,
+        "lifeOnly": 136,
+        "fixedWait": 0
+      }
+    },
+    "manager": {
+      "scenarios": 48,
+      "probes": 288,
+      "expected": {
+        "allow": 80,
+        "reject": 152,
+        "unresolved": 56
+      },
+      "mismatches": {
+        "roleSeparated": 0,
+        "blanketDeadGate": 126,
+        "slotOnly": 0,
+        "addressOnly": 0,
+        "lifeOnly": 202,
+        "fixedWait": 0
+      }
+    },
+    "readiness": {
+      "scenarios": 48,
+      "probes": 48,
+      "expected": {
+        "allow": 12,
+        "reject": 0,
+        "unresolved": 36
+      },
+      "mismatches": {
+        "roleSeparated": 0,
+        "blanketDeadGate": 0,
+        "slotOnly": 0,
+        "addressOnly": 0,
+        "lifeOnly": 12,
+        "fixedWait": 40
+      }
+    },
+    "edgeControls": {
+      "scenarios": 4,
+      "probes": 44,
+      "expected": {
+        "allow": 9,
+        "reject": 19,
+        "unresolved": 16
+      },
+      "mismatches": {
+        "roleSeparated": 0,
+        "blanketDeadGate": 20,
+        "slotOnly": 0,
+        "addressOnly": 0,
+        "lifeOnly": 32,
+        "fixedWait": 0
+      }
+    },
+    "crossTicket": {
+      "scenarios": 13,
+      "probes": 52,
+      "expected": {
+        "allow": 13,
+        "reject": 13,
+        "unresolved": 26
+      },
+      "mismatches": {
+        "roleSeparated": 0,
+        "blanketDeadGate": 36,
+        "slotOnly": 0,
+        "addressOnly": 0,
+        "lifeOnly": 38,
+        "fixedWait": 0
+      }
+    },
+    "fullKeyReuse": {
+      "scenarios": 4,
+      "probes": 16,
+      "expected": {
+        "allow": 4,
+        "reject": 4,
+        "unresolved": 8
+      },
+      "mismatches": {
+        "roleSeparated": 0,
+        "blanketDeadGate": 12,
+        "slotOnly": 4,
+        "addressOnly": 4,
+        "lifeOnly": 8,
+        "fixedWait": 0
+      }
+    }
+  },
+  "policies": {
+    "roleSeparated": {
+      "correct": 1312,
+      "wrong": 0,
+      "unexpectedAllow": 0,
+      "unexpectedReject": 0,
+      "unexpectedUnknown": 0,
+      "firstFailures": []
+    },
+    "blanketDeadGate": {
+      "correct": 862,
+      "wrong": 450,
+      "unexpectedAllow": 0,
+      "unexpectedReject": 450,
+      "unexpectedUnknown": 0,
+      "firstFailures": [
+        {
+          "scenario": "death-cancel-work-end",
+          "mode": "TDM",
+          "probe": "valid retirement even during closed context",
+          "expected": "ALLOW",
+          "actual": "REJECT"
+        },
+        {
+          "scenario": "death-cancel-work-end",
+          "mode": "TDM",
+          "probe": "original-life bookkeeping",
+          "expected": "ALLOW",
+          "actual": "REJECT"
+        },
+        {
+          "scenario": "death-cancel-end-work",
+          "mode": "TDM",
+          "probe": "valid retirement even during closed context",
+          "expected": "ALLOW",
+          "actual": "REJECT"
+        },
+        {
+          "scenario": "death-cancel-end-work",
+          "mode": "TDM",
+          "probe": "original-life bookkeeping",
+          "expected": "ALLOW",
+          "actual": "REJECT"
+        },
+        {
+          "scenario": "death-work-cancel-end",
+          "mode": "TDM",
+          "probe": "valid retirement even during closed context",
+          "expected": "ALLOW",
+          "actual": "REJECT"
+        }
+      ]
+    },
+    "slotOnly": {
+      "correct": 1220,
+      "wrong": 92,
+      "unexpectedAllow": 88,
+      "unexpectedReject": 4,
+      "unexpectedUnknown": 0,
+      "firstFailures": [
+        {
+          "scenario": "cancel-work-death-end",
+          "mode": "TDM",
+          "probe": "first work arrival",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        },
+        {
+          "scenario": "cancel-work-end-death",
+          "mode": "TDM",
+          "probe": "first work arrival",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        },
+        {
+          "scenario": "cancel-work-death-end",
+          "mode": "ELIM",
+          "probe": "first work arrival",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        },
+        {
+          "scenario": "cancel-work-end-death",
+          "mode": "ELIM",
+          "probe": "first work arrival",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        },
+        {
+          "scenario": "cancel-work-death-end",
+          "mode": "FFA",
+          "probe": "first work arrival",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        }
+      ]
+    },
+    "addressOnly": {
+      "correct": 1220,
+      "wrong": 92,
+      "unexpectedAllow": 88,
+      "unexpectedReject": 4,
+      "unexpectedUnknown": 0,
+      "firstFailures": [
+        {
+          "scenario": "cancel-work-death-end",
+          "mode": "TDM",
+          "probe": "first work arrival",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        },
+        {
+          "scenario": "cancel-work-end-death",
+          "mode": "TDM",
+          "probe": "first work arrival",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        },
+        {
+          "scenario": "cancel-work-death-end",
+          "mode": "ELIM",
+          "probe": "first work arrival",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        },
+        {
+          "scenario": "cancel-work-end-death",
+          "mode": "ELIM",
+          "probe": "first work arrival",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        },
+        {
+          "scenario": "cancel-work-death-end",
+          "mode": "FFA",
+          "probe": "first work arrival",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        }
+      ]
+    },
+    "lifeOnly": {
+      "correct": 716,
+      "wrong": 596,
+      "unexpectedAllow": 542,
+      "unexpectedReject": 4,
+      "unexpectedUnknown": 50,
+      "firstFailures": [
+        {
+          "scenario": "death-cancel-work-end",
+          "mode": "TDM",
+          "probe": "duplicate retirement completion",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        },
+        {
+          "scenario": "death-cancel-end-work",
+          "mode": "TDM",
+          "probe": "duplicate retirement completion",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        },
+        {
+          "scenario": "death-cancel-end-work",
+          "mode": "TDM",
+          "probe": "unrelated living actor",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        },
+        {
+          "scenario": "death-work-cancel-end",
+          "mode": "TDM",
+          "probe": "duplicate retirement completion",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        },
+        {
+          "scenario": "death-work-end-cancel",
+          "mode": "TDM",
+          "probe": "duplicate retirement completion",
+          "expected": "REJECT",
+          "actual": "ALLOW"
+        }
+      ]
+    },
+    "fixedWait": {
+      "correct": 1272,
+      "wrong": 40,
+      "unexpectedAllow": 24,
+      "unexpectedReject": 16,
+      "unexpectedUnknown": 0,
+      "firstFailures": [
+        {
+          "scenario": "0/false/false",
+          "mode": "TDM",
+          "probe": "new life readiness independent of time and request",
+          "expected": "UNRESOLVED",
+          "actual": "REJECT"
+        },
+        {
+          "scenario": "0/false/true",
+          "mode": "TDM",
+          "probe": "new life readiness independent of time and request",
+          "expected": "UNRESOLVED",
+          "actual": "REJECT"
+        },
+        {
+          "scenario": "0/true/false",
+          "mode": "TDM",
+          "probe": "new life readiness independent of time and request",
+          "expected": "UNRESOLVED",
+          "actual": "REJECT"
+        },
+        {
+          "scenario": "0/true/true",
+          "mode": "TDM",
+          "probe": "new life readiness independent of time and request",
+          "expected": "ALLOW",
+          "actual": "REJECT"
+        },
+        {
+          "scenario": "180/false/false",
+          "mode": "TDM",
+          "probe": "new life readiness independent of time and request",
+          "expected": "UNRESOLVED",
+          "actual": "ALLOW"
+        }
+      ]
+    }
+  },
+  "originalObservationStream": {
+    "observations": 204,
+    "distinct": 200,
+    "duplicateNotices": 4
+  }
+}
