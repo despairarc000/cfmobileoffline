@@ -1,0 +1,116 @@
+{
+  "actual_android": false,
+  "actual_original_native_read": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "deployment_admitted": false,
+  "full_layout_static_pass": true,
+  "negative_control_count": 17,
+  "negative_controls": [
+    {
+      "case": "stationary selection",
+      "why": "scope is not a defined isolated planning selection"
+    },
+    {
+      "case": "multiple scopes",
+      "why": "scope is not a defined isolated planning selection"
+    },
+    {
+      "case": "wrong original size",
+      "why": "wrong original native identity"
+    },
+    {
+      "case": "same-size native mismatch",
+      "why": "wrong original native identity"
+    },
+    {
+      "case": "changed manifest",
+      "why": "manifest hash differs: spawn"
+    },
+    {
+      "case": "wrong displaced digest",
+      "why": "original displaced word mismatch lethal_credit"
+    },
+    {
+      "case": "wrong transfer digest or link",
+      "why": "original linked entry is not direct BL"
+    },
+    {
+      "case": "wrong payload digest",
+      "why": "authored body mismatch lethal_credit"
+    },
+    {
+      "case": "wrong external edges",
+      "why": "authored branch edges mismatch lethal_credit"
+    },
+    {
+      "case": "descriptor table reservation",
+      "why": "invalid row reservation lethal_credit"
+    },
+    {
+      "case": "credit entry duplicates death entry",
+      "why": "original entry collision"
+    },
+    {
+      "case": "duplicate component",
+      "why": "duplicate component"
+    },
+    {
+      "case": "stationary reserved span collision",
+      "why": "reserved slot overlap: respawn_gr + stationary_guard"
+    },
+    {
+      "case": "GR-only selection",
+      "why": "two respawn sides are inseparable"
+    },
+    {
+      "case": "BL-only selection",
+      "why": "two respawn sides are inseparable"
+    },
+    {
+      "case": "branch enters literal space",
+      "why": "unexpected cross-component branch target"
+    },
+    {
+      "case": "branch enters other modified site",
+      "why": "branch points into another modified entry"
+    }
+  ],
+  "positive_scope_count": 6,
+  "scope_components": {
+    "death-movement": [
+      "death_gate"
+    ],
+    "lethal-credit": [
+      "lethal_credit"
+    ],
+    "phase2": [
+      "observer",
+      "death_gate",
+      "stale_guard"
+    ],
+    "stale-action": [
+      "stale_guard"
+    ],
+    "stock": [],
+    "timed-respawn": [
+      "respawn_gr",
+      "respawn_bl"
+    ]
+  },
+  "stationary_conflicts": [
+    [
+      "stationary_guard",
+      "respawn_gr"
+    ],
+    [
+      "stationary_guard",
+      "respawn_bl"
+    ]
+  ],
+  "unique_nonempty_repair_subsets_geometry_only": 15,
+  "lane": "source-only isolated guard selector",
+  "input_archive_commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "native_bytes": 16776768,
+  "source_files_writes": false,
+  "actual_combined_runtime": false,
+  "new_unwind_verified": false
+}
