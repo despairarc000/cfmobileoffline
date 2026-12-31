@@ -9,6 +9,16 @@
   ],
   "routes": [
     {
+      "topic": "bot visual inaccuracy missing bullet trail streak flash animation pose effect renderer tracer trail_test huohua huoguang iteme GRais grAI CFX WFX line renderer flash event activation lifetime visual-only",
+      "files": [
+        "knowledge-system/vault/ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.md",
+        "knowledge-system/evidence/ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.json",
+        "knowledge-system/evidence/diagnostics/replay_original_visual_windows.py",
+        "knowledge-system/vault/ORIGINAL_PRESENTATION_ATLAS_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_CONTROLLER_MECHANICS_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "application architecture overview hierarchy systems subsystems app-wide class inventory IL2CPP method fields caller dependencies player controls camera FP_Input inventory item loadout menu weapon as1 fire hit detection human health HUD effects mode manager roster death spawn",
       "files": [
         "knowledge-system/vault/APP_SYSTEM_HIERARCHY_2026-12-31.md",

@@ -2,6 +2,8 @@
 
 All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`.
 
+- [Original bot visual-event & effect audit](ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.md) — team/FFA/old actor flash vs separate line renderers, pose ownership, legacy timed effect disable and 132 source-bound A32 fixture replays; actual trail prefab and Android rendering unverified.
+
 - [App system hierarchy](APP_SYSTEM_HIERARCHY_2026-12-31.md) covers the full script inventory, 14 systems, mode-specific owners and eight paths from menus to combat and round reset. Start here for cross-system questions.
 
 ## Original gameplay mechanics deep-dive (2026-12-31)
