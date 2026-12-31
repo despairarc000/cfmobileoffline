@@ -1,0 +1,3 @@
+# Input ownership audit (analysis only)
+
+Determine if the current game-side joystick, look pad and action button share one effective contact, have explicit pointer ownership, or receive independent samples. Trace dispatch versus acquisition versus consumption. Test independent and same-control contacts in both press and release orders, distinguishing assumptions from original host execution. Include phone-only discriminators and stop where scene bindings, OS delivery or Unity behavior are unknown. No patch or device run. Report the source, limits and next observation, and link the records into this branch's navigation.
