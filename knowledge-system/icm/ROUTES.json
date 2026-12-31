@@ -52,6 +52,14 @@
         "TECHNICAL_PLAN.md",
         "knowledge-system/vault/INDEX.md"
       ]
+    },
+    {
+      "topic": "local exact original packaging control unsigned signing payload verification phone acceptance gate",
+      "files": [
+        "knowledge-system/vault/LOCAL_PACKAGING_CONTROL_2026-12-31.md",
+        "knowledge-system/vault/TERMUX_APK_UPDATE_WORKFLOW.md",
+        "knowledge-system/vault/INDEX.md"
+      ]
     }
   ]
 }

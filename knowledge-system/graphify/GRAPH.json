@@ -50,6 +50,13 @@
       "label": "Team bot deterministic model receipts — no native validation",
       "path": "knowledge-system/vault/TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md",
       "evidence": "inferred"
+    },
+    {
+      "id": "local_packaging_control_20261231",
+      "kind": "experiment",
+      "label": "Owner unsigned local packaging receipt — no Android runtime",
+      "path": "knowledge-system/vault/LOCAL_PACKAGING_CONTROL_2026-12-31.md",
+      "evidence": "user-observation"
     }
   ],
   "edges": [
@@ -92,6 +99,11 @@
       "from": "team_bot_model_receipts_20261231",
       "to": "botreview",
       "relation": "distinguishes-team-controller-from-historical-review"
+    },
+    {
+      "from": "local_packaging_control_20261231",
+      "to": "team_bot_model_receipts_20261231",
+      "relation": "package-gate-before-separate-runtime-verification"
     }
   ]
 }

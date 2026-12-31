@@ -12,6 +12,10 @@
 - Read-only runtime tracing and phone test reports: distinguish static findings from verified observations.
 - Adaptive AI architecture: **proposal only**, not implemented by existing parameter patches.
 
+## Current packaging-only gate (2026-12-31)
+
+The owner-reported [unsigned no-gameplay-change control receipt](LOCAL_PACKAGING_CONTROL_2026-12-31.md) records 162 matched payload entries on the exact older local base. Next is a separate signed packaging control, normal signature/alignment verification, and only separately authorized installation. The pinned control tool lives on a dedicated branch; do not treat the historical native modification workflow below as current permission to install, patch or change game behavior.
+
 ## Exact local patch/rebuild procedure
 
 1. Preserve the original game as `cf_original.apk`; verify and record APK and native SHA-256.

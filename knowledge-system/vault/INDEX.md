@@ -13,4 +13,5 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 Version 3 has additional original recovered raw files, technical reports and source manifest. Neither branch contains a live adaptive controller.
 
 ## Local Android iteration and signing
+- [Owner-observed unsigned packaging control (2026-12-31)](LOCAL_PACKAGING_CONTROL_2026-12-31.md) — 162 retained payload entries match; signature/Android/gameplay gates open.
 - [Termux local APK reuse, signing and install limitations](TERMUX_APK_UPDATE_WORKFLOW.md)
