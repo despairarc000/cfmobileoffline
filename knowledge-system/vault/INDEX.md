@@ -2,6 +2,7 @@
 
 All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`, `user-observation`, `inferred`, `proposed`.
 
+- [Who owns a team bot’s state?](TEAM_STATE_OWNERSHIP_2026-12-31.md) maps original GRais field readers and writers and shows which distinct decisions produce identical snapshots. [Machine receipt](../evidence/manifests/TEAM_STATE_OWNERSHIP_2026-12-31.json) · [reproduction](../evidence/diagnostics/TEAM_STATE_OWNERSHIP_PROJECTION_2026-12-31.md).
 - [App system hierarchy](APP_SYSTEM_HIERARCHY_2026-12-31.md) covers the full script inventory, 14 systems, mode-specific owners and eight paths from menus to combat and round reset. Start here for cross-system questions.
 
 ## Original in-game AI deep audit

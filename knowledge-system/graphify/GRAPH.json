@@ -260,6 +260,20 @@
       "label": "Original in-game bot AI deep audit and reported issue map",
       "path": "knowledge-system/vault/ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md",
       "evidence": "confirmed-static-and-bounded-original-host-not-android"
+    },
+    {
+      "id": "team_state_ownership_20261231",
+      "kind": "finding",
+      "label": "TDM team state ownership and indistinguishable final snapshots",
+      "path": "knowledge-system/vault/TEAM_STATE_OWNERSHIP_2026-12-31.md",
+      "evidence": "bounded-original-static-and-derived-archived-host-traces-not-android"
+    },
+    {
+      "id": "team_state_projection_20261231",
+      "kind": "experiment",
+      "label": "Team state direct-site ledger and event projection",
+      "path": "knowledge-system/evidence/manifests/TEAM_STATE_OWNERSHIP_2026-12-31.json",
+      "evidence": "static-site-crosswalk-and-recomputed-projection-not-live"
     }
   ],
   "edges": [
@@ -692,6 +706,26 @@
       "from": "original_ai_deep_audit_20261231",
       "to": "team_bot_behavior_20261231",
       "relation": "routes-evidence-by-reported-issue"
+    },
+    {
+      "from": "original_ai_deep_audit_20261231",
+      "to": "team_state_ownership_20261231",
+      "relation": "extends-team-state-owner-audit"
+    },
+    {
+      "from": "team_state_ownership_20261231",
+      "to": "team_navigation_motor_order_20261231",
+      "relation": "reanalyzes-ordered-callback-rows"
+    },
+    {
+      "from": "team_state_ownership_20261231",
+      "to": "team_decision_callback_20261231",
+      "relation": "maps-shared-reset-and-wait-ownership"
+    },
+    {
+      "from": "team_state_ownership_20261231",
+      "to": "team_state_projection_20261231",
+      "relation": "supported-by"
     }
   ]
 }

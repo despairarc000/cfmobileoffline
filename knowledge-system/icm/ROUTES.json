@@ -265,6 +265,16 @@
         "knowledge-system/evidence/diagnostics/TEAM_DECISION_CALLBACK_REPLAY_2026-12-31.md",
         "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md"
       ]
+    },
+    {
+      "topic": "team bot state ownership matrix GRais direct field readers writers decision motor animation wait flags snapshot aliasing and ordered event receipts",
+      "files": [
+        "knowledge-system/vault/TEAM_STATE_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/evidence/manifests/TEAM_STATE_OWNERSHIP_2026-12-31.json",
+        "knowledge-system/evidence/diagnostics/TEAM_STATE_OWNERSHIP_PROJECTION_2026-12-31.md",
+        "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md",
+        "knowledge-system/vault/TEAM_DECISION_CALLBACK_2026-12-31.md"
+      ]
     }
   ]
 }
