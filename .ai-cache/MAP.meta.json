@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "despairarc000/cfmobileoffline",
-  "source_commit": "61ef70ade47053de6691365331b8f4a993e4c390",
-  "fingerprint": "73056f5f29c88e5ce4b6de887a27f51212673eb104e4c4f10d25d7d2ffda1243",
+  "source_commit": "babec462785584ec7c9a97a6c2c6be0d3a8c1d9f",
+  "fingerprint": "bbe85a1d31cd6334c7365f71f766041c868045a7daf8fe5d0f89fa21ce0da093",
   "evidence_paths": [
     "AGENTS.md",
     "IDEA_PLAN.md",
@@ -18,7 +18,8 @@
     "knowledge-system/vault/TEAM_BOT_EVIDENCE_2026-12-31.md",
     "knowledge-system/vault/ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md",
     "knowledge-system/vault/LOCAL_PACKAGING_CONTROL_2026-12-31.md",
-    "knowledge-system/vault/TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md"
+    "knowledge-system/vault/TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md",
+    "knowledge-system/vault/ORIGINAL_MAP_ARCHITECTURE_2026-12-31.md"
   ],
-  "map_digest": "c269e0da5247fa9d72f72984d958fb627619ecb61ad08a7d6a31f59758d614a6"
+  "map_digest": "bc5677a71d90fa68443edbdbb8214ef731b218b953cb005c0d8ff972de0b2bc4"
 }

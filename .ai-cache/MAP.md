@@ -11,6 +11,11 @@ Read [the branch rules](../AGENTS.md), [project overview](../README.md) and [int
 - [Fixture and scene inventory](../knowledge-system/vault/TEAM_BOT_EVIDENCE_2026-12-31.md) separates original ARM replay from geometric predictions and the [earlier models](../knowledge-system/vault/TEAM_BOT_MODEL_RECEIPTS_2026-12-31.md).
 - [Control receipt](../knowledge-system/vault/LOCAL_PACKAGING_CONTROL_2026-12-31.md) distinguishes the owner’s signed match report from the earlier unsigned receipt. The signed build and match behavior still lack independent verification.
 
+## Maps and proposed team decisions
+
+- [Original map architecture](../knowledge-system/vault/ORIGINAL_MAP_ARCHITECTURE_2026-12-31.md) distinguishes the owner's archive from the separate Softonic scene inventory. Do not assume that a menu label identifies an internal level or that a patrol marker establishes a valid route.
+- [Team design study](diary/0001.md#2026-12-31--player-like-decisions-after-losing-sight) compares the historical [base policy](https://github.com/despairarc000/cfmobileoffline/blob/f17a878c57166f90724e1703099e5784933d0441/experimental/player_like_bot.py) and [squad prototype](https://github.com/despairarc000/cfmobileoffline/blob/f17a878c57166f90724e1703099e5784933d0441/experimental/dynamic_squad.py) with a proposed loss-of-sight decision. Read the new timing and feedback cases before reusing either Python model. No change to gameplay or the technical plan.
+
 ## Find evidence
 
 - [Knowledge system](../knowledge-system/README.md) and [routes](../knowledge-system/icm/ROUTES.json) describe how to find and qualify evidence.
