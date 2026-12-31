@@ -39,6 +39,17 @@ For drain, begin with outstanding abstract work and disable the new policy. Supp
 
 **Proposed gates, to preregister and revise from measured A/B baselines (not established performance):** compare matched inputs, same build/device/mode/map/settings, warmed/thermal-matched repetitions (at least three paired runs; 1, 5 and maximum supported actors). Preserve evidence categories separately. No overlapping writers or accepted stale-life operations; no unobserved handoff claimed complete; no private-position dependence in paired hidden trajectories; no infinite retry or unbounded queue; no regression in mode/round outcomes. Require finite, observable completion/recovery rates across successful, failed and unexercised assignments, not only successful-case averages. Evaluate movement from actual positions, continuity, transition count and independently judged matched clips. Measure frame-time tails, missed deadlines and work counts; initial budget proposal: p95 policy/adapter time ≤5% of frame interval, p95 frame-time regression ≤5% and p99 ≤10% versus matched baseline; rerun or revise gates if baseline variability exceeds the budget. These are design targets, not Galaxy A06 5G measurements.
 
+## Queued follow-up — bot behavior in other modes
+
+**Owner-requested backlog; not active.** Complete validated team-respawn (TD/GRais) integration and preserve the separate team-elimination rules before opening another controller's implementation. This queue does not change the current team work or imply that other modes have been implemented.
+
+1. **Free-for-all (sa8):** GR/grAI/grsethp family. Establish the actual controller and a matched baseline, then investigate believable behavior and its retained-object death/respawn lifecycle independently.
+2. **Melee (sa4):** dz/dai/AIHPs family. Establish its own movement, action/equipment, health and reposition lifecycle before proposing improvements.
+3. **Other mapped or partly mapped special families:** sa0 (sdf/mos/ctte; infection-related references), sa5 (TZ/tzhp; boss-related candidates), and sa6 (ZJ; candidate zuai relationship). Resolve actual controller, mode rules and scene/actor ownership before prioritizing a distinct behavior change.
+4. **Unresolved selectors (sa2 and sa9):** identify their actual bot owners and supported gameplay first; queue behavior research only where confirmed.
+
+Use the [canonical mode map](ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md#1-entry-mode-routing-roster-and-actual-controller-identity) rather than inferring controller identity from an onscreen label, model or mode number alone. For every family, obtain its original/control baseline and independently verify ordinary action, movement, original equipment/weapon ownership, death, score and round/respawn rules, failure recovery and re-entry before implementation acceptance; preserve its original gameplay contracts and rollback. No blanket port of team patches or field offsets, no new code for these modes in this backlog update.
+
 ## Handoff
 
 Main remains evidence-only. The next useful deliverable is a reproducible host contract with one original implementation/test suite on a separate approach branch, not a full team rewrite. Treat the above independent models as requirements/counterexamples to retest, not components to combine blindly. Native mapping and acceptance remain gated by verified identity, ownership/readback and the owner-specific map. No APK, assets, native code, installation, actual gameplay run or change to the protected main technical plan resulted from this review.
