@@ -8,3 +8,8 @@ Anchor: `51a41dcc55da7bf47c667f709b98431b851a233e`. Use the existing observation
 4. Verify issue coverage, conditional decision examples, navigation, pinned links, unchanged ancestors and remote readback. End with explicit implementation and phone go/no-go decisions.
 
 Deliverable: one durable research record, no game/software rollout.
+
+
+## Follow-up release-gate red-team review
+
+Reassigned after 8010e03 and independent model counterexamples. Freeze existing release rubric as historical evidence; append a concise addendum describing which evidence authority can satisfy each new gate and when known contrary design evidence remains a hold. Confirm peer pins, do not rerun their suites, evaluate only synthetic rubric-negative cases if useful; update branch-local navigation only. No native changes, device tasks or main push.
