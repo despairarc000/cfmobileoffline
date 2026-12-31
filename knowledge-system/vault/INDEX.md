@@ -11,6 +11,7 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 - [Team navigation/motor order](TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md)
 - [Non-team AI decision audit](ORIGINAL_NON_TEAM_AI_DECISIONS_2026-12-31.md)
 - [Bot visual events and effect audit](ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.md)
+- [Do the published bot model records bind a rendered streak?](ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.md)
 - [Original bot retained/death/spawn lifecycle audit](ORIGINAL_BOT_LIFETIME_DEEP_AUDIT_2026-12-31.md)
 
 ## Original gameplay mechanics deep-dive (2026-12-31)

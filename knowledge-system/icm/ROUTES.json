@@ -9,6 +9,14 @@
   ],
   "routes": [
     {
+      "topic": "original bot missing bullet streak visual flash attachment pose prefab owner iteme renderer particle trails same-name hand bone first pulse repeated pulse evidence next test",
+      "files": [
+        "knowledge-system/vault/ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.md",
+        "knowledge-system/evidence/manifests/ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "original game AI deeper analysis poor AI visual inaccuracy missing bullet trails death bug spawn bug player movement multitouch queued original bots decision scheduler motor animation effect actor lifecycle",
       "files": [
         "knowledge-system/vault/ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md",

@@ -260,6 +260,13 @@
       "label": "Original in-game bot AI deep audit and reported issue map",
       "path": "knowledge-system/vault/ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md",
       "evidence": "confirmed-static-and-bounded-original-host-not-android"
+    },
+    {
+      "id": "original_bot_visual_binding_coverage_20261231",
+      "kind": "finding",
+      "label": "Bot visual prefab binding coverage (missing streak and wrong pose)",
+      "path": "knowledge-system/vault/ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.md",
+      "evidence": "derived-qualified-asset-metadata-not-runtime"
     }
   ],
   "edges": [
@@ -692,6 +699,11 @@
       "from": "original_ai_deep_audit_20261231",
       "to": "team_bot_behavior_20261231",
       "relation": "routes-evidence-by-reported-issue"
+    },
+    {
+      "from": "original_bot_visual_binding_coverage_20261231",
+      "to": "original_bot_visual_event_audit_20261231",
+      "relation": "bounds-prefab-binding-of-visual-request"
     }
   ]
 }

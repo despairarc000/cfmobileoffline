@@ -1,0 +1,174 @@
+{
+  "schema": "original-bot-visual-bindings-source-crosscheck-v1",
+  "evidence": "derived from pinned original-build curated serialized identities/counts and prior typed-mount review only; no fresh game/engine/device test or object-body read",
+  "asset_identity": {
+    "apk_sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+    "bundle_sha256": "3b6c075214542e7f7b2cd80beaf6f044bccd13d97f749ea30265bbec2a079530",
+    "serialized_file": "sharedassets3.assets",
+    "node_bytes": 171716668,
+    "node_sha256_from_previous_review": "7cebb06bec5f8d34c2eae4912cd3c578749a4901a452b28c8180c9265c08f4bc"
+  },
+  "inputs": [
+    {
+      "commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+      "path": "knowledge-system/evidence/manifests/GRAI_E2_WEAPON_REGISTRY.json",
+      "git_blob": "2b12f45b59847bd1455eb07e5ca12dc5089fa29c"
+    },
+    {
+      "commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+      "path": "knowledge-system/vault/OFFLINE_AI_MODE_WIRING.json",
+      "git_blob": "44ff816eb108e752af52276a6c40cabf61634287"
+    },
+    {
+      "commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+      "path": "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json",
+      "git_blob": "067514266643ce88bd1957ca2c3a7a871f59f6b7"
+    },
+    {
+      "commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+      "path": "knowledge-system/vault/PR19_PR20_INTEGRATION_REVIEW_2026-10-20.md",
+      "git_blob": "565ab59d381ad9737d2a35c20d24eb347221b9f5"
+    },
+    {
+      "commit": "799caf58c498e0fdf1bf6576d270f7ef77ac6d8f",
+      "path": "knowledge-system/vault/ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.md"
+    },
+    {
+      "commit": "799caf58c498e0fdf1bf6576d270f7ef77ac6d8f",
+      "path": "knowledge-system/vault/ORIGINAL_MAP_ARCHITECTURE_2026-12-31.md"
+    },
+    {
+      "commit": "9a66b4e5ffb373d6a17e8de332c45a7f742b63e8",
+      "path": "implementation/MENU_METADATA.md"
+    }
+  ],
+  "addressing": "source bundle + resolved serialized file name + PathID; follow FileID in the source node's externals, do not globally identify by FileID or display name",
+  "results": {
+    "registry_components_reported": 37,
+    "registry_distinct_files": 37,
+    "registry_distinct_component_keys": 37,
+    "published_visual_model_categories": {
+      "nanwen1": 20,
+      "nanwen2": 4,
+      "nanwen3": 8
+    },
+    "published_visual_model_root_count": 32,
+    "published_visual_model_root_files": [
+      "sharedassets3.assets"
+    ],
+    "published_model_row_fields": [
+      "file_id",
+      "path_id",
+      "file",
+      "type",
+      "name"
+    ],
+    "model_root_ids_by_category": {
+      "nanwen1": [
+        26751,
+        26403,
+        11366,
+        25880,
+        25161,
+        26439,
+        9861,
+        10516,
+        20485,
+        22776,
+        21146,
+        19457,
+        23981,
+        18037,
+        23966,
+        10754,
+        11199,
+        10048,
+        24282,
+        22886
+      ],
+      "nanwen2": [
+        27688,
+        11214,
+        27439,
+        22686
+      ],
+      "nanwen3": [
+        23813,
+        25467,
+        21271,
+        19663,
+        11133,
+        25006,
+        18537,
+        9633
+      ]
+    },
+    "actual_model_selected_for_owner_session": "unobserved",
+    "iteme": {
+      "type_def_index": 4120,
+      "recovered": 114,
+      "serialized_enabled": 114,
+      "sharedassets3": 35,
+      "resources": 3,
+      "scenes_total": 76,
+      "scene_file_count": 37,
+      "exceptional_per_scene_count": [
+        {
+          "file": "level27",
+          "rows": 4
+        }
+      ],
+      "component_ids_and_flash_pptrs_in_catalog_record": false
+    },
+    "manager_working_set": {
+      "array_entries": 91,
+      "unique_resolved_keys": 87,
+      "rows_with_component_list": 87,
+      "registry_intersection_exact_keys": [],
+      "scope": "TD(grs,bls), GR(rl), dz(grs,bls,knif1,knif2,knif3,knif4,anis); includes objects and controller entries; not an exhaustive prefab inventory; four unqualified anis label-only strings excluded from identity intersection",
+      "unqualified_anis_labels": [
+        "k3",
+        "k2",
+        "k4",
+        "k6"
+      ],
+      "components_on_qualified_rows": 268
+    },
+    "same_name_controller_collisions": {
+      "m4a1": [
+        8145,
+        8148
+      ],
+      "m136": [
+        8144,
+        8147
+      ],
+      "m700": [
+        8146,
+        8149
+      ]
+    },
+    "qualified_mount": {
+      "owner_file": "sharedassets3.assets",
+      "team_character_go": 10463,
+      "team_script": 54961,
+      "reviewed_static_hand_go": 11495,
+      "reviewed_static_hand_transform": 43495,
+      "melee_character_go": 24789,
+      "melee_script": 54597,
+      "melee_hand_transform": 29490,
+      "melee_hand_go": 23750,
+      "one_character_pair_only": true
+    },
+    "first_missing_join": "one candidate model root -> iteme component whose `m_GameObject` resolves back to that root -> iteme.火花 target GameObject; catalog aggregation is not an object mapping",
+    "line_trail_particle_binding": "unknown / not represented by listed joins",
+    "lifecycle_helper_binding": "unknown / not represented by listed joins",
+    "derived_zero_intersections_are_not_absent_game_objects": true
+  },
+  "minimum_evidence": [
+    "Validated owner bundle, exact selected root's local node and build/mode, or mark root as a sample only.",
+    "Root's ordered component IDs and iteme script and back-reference; validated serialized field PPtr to effect GameObject (not the managed offset).",
+    "Bounded hierarchy and component/renderer class IDs including disabled/inactive ancestry and explicit linked or pooled helper targets; for particles, whether the Trails module is enabled; missing externals/unreadable rows as unknown, not null.",
+    "Short optional same-actor, fixed-frame-of-reference observation: atmosphere/background held stable, first vs repeated effect after quiet interval, report flash/streak/origin pose separately. Rendering seen is not proof of asset identity; screen absence is not proof of no renderer."
+  ]
+}
