@@ -1,0 +1,3 @@
+# Read-only local map receipt implementation
+
+Own only original authored metadata collector, synthetic tests and instructions. No game APKs, vendor bytes, extracted resources, keystores, native modifications, image/audio/model outputs or gameplay artifacts. Keep branch-specific guards: exact input identity, unique normal readable layout, bounded memory/scan, no raw outputs, no source mutation, no unverified object parse. Test only synthetic fixtures on host unless exact authorized local input is available; never claim live map behavior. Do not commit user receipts containing information beyond bounded tool metadata.
