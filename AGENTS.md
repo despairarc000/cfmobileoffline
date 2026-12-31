@@ -19,3 +19,7 @@ Immediately after branching, update the **new branch’s root `AGENTS.md`**. Its
 The new branch’s first work should be review, reverse engineering, research, and study. The branch owner then authors or revises `TECHNICAL_PLAN.md`. Only after the plan is supported or explicitly locked may the branch create `implementation/` and copy original files into it. Record hashes, provenance, expected behavior, rollback, and test status for every implementation change.
 
 Never rewrite `main`’s role to accommodate a branch-specific implementation. If a branch is abandoned, `main` remains the clean place from which to start again.
+
+## Branch-specific analysis scope
+
+`research/lifetime-repair-contract-comparison-2026-12-31` is owned by the lifetime repair comparison lane. It is analysis only. The exact starting backup and earlier evidence/receipts remain immutable. Plan and evidence-qualified synthetic comparison first, then read-only diagnostics and navigation. Nothing in this branch authorizes game changes, APKs, original payloads or changes to live gameplay; the parent reviews any documentation-only integration into main.
