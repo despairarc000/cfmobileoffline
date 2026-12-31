@@ -4,6 +4,7 @@
 
 - [Six reported issues and current evidence](../CURRENT_STATE.md) links the three development checkpoints, owner observations, implementation pins and open Android checks. The [Wave 3 checkpoint](../knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_3_2026-12-31.md) keeps the separate respawn package on hold. Use a normal-speed control for movement comparisons.
 - [Advanced bot lineage](../knowledge-system/vault/ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md) distinguishes the Python prototype, previous ARM32 checks, actor ownership and the [C cooldown fix](https://github.com/despairarc000/cfmobileoffline/blob/098e592e8e4ab6664f81871a4005eaf21cd8c837/implementation/README.md). The [ARM32 route replay](https://github.com/despairarc000/cfmobileoffline/blob/f16418e7127385146c98646ecc495ee06f7d8017/implementation/README.md#arm32-route-replay) compares 18,824 steps per version with native results and checks stale events on the same living bot. The original game’s [motion and callback identity](../knowledge-system/vault/TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md) require separate live evidence.
+- [Movement test course](https://github.com/despairarc000/cfmobileoffline/blob/c6190f63d845424a019b5d08873b236b83ed55a2/implementation/README.md) records actual body positions in Godot. The 144 runs compare the original four-second timeout and a bounded progress extension, including late releases, urgent interruptions, walls and detours. Android movement remains open.
 
 ## Find a system or trace a match
 

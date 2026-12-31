@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "despairarc000/cfmobileoffline",
-  "source_commit": "17cbe287747c7b1a9f07d4e029b59c94198bb745",
-  "fingerprint": "e3bcbcd14ba841e27c39353c2ef7d0550a8841b2578ba37b939071f278723662",
+  "source_commit": "9a84f9fe8b267cbfa6c602c94beae11c9d220a46",
+  "fingerprint": "2201bd63a3c4d81243dcb236833eb83b50c57c9e0087e6e68b928dd554be965c",
   "evidence_paths": [
     "AGENTS.md",
     "IDEA_PLAN.md",
@@ -30,5 +30,5 @@
     "knowledge-system/vault/TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md",
     "knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_3_2026-12-31.md"
   ],
-  "map_digest": "16f06ae7fb0f847e4420c746b9db95e3b4061367421eec33e1824883cb463b8e"
+  "map_digest": "1a0e7bdd3a95adf644160d50cfad6c7be2ded0495378428e7b54c4ccff19e264"
 }

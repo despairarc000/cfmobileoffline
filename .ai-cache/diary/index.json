@@ -28,6 +28,10 @@
     "2026-12-31_phase4-arm32-route-replay": {
       "page": 1,
       "digest": "069159333e8ac640b07801cf67a0a17e8638531288d9830bedf16936668552ad"
+    },
+    "2026-12-31_phase4-motion-feedback": {
+      "page": 1,
+      "digest": "e1395d8bc866697dde048d95dd4d254d3760378308d6ae57a634f125aa0262c9"
     }
   }
 }
