@@ -1,0 +1,204 @@
+{
+  "apk_sha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+  "apk_size": 1062994494,
+  "code": 17306112,
+  "entry": 13731760,
+  "exidx_count": 48929,
+  "exidx_end": 13789028,
+  "exidx_equal_starts": 9,
+  "expected_elf": [
+    3,
+    40,
+    83886592,
+    52,
+    32,
+    8,
+    16775608,
+    40,
+    29,
+    28
+  ],
+  "expected_phdr": [
+    [
+      6,
+      52,
+      52,
+      52,
+      256,
+      256,
+      4,
+      4
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      16121904,
+      16121904,
+      5,
+      4096
+    ],
+    [
+      1,
+      16125648,
+      16129744,
+      16129744,
+      649244,
+      1169968,
+      6,
+      4096
+    ],
+    [
+      2,
+      16338676,
+      16342772,
+      16342772,
+      264,
+      264,
+      6,
+      4
+    ],
+    [
+      4,
+      308,
+      308,
+      308,
+      188,
+      188,
+      4,
+      4
+    ],
+    [
+      1685382481,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      16
+    ],
+    [
+      1879048193,
+      13789028,
+      13789028,
+      13789028,
+      391432,
+      391432,
+      4,
+      4
+    ],
+    [
+      1685382482,
+      16125648,
+      16129744,
+      16129744,
+      213296,
+      213296,
+      6,
+      16
+    ]
+  ],
+  "flag": 17322496,
+  "format": "owner-local-phase2-combined-v1",
+  "log_got": 16774940,
+  "log_plt": 1073304,
+  "log_reloc_index": 77,
+  "log_symbol_index": 569,
+  "message": "entry-p2-v1",
+  "native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "native_size": 16776768,
+  "page": 4096,
+  "patches": [
+    {
+      "capacity": 512,
+      "entry": 13731760,
+      "entry_branch_sha256": "c3d8535edabcb7451a6169f59ffc6df6b5e316b4226c42ad8f03f9ed907d4f61",
+      "entry_original_sha256": "22c3e6c6f5e09b8b8b48fdf71daf6556605838fea4a72c1e4d22c9678e4e848e",
+      "external_branches": [
+        [
+          14,
+          true,
+          1073304
+        ],
+        [
+          14,
+          false,
+          13731764
+        ]
+      ],
+      "instruction_bytes": 116,
+      "name": "observer",
+      "payload_hex": "ff5f2de900000fe1101af1ee03002de9200b2ded200b6ded20404fe2014984e29f5f94e1000055e30800001a0150a0e3956f84e1000056e30500001a0400a0e32c108fe238208fe29213c2eb000000ea1ff07ff5200bfdec200bbdec0300bde8101ae1ee00f02ce1ff5fbde8704c2de94f5df2ea43465465616d506861736532000000a0656e7472792d70322d763100",
+      "payload_len": 144,
+      "payload_sha256": "093c147348ca24ff47dec4a8e671d4f410fbff4f7d805f5888117fbd2aff9405",
+      "slot_offset": 512,
+      "slot_rva": 17306112
+    },
+    {
+      "capacity": 512,
+      "entry": 13731864,
+      "entry_branch_sha256": "8bbc0e80a37d4fbcb1db530c97c59de90a4597f0e9900aaee5962af637dcc3ad",
+      "entry_original_sha256": "f5f360698e44cfa4fe91b6d2eb149c97880caa174e95f01cfadc3cb6757eacdb",
+      "external_branches": [
+        [
+          0,
+          false,
+          13731876
+        ],
+        [
+          14,
+          false,
+          13732160
+        ],
+        [
+          14,
+          false,
+          13731868
+        ]
+      ],
+      "instruction_bytes": 412,
+      "name": "death_gate",
+      "payload_hex": "075df20a0f502de900c00fe1000054e35e00000a030014e35c00001a500094e5000050e35900000a030010e35700001a0c1090e5000051e3540000ca1010d0e5010051e35100001a301090e5000051e34e00000a030011e34c00001a4c2094e5010052e14900001a201090e5000051e34600000a030011e34400001a70250fe3f62f4fe302208fe0002092e5000052e33e00000a030012e33c00001a002092e5000052e33900000a030012e33700001a5c2092e5000052e33400000a030012e33200001a002092e5010052e12f00001aa430d1e5000053e32c00001abb30d1e5000053e32900001a0c1094e5000051e32600000a030011e32400001a481094e5000051e32100000a030011e31f00001a482b00e3f72f4fe302208fe0002092e5000052e31900000a030012e31700001a002092e5000052e31400000a030012e31200001a5c2092e5000052e30f00000a030012e30d00001a002092e5000052e30a00000a030012e30800001a103092e5010053e30500001a0c30d2e5000053e30200001a0cf02ce10f50bde8eb5cf2ea0cf02ce10f50bde89f5cf2ea",
+      "payload_len": 412,
+      "payload_sha256": "cb3608f57b601b00e2192a5bf6e102e065b7399f2f691cd785bdbd15e6387f78",
+      "slot_offset": 1024,
+      "slot_rva": 17306624
+    },
+    {
+      "capacity": 512,
+      "entry": 13734192,
+      "entry_branch_sha256": "ce569fdad0cb5100b843458eea7ca19fc5b5592554db8c2994063b7f5b3b5094",
+      "entry_original_sha256": "6c5dfa9033baa3c0bff862233b209d46c490162ecc23c49ace94076a1ed31ba1",
+      "external_branches": [
+        [
+          14,
+          false,
+          13733944
+        ],
+        [
+          14,
+          false,
+          13734196
+        ]
+      ],
+      "instruction_bytes": 364,
+      "name": "stale_guard",
+      "payload_hex": "2f402de900300fe108102de94c5094e5000055e34f00000abc01d5e1000050e34c00001a2c0094e5010050e34900001a500094e5000050e34600000a0c1090e5010051e3430000ba1010d0e5000051e34000001a301090e5050051e13d00001a200090e5000050e33a00000af8109fe501108fe00010d1e5010051e33500001ae8109fe501108fe0001091e5000051e33000000a001091e5000051e32d00000a5c1091e5000051e32a00000a001091e5000051e32700000a010050e12500001aa410d0e5000051e32200001abb10d0e5000051e31f00001ab910d0e5000051e31c00001a88109fe501108fe00010d1e5010051e31700001a78109fe501108fe0001091e5000051e31200000a001091e5000051e30f00000a5c1091e5000051e30c00000a001091e5000051e30900000a0c00d1e5000050e30600001a100091e5010050e30300001a0810bde803f028e12f40bde8375ef2ea0810bde803f028e12f40bde84c5094e5715ef2ea88fef7ff70f3f6ff4207f8ff6409f7ff",
+      "payload_len": 380,
+      "payload_sha256": "ca58dafba70a4011753997a49b5efc805612026e7bae45639f2a36d9dc797593",
+      "slot_offset": 1536,
+      "slot_rva": 17307136
+    }
+  ],
+  "plt_section": [
+    1072360,
+    13088
+  ],
+  "rw": 17321984,
+  "rx": 17305600,
+  "tag": "CFTeamPhase2",
+  "wrapper_len": 144,
+  "wrapper_sha256": "093c147348ca24ff47dec4a8e671d4f410fbff4f7d805f5888117fbd2aff9405"
+}

@@ -1,0 +1,2 @@
+# Combined implementation scope
+Only original authored code and synthetic source/receipt files. Fixed reviewed manifest; no arbitrary offsets, no output binaries or APKs in Git. Owner-local exact game input only, immutable. Do not build against actual game inputs in cloud. No installation, device interaction, security changes, or data collection from this branch. Packaging and device verification separate and reviewed.
