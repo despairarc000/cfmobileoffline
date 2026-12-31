@@ -1,0 +1,2 @@
+# Scope
+Synthetic host verification only. Source uses synthetic memory mappings; no original native library or executable game patch is necessary or allowed here. Keep evidence distinctions and repeatable versioned dependencies. Do not create or install any APK or publish a vendor-data derivative. Use a disposable Python environment for public open-source test packages. Keep the user’s real game and account completely outside this fixture.
