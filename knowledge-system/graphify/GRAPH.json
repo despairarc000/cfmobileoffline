@@ -190,6 +190,20 @@
       "label": "Scoped avatar mechanics taxonomy",
       "path": "knowledge-system/evidence/manifests/PLAYER_AVATAR_MECHANICS_2026-12-31.json",
       "evidence": "confirmed-static-and-bounded-host"
+    },
+    {
+      "id": "original_bot_lifetime_deep_audit_20261231",
+      "kind": "finding",
+      "label": "Original retained bot lifetimes — FFA spawn exclusion and melee contact/rebirth counterexamples",
+      "path": "knowledge-system/vault/ORIGINAL_BOT_LIFETIME_DEEP_AUDIT_2026-12-31.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "original_retained_lifetime_replay_20261231",
+      "kind": "experiment",
+      "label": "96 original-instruction host histories with mocked Unity — not Android",
+      "path": "knowledge-system/evidence/manifests/ORIGINAL_RETAINED_LIFETIME_REPLAY_2026-12-31.json",
+      "evidence": "confirmed-static"
     }
   ],
   "edges": [
@@ -507,6 +521,21 @@
       "from": "original_gameplay_mechanics_atlas_20261231",
       "to": "app_system_hierarchy_20261231",
       "relation": "deepens-full-app-type-inventory-with-native-and-host-evidence"
+    },
+    {
+      "from": "original_bot_lifetime_deep_audit_20261231",
+      "to": "original_retained_lifetime_replay_20261231",
+      "relation": "qualified-by-new-bounded-host-replay"
+    },
+    {
+      "from": "original_bot_lifetime_deep_audit_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "extends-separate-mode-lifecycles"
+    },
+    {
+      "from": "original_bot_lifetime_deep_audit_20261231",
+      "to": "team_bot_death_system_20261231",
+      "relation": "distinct-retained-actor-lifetime-evidence"
     }
   ]
 }
