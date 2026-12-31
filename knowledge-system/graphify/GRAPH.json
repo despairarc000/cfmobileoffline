@@ -344,6 +344,13 @@
       "label": "Original pointer dispatch: EndDrag, early-Up, receiver assignment and lifecycle admission gaps",
       "path": "knowledge-system/vault/PLAYER_POINTER_NATIVE_ADMISSION_2026-12-31.md",
       "evidence": "confirmed-scoped-static-native; actual scene delivery unknown"
+    },
+    {
+      "id": "player_touch_observation_receipt_20261231",
+      "kind": "finding",
+      "label": "Player touch receipt and evidence-only acceptance oracle",
+      "path": "knowledge-system/vault/PLAYER_TOUCH_OBSERVATION_RECEIPT_2026-12-31.md",
+      "evidence": "synthetic receipt classifier; no actual phone evidence"
     }
   ],
   "edges": [
@@ -911,6 +918,11 @@
       "from": "player_pointer_native_admission_20261231",
       "to": "player_pointer_ownership_contract_20261231",
       "relation": "constrains-proposed-model-implementation"
+    },
+    {
+      "from": "player_touch_observation_receipt_20261231",
+      "to": "player_pointer_native_admission_20261231",
+      "relation": "defines-observation-closure-contract"
     }
   ]
 }
