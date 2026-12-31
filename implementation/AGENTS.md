@@ -1,0 +1,2 @@
+# Local stationary diagnostic implementation boundary
+Only authored source tools, exact pinned authored dependencies and synthetic fixtures. No vendor game/APK/native files, generated outputs, keys/passwords, device logs or personal data. This is intentionally scoped voluntary movement-zero test only, previous guards retained; no production, jump or full adaptive policy claim. Preserve original, controls and previous builds. Local ordinary signing only; no install/uninstall or device actions.
