@@ -35,3 +35,5 @@ Version 3 has additional original recovered raw files, technical reports and sou
 - [Owner-local exact ELF layout (2026-12-31)](OWNER_ELF_LAYOUT_2026-12-31.md) — source-matched original PHDR/ZIP geometry, liblog relocation confirmed in receipt; EXIDX ordering unresolved and no wrapper/device proof.
 - [Owner-observed unsigned packaging control (2026-12-31)](LOCAL_PACKAGING_CONTROL_2026-12-31.md) — 162 retained unsigned payload entries match; subsequent signed match is owner-reported, independent receipt/identity/round evidence open.
 - [Termux local APK reuse, signing and install limitations](TERMUX_APK_UPDATE_WORKFLOW.md)
+- [Original FFA, melee and mode 6 decision analysis](ORIGINAL_NON_TEAM_AI_DECISIONS_2026-12-31.md) — new bounded decision and animation counterexamples, distinct from match lifecycle.
+- [1,833-call original ARM replay](ORIGINAL_NON_TEAM_AI_REPLAY_2026-12-31.md) — host, not Android.

@@ -190,6 +190,20 @@
       "label": "Scoped avatar mechanics taxonomy",
       "path": "knowledge-system/evidence/manifests/PLAYER_AVATAR_MECHANICS_2026-12-31.json",
       "evidence": "confirmed-static-and-bounded-host"
+    },
+    {
+      "id": "original_non_team_ai_decisions_20261231",
+      "kind": "finding",
+      "label": "FFA/melee/mode 6 original decision counterexamples",
+      "path": "knowledge-system/vault/ORIGINAL_NON_TEAM_AI_DECISIONS_2026-12-31.md",
+      "evidence": "original-native-static-and-bounded-host"
+    },
+    {
+      "id": "original_non_team_ai_replay_20261231",
+      "kind": "experiment",
+      "label": "1,833 original ARM callbacks; non-team decision boundaries",
+      "path": "knowledge-system/vault/ORIGINAL_NON_TEAM_AI_REPLAY_2026-12-31.md",
+      "evidence": "bounded-original-arm-replay-not-android"
     }
   ],
   "edges": [
@@ -507,6 +521,16 @@
       "from": "original_gameplay_mechanics_atlas_20261231",
       "to": "app_system_hierarchy_20261231",
       "relation": "deepens-full-app-type-inventory-with-native-and-host-evidence"
+    },
+    {
+      "from": "original_non_team_ai_decisions_20261231",
+      "to": "original_non_team_ai_replay_20261231",
+      "relation": "substantiates-decision-counterexamples"
+    },
+    {
+      "from": "original_non_team_ai_decisions_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "extends-distinct-controller-family-ownership"
     }
   ]
 }
