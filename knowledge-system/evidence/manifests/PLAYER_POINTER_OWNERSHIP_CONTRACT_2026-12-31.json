@@ -1,0 +1,377 @@
+{
+  "schema": "cf-proposed-pointer-ownership-contract-v1",
+  "base_main": "51a41dcc55da7bf47c667f709b98431b851a233e",
+  "prior_original_native_witness": "65eef476928a25fa683bf4a71c14241b06f396c1",
+  "evidence": "authored_synthetic_model_only",
+  "runtime": "Python 3.12.16 stdlib, read-only host execution",
+  "common_histories_per_alternative": 225,
+  "candidate_additional_histories": 2166,
+  "repeat_identical": true,
+  "results": {
+    "global": {
+      "failed": {
+        "independent": 108,
+        "lifecycle": 6,
+        "lost_release": 6,
+        "old_move": 6,
+        "overlap": 24,
+        "reused_id_terminal": 6,
+        "stale_binding": 6,
+        "stale_out_of_order": 6
+      },
+      "first_failed_example": {
+        "independent": {
+          "assertion": "independent active set changed",
+          "case": "(0, 1, 'joystick', 'look', (0, 0, 1, 0, 1, 1))"
+        },
+        "lifecycle": {
+          "assertion": "disable leaked or cleared unrelated owner",
+          "case": [
+            0,
+            "joystick"
+          ]
+        },
+        "lost_release": {
+          "assertion": "lost release not repaired",
+          "case": [
+            0,
+            "joystick"
+          ]
+        },
+        "old_move": {
+          "assertion": "stale Move changed newer state",
+          "case": [
+            "joystick",
+            0
+          ]
+        },
+        "overlap": {
+          "assertion": "independent finger in other widget blocked",
+          "case": [
+            0,
+            1,
+            "joystick",
+            "look",
+            false
+          ]
+        },
+        "reused_id_terminal": {
+          "assertion": "old terminal destroyed a fresh pointer life",
+          "case": [
+            "joystick",
+            0
+          ]
+        },
+        "stale_binding": {
+          "assertion": "old binding admitted after re-enable",
+          "case": [
+            "joystick",
+            0
+          ]
+        },
+        "stale_out_of_order": {
+          "assertion": "old move went backward",
+          "case": [
+            0,
+            "joystick"
+          ]
+        }
+      },
+      "passed": {
+        "duplicate_down": 6,
+        "independent": 12,
+        "ordinary": 6,
+        "same_widget": 24,
+        "termination": 9
+      },
+      "passed_total": 57,
+      "total": 225
+    },
+    "id_only": {
+      "failed": {
+        "lifecycle": 6,
+        "lost_release": 6,
+        "old_move": 6,
+        "overlap": 24,
+        "reused_id_terminal": 6,
+        "stale_binding": 6,
+        "stale_out_of_order": 6
+      },
+      "first_failed_example": {
+        "lifecycle": {
+          "assertion": "old widget binding reactivated",
+          "case": [
+            0,
+            "joystick"
+          ]
+        },
+        "lost_release": {
+          "assertion": "lost release not repaired",
+          "case": [
+            0,
+            "joystick"
+          ]
+        },
+        "old_move": {
+          "assertion": "stale Move changed newer state",
+          "case": [
+            "joystick",
+            0
+          ]
+        },
+        "overlap": {
+          "assertion": "same physical event activated multiple widgets",
+          "case": [
+            0,
+            1,
+            "joystick",
+            "look",
+            false
+          ]
+        },
+        "reused_id_terminal": {
+          "assertion": "old terminal destroyed a fresh pointer life",
+          "case": [
+            "joystick",
+            0
+          ]
+        },
+        "stale_binding": {
+          "assertion": "old binding admitted after re-enable",
+          "case": [
+            "joystick",
+            0
+          ]
+        },
+        "stale_out_of_order": {
+          "assertion": "old move went backward",
+          "case": [
+            0,
+            "joystick"
+          ]
+        }
+      },
+      "passed": {
+        "duplicate_down": 6,
+        "independent": 120,
+        "ordinary": 6,
+        "same_widget": 24,
+        "termination": 9
+      },
+      "passed_total": 165,
+      "total": 225
+    },
+    "lease": {
+      "failed": {},
+      "first_failed_example": {},
+      "passed": {
+        "arbitrary_delivery": 2160,
+        "conservative_recovery": 3,
+        "duplicate_down": 6,
+        "independent": 120,
+        "lifecycle": 6,
+        "lost_release": 6,
+        "missing_authority": 3,
+        "old_move": 6,
+        "ordinary": 6,
+        "overlap": 24,
+        "reused_id_terminal": 6,
+        "same_widget": 24,
+        "stale_binding": 6,
+        "stale_out_of_order": 6,
+        "termination": 9
+      },
+      "passed_total": 2391,
+      "total": 2391
+    },
+    "reset_all": {
+      "failed": {
+        "independent": 108,
+        "lifecycle": 6,
+        "lost_release": 6,
+        "old_move": 6,
+        "overlap": 24,
+        "reused_id_terminal": 6,
+        "stale_binding": 6,
+        "stale_out_of_order": 6
+      },
+      "first_failed_example": {
+        "independent": {
+          "assertion": "independent active set changed",
+          "case": "(0, 1, 'joystick', 'look', (0, 0, 1, 0, 1, 1))"
+        },
+        "lifecycle": {
+          "assertion": "old widget binding reactivated",
+          "case": [
+            0,
+            "joystick"
+          ]
+        },
+        "lost_release": {
+          "assertion": "lost release not repaired",
+          "case": [
+            0,
+            "joystick"
+          ]
+        },
+        "old_move": {
+          "assertion": "stale Move changed newer state",
+          "case": [
+            "joystick",
+            0
+          ]
+        },
+        "overlap": {
+          "assertion": "same physical event activated multiple widgets",
+          "case": [
+            0,
+            1,
+            "joystick",
+            "look",
+            false
+          ]
+        },
+        "reused_id_terminal": {
+          "assertion": "old terminal destroyed a fresh pointer life",
+          "case": [
+            "joystick",
+            0
+          ]
+        },
+        "stale_binding": {
+          "assertion": "old binding admitted after re-enable",
+          "case": [
+            "joystick",
+            0
+          ]
+        },
+        "stale_out_of_order": {
+          "assertion": "old move went backward",
+          "case": [
+            0,
+            "joystick"
+          ]
+        }
+      },
+      "passed": {
+        "duplicate_down": 6,
+        "independent": 12,
+        "ordinary": 6,
+        "same_widget": 24,
+        "termination": 9
+      },
+      "passed_total": 57,
+      "total": 225
+    },
+    "shared": {
+      "failed": {
+        "duplicate_down": 6,
+        "lifecycle": 6,
+        "lost_release": 6,
+        "old_move": 6,
+        "overlap": 24,
+        "reused_id_terminal": 6,
+        "same_widget": 24,
+        "stale_binding": 6,
+        "stale_out_of_order": 6
+      },
+      "first_failed_example": {
+        "duplicate_down": {
+          "assertion": "duplicate Down reset the baseline",
+          "case": [
+            "joystick",
+            0
+          ]
+        },
+        "lifecycle": {
+          "assertion": "old widget binding reactivated",
+          "case": [
+            0,
+            "joystick"
+          ]
+        },
+        "lost_release": {
+          "assertion": "lost release not repaired",
+          "case": [
+            0,
+            "joystick"
+          ]
+        },
+        "old_move": {
+          "assertion": "stale Move changed newer state",
+          "case": [
+            "joystick",
+            0
+          ]
+        },
+        "overlap": {
+          "assertion": "same physical event activated multiple widgets",
+          "case": [
+            0,
+            1,
+            "joystick",
+            "look",
+            false
+          ]
+        },
+        "reused_id_terminal": {
+          "assertion": "old terminal destroyed a fresh pointer life",
+          "case": [
+            "joystick",
+            0
+          ]
+        },
+        "same_widget": {
+          "assertion": "nonowner drag admitted",
+          "case": [
+            "joystick",
+            [
+              0,
+              1
+            ],
+            false
+          ]
+        },
+        "stale_binding": {
+          "assertion": "old binding admitted after re-enable",
+          "case": [
+            "joystick",
+            0
+          ]
+        },
+        "stale_out_of_order": {
+          "assertion": "duplicate down reset baseline",
+          "case": [
+            0,
+            "joystick"
+          ]
+        }
+      },
+      "passed": {
+        "independent": 120,
+        "ordinary": 6,
+        "termination": 9
+      },
+      "passed_total": 135,
+      "total": 225
+    }
+  },
+  "critical_assumptions": [
+    "trusted source token/route separate from callback address and destination",
+    "unique monotonic acquisition watermark and authenticated complete snapshot",
+    "serialized event processing",
+    "positive scoped lifecycle invalidation",
+    "no implicit handoff",
+    "cancel does not generate normal release edge",
+    "candidate safety sacrifices ambiguous late Down liveness"
+  ],
+  "not_exercised": [
+    "actual game or Unity",
+    "Android or OS delivery",
+    "actual button/camera/movement outcomes",
+    "threaded event races",
+    "generation overflow/reclamation",
+    "production gesture authority provenance",
+    "APK or patch"
+  ]
+}

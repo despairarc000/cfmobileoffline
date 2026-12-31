@@ -9,6 +9,14 @@
   ],
   "routes": [
     {
+      "topic": "player pointer ownership proposed capture design multitouch simultaneous controls cancellation ID reuse lost release overlap synthetic adversarial verification",
+      "files": [
+        "knowledge-system/vault/PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.md",
+        "knowledge-system/evidence/manifests/PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.json",
+        "knowledge-system/evidence/diagnostics/PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "player movement multi-touch multitouch can’t move and look at same time joystick HUD drag release pointer finger ownership OS Unity",
       "files": [
         "knowledge-system/vault/ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md",
