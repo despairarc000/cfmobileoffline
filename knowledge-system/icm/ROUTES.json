@@ -484,6 +484,16 @@
         "knowledge-system/evidence/diagnostics/TEAM_DECISION_CALLBACK_REPLAY_2026-12-31.md",
         "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md"
       ]
+    },
+    {
+      "topic": "team lethal credit death scope correction timed match result latch TD.kes prior candidate c342c3e independent qa 5d0a19a source-only wrapper test held unknown latch original fallback",
+      "files": [
+        "knowledge-system/vault/TEAM_LETHAL_CREDIT_TIMED_END_SCOPE_REVISION_2026-12-31.md",
+        "knowledge-system/evidence/manifests/TEAM_LETHAL_CREDIT_TIMED_END_SCOPE_REVISION_2026-12-31.json",
+        "knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md",
+        "knowledge-system/vault/CHARACTER_LIFETIME_CONTRACT_FEASIBILITY_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md"
+      ]
     }
   ]
 }
