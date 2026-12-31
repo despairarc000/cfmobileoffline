@@ -1,0 +1,3 @@
+# Pointer ownership adversarial test contract
+
+Compare independent widgets versus global lock, naive reset and IDs-only approaches. Test same-pad two fingers, order of down/drag/release, duplicate/out-of-order/stale events, lost release, reused IDs, UI deactivation and epoch changes, and overlap between independent controls. Define whether handoff is allowed or requires a fresh down; model continuous controls separately from edge/toggle inputs. Establish conditional synthetic behavior only; identify unresolved real dispatcher/lifetime/scene/UI authority. Run reproducible scripted cases, retain measured failures and proposed implementation prerequisites. No actual game modification or device actions.
