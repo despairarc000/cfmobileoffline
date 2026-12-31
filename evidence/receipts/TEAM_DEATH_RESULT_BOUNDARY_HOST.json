@@ -1,0 +1,68 @@
+{
+  "schema": "cf-team-death-host-verification-receipt-v1",
+  "inputs": {
+    "native_repository_commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+    "native_git_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+    "native_bytes": 16776768,
+    "native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+    "prior_harness_commit": "a9d7a338c69d4471f87d43f19c52a60f889b08f2",
+    "authored_guard_sha256": "eef37f22a4cb9a3321b8268ff3602e036c51a4d995d90d73b6562fc02f42b913"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "unicorn": "2.1.4",
+    "keystone": "0.9.2",
+    "capstone": "5.0.6"
+  },
+  "original_cli": {
+    "admitted": 376,
+    "both_sentinel_no_array": 20,
+    "controlled_trajectories": 64,
+    "mutant_rejections": 12,
+    "ordered_pairs": 32,
+    "preserved": 576,
+    "receiver_pairs": 952,
+    "timed_end_active_controls": 4,
+    "timed_end_negatives": 12
+  },
+  "chronology": {
+    "actual_android": false,
+    "actual_result_transition_or_callback_timing_observed": false,
+    "by_scenario": {
+      "after_first_before_repeat:absent": "identical",
+      "after_first_before_repeat:after_publish": "identical",
+      "after_first_before_repeat:before_publish": "identical",
+      "after_publish:absent": "identical",
+      "after_publish:after_publish": "identical",
+      "after_publish:before_publish": "first_credit_preserved_before_publication",
+      "after_repeat_before_publish:absent": "identical",
+      "after_repeat_before_publish:after_publish": "identical",
+      "after_repeat_before_publish:before_publish": "first_credit_preserved_before_publication",
+      "before_first:absent": "identical",
+      "before_first:after_publish": "identical",
+      "before_first:before_publish": "identical",
+      "never:absent": "identical",
+      "never:after_publish": "post_publication_receiver_only",
+      "never:before_publish": "first_credit_preserved_before_publication"
+    },
+    "counts": {
+      "no_repeat_identical_pairs": 208,
+      "paired_histories": 624,
+      "post_publish_pairs_unchanged_score_credit": 208,
+      "post_result_stock_pre_publish_pairs": 96,
+      "qualifying_pre_publish_pairs": 112
+    },
+    "engine_calls_substituted": true,
+    "guard_sha256": "eef37f22a4cb9a3321b8268ff3602e036c51a4d995d90d73b6562fc02f42b913",
+    "original_instruction_replay": true,
+    "prior_harness_commit": "a9d7a338c69d4471f87d43f19c52a60f889b08f2",
+    "schema": "cf-team-death-result-boundary-host-v1",
+    "source_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e"
+  },
+  "negative_input_controls": [
+    "incorrect native length rejected",
+    "correct size but incorrect native digest rejected",
+    "substituted prior generator rejected"
+  ],
+  "actually_tested": "Original ARM32 slices on fabricated object state in host emulation. No phone, Unity engine runtime or game package was executed; mode, active instance, result phase and event order are supplied."
+}
