@@ -330,6 +330,15 @@
         "knowledge-system/evidence/diagnostics/TEAM_DECISION_CALLBACK_REPLAY_2026-12-31.md",
         "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md"
       ]
+    },
+    {
+      "topic": "owner issue acceptance before individual or combined gameplay repair: poor AI, visuals, trails, death, spawn, multitouch; no device proof or unsafe rollback",
+      "files": [
+        "knowledge-system/vault/REPAIR_ACCEPTANCE_DECISIONS_2026-12-31.md",
+        "knowledge-system/evidence/manifests/REPAIR_ACCEPTANCE_DECISIONS_2026-12-31.json",
+        "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md"
+      ]
     }
   ]
 }

@@ -1,0 +1,232 @@
+{
+  "schema": "cfmo-release-readiness-decisions-v1",
+  "source_base": "51a41dcc55da7bf47c667f709b98431b851a233e",
+  "parent_plan": "2928d84ba280f95928a5c4e8ba08f8ae0f0b24c1",
+  "evidence_class": "authored_design_rubric_consistency_only",
+  "not_measured": [
+    "game execution",
+    "Android installation or recurrence",
+    "repair effectiveness",
+    "release authorization"
+  ],
+  "linked_issues": [
+    {
+      "id": "AI",
+      "issue": "Poor AI (ordinary TDM first)"
+    },
+    {
+      "id": "VIS",
+      "issue": "Visual inaccuracy (undefined symptom)"
+    },
+    {
+      "id": "TRAIL",
+      "issue": "Missing bullet trails (visuals only)"
+    },
+    {
+      "id": "DEATH",
+      "issue": "Death bug (select one symptom and mode)"
+    },
+    {
+      "id": "SPAWN",
+      "issue": "Spawn bug (separate timing, location and identity)"
+    },
+    {
+      "id": "TOUCH",
+      "issue": "Player movement: simultaneous touch"
+    }
+  ],
+  "semantics": "First matching stage wins. False or unknown fails a required gate. Evaluate per claim and candidate, not once per project. A simulated row with true flags below never asserts actual success.",
+  "stages": [
+    {
+      "verdict": "HOLD",
+      "when_any_true": [
+        "defeating_evidence"
+      ],
+      "note": "For this concrete candidate/revision. Does not cancel read-only investigation or invalidate the issue."
+    },
+    {
+      "verdict": "OBSERVE",
+      "require_all": [
+        "symptom",
+        "known_normal_control"
+      ],
+      "note": "Missing/unknown gate: obtain a discriminating symptom observation or keep only bounded host research. A diagnostic can support its named intervention; not a normal control."
+    },
+    {
+      "verdict": "DESIGN_ONLY",
+      "require_all": [
+        "causal_owner",
+        "source_qualified_scope",
+        "positive_control",
+        "negative_control",
+        "settlement_proven",
+        "independent_review"
+      ],
+      "note": "Reason or model only. Explicitly mark a control inapplicable only with a scoped rationale; unobserved is not true."
+    },
+    {
+      "verdict": "NO_TRIAL",
+      "require_all": [
+        "isolated_delta",
+        "permitted_trial",
+        "rollback_ready",
+        "artifact_verified"
+      ],
+      "note": "If no permission, no packaging/install, even if a hypothesis is good. Isolated one logical delta or attributable factorial control."
+    },
+    {
+      "verdict": "SCOPED_TRIAL_ONLY",
+      "require_all": [
+        "candidate_phone_effect",
+        "matched_control_opportunity",
+        "other_behaviors_preserved"
+      ],
+      "note": "All earlier gates hypothetical; this decision never starts a test. No actual symptom resolution yet."
+    },
+    {
+      "verdict": "SCOPED_ACCEPT",
+      "otherwise": true,
+      "note": "Accept only the exact contrasted symptom/build/mode after actual evidence satisfies applicable gates; not prevalence or cross-mode/general release."
+    }
+  ],
+  "fixtures": {
+    "baseline": "Each simulated case starts with all named required flags true and defeating_evidence false. Override just the listed flags. This is not project state.",
+    "cases": [
+      {
+        "description": "All applicable gates modeled true",
+        "overrides": {},
+        "expected": "SCOPED_ACCEPT"
+      },
+      {
+        "description": "H-one known contrary independent result",
+        "overrides": {
+          "defeating_evidence": true
+        },
+        "expected": "HOLD"
+      },
+      {
+        "description": "O-ambiguous visual statement, no observable event",
+        "overrides": {
+          "symptom": false
+        },
+        "expected": "OBSERVE"
+      },
+      {
+        "description": "O-only stationarity diagnostic/unknown for normal AI contrast",
+        "overrides": {
+          "known_normal_control": false
+        },
+        "expected": "OBSERVE"
+      },
+      {
+        "description": "D-last-seen skin or slot as actual actor identity",
+        "overrides": {
+          "causal_owner": false
+        },
+        "expected": "DESIGN_ONLY"
+      },
+      {
+        "description": "D-same 20 generic activation states both rules",
+        "overrides": {
+          "source_qualified_scope": false
+        },
+        "expected": "DESIGN_ONLY"
+      },
+      {
+        "description": "D-stop-all prevents old event but no ordinary new movement/retirement",
+        "overrides": {
+          "positive_control": false
+        },
+        "expected": "DESIGN_ONLY"
+      },
+      {
+        "description": "D-one movement case but no other bot / wrong rule control",
+        "overrides": {
+          "negative_control": false
+        },
+        "expected": "DESIGN_ONLY"
+      },
+      {
+        "description": "D-old canceled, actual terminal/ledger unresolved",
+        "overrides": {
+          "settlement_proven": false
+        },
+        "expected": "DESIGN_ONLY"
+      },
+      {
+        "description": "D-only author suite, no independent controls",
+        "overrides": {
+          "independent_review": false
+        },
+        "expected": "DESIGN_ONLY"
+      },
+      {
+        "description": "N-fix all six under one unlabeled switch",
+        "overrides": {
+          "isolated_delta": false
+        },
+        "expected": "NO_TRIAL"
+      },
+      {
+        "description": "N-design pass is not current permission to package or install",
+        "overrides": {
+          "permitted_trial": false
+        },
+        "expected": "NO_TRIAL"
+      },
+      {
+        "description": "N-old package cannot reliably be restored without risking saves",
+        "overrides": {
+          "rollback_ready": false
+        },
+        "expected": "NO_TRIAL"
+      },
+      {
+        "description": "N-valid normal script old result, no exact new candidate receipt",
+        "overrides": {
+          "artifact_verified": false
+        },
+        "expected": "NO_TRIAL"
+      },
+      {
+        "description": "T-model passes but no game observation",
+        "overrides": {
+          "candidate_phone_effect": false
+        },
+        "expected": "SCOPED_TRIAL_ONLY"
+      },
+      {
+        "description": "T-no actual opportunity for end-of-match/spawn/second finger",
+        "overrides": {
+          "matched_control_opportunity": false
+        },
+        "expected": "SCOPED_TRIAL_ONLY"
+      },
+      {
+        "description": "T-apparent symptom gone but no independent survivor check",
+        "overrides": {
+          "other_behaviors_preserved": false
+        },
+        "expected": "SCOPED_TRIAL_ONLY"
+      },
+      {
+        "description": "Contrary candidate evidence dominates all unknowns",
+        "overrides": {
+          "defeating_evidence": true,
+          "symptom": false,
+          "rollback_ready": false
+        },
+        "expected": "HOLD"
+      }
+    ],
+    "expected_checks": 18,
+    "observed_checks_passed": 18
+  },
+  "actual_next": "Existing-install observation if convenient; pending candidate source/ownership/scope and matching evidence; no rollout.",
+  "hard_stop_ledger": {
+    "team_late_hit_candidate": "c342c3e: hold, known ended or unknown timed state suppression (12/12 supplied host negatives).",
+    "team_post_result_spawn_candidate": "f3e94fe: narrow source/host evidence only; not bundled or phone-verified.",
+    "stationary": "72b7b40: owner observed temporary zero speed; use only as diagnostic, not normal movement baseline.",
+    "normal_local_delivery": "d165d9f: packaging precedent, not proof the old normal control file, current package or reversal route exists."
+  }
+}

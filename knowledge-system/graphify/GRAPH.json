@@ -330,6 +330,20 @@
       "label": "Owner single-match observation card (proposed, not executed)",
       "path": "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md",
       "evidence": "proposed"
+    },
+    {
+      "id": "repair_acceptance_decisions_20261231",
+      "kind": "document",
+      "label": "Six-issue readiness, controls and rollback decisions",
+      "path": "knowledge-system/vault/REPAIR_ACCEPTANCE_DECISIONS_2026-12-31.md",
+      "evidence": "proposed acceptance gates only; no Android trial"
+    },
+    {
+      "id": "repair_acceptance_decisions_20261231_receipt",
+      "kind": "evidence",
+      "label": "Synthetic readiness-rubric truth table",
+      "path": "knowledge-system/evidence/manifests/REPAIR_ACCEPTANCE_DECISIONS_2026-12-31.json",
+      "evidence": "authored-design-only"
     }
   ],
   "edges": [
@@ -882,6 +896,31 @@
       "from": "owner_single_match_observation_card_20261231",
       "to": "original_bot_visual_binding_coverage_20261231",
       "relation": "effect-observation-and-cause-boundary"
+    },
+    {
+      "from": "repair_acceptance_decisions_20261231",
+      "to": "repair_acceptance_decisions_20261231_receipt",
+      "relation": "tested-rubric-not-game"
+    },
+    {
+      "from": "repair_acceptance_decisions_20261231",
+      "to": "original_ai_deep_audit_20261231",
+      "relation": "gates-six-reported-issues"
+    },
+    {
+      "from": "repair_acceptance_decisions_20261231",
+      "to": "original_state_ownership_verification_20261231",
+      "relation": "requires-scoped-ownership"
+    },
+    {
+      "from": "repair_acceptance_decisions_20261231",
+      "to": "owner_single_match_observation_card_20261231",
+      "relation": "uses-existing-install-observation"
+    },
+    {
+      "from": "repair_acceptance_decisions_20261231",
+      "to": "original_player_multitouch_ownership_20261231",
+      "relation": "uses-separate-gesture-control"
     }
   ]
 }
