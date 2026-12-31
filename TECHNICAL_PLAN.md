@@ -1,0 +1,3 @@
+# Bounded test
+
+Separate original TD roster prefab lookup and original UI row assignment, fresh fdis FindGameObjectsWithTag return/cache publication, original Destroy(Object) delegated native request and IsNativeObjectAlive cached-pointer evidence. Execute verified original ARM slices using supplied engine fixture returns and compare membership/cache outcomes with declared lifetime state. No extra native wrapper, no claim that tag absence proves destruction or actual game membership.
