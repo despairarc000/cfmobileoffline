@@ -106,6 +106,13 @@
       "label": "Team death-system evidence, host receipts and proposed native acceptance gates (no device fix)",
       "path": "knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md",
       "evidence": "inferred"
+    },
+    {
+      "id": "app_system_hierarchy_20261231",
+      "kind": "finding",
+      "label": "App system hierarchy and cross-system paths from the two original app assemblies",
+      "path": "knowledge-system/vault/APP_SYSTEM_HIERARCHY_2026-12-31.md",
+      "evidence": "confirmed-static"
     }
   ],
   "edges": [
@@ -268,6 +275,26 @@
       "from": "team_bot_death_system_20261231",
       "to": "local_packaging_control_20261231",
       "relation": "requires-device-death-verification"
+    },
+    {
+      "from": "app_system_hierarchy_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "maps-controller-families-to-match-rules"
+    },
+    {
+      "from": "app_system_hierarchy_20261231",
+      "to": "original_map_architecture_20261231",
+      "relation": "connects-menu-to-scene-and-mode-selection"
+    },
+    {
+      "from": "app_system_hierarchy_20261231",
+      "to": "team_bot_behavior_20261231",
+      "relation": "separates-input-hits-and-actor-responses"
+    },
+    {
+      "from": "app_system_hierarchy_20261231",
+      "to": "team_bot_death_system_20261231",
+      "relation": "connects-health-retirement-and-round-transitions"
     }
   ]
 }
