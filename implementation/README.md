@@ -1,0 +1,9 @@
+# Exact native team action guard candidate (host-verified)
+
+Generate the authored payload with `python3 stale_guard.py`. This prints JSON only; it does not modify a game, device or file. The integrated builder may consume the separately verified generated manifest at the reserved stage. The manifest contains authored code only and original method-window **digests**, not original vendor bytes.
+
+Behavior: only when the current living ordinary team-respawn controller is in state 1, both stored sight flags are 0, the owned sensor/health/TD manager agree, the initialized current mode is sa1 and both respawn/round flags agree, skip requesting a new target-dependent shot. The stock independently due reload check still executes. Otherwise run the unmodified selector. No current-sight proof, aim clearing, route recovery, actor retirement or live device result is claimed.
+
+Verification: `node test_stale_guard_host.js PATH_TO_AUTHORIZED_ORIGINAL_LIBIL2CPP` checks the complete known original ELF and anchored windows before replay. Node has no package dependencies. The repository ships no original ELF. [Detailed test receipt](VERIFICATION.md) describes execution on archived narrow exact-original method windows in this run and the separate limitations.
+
+Debug-only extension placement: RVA 0x1081600, 380 bytes, of which 364 instructions and 16 literal data bytes. Site RVA 0xd19130, single A32 branch. Fallback executes displaced load and returns to 0xd19134; suppression goes to existing reload test at 0xd19038. External direct branch sites are 0x1081754 and 0x1081768 (both AL, not link). No new RW requirements; 32 bytes of balanced local stack scratch, restores general registers and APSR at continuation. No added engine calls. Original full native and metadata identities are mandatory. No Android install/build in this branch; no production unwind guarantees for this debug extension.
