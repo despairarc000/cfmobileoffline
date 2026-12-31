@@ -247,10 +247,11 @@ def renderer_walk(src,effect,first):
             if problem(e) in ("object_budget","file_budget","decode_budget"): break
     return out,misses,deepest
 
-def diagnose(src):
-    root=(ROOT_FILE,ROOT_PATH)
+def diagnose(src,root_path=None,root_name=None):
+    root=(ROOT_FILE,ROOT_PATH if root_path is None else root_path)
+    root_name=ROOT_NAME if root_name is None else root_name
     name,comp,layer,active=object_fields(src,root)
-    must(name==ROOT_NAME,"root_name_does_not_match_registry")
+    must(name==root_name,"root_name_does_not_match_registry")
     result={"sample":label(src,root),"sample_class":"GameObject",
             "root_active_self":active,"root_layer":layer,"root_components_listed":len(comp),
             "subjects":[],"incomplete":[],"binding_status":"inconclusive",
