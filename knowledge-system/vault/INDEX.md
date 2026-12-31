@@ -12,6 +12,7 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 - [Original in-game AI deep audit (start here)](ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md) — issue map, new host findings, verified boundaries and follow-up evidence.
 - [State ownership and verification contracts (follow-up)](ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md) — decision, scheduler, mode and visual evidence; what next observation actually resolves.
 - [Repair design review: candidate comparisons, red team, and release NO-GO](ORIGINAL_REPAIR_DESIGN_REVIEW_AND_RELEASE_GATES_2026-12-31.md) — current feasibility, eight interface gates and issue-specific next evidence.
+- [Isolated owner-local delivery admission (HOLD)](ISOLATED_LOCAL_DELIVERY_ADMISSION_2026-12-31.md) — prior packager/ordinary signature reuse limits; no executable or new APK.
 - [Common observation receipt envelope (current evidence routing)](COMMON_OBSERVATION_RECEIPT_ENVELOPE_2026-12-31.md) — all five lane specs, scope, privacy and independent synthetic checker; no changes or data collection.
 - [One-model owner-local visual metadata receipt specification](SELECTED_VISUAL_METADATA_RECEIPT_SPEC_2026-12-31.md) — unfilled metadata contract; static sample, actual selection, activation and visible output kept separate.
 - [Read-only TDM motion observation receipt](TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md) — synthetic receipt-quality acceptance oracle, source-local coverage, requests versus actual motion; no live telemetry or gameplay.
