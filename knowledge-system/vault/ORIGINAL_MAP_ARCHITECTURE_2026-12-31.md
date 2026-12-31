@@ -18,6 +18,31 @@ Both research snapshots record the same native and IL2CPP metadata digests ([O m
 
 The O UnityFS archive had 17,388 blocks, 2,238 unreadable blocks and 216 directory nodes at the earlier forensic pass ([archive report][O-assets]). The later catalog reports 85 extracted nodes and 45 failed nodes in its attempted scope ([catalog][O-C]); that is **not** an inventory of all 216 nodes. The older `level32` serialized node spans 24,896,456 bytes and intersects the unreadable range; its companion resource node is separate. Claims about levels 32–41 must stay unknown on O, not be filled from S, zero-filled, or treated as absent gameplay.
 
+### 1.1 Exact owner-build node readability checkpoint (owner-supplied terminal receipt, 2026-12-31)
+
+The owner ran the read-only [map node metadata collector at `820419fc`][O-collector] against the existing O APK. **Evidence label: user-observation of a locally generated static receipt**, not an independently loaded APK. The collector branch reports 16 synthetic tests, separate from the owner's observed output. No new game launch, installation, raw-content transfer or map modification is implied.
+
+The receipt reports the exact O APK digest in §1 (1,062,994,494 bytes), and matching O Unity bundle digest (958,070,689 bytes). UnityFS format 7, header flags 0x43, revision `2020.3.12f1c1`, 216 directory nodes and 17,388 total blocks. Decoder: liblz4. Recorded ZIP CRC32 `bdcc3e03`, verified stored-byte CRC32 `57863c9a`, consistent with the earlier original-byte evidence. The source SHA was rechecked after the scan; `raw_content_exported=false`. The bounded scan charged 103,022,592 of 536,870,912 decoded-block bytes (about 19.2%); this includes whole overlapping blocks, not only the 101,694,960 bytes of the 10 listed nodes.
+
+All ten named scene/scene-resource target nodes were reported `fully_decoded` by the collector:
+
+| Internal node | Bytes | SHA-256 of decoded node |
+|---|---:|---|
+| `level0` | 782,304 | `59e47ed58186404030408b73cc3212e09b78acdc156afd3180c84289198e7845` |
+| `level0.resS` | 65,616 | `6b2e021947c65cf92ba72c88cf8037c39b43ff42904df2fefdbe805f78bfff26` |
+| `level9` | 19,824,912 | `790d0e029d4376669b7c61ea79982511c50d373669b88e81757ad0f8f7006c1b` |
+| `level9.resS` | 1,360,856 | `c8eafca86fe79795e00f593a16506dc9ce5d98f05a6431450930a210c7b95f07` |
+| `level28` | 19,615,120 | `3039c8d6a2ff4ed5db0fdb1ee176d54046235706cb52b857d82fffd79c2b762c` |
+| `level28.resS` | 1,044,384 | `531957392e329d96da46d75b5992b81b7aac0c32aecf2d48a6ffb324e20c1eaa` |
+| `level30` | 22,424,536 | `9613fdc95f070f6a829b21df64c664c162129a6871423f937d1f78291e29e8f9` |
+| `level30.resS` | 2,682,192 | `656fdad51babdacc999804a1b26c60c32016ff5db647f6403ebd3ac845247664` |
+| `level23` | 27,987,584 | `04b45fa0e7e7fd9ae041f39b41eea2dbbf5012544beba19098f5628fedd9bc1c` |
+| `level23.resS` | 5,907,456 | `14809b7030a79a4b6d5ddf5e00b0d2fec7c36174c82c3544cffe513277aad4d2` |
+
+This is meaningful progress: the exact owner source has a viable **bounded local read-only input set** for investigating the menu and the four selected scenes. The separate sharedassets filename candidates were **not scanned**; their names do not prove reference membership. Reference closure was not assessed and object schema/layout was not decoded. These results do not cover the unscanned levels, reconstruct unreadable ranges, map any menu aliases, expose geometry/spawn positions or prove scene loading.
+
+**Next metadata gate:** a bounded parser must separate serialized-file structure, native object records and managed field interpretation. Preserve file-scoped object and script PPtr identities, including unresolved external references. The archived grAI script pointer to `globalgamemanagers.assets` MonoScript path ID 231 ([archived control-flow report][O-script-reference]) is one proven cross-file example, not MapItem's script ID. `globalgamemanagers` and `globalgamemanagers.assets` are not interchangeable. The archived MapItem declaration offsets are managed-memory offsets, not serialized field positions. The prior inspector's optional type-tree generation reports configuration success as `CONFIGURED_UNVERIFIED_DECODING` ([inspector][O-rig]); no exact BuildSettings ordered path list or verified managed menu body layout has yet been recovered from these archived reports. Absence of a trustworthy type tree is an unresolved field, not an empty one; avoid any guessed decode. A later parser may establish menu/scene joins only from verified field schema and exact script-reference identity. Keep the owner's APK in place and export metadata/readback receipts only.
+
 ## 2. Menu, scene selection and internal identities (O)
 
 The [function catalog][O-C] and [mode wiring][O-W] support this decomposition of the 51 historical build-level indices (0–50):
@@ -112,7 +137,7 @@ Map-related objective capabilities are not yet a mode/map catalog: the recovered
 
 ## 6. Map authoring feasibility and evidence gates
 
-A read-only review across 16 existing remote branch trees found no working map scene writer/editor. The historical [read-only node extraction utility][O-extract] defaults to sharedassets3 and supports an explicit node target. The unchanged-gameplay local packaging control at [b139b8e][control] deliberately rejects changed payloads; it is useful as a baseline, not a map writer, and its guarantees must not be weakened. A no-change scene serialization/readback and complete reference preservation have not been demonstrated. The owner APK already exists locally; a small read-only scene-metadata collector is being investigated separately. Do not claim it executed on the owner's phone or request a new APK download merely to repeat already documented data.
+A read-only review across 16 existing remote branch trees found no working map scene writer/editor. The historical [read-only node extraction utility][O-extract] defaults to sharedassets3 and supports an explicit node target. The unchanged-gameplay local packaging control at [b139b8e][control] deliberately rejects changed payloads; it is useful as a baseline, not a map writer, and its guarantees must not be weakened. A no-change scene serialization/readback and complete reference preservation have not been demonstrated. The owner APK already exists locally. The owner-supplied node-readability receipt in §1.1 confirms the bounded collector output for the five selected scene nodes and their resource-name companions; actual scene-object decoding remains a separate research gate. Do not request a new APK download merely to repeat already documented data.
 
 Prioritize the next independent evidence in this order:
 
@@ -121,7 +146,7 @@ Prioritize the next independent evidence in this order:
 3. **Acceptance observations on a permitted ordinary stock/unchanged session, when the necessary map mapping and environment exist.** Level9 is a compact representative marker case, 28 tests the marker-missing hypothesis, 30 reveals count asymmetry without implying unfairness, and 23 provides a larger candidate case for collision/route checks. These are **internal S indices**, not named O maps until joined. Observe level entry, ordinary movement and surface contact, loading/render correctness, exits and mode identity; only then judge the map-specific runtime outcome. Distinguish missing data, rejected routes, not tested and actual runtime failure.
 4. **Authoring decision later.** Establish immutable exact input and read-only evidence first, then a separately authorized branch plan and structural round-trip control before any asset changes. Provenance must cover layout, dependency and serialization compatibility; the current main branch remains documentation-only.
 
-**Status:** the menu/loading/manager architecture and catalog-key requirements are substantially better understood. It is not yet possible to provide a reliable complete named map list, perform custom map replacement, claim navigation/geometry correctness, or certify a map's playable modes from these records. The first high-leverage missing artifact is the exact level0 button→build-scene join on the owner's original bundle.
+**Status:** the menu/loading/manager architecture and catalog-key requirements are substantially better understood, and the owner reports the ten selected original-build nodes fully decoded locally without source changes. It is not yet possible to provide a reliable complete named map list, perform custom map replacement, claim navigation/geometry correctness, or certify a map's playable modes from these records. The first high-leverage missing artifact is the exact level0 button→build-scene join on the owner's original bundle.
 
 ## Sources (pinned)
 
@@ -142,3 +167,5 @@ Prioritize the next independent evidence in this order:
 [O-rig]: https://github.com/despairarc000/cfmobileoffline/blob/b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f/knowledge-system/evidence/diagnostics/inspect_original_melee_rigs.py
 [O-extract]: https://github.com/despairarc000/cfmobileoffline/blob/b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f/knowledge-system/evidence/diagnostics/extract_original_unityfs_node.py
 [control]: https://github.com/despairarc000/cfmobileoffline/commit/b139b8e6a8f01efe2418b7288e992098710bd146
+[O-collector]: https://github.com/despairarc000/cfmobileoffline/commit/820419fc2f60caec4f55af9b9f0d426c036326cc
+[O-script-reference]: https://github.com/despairarc000/cfmobileoffline/blob/b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f/knowledge-system/findings/GRAI_ORIGINAL_APK_CONTROL_FLOW.md#L26
