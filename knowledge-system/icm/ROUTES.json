@@ -9,6 +9,104 @@
   ],
   "routes": [
     {
+      "topic": "repair design review release gate no-go all six issues candidate synthetic cross-component red team producer authority original feasibility EndDrag pointer up death spawn visual trail decision movement",
+      "files": [
+        "knowledge-system/vault/ORIGINAL_REPAIR_DESIGN_REVIEW_AND_RELEASE_GATES_2026-12-31.md",
+        "knowledge-system/vault/TEAM_STATE_OWNERSHIP_REPAIR_DESIGN_2026-12-31.md",
+        "knowledge-system/vault/CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.md",
+        "knowledge-system/vault/PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.md",
+        "knowledge-system/vault/VISUAL_PULSE_CONTRACT_COMPARISON_2026-12-31.md",
+        "knowledge-system/vault/REPAIR_ACCEPTANCE_DECISIONS_2026-12-31.md",
+        "knowledge-system/vault/TEAM_STATE_OWNERSHIP_ORIGINAL_FEASIBILITY_2026-12-31.md",
+        "knowledge-system/vault/PLAYER_POINTER_NATIVE_ADMISSION_2026-12-31.md",
+        "knowledge-system/vault/CROSS_COMPONENT_SYNTHETIC_REPAIR_REDTEAM_2026-12-31.md",
+        "knowledge-system/vault/CHARACTER_LIFETIME_CONTRACT_FEASIBILITY_2026-12-31.md",
+        "knowledge-system/vault/REPAIR_ACCEPTANCE_AUTHORITY_ADDENDUM_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "visual effect request pulse overlap retrigger activation deactivation delayed completion captured reference binding lifetime synthetic ownership contract trail unverified",
+      "files": [
+        "knowledge-system/vault/VISUAL_PULSE_CONTRACT_COMPARISON_2026-12-31.md",
+        "knowledge-system/evidence/manifests/VISUAL_PULSE_CONTRACT_COMPARISON_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "team wait motor ownership repair design qualified token reservation generation hold terminal coherent locomotion intent synthetic alternatives No-Go",
+      "files": [
+        "knowledge-system/vault/TEAM_STATE_OWNERSHIP_REPAIR_DESIGN_2026-12-31.md",
+        "knowledge-system/evidence/manifests/TEAM_STATE_OWNERSHIP_DESIGN_MODEL_2026-12-31.json",
+        "knowledge-system/vault/TEAM_STATE_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/vault/TEAM_DECISION_CALLBACK_2026-12-31.md",
+        "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "team ownership original feasibility native readiness no-go actual waiter terminal route scope motor ack manager independent cancellation adapter review",
+      "files": [
+        "knowledge-system/vault/TEAM_STATE_OWNERSHIP_ORIGINAL_FEASIBILITY_2026-12-31.md",
+        "knowledge-system/vault/TEAM_STATE_OWNERSHIP_REPAIR_DESIGN_2026-12-31.md",
+        "knowledge-system/vault/TEAM_STATE_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/vault/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "original player pointer dispatch native admittance EndDrag versus Up tap without drag cancellation ownership feasibility ClearSelection rebind",
+      "files": [
+        "knowledge-system/vault/PLAYER_POINTER_NATIVE_ADMISSION_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/vault/PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "player pointer ownership proposed capture design multitouch simultaneous controls cancellation ID reuse lost release overlap synthetic adversarial verification",
+      "files": [
+        "knowledge-system/vault/PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.md",
+        "knowledge-system/evidence/manifests/PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.json",
+        "knowledge-system/evidence/diagnostics/PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "cross-component red-team repair contracts synthetic stale scope reordered terminal duplicate registration cancel readiness old ledger pointer visual authority",
+      "files": [
+        "knowledge-system/vault/CROSS_COMPONENT_SYNTHETIC_REPAIR_REDTEAM_2026-12-31.md",
+        "knowledge-system/evidence/manifests/CROSS_COMPONENT_SYNTHETIC_REPAIR_REDTEAM_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "death respawn repair contract alternatives synthetic operation ownership life identity manager disposition authorization old round closure separate original score retirement callback delivery duplicate ticket cancelled readiness",
+      "files": [
+        "knowledge-system/vault/CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.md",
+        "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.json",
+        "knowledge-system/vault/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/vault/CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "character life repair original authority crosswalk narrow timed end admission terminal score outcome post result valid elimination cleanup held candidates and unresolved adapter gaps",
+      "files": [
+        "knowledge-system/vault/CHARACTER_LIFETIME_CONTRACT_FEASIBILITY_2026-12-31.md",
+        "knowledge-system/vault/CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md",
+        "knowledge-system/vault/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "owner issue acceptance before individual or combined gameplay repair: poor AI, visuals, trails, death, spawn, multitouch; no device proof or unsafe rollback",
+      "files": [
+        "knowledge-system/vault/REPAIR_ACCEPTANCE_DECISIONS_2026-12-31.md",
+        "knowledge-system/vault/REPAIR_ACCEPTANCE_AUTHORITY_ADDENDUM_2026-12-31.md",
+        "knowledge-system/evidence/manifests/REPAIR_ACCEPTANCE_AUTHORITY_ADDENDUM_2026-12-31.json",
+        "knowledge-system/evidence/manifests/REPAIR_ACCEPTANCE_DECISIONS_2026-12-31.json",
+        "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "player movement multi-touch multitouch can’t move and look at same time joystick HUD drag release pointer finger ownership OS Unity",
       "files": [
         "knowledge-system/vault/ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md",

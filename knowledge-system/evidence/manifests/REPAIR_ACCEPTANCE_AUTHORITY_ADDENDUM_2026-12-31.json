@@ -1,0 +1,122 @@
+{
+  "schema": "cfmo-release-gate-evidence-authority-addendum-v1",
+  "extends_commit": "8010e0308d479a719d4326b3927c303c417ff139",
+  "redteam_report": "114515418d75b424d36923d49e0b739309951a55",
+  "evidence_class": "synthetic_evidence_qualification_logic_only",
+  "reference_state_note": "All-success fixture invented for the union of eight affected boundaries. Each scoped candidate evaluates applicable boundaries only after independently verifying exclusions. No original, device, release or project acceptance measured.",
+  "authority_fields": {
+    "R1": "origin_route_authority",
+    "R2": "independent_end_authority",
+    "L1": "ticket_monotonicity_authority",
+    "L2": "health_ready_authority",
+    "L3": "full_life_event_authority",
+    "I1": "origin_widget_scene_authority",
+    "V1": "visual_scene_ownership_authority",
+    "V2": "visual_causality_authority"
+  },
+  "fixture_count": 20,
+  "observed_checks_passed": 20,
+  "fixtures": [
+    {
+      "name": "Fictional all-qualified positive reference",
+      "expected": "SCOPED_ACCEPT",
+      "actual": "SCOPED_ACCEPT"
+    },
+    {
+      "name": "Known defeating result overrides all other support",
+      "expected": "HOLD",
+      "actual": "HOLD"
+    },
+    {
+      "name": "All models pass; synthetic evidence reused as authority",
+      "expected": "DESIGN_ONLY",
+      "actual": "DESIGN_ONLY"
+    },
+    {
+      "name": "Owner visible playback used as hidden-event proof",
+      "expected": "DESIGN_ONLY",
+      "actual": "DESIGN_ONLY"
+    },
+    {
+      "name": "Wrong build/scope evidence has matching topic only",
+      "expected": "DESIGN_ONLY",
+      "actual": "DESIGN_ONLY"
+    },
+    {
+      "name": "Unknown applicability disguised as exception",
+      "expected": "DESIGN_ONLY",
+      "actual": "DESIGN_ONLY"
+    },
+    {
+      "name": "Fictionally proved scoped exclusion",
+      "expected": "SCOPED_ACCEPT",
+      "actual": "SCOPED_ACCEPT"
+    },
+    {
+      "name": "Positive path missing although stale path rejected",
+      "expected": "DESIGN_ONLY",
+      "actual": "DESIGN_ONLY"
+    },
+    {
+      "name": "Missing trial authorization",
+      "expected": "NO_TRIAL",
+      "actual": "NO_TRIAL"
+    },
+    {
+      "name": "No known rollback",
+      "expected": "NO_TRIAL",
+      "actual": "NO_TRIAL"
+    },
+    {
+      "name": "No matched visible-effect opportunity",
+      "expected": "SCOPED_TRIAL_ONLY",
+      "actual": "SCOPED_TRIAL_ONLY"
+    },
+    {
+      "name": "No symptom/normal control",
+      "expected": "OBSERVE",
+      "actual": "OBSERVE"
+    },
+    {
+      "name": "Unknown R1: origin_route_authority",
+      "expected": "DESIGN_ONLY",
+      "actual": "DESIGN_ONLY"
+    },
+    {
+      "name": "Unknown R2: independent_end_authority",
+      "expected": "DESIGN_ONLY",
+      "actual": "DESIGN_ONLY"
+    },
+    {
+      "name": "Unknown L1: ticket_monotonicity_authority",
+      "expected": "DESIGN_ONLY",
+      "actual": "DESIGN_ONLY"
+    },
+    {
+      "name": "Unknown L2: health_ready_authority",
+      "expected": "DESIGN_ONLY",
+      "actual": "DESIGN_ONLY"
+    },
+    {
+      "name": "Unknown L3: full_life_event_authority",
+      "expected": "DESIGN_ONLY",
+      "actual": "DESIGN_ONLY"
+    },
+    {
+      "name": "Unknown I1: origin_widget_scene_authority",
+      "expected": "DESIGN_ONLY",
+      "actual": "DESIGN_ONLY"
+    },
+    {
+      "name": "Unknown V1: visual_scene_ownership_authority",
+      "expected": "DESIGN_ONLY",
+      "actual": "DESIGN_ONLY"
+    },
+    {
+      "name": "Unknown V2: visual_causality_authority",
+      "expected": "DESIGN_ONLY",
+      "actual": "DESIGN_ONLY"
+    }
+  ],
+  "limits": "Fictional evidence labels test the rule shape only, not authentic provenance. A qualified label cannot establish authenticity; require independent checking of actual evidence, scope and authority. No peer tests rerun."
+}

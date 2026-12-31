@@ -11,6 +11,17 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 
 - [Original in-game AI deep audit (start here)](ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md) — issue map, new host findings, verified boundaries and follow-up evidence.
 - [State ownership and verification contracts (follow-up)](ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md) — decision, scheduler, mode and visual evidence; what next observation actually resolves.
+- [Repair design review: candidate comparisons, red team, and release NO-GO](ORIGINAL_REPAIR_DESIGN_REVIEW_AND_RELEASE_GATES_2026-12-31.md) — current feasibility, eight interface gates and issue-specific next evidence.
+- [Visual pulse ownership comparison (synthetic only)](VISUAL_PULSE_CONTRACT_COMPARISON_2026-12-31.md) — current/captured versus qualified event/instance contracts; renderer binding still required.
+- [Team route ownership original feasibility](TEAM_STATE_OWNERSHIP_ORIGINAL_FEASIBILITY_2026-12-31.md) — original seam-to-required-primitive map, independent review qualifiers, explicit NO-GO.
+- [Team route and motor ownership repair design](TEAM_STATE_OWNERSHIP_REPAIR_DESIGN_2026-12-31.md) — proposal only, 15 synthetic scenario families and 48 bounded interleavings; native readiness remains NO-GO.
+- [Proposed player pointer ownership](PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.md) — compares five candidate policies, adversarial synthetic tests, and prerequisites; no actual game correction.
+- [Native pointer admission feasibility](PLAYER_POINTER_NATIVE_ADMISSION_2026-12-31.md) — actual EndDrag versus Up registration, press-to-drag transfer and termination gaps; correction and implementation hold.
+- [Cross-component synthetic repair red team](CROSS_COMPONENT_SYNTHETIC_REPAIR_REDTEAM_2026-12-31.md) — independent model/interface assumption tests, positive controls and deployment blockers.
+- [Death/respawn contract feasibility](CHARACTER_LIFETIME_CONTRACT_FEASIBILITY_2026-12-31.md) — original owner crosswalk, matched terminal-vs-intermediate boundaries, held release gate and independent adapter findings.
+- [Death/respawn candidate contracts](CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.md) — 277 synthetic scenarios comparing cancellation, lifetime keys, readiness and mode-specific disposition; no original-game integration.
+- [Six-issue repair acceptance decisions](REPAIR_ACCEPTANCE_DECISIONS_2026-12-31.md) — pick a single observable contrast, its positive/negative controls and safe stop/rollback; no release authorized.
+- [Release gate authority addendum](REPAIR_ACCEPTANCE_AUTHORITY_ADDENDUM_2026-12-31.md) — eight independent model boundary failures and exact original-proof requirements; no release gate unlocked.
 - [Who owns a team bot’s state?](TEAM_STATE_OWNERSHIP_2026-12-31.md) maps original GRais field readers and writers and shows which distinct decisions produce identical snapshots. [Machine receipt](../evidence/manifests/TEAM_STATE_OWNERSHIP_2026-12-31.json) · [reproduction](../evidence/diagnostics/TEAM_STATE_OWNERSHIP_PROJECTION_2026-12-31.md).
 - [Team actor life and scheduler ownership](TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md) — two same-name callbacks, two same-name timers, five owners, and what actually stops each.
 - [Cross-mode ownership: what observations discriminate?](CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.md) — tested ambiguity of flags and names; mode-specific lifecycle and visual QA criteria.

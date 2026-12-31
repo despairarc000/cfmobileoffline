@@ -330,6 +330,118 @@
       "label": "Owner single-match observation card (proposed, not executed)",
       "path": "knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md",
       "evidence": "proposed"
+    },
+    {
+      "id": "original_repair_design_review_release_gates_20261231",
+      "kind": "finding",
+      "label": "Original repair design review: red-team failures, missing authority, NO-GO",
+      "path": "knowledge-system/vault/ORIGINAL_REPAIR_DESIGN_REVIEW_AND_RELEASE_GATES_2026-12-31.md",
+      "evidence": "integrated-synthetic-interface-tests-and-original-evidence-feasibility-not-native-modification"
+    },
+    {
+      "id": "visual_pulse_contract_comparison_20261231",
+      "kind": "finding",
+      "label": "Visual pulse contract model comparison (fictional display requests only)",
+      "path": "knowledge-system/vault/VISUAL_PULSE_CONTRACT_COMPARISON_2026-12-31.md",
+      "evidence": "synthetic-lease-model-not-original-render-or-android"
+    },
+    {
+      "id": "team_state_repair_design_20261231",
+      "kind": "proposal",
+      "label": "Team route wait and motion ownership repair contract — proposed",
+      "path": "knowledge-system/vault/TEAM_STATE_OWNERSHIP_REPAIR_DESIGN_2026-12-31.md",
+      "evidence": "proposed-and-authored-synthetic-model-only"
+    },
+    {
+      "id": "team_state_repair_model_20261231",
+      "kind": "experiment",
+      "label": "Synthetic ownership design variants and receipt",
+      "path": "knowledge-system/evidence/manifests/TEAM_STATE_OWNERSHIP_DESIGN_MODEL_2026-12-31.json",
+      "evidence": "authored-js-synthetic-no-original-native-or-android"
+    },
+    {
+      "id": "team_state_original_feasibility_20261231",
+      "kind": "finding",
+      "label": "Team native feasibility crosswalk — blocked on real authority",
+      "path": "knowledge-system/vault/TEAM_STATE_OWNERSHIP_ORIGINAL_FEASIBILITY_2026-12-31.md",
+      "evidence": "prior-native-evidence-cross-reference-and-peer-contract-review-no-new-native-execution"
+    },
+    {
+      "id": "player_pointer_ownership_contract_20261231",
+      "kind": "finding",
+      "label": "Proposed input pointer ownership contract (synthetic comparative tests)",
+      "path": "knowledge-system/vault/PLAYER_POINTER_OWNERSHIP_CONTRACT_2026-12-31.md",
+      "evidence": "synthetic-host-model-only; real routing and source authority not demonstrated"
+    },
+    {
+      "id": "player_pointer_native_admission_20261231",
+      "kind": "finding",
+      "label": "Original pointer dispatch: EndDrag, early-Up, receiver assignment and lifecycle admission gaps",
+      "path": "knowledge-system/vault/PLAYER_POINTER_NATIVE_ADMISSION_2026-12-31.md",
+      "evidence": "confirmed-scoped-static-native; actual scene delivery unknown"
+    },
+    {
+      "id": "cross_component_synthetic_repair_redteam_20261231",
+      "kind": "finding",
+      "label": "Synthetic cross-component repair interface red-team",
+      "path": "knowledge-system/vault/CROSS_COMPONENT_SYNTHETIC_REPAIR_REDTEAM_2026-12-31.md",
+      "evidence": "synthetic contract observations only; no original runtime"
+    },
+    {
+      "id": "cross_component_synthetic_repair_redteam_20261231_receipt",
+      "kind": "evidence",
+      "label": "Pinned reference fixtures and boundary probe receipt",
+      "path": "knowledge-system/evidence/manifests/CROSS_COMPONENT_SYNTHETIC_REPAIR_REDTEAM_2026-12-31.json",
+      "evidence": "authored model replay"
+    },
+    {
+      "id": "character_lifetime_contract_comparison_20261231",
+      "kind": "finding",
+      "label": "Synthetic comparison of actor-life vs callback and manager disposition authorities",
+      "path": "knowledge-system/vault/CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.md",
+      "evidence": "synthetic-contract-counterexamples-not-original-game-runtime"
+    },
+    {
+      "id": "character_lifetime_contract_comparison_20261231_receipt",
+      "kind": "experiment",
+      "label": "277 synthetic character-life histories and 1312 contract probes per candidate",
+      "path": "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_REPAIR_CONTRACT_COMPARISON_2026-12-31.json",
+      "evidence": "synthetic-fixture-comparison-only"
+    },
+    {
+      "id": "character_lifetime_contract_feasibility_20261231",
+      "kind": "finding",
+      "label": "Feasibility limits and original authority crosswalk for death/respawn contract",
+      "path": "knowledge-system/vault/CHARACTER_LIFETIME_CONTRACT_FEASIBILITY_2026-12-31.md",
+      "evidence": "prior-original-evidence-crosswalk-and-independent-synthetic-review-not-game-implementation"
+    },
+    {
+      "id": "repair_acceptance_decisions_20261231",
+      "kind": "document",
+      "label": "Six-issue readiness, controls and rollback decisions",
+      "path": "knowledge-system/vault/REPAIR_ACCEPTANCE_DECISIONS_2026-12-31.md",
+      "evidence": "proposed acceptance gates only; no Android trial"
+    },
+    {
+      "id": "repair_acceptance_decisions_20261231_receipt",
+      "kind": "evidence",
+      "label": "Synthetic readiness-rubric truth table",
+      "path": "knowledge-system/evidence/manifests/REPAIR_ACCEPTANCE_DECISIONS_2026-12-31.json",
+      "evidence": "authored-design-only"
+    },
+    {
+      "id": "repair_acceptance_authority_addendum_20261231",
+      "kind": "document",
+      "label": "Release gate authority and independent red-team closure",
+      "path": "knowledge-system/vault/REPAIR_ACCEPTANCE_AUTHORITY_ADDENDUM_2026-12-31.md",
+      "evidence": "additional proof admission design only"
+    },
+    {
+      "id": "repair_acceptance_authority_addendum_20261231_receipt",
+      "kind": "evidence",
+      "label": "Synthetic release gate negative fixture receipt",
+      "path": "knowledge-system/evidence/manifests/REPAIR_ACCEPTANCE_AUTHORITY_ADDENDUM_2026-12-31.json",
+      "evidence": "authored-design-only"
     }
   ],
   "edges": [
@@ -882,6 +994,216 @@
       "from": "owner_single_match_observation_card_20261231",
       "to": "original_bot_visual_binding_coverage_20261231",
       "relation": "effect-observation-and-cause-boundary"
+    },
+    {
+      "from": "visual_pulse_contract_comparison_20261231",
+      "to": "original_bot_visual_event_audit_20261231",
+      "relation": "bounds-visual-pulse-contract-not-runtime-binding"
+    },
+    {
+      "from": "visual_pulse_contract_comparison_20261231",
+      "to": "original_bot_visual_binding_coverage_20261231",
+      "relation": "bounds-visual-pulse-contract-not-runtime-binding"
+    },
+    {
+      "from": "team_state_ownership_20261231",
+      "to": "team_state_repair_design_20261231",
+      "relation": "motivates-proposed-state-ownership-contract"
+    },
+    {
+      "from": "team_state_repair_design_20261231",
+      "to": "team_state_repair_model_20261231",
+      "relation": "synthetically-checked-by"
+    },
+    {
+      "from": "team_state_repair_design_20261231",
+      "to": "team_decision_callback_20261231",
+      "relation": "addresses-wait-overlap-design-only"
+    },
+    {
+      "from": "team_state_repair_design_20261231",
+      "to": "team_navigation_motor_order_20261231",
+      "relation": "addresses-motor-writer-disagreement-design-only"
+    },
+    {
+      "from": "team_state_repair_design_20261231",
+      "to": "team_state_original_feasibility_20261231",
+      "relation": "qualified-by-original-engine-feasibility"
+    },
+    {
+      "from": "team_state_original_feasibility_20261231",
+      "to": "team_decision_callback_20261231",
+      "relation": "references-stock-wait-seams"
+    },
+    {
+      "from": "team_state_original_feasibility_20261231",
+      "to": "team_navigation_motor_order_20261231",
+      "relation": "references-stock-motor-seams"
+    },
+    {
+      "from": "player_pointer_ownership_contract_20261231",
+      "to": "original_player_multitouch_ownership_20261231",
+      "relation": "tests-proposed-remediation-of-conditional-original-behavior"
+    },
+    {
+      "from": "player_pointer_native_admission_20261231",
+      "to": "original_player_multitouch_ownership_20261231",
+      "relation": "qualifies-terminal-callback-admission"
+    },
+    {
+      "from": "player_pointer_native_admission_20261231",
+      "to": "player_pointer_ownership_contract_20261231",
+      "relation": "constrains-proposed-model-implementation"
+    },
+    {
+      "from": "cross_component_synthetic_repair_redteam_20261231",
+      "to": "cross_component_synthetic_repair_redteam_20261231_receipt",
+      "relation": "backed-by-synthetic-probes"
+    },
+    {
+      "from": "cross_component_synthetic_repair_redteam_20261231",
+      "to": "original_state_ownership_verification_20261231",
+      "relation": "guards-feasibility-before-repair"
+    },
+    {
+      "from": "character_lifetime_contract_comparison_20261231",
+      "to": "character_lifetime_contract_comparison_20261231_receipt",
+      "relation": "supported-by"
+    },
+    {
+      "from": "character_lifetime_contract_comparison_20261231",
+      "to": "team_lifetime_scheduler_ownership_20261231",
+      "relation": "models-contract-without-game-execution"
+    },
+    {
+      "from": "character_lifetime_contract_comparison_20261231",
+      "to": "cross_mode_state_ownership_oracles_20261231",
+      "relation": "uses-mode-specific-observation-criteria"
+    },
+    {
+      "from": "character_lifetime_contract_feasibility_20261231",
+      "to": "character_lifetime_contract_comparison_20261231",
+      "relation": "qualifies"
+    },
+    {
+      "from": "character_lifetime_contract_feasibility_20261231",
+      "to": "original_match_lifecycle_atlas_20261231",
+      "relation": "distinguishes-real-owner"
+    },
+    {
+      "from": "character_lifetime_contract_feasibility_20261231",
+      "to": "team_lifetime_scheduler_ownership_20261231",
+      "relation": "identifies-missing-runtime-authority"
+    },
+    {
+      "from": "repair_acceptance_decisions_20261231",
+      "to": "repair_acceptance_decisions_20261231_receipt",
+      "relation": "tested-rubric-not-game"
+    },
+    {
+      "from": "repair_acceptance_decisions_20261231",
+      "to": "original_ai_deep_audit_20261231",
+      "relation": "gates-six-reported-issues"
+    },
+    {
+      "from": "repair_acceptance_decisions_20261231",
+      "to": "original_state_ownership_verification_20261231",
+      "relation": "requires-scoped-ownership"
+    },
+    {
+      "from": "repair_acceptance_decisions_20261231",
+      "to": "owner_single_match_observation_card_20261231",
+      "relation": "uses-existing-install-observation"
+    },
+    {
+      "from": "repair_acceptance_decisions_20261231",
+      "to": "original_player_multitouch_ownership_20261231",
+      "relation": "uses-separate-gesture-control"
+    },
+    {
+      "from": "repair_acceptance_decisions_20261231",
+      "to": "repair_acceptance_authority_addendum_20261231",
+      "relation": "qualifies-evidence-authority"
+    },
+    {
+      "from": "repair_acceptance_authority_addendum_20261231",
+      "to": "repair_acceptance_authority_addendum_20261231_receipt",
+      "relation": "tested-rubric-not-game"
+    },
+    {
+      "from": "original_state_ownership_verification_20261231",
+      "to": "original_repair_design_review_release_gates_20261231",
+      "relation": "continues-analysis-with-feasibility-and-adversarial-review"
+    },
+    {
+      "from": "original_repair_design_review_release_gates_20261231",
+      "to": "visual_pulse_contract_comparison_20261231",
+      "relation": "integrates-scoped-review-evidence"
+    },
+    {
+      "from": "original_repair_design_review_release_gates_20261231",
+      "to": "team_state_repair_design_20261231",
+      "relation": "integrates-scoped-review-evidence"
+    },
+    {
+      "from": "original_repair_design_review_release_gates_20261231",
+      "to": "team_state_original_feasibility_20261231",
+      "relation": "integrates-scoped-review-evidence"
+    },
+    {
+      "from": "original_repair_design_review_release_gates_20261231",
+      "to": "player_pointer_ownership_contract_20261231",
+      "relation": "integrates-scoped-review-evidence"
+    },
+    {
+      "from": "original_repair_design_review_release_gates_20261231",
+      "to": "player_pointer_native_admission_20261231",
+      "relation": "integrates-scoped-review-evidence"
+    },
+    {
+      "from": "original_repair_design_review_release_gates_20261231",
+      "to": "cross_component_synthetic_repair_redteam_20261231",
+      "relation": "integrates-scoped-review-evidence"
+    },
+    {
+      "from": "original_repair_design_review_release_gates_20261231",
+      "to": "character_lifetime_contract_comparison_20261231",
+      "relation": "integrates-scoped-review-evidence"
+    },
+    {
+      "from": "original_repair_design_review_release_gates_20261231",
+      "to": "character_lifetime_contract_feasibility_20261231",
+      "relation": "integrates-scoped-review-evidence"
+    },
+    {
+      "from": "original_repair_design_review_release_gates_20261231",
+      "to": "repair_acceptance_decisions_20261231",
+      "relation": "integrates-scoped-review-evidence"
+    },
+    {
+      "from": "original_repair_design_review_release_gates_20261231",
+      "to": "repair_acceptance_authority_addendum_20261231",
+      "relation": "integrates-scoped-review-evidence"
+    },
+    {
+      "from": "team_state_repair_design_20261231",
+      "to": "cross_component_synthetic_repair_redteam_20261231",
+      "relation": "qualified-by-independent-caller-boundary-counterexamples"
+    },
+    {
+      "from": "character_lifetime_contract_comparison_20261231",
+      "to": "cross_component_synthetic_repair_redteam_20261231",
+      "relation": "qualified-by-independent-caller-boundary-counterexamples"
+    },
+    {
+      "from": "player_pointer_ownership_contract_20261231",
+      "to": "cross_component_synthetic_repair_redteam_20261231",
+      "relation": "qualified-by-independent-caller-boundary-counterexamples"
+    },
+    {
+      "from": "visual_pulse_contract_comparison_20261231",
+      "to": "cross_component_synthetic_repair_redteam_20261231",
+      "relation": "qualified-by-independent-caller-boundary-counterexamples"
     }
   ]
 }

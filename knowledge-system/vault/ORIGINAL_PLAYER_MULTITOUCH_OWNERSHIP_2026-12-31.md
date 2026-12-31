@@ -2,6 +2,8 @@
 
 **Result: the recovered UI supports separate joystick and look events. It also has a real, conditional failure if two contacts are delivered to the same widget. We have not shown that routing failure on a phone.** This is player input, not the NPC zero-speed test, a gameplay fix or a device test.
 
+> **Follow-up correction (native dispatch):** FP_Lookpad.SetupListeners actually registers EndDrag (event 14), not PointerUp (3); a terminal callback manually admitted in the host receipt is not guaranteed on a tap/no-drag release. See [native pointer admission feasibility](PLAYER_POINTER_NATIVE_ADMISSION_2026-12-31.md) for source-backed distinction between pointer lifecycle and widget termination. The 64 selected callback histories remain valid as constructed, not as a claim of actual Up delivery.
+
 ## What is new
 
 We replayed **64 input histories** using admitted slices from the original ARM32 library, twice identically. They include two load addresses, two pairs of finger IDs, both start and lift orders and a negative control: intentionally route two distinct events to one widget instead of two. A separate static read of the original Unity UI event module shows why “the game only ever reads finger 0” is not a good diagnosis.
