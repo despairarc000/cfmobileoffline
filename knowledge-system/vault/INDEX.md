@@ -4,6 +4,15 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 
 - [App system hierarchy](APP_SYSTEM_HIERARCHY_2026-12-31.md) covers the full script inventory, 14 systems, mode-specific owners and eight paths from menus to combat and round reset. Start here for cross-system questions.
 
+## Original in-game AI deep audit
+
+- [Original in-game AI deep audit (start here)](ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md) — issue map, new host findings, verified boundaries and follow-up evidence.
+- [Team scheduling and wait ownership](TEAM_DECISION_CALLBACK_2026-12-31.md)
+- [Team navigation/motor order](TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md)
+- [Non-team AI decision audit](ORIGINAL_NON_TEAM_AI_DECISIONS_2026-12-31.md)
+- [Bot visual events and effect audit](ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.md)
+- [Original bot retained/death/spawn lifecycle audit](ORIGINAL_BOT_LIFETIME_DEEP_AUDIT_2026-12-31.md)
+
 ## Original gameplay mechanics deep-dive (2026-12-31)
 
 - [Original gameplay mechanics atlas (start here)](ORIGINAL_GAMEPLAY_MECHANICS_ATLAS_2026-12-31.md)

@@ -190,6 +190,76 @@
       "label": "Scoped avatar mechanics taxonomy",
       "path": "knowledge-system/evidence/manifests/PLAYER_AVATAR_MECHANICS_2026-12-31.json",
       "evidence": "confirmed-static-and-bounded-host"
+    },
+    {
+      "id": "team_navigation_motor_order_20261231",
+      "kind": "finding",
+      "label": "Team navigation/motor order, match hold, offmesh and pending wait — original ARM host",
+      "path": "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md",
+      "evidence": "bounded-original-arm32-host-replay-not-android"
+    },
+    {
+      "id": "team_navigation_motor_replay_20261231",
+      "kind": "experiment",
+      "label": "92 evaluated ordered callback observations, scope-limited",
+      "path": "knowledge-system/evidence/diagnostics/TEAM_NAVIGATION_MOTOR_REPLAY_2026-12-31.md",
+      "evidence": "bounded-original-arm32-host-replay-not-android"
+    },
+    {
+      "id": "original_non_team_ai_decisions_20261231",
+      "kind": "finding",
+      "label": "FFA/melee/mode 6 original decision counterexamples",
+      "path": "knowledge-system/vault/ORIGINAL_NON_TEAM_AI_DECISIONS_2026-12-31.md",
+      "evidence": "original-native-static-and-bounded-host"
+    },
+    {
+      "id": "original_non_team_ai_replay_20261231",
+      "kind": "experiment",
+      "label": "1,833 original ARM callbacks; non-team decision boundaries",
+      "path": "knowledge-system/vault/ORIGINAL_NON_TEAM_AI_REPLAY_2026-12-31.md",
+      "evidence": "bounded-original-arm-replay-not-android"
+    },
+    {
+      "id": "original_bot_visual_event_audit_20261231",
+      "kind": "finding",
+      "label": "Original bot visual-event and effect audit",
+      "path": "knowledge-system/vault/ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "original_bot_lifetime_deep_audit_20261231",
+      "kind": "finding",
+      "label": "Original retained bot lifetimes — FFA spawn exclusion and melee contact/rebirth counterexamples",
+      "path": "knowledge-system/vault/ORIGINAL_BOT_LIFETIME_DEEP_AUDIT_2026-12-31.md",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "original_retained_lifetime_replay_20261231",
+      "kind": "experiment",
+      "label": "96 original-instruction host histories with mocked Unity — not Android",
+      "path": "knowledge-system/evidence/manifests/ORIGINAL_RETAINED_LIFETIME_REPLAY_2026-12-31.json",
+      "evidence": "confirmed-static"
+    },
+    {
+      "id": "team_decision_callback_20261231",
+      "kind": "finding",
+      "label": "Original team decision scheduling and waiter overlap",
+      "path": "knowledge-system/vault/TEAM_DECISION_CALLBACK_2026-12-31.md",
+      "evidence": "bounded-original-arm32-host-replay-not-android"
+    },
+    {
+      "id": "team_decision_callback_replay_20261231",
+      "kind": "experiment",
+      "label": "Original team waiter ownership receipt",
+      "path": "knowledge-system/evidence/manifests/TEAM_DECISION_CALLBACK_2026-12-31.json",
+      "evidence": "bounded-original-arm32-host-replay-not-android"
+    },
+    {
+      "id": "original_ai_deep_audit_20261231",
+      "kind": "finding",
+      "label": "Original in-game bot AI deep audit and reported issue map",
+      "path": "knowledge-system/vault/ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md",
+      "evidence": "confirmed-static-and-bounded-original-host-not-android"
     }
   ],
   "edges": [
@@ -507,6 +577,121 @@
       "from": "original_gameplay_mechanics_atlas_20261231",
       "to": "app_system_hierarchy_20261231",
       "relation": "deepens-full-app-type-inventory-with-native-and-host-evidence"
+    },
+    {
+      "from": "team_navigation_motor_order_20261231",
+      "to": "team_navigation_motor_replay_20261231",
+      "relation": "qualified-by-executed-traces"
+    },
+    {
+      "from": "team_navigation_motor_order_20261231",
+      "to": "original_controller_mechanics_20261231",
+      "relation": "deepens-team-motor-order"
+    },
+    {
+      "from": "team_navigation_motor_order_20261231",
+      "to": "original_mechanics_map_world_20261231",
+      "relation": "separates-agent-requests-from-map-connectivity"
+    },
+    {
+      "from": "team_navigation_motor_order_20261231",
+      "to": "team_bot_behavior_20261231",
+      "relation": "extends-known-scalar-overwrite-to-ordered-wait-and-animation"
+    },
+    {
+      "from": "original_non_team_ai_decisions_20261231",
+      "to": "original_non_team_ai_replay_20261231",
+      "relation": "substantiates-decision-counterexamples"
+    },
+    {
+      "from": "original_non_team_ai_decisions_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "extends-distinct-controller-family-ownership"
+    },
+    {
+      "from": "original_bot_visual_event_audit_20261231",
+      "to": "original_presentation_atlas_20261231",
+      "relation": "deepens-animation-visual-effects-and-lifetime"
+    },
+    {
+      "from": "original_bot_visual_event_audit_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "links-actor-specific-effect-owner-fields"
+    },
+    {
+      "from": "original_bot_visual_event_audit_20261231",
+      "to": "team_bot_death_system_20261231",
+      "relation": "separates-visual-cleanup-from-actor-retirement"
+    },
+    {
+      "from": "original_bot_visual_event_audit_20261231",
+      "to": "original_map_architecture_20261231",
+      "relation": "requires-file-scoped-renderer-prefab-join"
+    },
+    {
+      "from": "original_bot_lifetime_deep_audit_20261231",
+      "to": "original_retained_lifetime_replay_20261231",
+      "relation": "qualified-by-new-bounded-host-replay"
+    },
+    {
+      "from": "original_bot_lifetime_deep_audit_20261231",
+      "to": "original_bot_architecture_20261231",
+      "relation": "extends-separate-mode-lifecycles"
+    },
+    {
+      "from": "original_bot_lifetime_deep_audit_20261231",
+      "to": "team_bot_death_system_20261231",
+      "relation": "distinct-retained-actor-lifetime-evidence"
+    },
+    {
+      "from": "team_decision_callback_20261231",
+      "to": "team_decision_callback_replay_20261231",
+      "relation": "qualified-by-original-callback-fixture-replay"
+    },
+    {
+      "from": "team_decision_callback_20261231",
+      "to": "team_navigation_motor_order_20261231",
+      "relation": "separates-wait-ownership-from-motor-commit"
+    },
+    {
+      "from": "original_ai_deep_audit_20261231",
+      "to": "team_decision_callback_20261231",
+      "relation": "routes-evidence-by-reported-issue"
+    },
+    {
+      "from": "original_ai_deep_audit_20261231",
+      "to": "team_navigation_motor_order_20261231",
+      "relation": "routes-evidence-by-reported-issue"
+    },
+    {
+      "from": "original_ai_deep_audit_20261231",
+      "to": "original_non_team_ai_decisions_20261231",
+      "relation": "routes-evidence-by-reported-issue"
+    },
+    {
+      "from": "original_ai_deep_audit_20261231",
+      "to": "original_bot_visual_event_audit_20261231",
+      "relation": "routes-evidence-by-reported-issue"
+    },
+    {
+      "from": "original_ai_deep_audit_20261231",
+      "to": "original_bot_lifetime_deep_audit_20261231",
+      "relation": "routes-evidence-by-reported-issue"
+    },
+    {
+      "from": "original_ai_deep_audit_20261231",
+      "to": "original_gameplay_mechanics_atlas_20261231",
+      "relation": "routes-evidence-by-reported-issue"
+    },
+    {
+      "from": "original_ai_deep_audit_20261231",
+      "to": "player_avatar_mechanics_20261231",
+      "relation": "routes-evidence-by-reported-issue"
+    },
+    {
+      "from": "original_ai_deep_audit_20261231",
+      "to": "team_bot_behavior_20261231",
+      "relation": "routes-evidence-by-reported-issue"
     }
   ]
 }

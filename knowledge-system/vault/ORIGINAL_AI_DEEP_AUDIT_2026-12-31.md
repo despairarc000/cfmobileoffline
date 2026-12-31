@@ -1,0 +1,77 @@
+# Original in-game bot AI: deeper audit and issue map
+
+**Analysis only.** This supplements the [gameplay mechanics atlas](ORIGINAL_GAMEPLAY_MECHANICS_ATLAS_2026-12-31.md) and [14-system app hierarchy](APP_SYSTEM_HIERARCHY_2026-12-31.md) with five scoped original-game research lanes. The owner's reported problems are the reason for investigation, not already proven diagnoses. No gameplay code, APK, original assets or device state changed. Gameplay modifications remain paused.
+
+**Reported issues (preserve wording):** poor AI; visual inaccuracy (meaning still ambiguous); missing bullet trails; death bug; spawn bug; movement/multitouch. The last concerns player/avatar input rather than bot AI and is queued separately, not assumed fixed or investigated in this wave.
+
+## 1. Scope and evidence
+
+Owner APK SHA-256 `96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209`; original ARM32 native `ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e`; exact archive [source manifest](https://github.com/despairarc000/cfmobileoffline/blob/b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f/knowledge-system/evidence/manifests/MANIFEST.json). Owner scene data differs from the other historical 9.99 package. Recovered IL2CPP declarations are not original C# bodies. Existing owner-reported stationary test worked; it was a conspicuous separate TDM diagnostic, not proof of ordinary AI, velocity, deaths, spawn or visual trails.
+
+- **S:** verified static original instructions, filtered calls, declarations or scoped serialized data. Scope in linked reports.
+- **H:** bounded original A32 host execution with supplied memory and substituted Unity calls; verified original branches, not actual live game paths. Counts are separately scoped histories, callbacks, checks or methods as labeled.
+- **U:** owner's observation only; does not independently identify exact native actor, scene or event.
+- **?:** unknown/unverified. Missing attachment/edge/data is not proof of absence.
+
+A separate new perception review did not complete independent verification/publication. Do not treat it as a new result. This atlas uses the existing [team perception/behavior evidence](TEAM_BOT_BEHAVIOR_2026-12-31.md), [source evidence](TEAM_BOT_EVIDENCE_2026-12-31.md) and cross-mode analysis already verified.
+
+## 2. In-game AI system → subsystems → owners
+
+```text
+Manager (scene/mode/round + actor birth identity)
+  └── Actor controller
+        ├── Perception / candidate eligibility / cached reference
+        ├── Decision admission / state selection / async work
+        ├── Route goal / request / path status / actual motion
+        ├── Motor intent / animator request / current visual pose
+        ├── Action-state feedback -> effect owner -> visible renderer
+        └── Health / death / retire or reinitialize / outstanding prior-life events
+                                  │
+                                  └── Manager roster, score and round/result
+```
+
+| Stage | Team (ordinary TDM/elimination) | Other modes / shared boundary |
+|---|---|---|
+| Manager | `stt.sa` 1/7 → TD / tdhps; independent `TD.jm` selects replacement versus elimination; timed-end `kes` ≠ elimination-end `jiess` ≠ cleanup `qings` | 8 → GR/grAI/grsethp (FFA, retained actor); 4 → dz/dai/AIHPs (melee, retained actor); 0 mos/sdf/ctte, 5 TZ/tzhp, 6 ZJ/zuai partial; 2/9 primary bot owner unresolved, 3 unreported. [Mode map](ORIGINAL_CONTROLLER_MECHANICS_2026-12-31.md) |
+| Perception / eligibility | fdis scheduled sample, stored bot/player flags and cached target; age, object lifetime and actual physics visibility separate. Existing source replay established empty vs nonempty-negative distinction; no new independent perception result. | FFA enemys_gr list-reference refresh and grAI.add; melee dai.zuse candidate order; no common eligibility/refresh model across modes. |
+| Scheduler / decision | GRais.Start repeat ~0.1 s, Updates frame-divisibility-five admission; state0 lus, state1 qin/fds; distinct s1 waypoint waits, jus temporary effect and manager/lifetime callbacks | FFA own Update and retained cache; melee modulo-eight main decision; ZJ/zuai coupled to queried Animator states. Cadence is not measured wall time. |
+| Navigation / motor | jump reads agent-enabled/link and TD.airun; speed setter precedes lus route/late field write. Geometric distance, path request acceptance, complete path, arrival and actual pose distinct. | FFA own path reads; melee/special movement separate; owner NavMesh connectivity and actual map selection unverified. |
+| Presentation / effects | cess.ce sets aim request; separate cess.Update/yaos pose owner; Animator keys, selected iteme visual object and helper lifetimes | FFA jiaodu separate; melee distinct rigs. Flash activation ≠ trail/line visibility ≠ audio or animation ≠ actual state result. |
+| Death / retirement / spawn | AIHP HP/over separate from GRais decision admission; TD initial bind, retirement, replacement and end/cleanup independently owned. Current experimental death guard held. | FFA same-object partial revival; melee own delayed contact and revival; old references/callbacks can outlive a logical life under supplied fixtures. Actual callback delivery unknown. |
+
+Never infer that the same display name, roster slot, pointer, timer, shared renderer or method suffix establishes the same owner or lifecycle in another family.
+
+## 3. Five completed research lanes
+
+| Lane | New result and limitation | Detailed report / provenance |
+|---|---|---|
+| Team scheduling | With fixture near geometry, ordinary state transitions and supplied legal waits, **12/12** sd0 nominal histories held eight distinct pending original s1 iterators at 14s; 12 matched sd1 histories retained one while type1 remained held. 3,384 nominal controller callback deliveries, not elapsed device time or a maximum. An old resume clears newer route admission; Dispose has no cleanup in eight modeled canceled histories; admitted actor callbacks still reach ordinary handling under supplied timed/elim end flags (16 cases). | [Decision callback audit](TEAM_DECISION_CALLBACK_2026-12-31.md), [receipt](../evidence/manifests/TEAM_DECISION_CALLBACK_2026-12-31.json), [source](https://github.com/despairarc000/cfmobileoffline/commit/d4c88878a89eede5b736d35ca75679b6560eb5ee) |
+| Team movement | **92 evaluated original callbacks**: waiting flag guards new wait scheduling, not movement. Near→far→near can alternate run/destination while same pending wait and goal survive; hold speed request zero yet run=true; near wait request6 while stored0/run=false; link keeps old run flag and requests4 under supplied hold; re-enable stale speed. Mock unqueried path-status labels are not pathfinding tests. | [Ordered motor audit](TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md), [replay](../evidence/diagnostics/TEAM_NAVIGATION_MOTOR_REPLAY_2026-12-31.md), [source](https://github.com/despairarc000/cfmobileoffline/commit/c65f348aaa93bad4893a3443f76163137ae6f885) |
+| Non-team decisions | **1,833 original routine calls**: melee nearer defeated initial candidate can prevent selection of farther living one under supplied candidate ordering (1,621 selection calls). FFA combined recheck can dispatch for retained selection rejected by current acquisition under supplied visibility; mode6 speed can oscillate with stable supplied Animator state. Actual scene/collider/list/selected state unknown. | [Non-team decisions](ORIGINAL_NON_TEAM_AI_DECISIONS_2026-12-31.md), [replay](ORIGINAL_NON_TEAM_AI_REPLAY_2026-12-31.md), [source](https://github.com/despairarc000/cfmobileoffline/commit/5356a7d0d9e300931aec949e6dc8df6f441cac03) |
+| Visual presentation | 72 bounded static ranges and **132 bounded original visual-window checks** (not render tests). Original activation sites send true to existing selected effect object, not a proved new visible pulse. Under mocked repeat, 24 native true requests yielded eight false→true transitions; delayed helpers can re-read current effect target. No proved actual streak asset or missing-trail root cause. | [Visual-event audit](ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.md), [receipt](../evidence/ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.json), [runner stays on source branch](https://github.com/despairarc000/cfmobileoffline/blob/580fdba270aee6f234b91921239b034fa3cfcc0e/knowledge-system/evidence/diagnostics/replay_original_visual_windows.py), [source](https://github.com/despairarc000/cfmobileoffline/commit/580fdba270aee6f234b91921239b034fa3cfcc0e) |
+| Death/spawn/life | **96 original-code distinct histories/controls**. FFA spawn choice uses exclusive max bound count−1 at initial and rebirth paths; rebirth replay excludes last marker for tested sizes >1. FFA old delayed completion can mutate current reused actor. Melee contact re-entry can admit multiple pending callbacks; supplied old completion after rebirth reduces HP 100→85, before rebirth final100; canceled fixture leaves gate set. Conditional dead/run state can request movement, but normal fuset entry clears run. No claim of actual Android defect prevalence. | [Lifetime deep audit](ORIGINAL_BOT_LIFETIME_DEEP_AUDIT_2026-12-31.md), [receipt](../evidence/manifests/ORIGINAL_RETAINED_LIFETIME_REPLAY_2026-12-31.json), [runner stays on source branch](https://github.com/despairarc000/cfmobileoffline/blob/acb9c517f85c1f8e3311b258a796f98cfb8fbe01/knowledge-system/evidence/diagnostics/replay_original_retained_lifetimes_2026_12_31.py), [source](https://github.com/despairarc000/cfmobileoffline/commit/acb9c517f85c1f8e3311b258a796f98cfb8fbe01) |
+
+Do not sum these mixed counters as a uniform test total. Older stock replays and prototype host tests remain separate.
+
+## 4. Reported problem → strongest lead → what would settle it
+
+| Owner problem | Evidence-based investigation priority | Missing decisive observation |
+|---|---|---|
+| **Poor AI** | Separate stale/filtered perceptions, held state, overlapping route waits, rejected/unread path statuses and motor commits. Team wait ownership and near/far sequence offer concrete paths to inconsistent behavior. FFA, melee and mode6 have distinct verified fixture counterexamples. | Same identified bot/controller, target visibility and eligibility sequence, original time/admission, pending action identity, goal/request/path result, actual movement across repeated events. Compare traveling vs arrival, side/role, and each mode separately. |
+| **Visual inaccuracy** | Symptom remains ambiguous; don't decide that it means aim, accuracy, body or animation. Native HUD/pose/attachment/feedback and motor/animation owners differ. | Short identified ordinary-game sequence: what is mismatched (hands/held object, body direction, animation, model socket, renderer/effect, or another visual), actor/selected model and before/after. Correlate requested animation, actual clip/pose, movement and visible item separately. |
+| **Missing bullet trails** | Original ordinary visual flash activation and generic line/effect systems exist, but no verified event-to-trail-prefab binding. Repeated activation/cleanup is a conditional lead, not established cause. | Exact owner selected iteme visual object and file-scoped hierarchy, renderer/effect scripts/materials, actual activation and visible event order; distinguish flash, streak, decal and sound, and timing/visibility/culling. Do not add a new trail speculatively. |
+| **Death bug** | Original mode-specific death admission, deferred retirement, old callbacks, and movement/pose state can disagree. Team known held death-scope candidate is NOT phone-ready; non-team reuse introduces separate old-life risks. | Identify mode, life and exact death symptom (continued movement vs visual pose, wrong score vs late cleanup). Observe accepted death and complete stop/removal or reactivation and later work separately. |
+| **Spawn bug** | FFA exclusive bound is concrete root-selection coverage defect in source/replay (not stock Android prevalence). Team managers replace under separate rules; prior witness's binder identity incomplete, not proof of stock spawn broken. Melee pending contact and rebirth overlap also conditional. | Exact map marker/roster count, selected slot and actor life, original manager result and subsequent birth/reuse order; differentiate location choice vs missing/duplicate actor vs inherited state. |
+| **Movement/multitouch** | Queued separately under [original player/avatar mechanics](PLAYER_AVATAR_MECHANICS_2026-12-31.md) and [presentation/input ownership](ORIGINAL_PRESENTATION_ATLAS_2026-12-31.md). Do not confuse bot NavMesh motion with player touch arbitration. | Real multi-pointer ownership, simultaneous analog/look inputs, release/cancel, pause, movement state and physics readback. No new analysis claimed by this AI wave. |
+
+## 5. Next priority and existing patch holds
+
+1. **Preserve identity and collect one reproducible baseline** when further analysis with runtime observation is authorized: exact installed build, menu label/actual mode/jm, map, actor life/roster and real event order. Do not require another full game download. Establish the observed symptoms separately before attributing them to a condition.
+2. **Team AI:** first link original perception validity and state admission to independent pending-wait work and route/motor results. Real NavMesh result, actor velocity, visible animation and callback ordering are each different. Missing data is unknown, not implicit success. New independent perception verification remains incomplete.
+3. **Visual:** resolve exact selected visual hierarchy/event binding, then observe one and repeated effects plus current pose. No reason to introduce a new renderer before confirming absence of the intended trail.
+4. **Death/spawn:** separate team's replacement/elim path from retained FFA/melee life. Test end-state and old-life callbacks, not just a counter or pointer equality. Later implementation must preserve valid normal events; do not clear every persistent field indiscriminately.
+5. **Other modes and player:** close specific missing scene/controller/trigger joins for 0/2/5/6/9 and unreported 3; movement/multitouch remains a future bounded player-input investigation, not bot path work.
+
+Existing [stationary test 72b7b40](https://github.com/despairarc000/cfmobileoffline/commit/72b7b400072fb728cbd4b763713f381219538173) user-observed, but temporary only. [Death c342c3e](https://github.com/despairarc000/cfmobileoffline/commit/c342c3e10d576f370d0757e0d8d750069b3e9f3e) remains **HOLD** after [independent 12-case end-scope failure](https://github.com/despairarc000/cfmobileoffline/commit/5d0a19a9c1b9dad053cc4f140f4e66fdf58daaa6). [Late team spawn f3e94fe](https://github.com/despairarc000/cfmobileoffline/commit/f3e94fe119c63a3f72dfd44dc4bb66cc9f342f49) author's 624 paired host cases not device tested. [Combined packaging plan 0f3e5ba](https://github.com/despairarc000/cfmobileoffline/commit/0f3e5ba85952167bad20751627fdf0075fc7ec33) remains plan-only. Do not claim these fixed the owner's reported symptoms or resume patching absent renewed direction.
+
+**Conclusion:** we can identify several source-supported conditional failure paths in the original game, including a concrete FFA marker-range problem. Full game diagnosis and implementation remain separate; visual symptom root causes, owner exact mode/map, actual phone event sequences and independent perception verification are still open.

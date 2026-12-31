@@ -1,0 +1,99 @@
+{
+  "biases": [
+    0,
+    805306368
+  ],
+  "counts": {
+    "ffa_respawn_and_old_completion": 32,
+    "melee_after_rebirth": 8,
+    "melee_before_rebirth": 8,
+    "melee_cancelled": 8,
+    "melee_dead_run_enable": 4,
+    "melee_skipped_frame_control": 16,
+    "melee_update_control": 12,
+    "reentry_overlap_histories": 8
+  },
+  "evidence": "bounded original A32 calls; mocks and supplied iterator delivery, no Android or actual scheduler",
+  "ffa_marker_indices_by_count": {
+    "1": [
+      0
+    ],
+    "2": [
+      0
+    ],
+    "3": [
+      0,
+      1
+    ],
+    "10": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "unicorn": "2.1.4",
+  "source_ref": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "source_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "windows": [
+    {
+      "name": "grAI.oves",
+      "start_rva": "0xcead70",
+      "end_exclusive": "0xceb2e8",
+      "sha256": "42e43374b866d65f99df04ed788ef567b5e8897bf75cb4db69ebd0e44da965cc",
+      "length": 1400
+    },
+    {
+      "name": "grAI.rell",
+      "start_rva": "0xceb364",
+      "end_exclusive": "0xceb578",
+      "sha256": "219941dd68b8d47ebb9a10e7bf1ba3532e3b2e1837b322cbab970ca633bcc2cf",
+      "length": 532
+    },
+    {
+      "name": "dai.Update",
+      "start_rva": "0x9f1f34",
+      "end_exclusive": "0x9f215c",
+      "sha256": "b15381ee90f5224d200b70fbab7647b0ddbb438f22706dd772f900bef4063fef",
+      "length": 552
+    },
+    {
+      "name": "dai.fuset",
+      "start_rva": "0xce6cb4",
+      "end_exclusive": "0xce71dc",
+      "sha256": "265835338a22b506d4052e0433e32ead17dbe70724902045cb2fb1723033291b",
+      "length": 1320
+    },
+    {
+      "name": "dai.dus",
+      "start_rva": "0xce6b48",
+      "end_exclusive": "0xce6c38",
+      "sha256": "07236840d41aa950930918a0281facdbabc7462b68a4eccfeea18a55c7671963",
+      "length": 240
+    },
+    {
+      "name": "dai.OnTriggerStay",
+      "start_rva": "0x9f3084",
+      "end_exclusive": "0x9f319c",
+      "sha256": "cfc6df6d2ebc716bf9638a8ba210f52e0e7626db4ab4cd331d783b4188b552ee",
+      "length": 280
+    },
+    {
+      "name": "dai.OnTriggerEnter",
+      "start_rva": "0x9f2fcc",
+      "end_exclusive": "0x9f3084",
+      "sha256": "306470a61a05b56056c3282d6fe11ea40decbb6c382738a284f31b96709a0db1",
+      "length": 184
+    }
+  ],
+  "total_distinct_histories_controls": 96,
+  "repeat_identical": true,
+  "raw_source_exported": false,
+  "phone_replay": false,
+  "source_method": "bounded authorized archived windows, per-window hash and size verified; whole original not newly hashed"
+}

@@ -1,0 +1,59 @@
+# Non-team AI decisions: original FFA, melee and special-mode audit
+
+**Read-only analysis, no gameplay change.** This extends [the controller atlas](ORIGINAL_CONTROLLER_MECHANICS_2026-12-31.md) at baseline `72530fa`, rather than repeating its roster census or the [match lifecycle atlas](ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md). Mode values refer to the exact original owner's APK `96bbd6f3…e5209`. Recovered declarations and original ARM routines are pinned to [archived source `b2a9ec05`](https://github.com/despairarc000/cfmobileoffline/blob/b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f/knowledge-system/evidence/manifests/MANIFEST.json). In-game observations of the stationary Team Deathmatch test are unrelated: no non-team runtime trace or Android game test occurred here.
+
+## New findings
+
+| Original family / decision boundary | Newly verified evidence | What is still unknown |
+|---|---|---|
+| Melee `dz/dai/AIHPs`, acquisition | First non-null/live-engine object can seed the distance comparison without a health check. A nearer defeated first candidate can exclude a farther living candidate. Identical candidate set in a different order changed the selection. 1,621 original-function calls. | Whether defeated actors remain in the tag query at that point during a real match, real candidate enumeration order, and frequency. |
+| Melee, scheduling/presentation | `dai.Update` executes its main decision/presentation code only at frameCount divisible by eight; the later run state controls speed/enable/animation independently from its health branch. 96 cases against original Update. | Whether a death-latched actor actually has run=true after real coroutine admission/cleanup. This is a conditional control-flow gap, not an observed corpse movement. |
+| FFA `GR/grAI`, roster/retained selection | `enemys_gr.Update` refreshes a **list reference** every 60th rendered frame. On constructed misses, `grAI.add` preserves previous selection until another owner reconciles it. 18 refresh, 8 acquisition and 16 combined original Update scenarios. The combined path can request its action dispatcher for a retained object expressly rejected by fresh acquisition, if the later substituted visibility recheck succeeds. | Real Unity list mutation, collider/visibility during defeat, and actual downstream effects. No claim that a defeated character receives damage simply from a dispatcher request. |
+| Mode 6 `ZJ/zuai`, animation→movement coupling | When its second queried animation state stays true, speed can alternate between two native values on each Update even with stable manager/state inputs. 72 original Update callbacks across 12 sequences. | Actual animation state name, duration, real NavMesh movement and visual symptom; only speed argument/readback from substituted engine setters observed. |
+| Other special modes `mos`, `TZ` | Distinct known original owners: see atlas; no additional dynamic or complete identity claims this pass. | Full controller roster membership, exact mode/progression dependencies, actor-life boundaries and animation assets. |
+
+All **1,833** calls returned with original stack pointer and callee-saved general registers intact, with specified engine calls substituted. [Complete reproducible fixture, inputs, hashes and case definitions](ORIGINAL_NON_TEAM_AI_REPLAY_2026-12-31.md) gives the precise coverage. Prior FFA pathPending, arrival-distance and scheduler studies are historical evidence, not new discoveries here. Delayed melee trigger cleanup is a separate lifecycle lane.
+
+## 1. Melee controller: acquisition and decision cadence
+
+`moskket` mode selector 4 wires `dz` and `tdhps`; `dai` owns its own agent, Animator, player GameObject, candidate array, `zhus`, cached distance `jus`, `AIHPs`, and fus/ki/run flags. `AIHPs.hp` is a float at +0xC. It is not the same owner as FFA `grAI.hp` nor Team `AIHP` integer health.
+
+### Candidate admission
+
+`dai.zuse @ 0x9F239C` performs a current tag query `FindGameObjectsWithTag` at 0x9F23F4, checks each candidate as a valid Unity object, calculates spatial distance, and uses a running nearest-distance value with initial zero. At 0x9F2538 and 0x9F25A4, a zero prior value enters the initialization branch; 0x9F25BC–0x9F25C0 stores the candidate and distance **without** fetching/reading candidate health. The non-initialization path at 0x9F256C retrieves a component and 0x9F2580–0x9F259C admits only a positive float from +0xC (the recovered `AIHPs` health layout). Equal or greater distances do not replace a nonzero best value. Consequently a genuine current distance of zero is also a sentinel collision, not necessarily a persistent selected minimum.
+
+Concrete replay: candidate A is an engine-live object with zero synthetic health at distance 1; B has positive synthetic health at distance 5. With list [A,B], zuse returns A with **no** candidate-health query; with [B,A], it returns B after querying and rejecting A. The fixture executes the original method with synthetic Unity object positions/health and engine API results; it does not recreate a game match.
+
+A different stress set includes equal distances, a zero distance, negative/zero/positive health and candidate permutations. The 1,620 nonempty and one empty input cases match bounded original branch expectations. No null-component, concurrent object-destruction, special float or full target action handling is established.
+
+`dai.tms @ 0x9F215C` refreshes the player-distance cache only if +0x28 (zhus) is true. `dai.zhuan @ 0x9F221C` calls zuse, then uses the player's eligibility flag and a comparison to cached player distance to route between its distinct game-side action methods. No direct geometry-occlusion query appears **inside zuse**; downstream behavior and actual player-eligibility propagation need separate inspection. This is not the FFA `raw` predicate.
+
+### Decision/presentation admission
+
+`dai.Update @ 0x9F1F34`: Time.frameCount at 0x9F1F88; TST low three bits, return for frames not divisible by 8. At admitted frames, positive float HP invokes tms and zhuan; nonpositive sets `fus` once, invokes `tus` and requests a coroutine if it was not already set. Crucially, both flow branches converge at 0x9F2004 and read `run` separately. The true branch requests agent enabled, Animator boolean true and an engine-supported movement speed; the false branch requests zero speed and disabled agent. We exercised both health states and every combination of fus/run/audio flags. If already death-latched and run is still true, presentation/movement can issue active requests even though no alive decision callback is run. In an ordinary first-stage fuset, run is set false; an outstanding writer or a scheduler difference would be needed to make the problematic condition persist. The exact delayed-callback evidence belongs to the death/lifetime lane.
+
+## 2. FFA controller: fresh admission versus retained reference
+
+The FFA manager's `GR` roster and `grAI` differ from `TD/GRais`. `enemys_gr.Update @ 0x9FB6F8` tests frameCount modulo 60 and, when nonequal, returns; at sampled frames it compares the current manager list reference with grAI.enemys and copies it only if different (0x9FB790…7C4). It does **not** deep-copy membership, augment life identities, or prove that no list changes occur between samples. The actual consumer may see same-object list mutation immediately. Rendered frames are not a duration in seconds.
+
+`grAI.add @ 0xCC9848` excludes the numerical self index, checks object/geometry and the candidate's +0x26 over plus type comparison during new admission. Review (0xCC99D8–0xCC9A50) establishes those distinct filters. No qualifying candidate leaves earlier `act` (+0x24), `zhu` (+0x54) and `sde` (+0x40) unchanged in this function. The caller **does** have a separate final check and clear path; the acquisition routine alone is not a stale-target bug.
+
+`grAI.Update @ 0xCC90F0` calls actual add at 0xCC94B0. In its final act branch, `sde` is checked for Unity object truth at 0xCC9704 and geometric `raw` at 0xCC9718, then either cleared (0xCC97EC…F0) or used before requesting `kd` at 0xCC97D4. Static `grAI.raw @ 0xCCA030` reads transform positions, checks a ray result/collider GameObject identity and relative orientation; no actor death flag or type comparison is present in that reviewed body. The final revalidation does **not** repeat add's complete eligibility conditions.
+
+Constructed test: already retained actor A becomes over=true. New admission inspects A and rejects it; the alternative player observation is negative. Final recheck substitutes that the same A is still an engine object and its raw observation is positive. Actual combined Update/add executes **zero** new-admission writes at 0xCC9CA8 but reaches the downstream dispatcher **once**. With the recheck negative, the stale act/reference is cleared. We checked all 16 combinations of over, type, acquisition observation and retained observation; no action method, damage consequence, real raycast, engine list scheduling or on-device event was executed. This is a demonstrated difference between admission and retained reference checks, not proof of live injury or animation.
+
+## 3. Mode 6: animation-dependent speed toggle
+
+The `zuai` family is associated with ZJ via its direct `ZJ.se` callback, not the ordinary team/FFA roster. In `zuai.Update @ 0x59DC60`, its run flag and AnimatorStateInfo.IsName queries select speed: 0x59DD94 checks state A, 0x59DE54 checks state B, 0x59DE78 reads current speed. In state B, if speed is *not* 1 the branch selects 1. But if speed is already 1 the flow falls through to the ordinary comparison at 0x59DEA8 and selects 6. This is a conditional oscillation, not merely two distinct animation presets.
+
+We held the second animation predicate true throughout repeated admitted active-manager updates, with actor HP positive, valid game objects, fixed synthetic distance and run preserved. Speed sequences alternated 1,6,1,6,1,6 starting at speed 6. Twelve six-call sequences varied stable animation predicates and starting speed. Animator state names were not reconstructed and actual transitions, motion and visuals remain unresolved. A zero-speed ordinary branch and a stable other animation branch help show why the state-specific behavior cannot be generalized.
+
+## 4. What generalizes?
+
+A shared conceptual model is valuable: mode/actor lifetime → live-object eligibility → candidate admission → committed/reference validity → decision → presentation/movement → observed outcome. That model does **not** establish interchangeable data fields, schedulers, animator bindings, target-selection semantics, health types, or score callbacks. In particular:
+
+- FFA has current geometric eligibility and a periodic roster-reference synchronizer, melee samples every eighth rendered frame and selects from a fresh tag query, and special mode 6 depends in part on Animator-state queries.
+- A single team-controller observer cannot certify these mode-specific boundaries. Validate each mode against independent, original-matched data and an ordinary phone control only when available.
+- Ownership/lifetime and actual presentation are distinct. A called controller helper is not proof of its downstream outcome.
+
+Further bounded studies should focus on (a) how long melee defeated actors stay in the original tag query, (b) whether original FFA death/collider timing makes the retained-reference counterexample reachable in a real lifecycle, and (c) actual state B asset identity and duration in mode 6. Do not modify gameplay merely because a constructed stress case exists. For `mos/sfais/sfai/sbot/killt` and `TZ/TAI/AI_taitan/TZboom`, preserve the already documented partial associations and unresolved registry/lifecycle bindings; no fresh complete-control claim in this lane.

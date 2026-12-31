@@ -1,0 +1,90 @@
+{
+  "schema": "cf-team-decision-callback-wave2-v1",
+  "source": {
+    "repo_ref": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+    "native_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+    "native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e"
+  },
+  "scope": "original GRais decision and waiter lifetime; owner-provided native read-only span execution; simulated engine scheduler and attributes; no APK/device/gameplay patch",
+  "status": "tested_under_mock_engine_only",
+  "previously_known": [
+    "stuck type1 after losing sight",
+    "double frame gating",
+    "previous speed overwrite",
+    "isolated stale waypoint reset",
+    "cleanup request continues same callback"
+  ],
+  "findings": [
+    {
+      "id": "GR-SCHED-WAITER-OVERLAP",
+      "novel": true,
+      "evidence": "original_a32_with_fixture_scheduler",
+      "claim": "Distinct original s1 iterators can overlap after ordinary type0/type1 transitions clear local gate; prior normal continuation revokes later selected route and can admit another distinct waiter.",
+      "method_refs": [
+        "GRais.Updates:0xd187b0",
+        "GRais.lus:0xd18a84",
+        "GRais.qin:0xd18f94",
+        "GRais.s1.MoveNext:0xcf8274",
+        "cess.ce:0xa49348"
+      ],
+      "fields": [
+        "GRais+0x2c type",
+        "+0x30 ove",
+        "+0x38 sui",
+        "+0x3c mus",
+        "+0x40 ingss",
+        "+0x41 kes",
+        "iterator+8 state/+c current/+10 captured actor"
+      ],
+      "ordered_histories": 4,
+      "stale_invalidation": 4,
+      "full_nominal_histories": 24,
+      "full_controller_callbacks": 3384,
+      "eight_pending_sd_false": 12,
+      "matched_sd_true_one_pending": 12,
+      "limits": "fixture near geometry, supplied legal flags and random choices; not Android count or measured ceiling"
+    },
+    {
+      "id": "GR-SCHED-CANCEL-NO-CLEANUP",
+      "novel": true,
+      "evidence": "original_a32_with_explicit_modeled_cancel",
+      "claim": "Original s1.Dispose returns immediately; canceled waiter with latched route flags may leave near state0 gate permanently waiting absent another reset.",
+      "method_refs": [
+        "iterator.Dispose:0xcf8270",
+        "GRais.Updates:0xd187b0",
+        "GRais.lus:0xd18a84"
+      ],
+      "cancel_histories": 8,
+      "post_cancel_callbacks": 96,
+      "normal_resume_controls": 8,
+      "limits": "no proof shipped game invokes this cancellation or survives engine object destruction"
+    },
+    {
+      "id": "GR-SCHED-END-SCOPE",
+      "novel": true,
+      "evidence": "original_a32_control_flow",
+      "claim": "Updates samples TD.qings, not timed TD.kes or elimination TD.jiess; original decision branch still runs for live actor with ordinary supplied cached state.",
+      "method_refs": [
+        "GRais.Updates:0xd187b0"
+      ],
+      "fields": [
+        "TD+0x9c kes",
+        "+0xa4 jm",
+        "+0xb9 jiess",
+        "+0xbb qings"
+      ],
+      "matrix_cases": 128,
+      "ending_alive_admitted": 16,
+      "limits": "no actual end-mode movement, action execution or outcomes; known qings fallthrough corroboration only"
+    }
+  ],
+  "required_future_evidence": [
+    "actual scene/actor/route IDs",
+    "actual iterator creation and cancellation ordering",
+    "distinct logical wait identity",
+    "authoritative lifecycle and engine quiet receipt",
+    "actual phone callback cadence and scaled time",
+    "real mode and cleanup flag observation"
+  ],
+  "patch_status": "none; existing experimental guards unchanged"
+}

@@ -1,0 +1,2672 @@
+{
+  "schema": "cf-original-bot-visual-event-audit-v1",
+  "analysis_only": true,
+  "source_commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "base_atlas": "72530fa4d22490b59a408657837ad0e427b9d9e7",
+  "source_native_git_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+  "source_native_manifest_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "source_native_full_sha_recomputed": false,
+  "method_scan": {
+    "ranges": 72,
+    "bytes_read_ranges": 58304,
+    "all_named_direct_matches": 788,
+    "unmatched_direct_candidates": 1619,
+    "description": "Aligned original A32 BL and external B, condition <15, branch word target matched to recovered declaration RVA; range ends at next-known distinct RVA or 12KiB; literal pools, unmatched target and indirect dispatch not exhaustively parsed. Listed rows filtered to presentation-related sites only; Capstone reviewed important exact request windows.",
+    "rows": [
+      {
+        "method": "GRais.Start",
+        "rva_start": "0xd17f88",
+        "rva_end_exclusive": "0xd185fc",
+        "bytes": 1652,
+        "all_matching_direct_references": 18,
+        "unmatched_direct_candidates": 55,
+        "presentation_sites": [
+          {
+            "site": "0xd181b0",
+            "target": "0xcaee1c",
+            "form": "BL",
+            "name": "Animator.set_runtimeAnimatorController(RuntimeAnimatorController value)"
+          },
+          {
+            "site": "0xd182d8",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xd18324",
+            "target": "0x4326f0",
+            "form": "BL",
+            "name": "Transform.get_rotation()"
+          },
+          {
+            "site": "0xd183f8",
+            "target": "0x433158",
+            "form": "BL",
+            "name": "Transform.set_parent(Transform value)"
+          },
+          {
+            "site": "0xd18444",
+            "target": "0x433050",
+            "form": "BL",
+            "name": "Transform.set_localScale(Vector3 value)"
+          }
+        ]
+      },
+      {
+        "method": "GRais.<kii1>d__38.MoveNext",
+        "rva_start": "0xcf7aa8",
+        "rva_end_exclusive": "0xcf7cd0",
+        "bytes": 552,
+        "all_matching_direct_references": 5,
+        "unmatched_direct_candidates": 21,
+        "presentation_sites": [
+          {
+            "site": "0xcf7ba8",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xcf7bf8",
+            "target": "0xcc0ec0",
+            "form": "BL",
+            "name": "AudioSource.Play()"
+          },
+          {
+            "site": "0xcf7c50",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xcf7ca0",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "GRais.<kii2>d__39.MoveNext",
+        "rva_start": "0xcf7d4c",
+        "rva_end_exclusive": "0xcf7f74",
+        "bytes": 552,
+        "all_matching_direct_references": 5,
+        "unmatched_direct_candidates": 21,
+        "presentation_sites": [
+          {
+            "site": "0xcf7e4c",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xcf7e9c",
+            "target": "0xcc0ec0",
+            "form": "BL",
+            "name": "AudioSource.Play()"
+          },
+          {
+            "site": "0xcf7ef4",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xcf7f44",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "GRais.<rell>d__45.MoveNext",
+        "rva_start": "0xcf7ff0",
+        "rva_end_exclusive": "0xcf81f8",
+        "bytes": 520,
+        "all_matching_direct_references": 4,
+        "unmatched_direct_candidates": 17,
+        "presentation_sites": [
+          {
+            "site": "0xcf80b0",
+            "target": "0xcae6c0",
+            "form": "BL",
+            "name": "Animator.SetBool(string name, bool value)"
+          },
+          {
+            "site": "0xcf814c",
+            "target": "0xcae6c0",
+            "form": "BL",
+            "name": "Animator.SetBool(string name, bool value)"
+          },
+          {
+            "site": "0xcf819c",
+            "target": "0xcc0ec0",
+            "form": "BL",
+            "name": "AudioSource.Play()"
+          },
+          {
+            "site": "0xcf81c0",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "GRais.<jus>d__48.MoveNext",
+        "rva_start": "0xcf77ec",
+        "rva_end_exclusive": "0xcf7a2c",
+        "bytes": 576,
+        "all_matching_direct_references": 7,
+        "unmatched_direct_candidates": 16,
+        "presentation_sites": [
+          {
+            "site": "0xcf790c",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xcf7948",
+            "target": "0x4326f0",
+            "form": "BL",
+            "name": "Transform.get_rotation()"
+          },
+          {
+            "site": "0xcf79b4",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          },
+          {
+            "site": "0xcf79d8",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "GRais.fds",
+        "rva_start": "0xd18f38",
+        "rva_end_exclusive": "0xd18f94",
+        "bytes": 92,
+        "all_matching_direct_references": 2,
+        "unmatched_direct_candidates": 2,
+        "presentation_sites": [
+          {
+            "site": "0xd18f78",
+            "target": "0xa49348",
+            "form": "BL",
+            "name": "cess.ce(bool sa, GameObject sb)"
+          }
+        ]
+      },
+      {
+        "method": "GRais.qin",
+        "rva_start": "0xd18f94",
+        "rva_end_exclusive": "0xd18fd0",
+        "bytes": 60,
+        "all_matching_direct_references": 1,
+        "unmatched_direct_candidates": 1,
+        "presentation_sites": [
+          {
+            "site": "0xd18fcc",
+            "target": "0xa49348",
+            "form": "B",
+            "name": "cess.ce(bool sa, GameObject sb)"
+          }
+        ]
+      },
+      {
+        "method": "grAI.Start",
+        "rva_start": "0xcc8b40",
+        "rva_end_exclusive": "0xcc90f0",
+        "bytes": 1456,
+        "all_matching_direct_references": 13,
+        "unmatched_direct_candidates": 46,
+        "presentation_sites": [
+          {
+            "site": "0xcc8d48",
+            "target": "0xcaee1c",
+            "form": "BL",
+            "name": "Animator.set_runtimeAnimatorController(RuntimeAnimatorController value)"
+          },
+          {
+            "site": "0xcc8ea0",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xcc8eec",
+            "target": "0x4326f0",
+            "form": "BL",
+            "name": "Transform.get_rotation()"
+          },
+          {
+            "site": "0xcc8fc0",
+            "target": "0x433158",
+            "form": "BL",
+            "name": "Transform.set_parent(Transform value)"
+          },
+          {
+            "site": "0xcc900c",
+            "target": "0x433050",
+            "form": "BL",
+            "name": "Transform.set_localScale(Vector3 value)"
+          }
+        ]
+      },
+      {
+        "method": "grAI.<kii1>d__40.MoveNext",
+        "rva_start": "0xceaacc",
+        "rva_end_exclusive": "0xceacf4",
+        "bytes": 552,
+        "all_matching_direct_references": 5,
+        "unmatched_direct_candidates": 21,
+        "presentation_sites": [
+          {
+            "site": "0xceabcc",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xceac1c",
+            "target": "0xcc0ec0",
+            "form": "BL",
+            "name": "AudioSource.Play()"
+          },
+          {
+            "site": "0xceac74",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xceacc4",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "grAI.<rell>d__38.MoveNext",
+        "rva_start": "0xceb364",
+        "rva_end_exclusive": "0xceb578",
+        "bytes": 532,
+        "all_matching_direct_references": 4,
+        "unmatched_direct_candidates": 17,
+        "presentation_sites": [
+          {
+            "site": "0xceb42c",
+            "target": "0xcae6c0",
+            "form": "BL",
+            "name": "Animator.SetBool(string name, bool value)"
+          },
+          {
+            "site": "0xceb4cc",
+            "target": "0xcae6c0",
+            "form": "BL",
+            "name": "Animator.SetBool(string name, bool value)"
+          },
+          {
+            "site": "0xceb51c",
+            "target": "0xcc0ec0",
+            "form": "BL",
+            "name": "AudioSource.Play()"
+          },
+          {
+            "site": "0xceb540",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "grAI.<oves>d__36.MoveNext",
+        "rva_start": "0xcead70",
+        "rva_end_exclusive": "0xceb2e8",
+        "bytes": 1400,
+        "all_matching_direct_references": 21,
+        "unmatched_direct_candidates": 43,
+        "presentation_sites": [
+          {
+            "site": "0xceaff4",
+            "target": "0xcd1754",
+            "form": "BL",
+            "name": "jiaodu.ove(Transform target, bool tou)"
+          },
+          {
+            "site": "0xceb018",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          },
+          {
+            "site": "0xceb088",
+            "target": "0xcae6c0",
+            "form": "BL",
+            "name": "Animator.SetBool(string name, bool value)"
+          },
+          {
+            "site": "0xceb1b8",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xceb224",
+            "target": "0x4326f0",
+            "form": "BL",
+            "name": "Transform.get_rotation()"
+          },
+          {
+            "site": "0xceb254",
+            "target": "0x4327d8",
+            "form": "BL",
+            "name": "Transform.set_rotation(Quaternion value)"
+          },
+          {
+            "site": "0xceb278",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "AIHP.Update",
+        "rva_start": "0x77df24",
+        "rva_end_exclusive": "0x77e004",
+        "bytes": 224,
+        "all_matching_direct_references": 5,
+        "unmatched_direct_candidates": 3,
+        "presentation_sites": [
+          {
+            "site": "0x77dfc8",
+            "target": "0xcae6c0",
+            "form": "BL",
+            "name": "Animator.SetBool(string name, bool value)"
+          },
+          {
+            "site": "0x77dfec",
+            "target": "0x583ea0",
+            "form": "B",
+            "name": "MonoBehaviour.StartCoroutine(string methodName)"
+          }
+        ]
+      },
+      {
+        "method": "AIHP.hit",
+        "rva_start": "0x77e200",
+        "rva_end_exclusive": "0x77e288",
+        "bytes": 136,
+        "all_matching_direct_references": 2,
+        "unmatched_direct_candidates": 3,
+        "presentation_sites": [
+          {
+            "site": "0x77e258",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0x77e278",
+            "target": "0x963934",
+            "form": "B",
+            "name": "pnst.tt()"
+          }
+        ]
+      },
+      {
+        "method": "cess.ce",
+        "rva_start": "0xa49348",
+        "rva_end_exclusive": "0xa49354",
+        "bytes": 12,
+        "all_matching_direct_references": 0,
+        "unmatched_direct_candidates": 0,
+        "presentation_sites": []
+      },
+      {
+        "method": "cess.Update",
+        "rva_start": "0xa49354",
+        "rva_end_exclusive": "0xa4943c",
+        "bytes": 232,
+        "all_matching_direct_references": 4,
+        "unmatched_direct_candidates": 3,
+        "presentation_sites": [
+          {
+            "site": "0xa4942c",
+            "target": "0xa4943c",
+            "form": "B",
+            "name": "cess.yaos(Transform target)"
+          }
+        ]
+      },
+      {
+        "method": "cess.yaos",
+        "rva_start": "0xa4943c",
+        "rva_end_exclusive": "0xa49680",
+        "bytes": 580,
+        "all_matching_direct_references": 15,
+        "unmatched_direct_candidates": 14,
+        "presentation_sites": [
+          {
+            "site": "0xa494a4",
+            "target": "0x433d48",
+            "form": "BL",
+            "name": "Transform.LookAt(Transform target)"
+          },
+          {
+            "site": "0xa494e0",
+            "target": "0x433d48",
+            "form": "BL",
+            "name": "Transform.LookAt(Transform target)"
+          },
+          {
+            "site": "0xa4951c",
+            "target": "0x432840",
+            "form": "BL",
+            "name": "Transform.get_localEulerAngles()"
+          },
+          {
+            "site": "0xa4955c",
+            "target": "0x432840",
+            "form": "BL",
+            "name": "Transform.get_localEulerAngles()"
+          },
+          {
+            "site": "0xa4958c",
+            "target": "0x432840",
+            "form": "BL",
+            "name": "Transform.get_localEulerAngles()"
+          },
+          {
+            "site": "0xa495c8",
+            "target": "0x432840",
+            "form": "BL",
+            "name": "Transform.get_localEulerAngles()"
+          },
+          {
+            "site": "0xa49664",
+            "target": "0x43295c",
+            "form": "BL",
+            "name": "Transform.set_localEulerAngles(Vector3 value)"
+          }
+        ]
+      },
+      {
+        "method": "jiaodu.ove",
+        "rva_start": "0xcd1754",
+        "rva_end_exclusive": "0xcd1758",
+        "bytes": 4,
+        "all_matching_direct_references": 1,
+        "unmatched_direct_candidates": 0,
+        "presentation_sites": [
+          {
+            "site": "0xcd1754",
+            "target": "0xcd1758",
+            "form": "B",
+            "name": "jiaodu.checkTargetDirForMe(Transform target, bool tou)"
+          }
+        ]
+      },
+      {
+        "method": "jiaodu.checkTargetDirForMe",
+        "rva_start": "0xcd1758",
+        "rva_end_exclusive": "0xcd1a24",
+        "bytes": 716,
+        "all_matching_direct_references": 13,
+        "unmatched_direct_candidates": 4,
+        "presentation_sites": [
+          {
+            "site": "0xcd17a0",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xcd17dc",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xcd1974",
+            "target": "0xcd1a24",
+            "form": "BL",
+            "name": "jiaodu.setAnim(float i)"
+          },
+          {
+            "site": "0xcd1a10",
+            "target": "0xcd1a24",
+            "form": "BL",
+            "name": "jiaodu.setAnim(float i)"
+          }
+        ]
+      },
+      {
+        "method": "jiaodu.setAnim",
+        "rva_start": "0xcd1a24",
+        "rva_end_exclusive": "0xcd1b58",
+        "bytes": 308,
+        "all_matching_direct_references": 4,
+        "unmatched_direct_candidates": 5,
+        "presentation_sites": [
+          {
+            "site": "0xcd1ab4",
+            "target": "0xcaecd4",
+            "form": "BL",
+            "name": "Animator.GetCurrentAnimatorStateInfo(int layerIndex)"
+          },
+          {
+            "site": "0xcd1ae0",
+            "target": "0xcaf560",
+            "form": "BL",
+            "name": "AnimatorStateInfo.IsName(string name)"
+          },
+          {
+            "site": "0xcd1b0c",
+            "target": "0xcae6c0",
+            "form": "BL",
+            "name": "Animator.SetBool(string name, bool value)"
+          },
+          {
+            "site": "0xcd1b38",
+            "target": "0xcae530",
+            "form": "BL",
+            "name": "Animator.SetFloat(string name, float value)"
+          }
+        ]
+      },
+      {
+        "method": "cte.<kii>d__38.MoveNext",
+        "rva_start": "0xce5824",
+        "rva_end_exclusive": "0xce59b0",
+        "bytes": 396,
+        "all_matching_direct_references": 5,
+        "unmatched_direct_candidates": 11,
+        "presentation_sites": [
+          {
+            "site": "0xce5918",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xce5934",
+            "target": "0xcc0ec0",
+            "form": "BL",
+            "name": "AudioSource.Play()"
+          },
+          {
+            "site": "0xce5964",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xce5988",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "cte.kidd",
+        "rva_start": "0xa4d1cc",
+        "rva_end_exclusive": "0xa4d6ac",
+        "bytes": 1248,
+        "all_matching_direct_references": 26,
+        "unmatched_direct_candidates": 21,
+        "presentation_sites": [
+          {
+            "site": "0xa4d314",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa4d3a0",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa4d638",
+            "target": "0x433f50",
+            "form": "BL",
+            "name": "Transform.LookAt(Vector3 worldPosition)"
+          },
+          {
+            "site": "0xa4d64c",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          }
+        ]
+      },
+      {
+        "method": "cte.gasn",
+        "rva_start": "0xa4c94c",
+        "rva_end_exclusive": "0xa4cab4",
+        "bytes": 360,
+        "all_matching_direct_references": 5,
+        "unmatched_direct_candidates": 8,
+        "presentation_sites": [
+          {
+            "site": "0xa4c9dc",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa4ca28",
+            "target": "0x4326f0",
+            "form": "BL",
+            "name": "Transform.get_rotation()"
+          },
+          {
+            "site": "0xa4ca94",
+            "target": "0x585468",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj)"
+          }
+        ]
+      },
+      {
+        "method": "cte.Start",
+        "rva_start": "0xa4be34",
+        "rva_end_exclusive": "0xa4c480",
+        "bytes": 1612,
+        "all_matching_direct_references": 13,
+        "unmatched_direct_candidates": 78,
+        "presentation_sites": []
+      },
+      {
+        "method": "cte.Update",
+        "rva_start": "0xa4c480",
+        "rva_end_exclusive": "0xa4c94c",
+        "bytes": 1228,
+        "all_matching_direct_references": 25,
+        "unmatched_direct_candidates": 29,
+        "presentation_sites": [
+          {
+            "site": "0xa4c59c",
+            "target": "0xcae6c0",
+            "form": "BL",
+            "name": "Animator.SetBool(string name, bool value)"
+          },
+          {
+            "site": "0xa4c600",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa4c64c",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa4c6a4",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa4c720",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa4c848",
+            "target": "0xcae6c0",
+            "form": "BL",
+            "name": "Animator.SetBool(string name, bool value)"
+          },
+          {
+            "site": "0xa4c8b0",
+            "target": "0x433d48",
+            "form": "BL",
+            "name": "Transform.LookAt(Transform target)"
+          },
+          {
+            "site": "0xa4c8dc",
+            "target": "0x583ea0",
+            "form": "BL",
+            "name": "MonoBehaviour.StartCoroutine(string methodName)"
+          },
+          {
+            "site": "0xa4c90c",
+            "target": "0x583ea0",
+            "form": "BL",
+            "name": "MonoBehaviour.StartCoroutine(string methodName)"
+          }
+        ]
+      },
+      {
+        "method": "ctee.<kii>d__46.MoveNext",
+        "rva_start": "0xce5e54",
+        "rva_end_exclusive": "0xce5fe0",
+        "bytes": 396,
+        "all_matching_direct_references": 5,
+        "unmatched_direct_candidates": 11,
+        "presentation_sites": [
+          {
+            "site": "0xce5f48",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xce5f64",
+            "target": "0xcc0ec0",
+            "form": "BL",
+            "name": "AudioSource.Play()"
+          },
+          {
+            "site": "0xce5f94",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xce5fb8",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "ctee.kidd",
+        "rva_start": "0xa4ed74",
+        "rva_end_exclusive": "0xa4f480",
+        "bytes": 1804,
+        "all_matching_direct_references": 27,
+        "unmatched_direct_candidates": 48,
+        "presentation_sites": [
+          {
+            "site": "0xa4ef04",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa4ef90",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa4f288",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa4f3b0",
+            "target": "0x433f50",
+            "form": "BL",
+            "name": "Transform.LookAt(Vector3 worldPosition)"
+          },
+          {
+            "site": "0xa4f3c0",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          }
+        ]
+      },
+      {
+        "method": "bot1.<kii>d__48.MoveNext",
+        "rva_start": "0xce4198",
+        "rva_end_exclusive": "0xce4324",
+        "bytes": 396,
+        "all_matching_direct_references": 5,
+        "unmatched_direct_candidates": 11,
+        "presentation_sites": [
+          {
+            "site": "0xce428c",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xce42a8",
+            "target": "0xcc0ec0",
+            "form": "BL",
+            "name": "AudioSource.Play()"
+          },
+          {
+            "site": "0xce42d8",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xce42fc",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "bot1.<kii1>d__49.MoveNext",
+        "rva_start": "0xce3f90",
+        "rva_end_exclusive": "0xce411c",
+        "bytes": 396,
+        "all_matching_direct_references": 5,
+        "unmatched_direct_candidates": 11,
+        "presentation_sites": [
+          {
+            "site": "0xce4084",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xce40a0",
+            "target": "0xcc0ec0",
+            "form": "BL",
+            "name": "AudioSource.Play()"
+          },
+          {
+            "site": "0xce40d0",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xce40f4",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "bot1.kidd",
+        "rva_start": "0xa48214",
+        "rva_end_exclusive": "0xa486c8",
+        "bytes": 1204,
+        "all_matching_direct_references": 21,
+        "unmatched_direct_candidates": 29,
+        "presentation_sites": [
+          {
+            "site": "0xa48350",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa485f0",
+            "target": "0x433f50",
+            "form": "BL",
+            "name": "Transform.LookAt(Vector3 worldPosition)"
+          },
+          {
+            "site": "0xa48604",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          }
+        ]
+      },
+      {
+        "method": "bot1.kidd1",
+        "rva_start": "0xa486c8",
+        "rva_end_exclusive": "0xa48b2c",
+        "bytes": 1124,
+        "all_matching_direct_references": 21,
+        "unmatched_direct_candidates": 24,
+        "presentation_sites": [
+          {
+            "site": "0xa48810",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa48a64",
+            "target": "0x433f50",
+            "form": "BL",
+            "name": "Transform.LookAt(Vector3 worldPosition)"
+          },
+          {
+            "site": "0xa48a78",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          }
+        ]
+      },
+      {
+        "method": "dai.<goszhu>d__30.MoveNext",
+        "rva_start": "0xce781c",
+        "rva_end_exclusive": "0xce7d48",
+        "bytes": 1324,
+        "all_matching_direct_references": 23,
+        "unmatched_direct_candidates": 37,
+        "presentation_sites": [
+          {
+            "site": "0xce7938",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xce7984",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xce7a8c",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xce7acc",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xce7ba0",
+            "target": "0x433d48",
+            "form": "BL",
+            "name": "Transform.LookAt(Transform target)"
+          },
+          {
+            "site": "0xce7c04",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xce7c58",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          },
+          {
+            "site": "0xce7cf4",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "dai.<gosai>d__31.MoveNext",
+        "rva_start": "0xce7258",
+        "rva_end_exclusive": "0xce77a0",
+        "bytes": 1352,
+        "all_matching_direct_references": 24,
+        "unmatched_direct_candidates": 38,
+        "presentation_sites": [
+          {
+            "site": "0xce73c0",
+            "target": "0x433d48",
+            "form": "BL",
+            "name": "Transform.LookAt(Transform target)"
+          },
+          {
+            "site": "0xce7424",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xce746c",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xce7550",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xce75a4",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          },
+          {
+            "site": "0xce7664",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xce76b0",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xce7754",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "dai.<audioss>d__23.MoveNext",
+        "rva_start": "0xce688c",
+        "rva_end_exclusive": "0xce6acc",
+        "bytes": 576,
+        "all_matching_direct_references": 7,
+        "unmatched_direct_candidates": 16,
+        "presentation_sites": [
+          {
+            "site": "0xce69ac",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xce69e8",
+            "target": "0x4326f0",
+            "form": "BL",
+            "name": "Transform.get_rotation()"
+          },
+          {
+            "site": "0xce6a54",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          },
+          {
+            "site": "0xce6a78",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "dai.kidd",
+        "rva_start": "0x9f2cf0",
+        "rva_end_exclusive": "0x9f2e4c",
+        "bytes": 348,
+        "all_matching_direct_references": 3,
+        "unmatched_direct_candidates": 15,
+        "presentation_sites": []
+      },
+      {
+        "method": "we3p.s1",
+        "rva_start": "0x59687c",
+        "rva_end_exclusive": "0x596908",
+        "bytes": 140,
+        "all_matching_direct_references": 2,
+        "unmatched_direct_candidates": 3,
+        "presentation_sites": [
+          {
+            "site": "0x5968cc",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0x5968f8",
+            "target": "0xcae780",
+            "form": "B",
+            "name": "Animator.SetTrigger(string name)"
+          }
+        ]
+      },
+      {
+        "method": "we3p.tk",
+        "rva_start": "0x596908",
+        "rva_end_exclusive": "0x596974",
+        "bytes": 108,
+        "all_matching_direct_references": 1,
+        "unmatched_direct_candidates": 2,
+        "presentation_sites": [
+          {
+            "site": "0x596964",
+            "target": "0xcae780",
+            "form": "B",
+            "name": "Animator.SetTrigger(string name)"
+          }
+        ]
+      },
+      {
+        "method": "we3p.reload",
+        "rva_start": "0x596974",
+        "rva_end_exclusive": "0x5969e4",
+        "bytes": 112,
+        "all_matching_direct_references": 1,
+        "unmatched_direct_candidates": 2,
+        "presentation_sites": [
+          {
+            "site": "0x5969d4",
+            "target": "0xcae6c0",
+            "form": "B",
+            "name": "Animator.SetBool(string name, bool value)"
+          }
+        ]
+      },
+      {
+        "method": "we3p.OnAnimatorIK",
+        "rva_start": "0x596a54",
+        "rva_end_exclusive": "0x596c54",
+        "bytes": 512,
+        "all_matching_direct_references": 9,
+        "unmatched_direct_candidates": 10,
+        "presentation_sites": [
+          {
+            "site": "0x596ab8",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0x596b00",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0x596c30",
+            "target": "0xcae8e0",
+            "form": "BL",
+            "name": "Animator.SetBoneLocalRotation(HumanBodyBones humanBoneId, Quaternion rotation)"
+          }
+        ]
+      },
+      {
+        "method": "fire.kus",
+        "rva_start": "0xa00c10",
+        "rva_end_exclusive": "0xa029c4",
+        "bytes": 7604,
+        "all_matching_direct_references": 88,
+        "unmatched_direct_candidates": 218,
+        "presentation_sites": [
+          {
+            "site": "0xa00f2c",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa0101c",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa011c4",
+            "target": "0x433f50",
+            "form": "BL",
+            "name": "Transform.LookAt(Vector3 worldPosition)"
+          },
+          {
+            "site": "0xa012b8",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa0147c",
+            "target": "0x585468",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj)"
+          },
+          {
+            "site": "0xa015cc",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa0161c",
+            "target": "0xcc0ec0",
+            "form": "BL",
+            "name": "AudioSource.Play()"
+          },
+          {
+            "site": "0xa01720",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa01888",
+            "target": "0x433f50",
+            "form": "BL",
+            "name": "Transform.LookAt(Vector3 worldPosition)"
+          },
+          {
+            "site": "0xa0189c",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          },
+          {
+            "site": "0xa019f4",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa01a44",
+            "target": "0xcc0ec0",
+            "form": "BL",
+            "name": "AudioSource.Play()"
+          },
+          {
+            "site": "0xa01b6c",
+            "target": "0x433f50",
+            "form": "BL",
+            "name": "Transform.LookAt(Vector3 worldPosition)"
+          },
+          {
+            "site": "0xa01bc0",
+            "target": "0x433158",
+            "form": "BL",
+            "name": "Transform.set_parent(Transform value)"
+          },
+          {
+            "site": "0xa01e80",
+            "target": "0x583ea8",
+            "form": "BL",
+            "name": "MonoBehaviour.StartCoroutine(string methodName, object value)"
+          },
+          {
+            "site": "0xa01ea8",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa01fdc",
+            "target": "0x583ea8",
+            "form": "BL",
+            "name": "MonoBehaviour.StartCoroutine(string methodName, object value)"
+          },
+          {
+            "site": "0xa02138",
+            "target": "0x583ea8",
+            "form": "BL",
+            "name": "MonoBehaviour.StartCoroutine(string methodName, object value)"
+          },
+          {
+            "site": "0xa021f8",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa0224c",
+            "target": "0x4326f0",
+            "form": "BL",
+            "name": "Transform.get_rotation()"
+          },
+          {
+            "site": "0xa022b0",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          },
+          {
+            "site": "0xa023f0",
+            "target": "0xcc0ec0",
+            "form": "BL",
+            "name": "AudioSource.Play()"
+          },
+          {
+            "site": "0xa025a0",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa02720",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa028dc",
+            "target": "0x433f50",
+            "form": "BL",
+            "name": "Transform.LookAt(Vector3 worldPosition)"
+          },
+          {
+            "site": "0xa028ec",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          }
+        ]
+      },
+      {
+        "method": "fire.tus",
+        "rva_start": "0xa02a3c",
+        "rva_end_exclusive": "0xa048a8",
+        "bytes": 7788,
+        "all_matching_direct_references": 95,
+        "unmatched_direct_candidates": 226,
+        "presentation_sites": [
+          {
+            "site": "0xa02d08",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          },
+          {
+            "site": "0xa02dbc",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          },
+          {
+            "site": "0xa02eb0",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa03190",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa03270",
+            "target": "0x433158",
+            "form": "BL",
+            "name": "Transform.set_parent(Transform value)"
+          },
+          {
+            "site": "0xa03284",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          },
+          {
+            "site": "0xa034d8",
+            "target": "0x433f50",
+            "form": "BL",
+            "name": "Transform.LookAt(Vector3 worldPosition)"
+          },
+          {
+            "site": "0xa034e8",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          },
+          {
+            "site": "0xa036e4",
+            "target": "0x433f50",
+            "form": "BL",
+            "name": "Transform.LookAt(Vector3 worldPosition)"
+          },
+          {
+            "site": "0xa03740",
+            "target": "0x433158",
+            "form": "BL",
+            "name": "Transform.set_parent(Transform value)"
+          },
+          {
+            "site": "0xa038f0",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa03a4c",
+            "target": "0x433f50",
+            "form": "BL",
+            "name": "Transform.LookAt(Vector3 worldPosition)"
+          },
+          {
+            "site": "0xa03a60",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          },
+          {
+            "site": "0xa03b70",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa03cb0",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa03e90",
+            "target": "0x433f50",
+            "form": "BL",
+            "name": "Transform.LookAt(Vector3 worldPosition)"
+          },
+          {
+            "site": "0xa03f18",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa04078",
+            "target": "0x433f50",
+            "form": "BL",
+            "name": "Transform.LookAt(Vector3 worldPosition)"
+          },
+          {
+            "site": "0xa040d0",
+            "target": "0x433158",
+            "form": "BL",
+            "name": "Transform.set_parent(Transform value)"
+          },
+          {
+            "site": "0xa040e4",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          },
+          {
+            "site": "0xa042fc",
+            "target": "0xcae780",
+            "form": "BL",
+            "name": "Animator.SetTrigger(string name)"
+          },
+          {
+            "site": "0xa04474",
+            "target": "0x433f50",
+            "form": "BL",
+            "name": "Transform.LookAt(Vector3 worldPosition)"
+          },
+          {
+            "site": "0xa04488",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          },
+          {
+            "site": "0xa04620",
+            "target": "0x585410",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj, float t)"
+          }
+        ]
+      },
+      {
+        "method": "fire.<anims>d__43.MoveNext",
+        "rva_start": "0xce996c",
+        "rva_end_exclusive": "0xce9abc",
+        "bytes": 336,
+        "all_matching_direct_references": 5,
+        "unmatched_direct_candidates": 6,
+        "presentation_sites": [
+          {
+            "site": "0xce99e8",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          },
+          {
+            "site": "0xce9a24",
+            "target": "0xcaedc4",
+            "form": "BL",
+            "name": "Animator.set_speed(float value)"
+          },
+          {
+            "site": "0xce9a4c",
+            "target": "0xcaed74",
+            "form": "BL",
+            "name": "Animator.get_speed()"
+          },
+          {
+            "site": "0xce9a6c",
+            "target": "0xcaedc4",
+            "form": "BL",
+            "name": "Animator.set_speed(float value)"
+          },
+          {
+            "site": "0xce9a90",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "trail_test.Start",
+        "rva_start": "0x58af8c",
+        "rva_end_exclusive": "0x58b494",
+        "bytes": 1288,
+        "all_matching_direct_references": 31,
+        "unmatched_direct_candidates": 33,
+        "presentation_sites": [
+          {
+            "site": "0x58b0bc",
+            "target": "0x57a078",
+            "form": "BL",
+            "name": "LineRenderer.SetVertexCount(int count)"
+          },
+          {
+            "site": "0x58b214",
+            "target": "0x432590",
+            "form": "BL",
+            "name": "Transform.set_localPosition(Vector3 value)"
+          },
+          {
+            "site": "0x58b248",
+            "target": "0x4326f0",
+            "form": "BL",
+            "name": "Transform.get_rotation()"
+          },
+          {
+            "site": "0x58b27c",
+            "target": "0x4327d8",
+            "form": "BL",
+            "name": "Transform.set_rotation(Quaternion value)"
+          },
+          {
+            "site": "0x58b30c",
+            "target": "0x433158",
+            "form": "BL",
+            "name": "Transform.set_parent(Transform value)"
+          },
+          {
+            "site": "0x58b358",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0x58b3d0",
+            "target": "0x4326f0",
+            "form": "BL",
+            "name": "Transform.get_rotation()"
+          },
+          {
+            "site": "0x58b40c",
+            "target": "0x4327d8",
+            "form": "BL",
+            "name": "Transform.set_rotation(Quaternion value)"
+          }
+        ]
+      },
+      {
+        "method": "trail_test.Update",
+        "rva_start": "0x58b494",
+        "rva_end_exclusive": "0x58b4a4",
+        "bytes": 16,
+        "all_matching_direct_references": 1,
+        "unmatched_direct_candidates": 0,
+        "presentation_sites": [
+          {
+            "site": "0x58b4a0",
+            "target": "0x58b4a4",
+            "form": "B",
+            "name": "trail_test.lineR_Ani()"
+          }
+        ]
+      },
+      {
+        "method": "trail_test.lineR_Ani",
+        "rva_start": "0x58b4a4",
+        "rva_end_exclusive": "0x58b630",
+        "bytes": 396,
+        "all_matching_direct_references": 5,
+        "unmatched_direct_candidates": 5,
+        "presentation_sites": [
+          {
+            "site": "0x58b548",
+            "target": "0x567da8",
+            "form": "BL",
+            "name": "AnimationCurve.Evaluate(float time)"
+          },
+          {
+            "site": "0x58b5b4",
+            "target": "0x432590",
+            "form": "BL",
+            "name": "Transform.set_localPosition(Vector3 value)"
+          },
+          {
+            "site": "0x58b5d8",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0x58b608",
+            "target": "0x57a128",
+            "form": "BL",
+            "name": "LineRenderer.SetPosition(int index, Vector3 position)"
+          }
+        ]
+      },
+      {
+        "method": "PathAgent.Start",
+        "rva_start": "0x4ec5c8",
+        "rva_end_exclusive": "0x4ec68c",
+        "bytes": 196,
+        "all_matching_direct_references": 2,
+        "unmatched_direct_candidates": 6,
+        "presentation_sites": [
+          {
+            "site": "0x4ec640",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          }
+        ]
+      },
+      {
+        "method": "PathAgent.CreatePath",
+        "rva_start": "0x4ec734",
+        "rva_end_exclusive": "0x4ecd50",
+        "bytes": 1564,
+        "all_matching_direct_references": 26,
+        "unmatched_direct_candidates": 38,
+        "presentation_sites": [
+          {
+            "site": "0x4ec850",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0x4ec954",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0x4ecbe8",
+            "target": "0x57a078",
+            "form": "BL",
+            "name": "LineRenderer.SetVertexCount(int count)"
+          },
+          {
+            "site": "0x4ecc08",
+            "target": "0x57a1f8",
+            "form": "BL",
+            "name": "LineRenderer.SetPositions(Vector3[] positions)"
+          },
+          {
+            "site": "0x4ecc44",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          }
+        ]
+      },
+      {
+        "method": "LightningBoltScript.UpdateLineRenderer",
+        "rva_start": "0xa1e89c",
+        "rva_end_exclusive": "0xa1eac0",
+        "bytes": 548,
+        "all_matching_direct_references": 4,
+        "unmatched_direct_candidates": 16,
+        "presentation_sites": [
+          {
+            "site": "0xa1e940",
+            "target": "0x57a0d0",
+            "form": "BL",
+            "name": "LineRenderer.set_positionCount(int value)"
+          },
+          {
+            "site": "0xa1e9b8",
+            "target": "0x57a128",
+            "form": "BL",
+            "name": "LineRenderer.SetPosition(int index, Vector3 position)"
+          },
+          {
+            "site": "0xa1ea3c",
+            "target": "0x57a128",
+            "form": "BL",
+            "name": "LineRenderer.SetPosition(int index, Vector3 position)"
+          },
+          {
+            "site": "0xa1ea98",
+            "target": "0xa1e698",
+            "form": "B",
+            "name": "LightningBoltScript.SelectOffsetFromAnimationMode()"
+          }
+        ]
+      },
+      {
+        "method": "LightningBoltScript.Trigger",
+        "rva_start": "0xa1ee98",
+        "rva_end_exclusive": "0xa1f0c0",
+        "bytes": 552,
+        "all_matching_direct_references": 9,
+        "unmatched_direct_candidates": 7,
+        "presentation_sites": [
+          {
+            "site": "0xa1ef80",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa1f038",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa1f09c",
+            "target": "0xa1df64",
+            "form": "BL",
+            "name": "LightningBoltScript.GenerateLightningBolt(Vector3 start, Vector3 end, int generation, int totalGenerations, float offsetAmount)"
+          },
+          {
+            "site": "0xa1f0a4",
+            "target": "0xa1e89c",
+            "form": "BL",
+            "name": "LightningBoltScript.UpdateLineRenderer()"
+          }
+        ]
+      },
+      {
+        "method": "WFX_BulletHoleDecal.OnEnable",
+        "rva_start": "0x802c78",
+        "rva_end_exclusive": "0x803070",
+        "bytes": 1016,
+        "all_matching_direct_references": 10,
+        "unmatched_direct_candidates": 27,
+        "presentation_sites": [
+          {
+            "site": "0x802ee4",
+            "target": "0x58399c",
+            "form": "BL",
+            "name": "MeshFilter.get_mesh()"
+          },
+          {
+            "site": "0x802f04",
+            "target": "0x58163c",
+            "form": "BL",
+            "name": "Mesh.set_uv(Vector2[] value)"
+          },
+          {
+            "site": "0x802fbc",
+            "target": "0x4281b4",
+            "form": "BL",
+            "name": "Renderer.get_material()"
+          },
+          {
+            "site": "0x802ffc",
+            "target": "0x57b750",
+            "form": "BL",
+            "name": "Material.SetColor(string name, Color value)"
+          },
+          {
+            "site": "0x803030",
+            "target": "0x583ea0",
+            "form": "B",
+            "name": "MonoBehaviour.StartCoroutine(string methodName)"
+          }
+        ]
+      },
+      {
+        "method": "WFX_BulletHoleDecal.<holeUpdate>d__12.MoveNext",
+        "rva_start": "0xd09330",
+        "rva_end_exclusive": "0xd094a8",
+        "bytes": 376,
+        "all_matching_direct_references": 4,
+        "unmatched_direct_candidates": 6,
+        "presentation_sites": [
+          {
+            "site": "0xd09428",
+            "target": "0x4281b4",
+            "form": "BL",
+            "name": "Renderer.get_material()"
+          },
+          {
+            "site": "0xd0946c",
+            "target": "0x57b750",
+            "form": "BL",
+            "name": "Material.SetColor(string name, Color value)"
+          }
+        ]
+      },
+      {
+        "method": "CFX_AutoDestructShuriken.<CheckIfAlive>d__2.MoveNext",
+        "rva_start": "0xcf5734",
+        "rva_end_exclusive": "0xcf58e0",
+        "bytes": 428,
+        "all_matching_direct_references": 5,
+        "unmatched_direct_candidates": 11,
+        "presentation_sites": [
+          {
+            "site": "0xcf57ec",
+            "target": "0xcc369c",
+            "form": "BL",
+            "name": "ParticleSystem.IsAlive(bool withChildren)"
+          },
+          {
+            "site": "0xcf5814",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          },
+          {
+            "site": "0xcf5880",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xcf58bc",
+            "target": "0x585468",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj)"
+          }
+        ]
+      },
+      {
+        "method": "CFX_SpawnSystem.GetNextObject",
+        "rva_start": "0x782334",
+        "rva_end_exclusive": "0x782928",
+        "bytes": 1524,
+        "all_matching_direct_references": 4,
+        "unmatched_direct_candidates": 72,
+        "presentation_sites": [
+          {
+            "site": "0x7828b8",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          }
+        ]
+      },
+      {
+        "method": "CFX_LightIntensityFade.Update",
+        "rva_start": "0x78216c",
+        "rva_end_exclusive": "0x782324",
+        "bytes": 440,
+        "all_matching_direct_references": 7,
+        "unmatched_direct_candidates": 7,
+        "presentation_sites": [
+          {
+            "site": "0x78228c",
+            "target": "0x57789c",
+            "form": "BL",
+            "name": "Light.set_intensity(float value)"
+          },
+          {
+            "site": "0x782300",
+            "target": "0x585468",
+            "form": "B",
+            "name": "Object.Destroy(Object obj)"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedBulletHoles.Update",
+        "rva_start": "0x7801b8",
+        "rva_end_exclusive": "0x7807ac",
+        "bytes": 1524,
+        "all_matching_direct_references": 23,
+        "unmatched_direct_candidates": 19,
+        "presentation_sites": [
+          {
+            "site": "0x7803ec",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          }
+        ]
+      },
+      {
+        "method": "BasicBulletHoles.Update",
+        "rva_start": "0x781514",
+        "rva_end_exclusive": "0x781814",
+        "bytes": 768,
+        "all_matching_direct_references": 14,
+        "unmatched_direct_candidates": 10,
+        "presentation_sites": []
+      },
+      {
+        "method": "huoguang.<Reload>d__9.MoveNext",
+        "rva_start": "0xcec1ac",
+        "rva_end_exclusive": "0xcec284",
+        "bytes": 216,
+        "all_matching_direct_references": 2,
+        "unmatched_direct_candidates": 4,
+        "presentation_sites": [
+          {
+            "site": "0xcec220",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          },
+          {
+            "site": "0xcec26c",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          }
+        ]
+      },
+      {
+        "method": "huohua.<Reload>d__4.MoveNext",
+        "rva_start": "0xcec300",
+        "rva_end_exclusive": "0xcec3e4",
+        "bytes": 228,
+        "all_matching_direct_references": 2,
+        "unmatched_direct_candidates": 5,
+        "presentation_sites": [
+          {
+            "site": "0xcec384",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          },
+          {
+            "site": "0xcec3cc",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          }
+        ]
+      },
+      {
+        "method": "cte.sf",
+        "rva_start": "0xa4cc2c",
+        "rva_end_exclusive": "0xa4d0dc",
+        "bytes": 1200,
+        "all_matching_direct_references": 25,
+        "unmatched_direct_candidates": 30,
+        "presentation_sites": [
+          {
+            "site": "0xa4cd44",
+            "target": "0xcae6c0",
+            "form": "BL",
+            "name": "Animator.SetBool(string name, bool value)"
+          },
+          {
+            "site": "0xa4ce2c",
+            "target": "0xcae6c0",
+            "form": "B",
+            "name": "Animator.SetBool(string name, bool value)"
+          },
+          {
+            "site": "0xa4cec0",
+            "target": "0x433d48",
+            "form": "BL",
+            "name": "Transform.LookAt(Transform target)"
+          },
+          {
+            "site": "0xa4cf04",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa4cf5c",
+            "target": "0xcae6c0",
+            "form": "BL",
+            "name": "Animator.SetBool(string name, bool value)"
+          },
+          {
+            "site": "0xa4d004",
+            "target": "0x433d48",
+            "form": "BL",
+            "name": "Transform.LookAt(Transform target)"
+          },
+          {
+            "site": "0xa4d048",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa4d0a0",
+            "target": "0xcae6c0",
+            "form": "BL",
+            "name": "Animator.SetBool(string name, bool value)"
+          }
+        ]
+      },
+      {
+        "method": "cte.dir",
+        "rva_start": "0xa4cab4",
+        "rva_end_exclusive": "0xa4cc2c",
+        "bytes": 376,
+        "all_matching_direct_references": 8,
+        "unmatched_direct_candidates": 6,
+        "presentation_sites": [
+          {
+            "site": "0xa4cb4c",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          },
+          {
+            "site": "0xa4cbb4",
+            "target": "0x432328",
+            "form": "BL",
+            "name": "Transform.get_position()"
+          }
+        ]
+      },
+      {
+        "method": "cte.<rell>d__39.MoveNext",
+        "rva_start": "0xce5a2c",
+        "rva_end_exclusive": "0xce5bbc",
+        "bytes": 400,
+        "all_matching_direct_references": 4,
+        "unmatched_direct_candidates": 10,
+        "presentation_sites": [
+          {
+            "site": "0xce5ae8",
+            "target": "0xcae6c0",
+            "form": "BL",
+            "name": "Animator.SetBool(string name, bool value)"
+          },
+          {
+            "site": "0xce5b50",
+            "target": "0xcae6c0",
+            "form": "BL",
+            "name": "Animator.SetBool(string name, bool value)"
+          },
+          {
+            "site": "0xce5b6c",
+            "target": "0xcc0ec0",
+            "form": "BL",
+            "name": "AudioSource.Play()"
+          },
+          {
+            "site": "0xce5b90",
+            "target": "0x439994",
+            "form": "BL",
+            "name": "WaitForSeconds..ctor(float seconds)"
+          }
+        ]
+      },
+      {
+        "method": "cte.kii",
+        "rva_start": "0xa4d0dc",
+        "rva_end_exclusive": "0xa4d154",
+        "bytes": 120,
+        "all_matching_direct_references": 1,
+        "unmatched_direct_candidates": 3,
+        "presentation_sites": []
+      },
+      {
+        "method": "cte.rell",
+        "rva_start": "0xa4d154",
+        "rva_end_exclusive": "0xa4d1cc",
+        "bytes": 120,
+        "all_matching_direct_references": 1,
+        "unmatched_direct_candidates": 3,
+        "presentation_sites": []
+      },
+      {
+        "method": "huohua.Start",
+        "rva_start": "0xccd5f0",
+        "rva_end_exclusive": "0xccd5f4",
+        "bytes": 4,
+        "all_matching_direct_references": 0,
+        "unmatched_direct_candidates": 0,
+        "presentation_sites": []
+      },
+      {
+        "method": "huohua.Update",
+        "rva_start": "0xccd5f4",
+        "rva_end_exclusive": "0xccd674",
+        "bytes": 128,
+        "all_matching_direct_references": 2,
+        "unmatched_direct_candidates": 2,
+        "presentation_sites": [
+          {
+            "site": "0xccd640",
+            "target": "0x5749b8",
+            "form": "BL",
+            "name": "GameObject.get_active()"
+          },
+          {
+            "site": "0xccd664",
+            "target": "0x583ea0",
+            "form": "B",
+            "name": "MonoBehaviour.StartCoroutine(string methodName)"
+          }
+        ]
+      },
+      {
+        "method": "huoguang.Start",
+        "rva_start": "0xccd018",
+        "rva_end_exclusive": "0xccd570",
+        "bytes": 1368,
+        "all_matching_direct_references": 39,
+        "unmatched_direct_candidates": 38,
+        "presentation_sites": [
+          {
+            "site": "0xccd064",
+            "target": "0x5749b8",
+            "form": "BL",
+            "name": "GameObject.get_active()"
+          },
+          {
+            "site": "0xccd0a8",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd0c8",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd0e8",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd108",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd128",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd148",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd174",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd194",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd1b4",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd1d4",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd1f4",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd214",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd240",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd260",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd280",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd2a0",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd2c0",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd2e0",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd30c",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd32c",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd34c",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd36c",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd38c",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd3ac",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd3d8",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd3f8",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd418",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd438",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd458",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd478",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd4a4",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd4c4",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd4e4",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd504",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd524",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd544",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0xccd560",
+            "target": "0x583ea0",
+            "form": "B",
+            "name": "MonoBehaviour.StartCoroutine(string methodName)"
+          }
+        ]
+      },
+      {
+        "method": "CFX_AutoDestructShuriken.OnEnable",
+        "rva_start": "0x781f84",
+        "rva_end_exclusive": "0x781fe0",
+        "bytes": 92,
+        "all_matching_direct_references": 1,
+        "unmatched_direct_candidates": 1,
+        "presentation_sites": [
+          {
+            "site": "0x781fd0",
+            "target": "0x583ea0",
+            "form": "B",
+            "name": "MonoBehaviour.StartCoroutine(string methodName)"
+          }
+        ]
+      },
+      {
+        "method": "WFX_BulletHoleDecal.Awake",
+        "rva_start": "0x802ba0",
+        "rva_end_exclusive": "0x802c78",
+        "bytes": 216,
+        "all_matching_direct_references": 2,
+        "unmatched_direct_candidates": 5,
+        "presentation_sites": [
+          {
+            "site": "0x802c14",
+            "target": "0x4281b4",
+            "form": "BL",
+            "name": "Renderer.get_material()"
+          },
+          {
+            "site": "0x802c44",
+            "target": "0x57b5b8",
+            "form": "BL",
+            "name": "Material.GetColor(string name)"
+          }
+        ]
+      },
+      {
+        "method": "WFX_BulletHoleDecal.holeUpdate",
+        "rva_start": "0x803070",
+        "rva_end_exclusive": "0x8030e8",
+        "bytes": 120,
+        "all_matching_direct_references": 1,
+        "unmatched_direct_candidates": 3,
+        "presentation_sites": [
+          {
+            "site": "0x8030c0",
+            "target": "0xd0930c",
+            "form": "BL",
+            "name": "WFX_BulletHoleDecal.<holeUpdate>d__12..ctor(int <>1__state)"
+          }
+        ]
+      },
+      {
+        "method": "CFX_SpawnSystem.PreloadObject",
+        "rva_start": "0x782928",
+        "rva_end_exclusive": "0x7829a0",
+        "bytes": 120,
+        "all_matching_direct_references": 1,
+        "unmatched_direct_candidates": 2,
+        "presentation_sites": [
+          {
+            "site": "0x782990",
+            "target": "0x7829a0",
+            "form": "B",
+            "name": "CFX_SpawnSystem.addObjectToPool(GameObject sourceObject, int number)"
+          }
+        ]
+      },
+      {
+        "method": "CFX_SpawnSystem.UnloadObjects",
+        "rva_start": "0x782da8",
+        "rva_end_exclusive": "0x782e18",
+        "bytes": 112,
+        "all_matching_direct_references": 1,
+        "unmatched_direct_candidates": 2,
+        "presentation_sites": [
+          {
+            "site": "0x782e08",
+            "target": "0x782e18",
+            "form": "B",
+            "name": "CFX_SpawnSystem.removeObjectsFromPool(GameObject sourceObject)"
+          }
+        ]
+      },
+      {
+        "method": "CFX_SpawnSystem.removeObjectsFromPool",
+        "rva_start": "0x782e18",
+        "rva_end_exclusive": "0x783328",
+        "bytes": 1296,
+        "all_matching_direct_references": 4,
+        "unmatched_direct_candidates": 62,
+        "presentation_sites": [
+          {
+            "site": "0x783034",
+            "target": "0x585468",
+            "form": "BL",
+            "name": "Object.Destroy(Object obj)"
+          }
+        ]
+      },
+      {
+        "method": "CFX_SpawnSystem.addObjectToPool",
+        "rva_start": "0x7829a0",
+        "rva_end_exclusive": "0x782da8",
+        "bytes": 1032,
+        "all_matching_direct_references": 4,
+        "unmatched_direct_candidates": 40,
+        "presentation_sites": [
+          {
+            "site": "0x782ba0",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          },
+          {
+            "site": "0x782bb8",
+            "target": "0x574a08",
+            "form": "BL",
+            "name": "GameObject.SetActive(bool value)"
+          }
+        ]
+      }
+    ]
+  },
+  "exact_window_source": {
+    "byte_sha256": [
+      {
+        "id": "team_player",
+        "method": "GRais.<kii1>d__38.MoveNext",
+        "start": "0xcf7c34",
+        "end_exclusive": "0xcf7c54",
+        "bytes": 32,
+        "sha256": "8a7d23ec48dd54a007de26e6df3ce39b75b660c67fce3ee017fbef448225c785",
+        "base_register": "r6",
+        "field_offset": "0x10",
+        "active_argument": 1
+      },
+      {
+        "id": "team_other",
+        "method": "GRais.<kii2>d__39.MoveNext",
+        "start": "0xcf7ed8",
+        "end_exclusive": "0xcf7ef8",
+        "bytes": 32,
+        "sha256": "d2eaeb67502a3348e4c7ff8ff745a9d2df7bf631ad0facdec1ee49c24426ee8e",
+        "base_register": "r6",
+        "field_offset": "0x10",
+        "active_argument": 1
+      },
+      {
+        "id": "ffa",
+        "method": "grAI.<kii1>d__40.MoveNext",
+        "start": "0xceac58",
+        "end_exclusive": "0xceac78",
+        "bytes": 32,
+        "sha256": "2d762e69a406c74a6798a113e5b97606ddc40deefc01cf4c8fbe77eef3ccbe2a",
+        "base_register": "r6",
+        "field_offset": "0x10",
+        "active_argument": 1
+      },
+      {
+        "id": "legacy_cte",
+        "method": "cte.<kii>d__38.MoveNext",
+        "start": "0xce5944",
+        "end_exclusive": "0xce5968",
+        "bytes": 36,
+        "sha256": "f3f4e97721bd1b5fe44fedcc80ba5576b25b3e65e8877ed7fcfb47e3b603abec",
+        "base_register": "r5",
+        "field_offset": "0x7c",
+        "active_argument": 1
+      },
+      {
+        "id": "legacy_ctee",
+        "method": "ctee.<kii>d__46.MoveNext",
+        "start": "0xce5f74",
+        "end_exclusive": "0xce5f98",
+        "bytes": 36,
+        "sha256": "df93a9572e83439fb20485535434d7fe907e208a2512ea19c12035bb828c3c27",
+        "base_register": "r5",
+        "field_offset": "0x84",
+        "active_argument": 1
+      },
+      {
+        "id": "legacy_bot1a",
+        "method": "bot1.<kii>d__48.MoveNext",
+        "start": "0xce42b8",
+        "end_exclusive": "0xce42dc",
+        "bytes": 36,
+        "sha256": "68daa1517ad93c634f9d729e905c1030cabb788996d662c424490cc75b4b7dee",
+        "base_register": "r5",
+        "field_offset": "0x58",
+        "active_argument": 1
+      },
+      {
+        "id": "legacy_bot1b",
+        "method": "bot1.<kii1>d__49.MoveNext",
+        "start": "0xce40b0",
+        "end_exclusive": "0xce40d4",
+        "bytes": 36,
+        "sha256": "164b6d7a025df2b9f6f93770ad8bcd43ef897e1239973c6271603bad41afdb21",
+        "base_register": "r5",
+        "field_offset": "0x58",
+        "active_argument": 1
+      },
+      {
+        "id": "third_person",
+        "method": "we3p.s1",
+        "start": "0x5968b0",
+        "end_exclusive": "0x5968d0",
+        "bytes": 32,
+        "sha256": "6d8825cf687e6d6c204513addb4bd163e4be930a84a6ec7ebfc5c30fb5952b43",
+        "base_register": "r4",
+        "field_offset": "0xc",
+        "active_argument": 1
+      },
+      {
+        "id": "huohua_resume",
+        "method": "huohua.<Reload>d__4.MoveNext",
+        "start": "0xcec3ac",
+        "end_exclusive": "0xcec3d0",
+        "bytes": 36,
+        "sha256": "0ad454aa906877dceda8cdb0a17b758f3d69e1a83e3189b3e29234b6019c909a",
+        "base_register": "r6",
+        "field_offset": "0xc",
+        "active_argument": 0
+      },
+      {
+        "id": "huoguang_resume",
+        "method": "huoguang.<Reload>d__9.MoveNext",
+        "start": "0xcec24c",
+        "end_exclusive": "0xcec270",
+        "bytes": 36,
+        "sha256": "832c69056ed1524187864ede7f084833858c317d4ccc49243d2390b9507dbd7e",
+        "base_register": "r5",
+        "field_offset": "0x24",
+        "active_argument": 0
+      },
+      {
+        "id": "huohua_active_gate",
+        "method": "huohua.Update",
+        "start": "0xccd628",
+        "end_exclusive": "0xccd64c",
+        "bytes": 36,
+        "sha256": "148fbff64766c8352cb22c45ac892043ab16a1cfbb262a7b3f3ae41eed37352a",
+        "base_register": "r4",
+        "field_offset": "0xc",
+        "active_argument": null
+      }
+    ],
+    "tool_versions": {
+      "unicorn": "2.1.4",
+      "capstone": "5.0.7"
+    },
+    "receipt": {
+      "schema": "cf-original-visual-effect-window-replay-v1",
+      "source_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+      "exact_window_replays": 132,
+      "source_identity_refusals": 2,
+      "null_helper_stops": 44,
+      "valid_activation_requests": 64,
+      "valid_deactivation_requests": 16,
+      "valid_active_gate_cases": 8,
+      "repeated_active_requests": 24,
+      "mock_false_to_true_transitions": 8,
+      "active_update_dispatch_blocks": 3,
+      "independent_current_field_deactivation_cases": 4,
+      "explicit_scope": "bounded original A32 instruction windows; synthetic object addresses and API stubs. No Unity renderer, lifecycle, animation, audio, gameplay, damage or APK validation.",
+      "actual_android": false
+    }
+  },
+  "status": {
+    "ordinary_bot_direct_named_line_renderer_in_reviewed_shot_iterators": 0,
+    "ordinary_bot_trail_prefab_binding": "unknown; absent direct edge not proof of missing renderer",
+    "huohua_helper_attachment_and_schedule": "unknown",
+    "actual_animation_and_effect_rendering": "unverified",
+    "android": false,
+    "apk_modified": false
+  }
+}

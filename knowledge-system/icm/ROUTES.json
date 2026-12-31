@@ -9,6 +9,20 @@
   ],
   "routes": [
     {
+      "topic": "original game AI deeper analysis poor AI visual inaccuracy missing bullet trails death bug spawn bug player movement multitouch queued original bots decision scheduler motor animation effect actor lifecycle",
+      "files": [
+        "knowledge-system/vault/ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md",
+        "knowledge-system/vault/TEAM_DECISION_CALLBACK_2026-12-31.md",
+        "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_NON_TEAM_AI_DECISIONS_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_BOT_LIFETIME_DEEP_AUDIT_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_GAMEPLAY_MECHANICS_ATLAS_2026-12-31.md",
+        "knowledge-system/vault/PLAYER_AVATAR_MECHANICS_2026-12-31.md",
+        "knowledge-system/vault/TEAM_BOT_BEHAVIOR_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "application architecture overview hierarchy systems subsystems app-wide class inventory IL2CPP method fields caller dependencies player controls camera FP_Input inventory item loadout menu weapon as1 fire hit detection human health HUD effects mode manager roster death spawn",
       "files": [
         "knowledge-system/vault/APP_SYSTEM_HIERARCHY_2026-12-31.md",
@@ -204,6 +218,52 @@
         "knowledge-system/evidence/diagnostics/PLAYER_AVATAR_REPLAY_2026-12-31.md",
         "knowledge-system/vault/ORIGINAL_PRESENTATION_ATLAS_2026-12-31.md",
         "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "team GRais navigation motor animation frame hold airun offmesh run jump wait inGSS near far path outcome speed order replay",
+      "files": [
+        "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md",
+        "knowledge-system/evidence/diagnostics/TEAM_NAVIGATION_MOTOR_REPLAY_2026-12-31.md",
+        "knowledge-system/evidence/manifests/TEAM_NAVIGATION_MOTOR_RECEIPT_2026-12-31.json",
+        "knowledge-system/vault/TEAM_BOT_BEHAVIOR_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_MECHANICS_MAP_WORLD_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "non-team FFA grAI retained reference over eligibility grAI.add acquisition dai.zuse melee candidate seed health order dai.Update eight frames enemys_gr sixty frames zuai animation speed oscillation ZJ",
+      "files": [
+        "knowledge-system/vault/ORIGINAL_NON_TEAM_AI_DECISIONS_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_NON_TEAM_AI_REPLAY_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_CONTROLLER_MECHANICS_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "bot visual inaccuracy missing bullet trail streak flash animation pose effect renderer tracer trail_test huohua huoguang iteme GRais grAI CFX WFX line renderer flash event activation lifetime visual-only",
+      "files": [
+        "knowledge-system/vault/ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.md",
+        "knowledge-system/evidence/ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_PRESENTATION_ATLAS_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_CONTROLLER_MECHANICS_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "bot lifetime deep audit FFA grAI retained actor respawn last marker Random.Range melee dai OnTriggerEnter OnTriggerStay dus fuset death late contact callback duplicate contact corpse move old state owner lifecycle partial reset",
+      "files": [
+        "knowledge-system/vault/ORIGINAL_BOT_LIFETIME_DEEP_AUDIT_2026-12-31.md",
+        "knowledge-system/evidence/manifests/ORIGINAL_RETAINED_LIFETIME_REPLAY_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_CONTROLLER_MECHANICS_2026-12-31.md",
+        "knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "team decision scheduler GRais callback s1 wait qin fds overlap cancellation generation route state manager end gate",
+      "files": [
+        "knowledge-system/vault/TEAM_DECISION_CALLBACK_2026-12-31.md",
+        "knowledge-system/evidence/manifests/TEAM_DECISION_CALLBACK_2026-12-31.json",
+        "knowledge-system/evidence/diagnostics/TEAM_DECISION_CALLBACK_REPLAY_2026-12-31.md",
+        "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md"
       ]
     }
   ]
