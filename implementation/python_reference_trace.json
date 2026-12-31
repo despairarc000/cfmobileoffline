@@ -1,0 +1,125 @@
+{
+  "evidence": "synthetic host fixture only",
+  "visible_episode_count": 4,
+  "first_inspected_empty_ms": 3000,
+  "revealed_cue_ms": 3100,
+  "first_response_ms": 3500,
+  "reaction_ms": 400,
+  "completed_fixture_actions": 8,
+  "failed_goals": 0,
+  "deaths": 0,
+  "unexercised": [
+    "actual engine ownership",
+    "Android runtime",
+    "human playtest"
+  ],
+  "same_observations_different_truth_samples": 45,
+  "paired_decision_differences": 0,
+  "decisions": [
+    [
+      0,
+      "notice",
+      "blue"
+    ],
+    [
+      400,
+      "respond",
+      "blue"
+    ],
+    [
+      600,
+      "watch",
+      "blue"
+    ],
+    [
+      900,
+      "notice",
+      "blue"
+    ],
+    [
+      1200,
+      "respond",
+      "blue"
+    ],
+    [
+      1400,
+      "watch",
+      "blue"
+    ],
+    [
+      1700,
+      "notice",
+      "blue"
+    ],
+    [
+      2000,
+      "respond",
+      "blue"
+    ],
+    [
+      2200,
+      "watch",
+      "blue"
+    ],
+    [
+      2600,
+      "watch",
+      "blue"
+    ],
+    [
+      2800,
+      "inspect",
+      "blue"
+    ],
+    [
+      3100,
+      "notice",
+      "amber"
+    ],
+    [
+      3500,
+      "respond",
+      "amber"
+    ],
+    [
+      3700,
+      "watch",
+      "amber"
+    ],
+    [
+      4100,
+      "watch",
+      "amber"
+    ],
+    [
+      4300,
+      "inspect",
+      "amber"
+    ],
+    [
+      4600,
+      "roam",
+      "amber"
+    ],
+    [
+      4900,
+      "roam",
+      "blue"
+    ],
+    [
+      5200,
+      "roam",
+      "green"
+    ],
+    [
+      5500,
+      "roam",
+      "amber"
+    ],
+    [
+      5800,
+      "roam",
+      "blue"
+    ]
+  ]
+}
