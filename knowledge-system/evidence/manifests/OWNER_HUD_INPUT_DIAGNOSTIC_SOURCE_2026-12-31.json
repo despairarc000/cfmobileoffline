@@ -1,0 +1,14 @@
+{
+  "schema": "cf-owner-hud-probe-host-qualification-v1",
+  "base_main": "7632645f4e9b5b051160b324aaeb8dbf6bdfa8a9",
+  "dependency_pin": "891e6c91cd1f4346fb6cb270b593615d8991c45d",
+  "host_tests": {
+    "new_hud": 10,
+    "inherited_visual_parser": 14,
+    "all_passed": true
+  },
+  "read_only_original_owner_scan": "not_run",
+  "actual_android_input": "not_observed",
+  "apk_generated": false,
+  "game_modified": false
+}
