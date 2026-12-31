@@ -1,0 +1,5 @@
+# Common receipt evidence-gate red-team (analysis-only)
+
+Compare cross-lane evidence and claim acceptance, not gameplay or the synthetic repair-model semantics. Scope: independently test the minimum necessary distinctions at observation receipts for bot movement, lifetime/round/ledger, touch source-routing/action, and visual binding/request/submitted/visible. Require trust anchored separately from user-entered receipt flags, exact variant, complete scope, source-specific identity/sequence and positive proof. Explicit unknown, untrusted, missing and contradictory evidence cannot be promoted into a PASS. An absent event is not evidence unless a qualified capture window supports that absence.
+
+A standard-library authored synthetic checker + finite negative and positive controls will exercise the vulnerable receipt-boundary projections. No actual trust/provider, native hook, device action, game data, APK, render or gameplay. Coordinate sibling schemas and document crosswalk; no main edits. Plan first, exact branch output readback, clear evidence limitations and next independent observation.
