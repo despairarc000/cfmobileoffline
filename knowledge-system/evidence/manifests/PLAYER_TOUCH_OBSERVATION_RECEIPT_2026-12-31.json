@@ -1,0 +1,752 @@
+{
+  "schema": "cf-touch-observation-evaluator-results-v1",
+  "provenance": "authored synthetic receipt validator",
+  "source_authority_reference": "dd18bb98e5470a00720c35277a897131b66b8f94",
+  "actual_game_trials": 0,
+  "actual_native_replays": 0,
+  "actual_device_trials": 0,
+  "source_attestation_producer_established": false,
+  "gate": "HOLD",
+  "results": {
+    "cases": [
+      {
+        "name": "ordinary_tap",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "PASS",
+            "unity_delivery": "PASS"
+          },
+          "facts": [
+            "No look EndDrag in complete UI window; does not by itself prove erroneous release"
+          ],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination"
+          ],
+          "status": "PASS"
+        }
+      },
+      {
+        "name": "ordinary_drag",
+        "result": {
+          "axes": {
+            "consumer": "PASS",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "PASS",
+            "unity_delivery": "PASS"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "PASS"
+        }
+      },
+      {
+        "name": "ordinary_joystick_first",
+        "result": {
+          "axes": {
+            "consumer": "PASS",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "PASS",
+            "unity_delivery": "PASS"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "PASS"
+        }
+      },
+      {
+        "name": "ordinary_look_first",
+        "result": {
+          "axes": {
+            "consumer": "PASS",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "PASS",
+            "unity_delivery": "PASS"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "PASS"
+        }
+      },
+      {
+        "name": "ordinary_press_transfer",
+        "result": {
+          "axes": {
+            "consumer": "PASS",
+            "os_contacts": "PASS",
+            "press_transfer": "PASS",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "PASS",
+            "unity_delivery": "PASS"
+          },
+          "facts": [
+            "UI PointerUp while correlated OS contact still active; not a physical lift"
+          ],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer",
+            "press_transfer"
+          ],
+          "status": "PASS"
+        }
+      },
+      {
+        "name": "ordinary_deactivation",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "PASS",
+            "termination": "UNKNOWN",
+            "unity_delivery": "PASS"
+          },
+          "facts": [
+            "No look EndDrag in complete UI window; does not by itself prove erroneous release"
+          ],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "scope_reset"
+          ],
+          "status": "PASS"
+        }
+      },
+      {
+        "name": "no_drag_latch_stuck",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "FAIL",
+            "unity_delivery": "PASS"
+          },
+          "facts": [
+            "No look EndDrag in complete UI window; does not by itself prove erroneous release"
+          ],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination"
+          ],
+          "status": "FAIL"
+        }
+      },
+      {
+        "name": "no_drag_callback_absence_not_a_failure",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "UNKNOWN",
+            "unity_delivery": "PASS"
+          },
+          "facts": [
+            "No look EndDrag in complete UI window; does not by itself prove erroneous release"
+          ],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      },
+      {
+        "name": "transfer_up_is_not_physical_terminal",
+        "result": {
+          "axes": {
+            "consumer": "PASS",
+            "os_contacts": "PASS",
+            "press_transfer": "PASS",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "PASS",
+            "unity_delivery": "PASS"
+          },
+          "facts": [
+            "UI PointerUp while correlated OS contact still active; not a physical lift"
+          ],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer",
+            "press_transfer"
+          ],
+          "status": "PASS"
+        }
+      },
+      {
+        "name": "wrong_widget",
+        "result": {
+          "axes": {
+            "consumer": "PASS",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "FAIL",
+            "scope_reset": "UNKNOWN",
+            "termination": "PASS",
+            "unity_delivery": "PASS"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "FAIL"
+        }
+      },
+      {
+        "name": "stale_binding",
+        "result": {
+          "axes": {
+            "consumer": "PASS",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "FAIL",
+            "scope_reset": "UNKNOWN",
+            "termination": "PASS",
+            "unity_delivery": "PASS"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "FAIL"
+        }
+      },
+      {
+        "name": "route_authority_missing",
+        "result": {
+          "axes": {
+            "consumer": "PASS",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "UNKNOWN",
+            "scope_reset": "UNKNOWN",
+            "termination": "PASS",
+            "unity_delivery": "PASS"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      },
+      {
+        "name": "partial_UI_log",
+        "result": {
+          "axes": {
+            "consumer": "PASS",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "UNKNOWN",
+            "scope_reset": "UNKNOWN",
+            "termination": "PASS",
+            "unity_delivery": "UNKNOWN"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      },
+      {
+        "name": "deactivation_requested_not_completed",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "UNKNOWN",
+            "unity_delivery": "PASS"
+          },
+          "facts": [
+            "No look EndDrag in complete UI window; does not by itself prove erroneous release"
+          ],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "scope_reset"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      },
+      {
+        "name": "deactivation_stale_capture",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "FAIL",
+            "termination": "UNKNOWN",
+            "unity_delivery": "PASS"
+          },
+          "facts": [
+            "No look EndDrag in complete UI window; does not by itself prove erroneous release"
+          ],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "scope_reset"
+          ],
+          "status": "FAIL"
+        }
+      },
+      {
+        "name": "both_contacts_but_camera_stops",
+        "result": {
+          "axes": {
+            "consumer": "FAIL",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "PASS",
+            "unity_delivery": "PASS"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "FAIL"
+        }
+      },
+      {
+        "name": "no_correlated_ids",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "UNKNOWN",
+            "scope_reset": "UNKNOWN",
+            "termination": "UNKNOWN",
+            "unity_delivery": "UNKNOWN"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      },
+      {
+        "name": "OS_only",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "UNKNOWN",
+            "scope_reset": "UNKNOWN",
+            "termination": "UNKNOWN",
+            "unity_delivery": "UNKNOWN"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      },
+      {
+        "name": "self_declared_runtime_not_attested",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "UNKNOWN",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "UNKNOWN",
+            "scope_reset": "UNKNOWN",
+            "termination": "UNKNOWN",
+            "unity_delivery": "UNKNOWN"
+          },
+          "facts": [],
+          "qualification": "source_attestation_required",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      },
+      {
+        "name": "owner_visual_not_native",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "UNKNOWN",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "UNKNOWN",
+            "scope_reset": "UNKNOWN",
+            "termination": "UNKNOWN",
+            "unity_delivery": "UNKNOWN"
+          },
+          "facts": [],
+          "qualification": "source_attestation_required",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      },
+      {
+        "name": "duplicate_sample",
+        "result": {
+          "reason": "duplicate / out-of-order receipt sequence",
+          "status": "INVALID"
+        }
+      },
+      {
+        "name": "reordered_rows",
+        "result": {
+          "reason": "duplicate / out-of-order receipt sequence",
+          "status": "INVALID"
+        }
+      },
+      {
+        "name": "stale_scene",
+        "result": {
+          "reason": "mixed trial/scene (new scope gets separate receipt)",
+          "status": "INVALID"
+        }
+      },
+      {
+        "name": "ambiguous_contact_link",
+        "result": {
+          "reason": "nonbijective contact link set",
+          "status": "INVALID"
+        }
+      },
+      {
+        "name": "unknown_build",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "UNKNOWN",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "UNKNOWN",
+            "scope_reset": "UNKNOWN",
+            "termination": "UNKNOWN",
+            "unity_delivery": "UNKNOWN"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      },
+      {
+        "name": "no_trial",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "UNKNOWN",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "UNKNOWN",
+            "scope_reset": "UNKNOWN",
+            "termination": "UNKNOWN",
+            "unity_delivery": "UNKNOWN"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination"
+          ],
+          "status": "UNEXERCISED"
+        }
+      },
+      {
+        "name": "conflicting_settled_snapshots",
+        "result": {
+          "axes": {
+            "consumer": "PASS",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "AMBIGUOUS",
+            "unity_delivery": "PASS"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      },
+      {
+        "name": "reset_without_observed_preexisting_capture",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "UNKNOWN",
+            "unity_delivery": "PASS"
+          },
+          "facts": [
+            "No look EndDrag in complete UI window; does not by itself prove erroneous release"
+          ],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "scope_reset"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      },
+      {
+        "name": "numeric_boolean_invalid",
+        "result": {
+          "reason": "widget sample",
+          "status": "INVALID"
+        }
+      },
+      {
+        "name": "incomplete_binding_shape",
+        "result": {
+          "reason": "malformed binding",
+          "status": "INVALID"
+        }
+      },
+      {
+        "name": "duplicate_source_record",
+        "result": {
+          "reason": "duplicate source record",
+          "status": "INVALID"
+        }
+      },
+      {
+        "name": "late_drag_not_coactive",
+        "result": {
+          "axes": {
+            "consumer": "PASS",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "PASS",
+            "unity_delivery": "AMBIGUOUS"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      },
+      {
+        "name": "unobserved_press_transfer_not_pass",
+        "result": {
+          "axes": {
+            "consumer": "PASS",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "PASS",
+            "unity_delivery": "PASS"
+          },
+          "facts": [],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "termination",
+            "consumer",
+            "press_transfer"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      },
+      {
+        "name": "reset_after_lift_not_discriminating",
+        "result": {
+          "axes": {
+            "consumer": "UNKNOWN",
+            "os_contacts": "PASS",
+            "press_transfer": "UNKNOWN",
+            "recipient_binding": "PASS",
+            "scope_reset": "UNKNOWN",
+            "termination": "UNKNOWN",
+            "unity_delivery": "PASS"
+          },
+          "facts": [
+            "No look EndDrag in complete UI window; does not by itself prove erroneous release"
+          ],
+          "qualification": "synthetic_fixture_not_actual_game",
+          "required": [
+            "os_contacts",
+            "unity_delivery",
+            "recipient_binding",
+            "scope_reset"
+          ],
+          "status": "INCONCLUSIVE"
+        }
+      }
+    ],
+    "count": 34,
+    "passed_all_expectations": true
+  },
+  "blank_receipt": {
+    "schema": "cf-touch-observation-v1",
+    "evidence_class": "owner_visual",
+    "scope": {
+      "build": "?",
+      "mode": "?",
+      "map": "?",
+      "rule": "?",
+      "scene_epoch": "?",
+      "round_epoch": "?",
+      "trial": "owner-observation"
+    },
+    "scenario": "joystick_first",
+    "coverage": {
+      "os": "not_observed",
+      "ui": "not_observed",
+      "widget": "not_observed",
+      "consumer": "not_observed",
+      "lifecycle": "not_observed"
+    },
+    "bindings": {},
+    "links": [],
+    "observations": [],
+    "owner_note": null
+  }
+}

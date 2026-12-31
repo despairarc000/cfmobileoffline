@@ -12,6 +12,12 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 - [Original in-game AI deep audit (start here)](ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md) — issue map, new host findings, verified boundaries and follow-up evidence.
 - [State ownership and verification contracts (follow-up)](ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md) — decision, scheduler, mode and visual evidence; what next observation actually resolves.
 - [Repair design review: candidate comparisons, red team, and release NO-GO](ORIGINAL_REPAIR_DESIGN_REVIEW_AND_RELEASE_GATES_2026-12-31.md) — current feasibility, eight interface gates and issue-specific next evidence.
+- [Common observation receipt envelope (current evidence routing)](COMMON_OBSERVATION_RECEIPT_ENVELOPE_2026-12-31.md) — all five lane specs, scope, privacy and independent synthetic checker; no changes or data collection.
+- [One-model owner-local visual metadata receipt specification](SELECTED_VISUAL_METADATA_RECEIPT_SPEC_2026-12-31.md) — unfilled metadata contract; static sample, actual selection, activation and visible output kept separate.
+- [Read-only TDM motion observation receipt](TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md) — synthetic receipt-quality acceptance oracle, source-local coverage, requests versus actual motion; no live telemetry or gameplay.
+- [Cross-lane receipt evidence acceptance](CROSS_LANE_EVIDENCE_ACCEPTANCE_2026-12-31.md) — independent evidence quality/authority projections; not actual-game PASS.
+- [Player touch observation receipt](PLAYER_TOUCH_OBSERVATION_RECEIPT_2026-12-31.md) — separates OS/Unity/recipient/held/consumer evidence; executable synthetic acceptance oracle, no actual trial.
+- [Birth/death/respawn observation receipt](CHARACTER_LIFETIME_OBSERVATION_RECEIPT_2026-12-31.md) — minimum qualified runtime evidence and synthetic receipt verdict examples; previous HOLD unchanged.
 - [Visual pulse ownership comparison (synthetic only)](VISUAL_PULSE_CONTRACT_COMPARISON_2026-12-31.md) — current/captured versus qualified event/instance contracts; renderer binding still required.
 - [Team route ownership original feasibility](TEAM_STATE_OWNERSHIP_ORIGINAL_FEASIBILITY_2026-12-31.md) — original seam-to-required-primitive map, independent review qualifiers, explicit NO-GO.
 - [Team route and motor ownership repair design](TEAM_STATE_OWNERSHIP_REPAIR_DESIGN_2026-12-31.md) — proposal only, 15 synthetic scenario families and 48 bounded interleavings; native readiness remains NO-GO.
