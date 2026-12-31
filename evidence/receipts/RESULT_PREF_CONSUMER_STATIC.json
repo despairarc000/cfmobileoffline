@@ -1,0 +1,248 @@
+{
+  "evidence": "static_direct_branch_and_pcrel_string_inventory",
+  "matched_method_candidates": 90,
+  "string_reference_matches": 9,
+  "methods": [
+    {
+      "name": "TD$$jiesd",
+      "start": "0x4fa7f4",
+      "end_exclusive": "0x4fab14",
+      "range_sha256": "e4a68ef8ef9fe2f928f6f4cddc464502ea8d1a49489c40afdba41733d0d9d4de",
+      "preference_branches": [
+        [
+          "0x4fa888",
+          "UnityEngine.PlayerPrefs$$GetInt"
+        ],
+        [
+          "0x4fa9d4",
+          "UnityEngine.PlayerPrefs$$SetInt"
+        ]
+      ],
+      "exact_string_loads": [
+        [
+          "0x4fa844",
+          "0x4fa848",
+          "0xff0a38"
+        ],
+        [
+          "0x4fa9c0",
+          "0x4fa9c8",
+          "0xff0a38"
+        ]
+      ]
+    },
+    {
+      "name": "TD$$jie",
+      "start": "0x4faec8",
+      "end_exclusive": "0x4fafe0",
+      "range_sha256": "73962e24f25f6869caaa99648a55fb577a7e97b6b170ba8ab8a27fef9a80c205",
+      "preference_branches": [
+        [
+          "0x4faf3c",
+          "UnityEngine.PlayerPrefs$$SetInt"
+        ]
+      ],
+      "exact_string_loads": [
+        [
+          "0x4faf0c",
+          "0x4faf10",
+          "0xff0a38"
+        ],
+        [
+          "0x4faf30",
+          "0x4faf34",
+          "0xff0a38"
+        ]
+      ]
+    },
+    {
+      "name": "dz$$Update",
+      "start": "0x9fa7a4",
+      "end_exclusive": "0x9fa9a4",
+      "range_sha256": "c006b37fe127d9486f3328d80a9b796b0150c7e692f863e3464600631a179ae8",
+      "preference_branches": [
+        [
+          "0x9fa8f8",
+          "UnityEngine.PlayerPrefs$$SetInt"
+        ]
+      ],
+      "exact_string_loads": [
+        [
+          "0x9fa7f4",
+          "0x9fa7f8",
+          "0xff0a38"
+        ],
+        [
+          "0x9fa8ec",
+          "0x9fa8f0",
+          "0xff0a38"
+        ]
+      ]
+    },
+    {
+      "name": "fens$$Start",
+      "start": "0x9fdd78",
+      "end_exclusive": "0x9fdf34",
+      "range_sha256": "54e2f661c3c711c9c5d5a1d94a2f2d8f405d8f067f147b232863c1cd3efefd08",
+      "preference_branches": [
+        [
+          "0x9fddf8",
+          "UnityEngine.PlayerPrefs$$GetInt"
+        ],
+        [
+          "0x9fde58",
+          "UnityEngine.PlayerPrefs$$GetInt"
+        ],
+        [
+          "0x9fdec4",
+          "UnityEngine.PlayerPrefs$$GetInt"
+        ]
+      ],
+      "exact_string_loads": [
+        [
+          "0x9fddc4",
+          "0x9fddc8",
+          "0xff0a38"
+        ],
+        [
+          "0x9fdde8",
+          "0x9fddec",
+          "0xff0a38"
+        ]
+      ]
+    },
+    {
+      "name": "KNIFE$$Update",
+      "start": "0xa09f78",
+      "end_exclusive": "0xa0a054",
+      "range_sha256": "52ad16b13456e2416ea6749e3fc02a6d649112627416df714909f7d50700d734",
+      "preference_branches": [
+        [
+          "0xa09ff4",
+          "UnityEngine.PlayerPrefs$$SetInt"
+        ]
+      ],
+      "exact_string_loads": [
+        [
+          "0xa09fb0",
+          "0xa09fb4",
+          "0xff0a38"
+        ],
+        [
+          "0xa09fe0",
+          "0xa09fe8",
+          "0xff0a38"
+        ]
+      ]
+    },
+    {
+      "name": "jie$$Start",
+      "start": "0xcd1b60",
+      "end_exclusive": "0xcd1d9c",
+      "range_sha256": "b0742caa9e5d245b59b138e8f8313b74e758a965e6759e8a5f928f64f2be2c68",
+      "preference_branches": [
+        [
+          "0xcd1c1c",
+          "UnityEngine.PlayerPrefs$$GetInt"
+        ],
+        [
+          "0xcd1c84",
+          "UnityEngine.PlayerPrefs$$SetInt"
+        ],
+        [
+          "0xcd1d10",
+          "UnityEngine.PlayerPrefs$$GetInt"
+        ],
+        [
+          "0xcd1d2c",
+          "UnityEngine.PlayerPrefs$$SetInt"
+        ]
+      ],
+      "exact_string_loads": [
+        [
+          "0xcd1bc8",
+          "0xcd1bcc",
+          "0xff0a38"
+        ],
+        [
+          "0xcd1c0c",
+          "0xcd1c14",
+          "0xff0a38"
+        ]
+      ]
+    },
+    {
+      "name": "mos.<resd>d__108$$MoveNext",
+      "start": "0xcf1f00",
+      "end_exclusive": "0xcf24b8",
+      "range_sha256": "54f57b3953046cf4ba759b6b7ece3b845306ed3a304fae5e3dd5af19ed73775b",
+      "preference_branches": [
+        [
+          "0xcf20d0",
+          "UnityEngine.PlayerPrefs$$SetInt"
+        ]
+      ],
+      "exact_string_loads": [
+        [
+          "0xcf1f84",
+          "0xcf1f88",
+          "0xff0a38"
+        ],
+        [
+          "0xcf20bc",
+          "0xcf20c4",
+          "0xff0a38"
+        ]
+      ]
+    },
+    {
+      "name": "GR.<bujis>d__16$$MoveNext",
+      "start": "0xcf6164",
+      "end_exclusive": "0xcf62cc",
+      "range_sha256": "c72f9e9261c71f3fbc406efa6424060927ae9cc5df8f4f86881c6158c3da59b6",
+      "preference_branches": [
+        [
+          "0xcf6260",
+          "UnityEngine.PlayerPrefs$$SetInt"
+        ]
+      ],
+      "exact_string_loads": [
+        [
+          "0xcf61a8",
+          "0xcf61ac",
+          "0xff0a38"
+        ],
+        [
+          "0xcf6250",
+          "0xcf6258",
+          "0xff0a38"
+        ]
+      ]
+    },
+    {
+      "name": "TD.<bujis>d__66$$MoveNext",
+      "start": "0xcff8c0",
+      "end_exclusive": "0xcffa8c",
+      "range_sha256": "39a1e18896c347a72a83b413c39c507da5b61048c9fb9506de4adf3dfcd73d49",
+      "preference_branches": [
+        [
+          "0xcff9d0",
+          "UnityEngine.PlayerPrefs$$SetInt"
+        ]
+      ],
+      "exact_string_loads": [
+        [
+          "0xcff910",
+          "0xcff914",
+          "0xff0a38"
+        ],
+        [
+          "0xcff9bc",
+          "0xcff9c4",
+          "0xff0a38"
+        ]
+      ]
+    }
+  ],
+  "limit": "Same-method reference and direct branch candidates; not complete call graph, call argument dataflow, reachability or scene binding."
+}

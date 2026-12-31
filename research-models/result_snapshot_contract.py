@@ -33,7 +33,7 @@ class Match:
         return True
     def begin(self,epoch,ticket):
         if epoch!=self.epoch or self.current is not None:return False
-        self.current=(epoch,ticket);self.attempt_snapshot=(tuple(self.live_sides),self.live_score)
+        self.current=(epoch,ticket);self.attempt_snapshot=None
         return True
     def failed_before_request(self,result):
         if result!=self.current or self.admitted is not None:return False
@@ -42,6 +42,7 @@ class Match:
     def admitted_request(self,result):
         if result!=self.current or self.admitted is not None:return False
         self.admitted=self.current
+        self.attempt_snapshot=(tuple(self.live_sides),self.live_score)
         return True
     def present(self,result):
         if self.admitted!=result or self.delayed_presentation:return False
@@ -103,7 +104,15 @@ def exercise():
     assert m.begin("round-A","pending")
     assert not m.begin("round-A","retry")
     assert m.publish(("round-A","pending"),True) is None
+    # Credit after attempted entry but before qualified actual admission must
+    # be reflected in the supplied admission observation, not a failed attempt.
+    m=Match("round-A","first_admission_score");key=("round-A","late-confirmed-admission")
+    assert m.begin(*key) and m.settle("round-A","pre_admission_credit",0,1)
+    assert m.admitted_request(key) and m.present(key)
+    control=m.publish(key,True)
+    assert control and control.score==10000 and control.outcome_counter==(150,149)
     return {"evidence":"authored_contract_with_supplied_authority","histories":histories,
+            "credit_before_admission_control":True,
             "unqualified_pending_attempt_remains_unpublished":True,"production_binding":None}
 if __name__=="__main__":
     print(json.dumps(exercise(),indent=2))
