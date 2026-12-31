@@ -1,0 +1,164 @@
+{
+  "schema": "cf-player-action-button-alternative-input-v1",
+  "base_main": "5e3756d572c3679337734c5bbffd4affbe9dc336",
+  "archive": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "native_git_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+  "native_sha256_from_archive": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "full_original_sha_recomputed_here": false,
+  "evidence": "scoped original static and admitted original ARM32 host comparison",
+  "source_hashes": [
+    {
+      "start_rva": "0xd0d3c0",
+      "end_exclusive": "0xd0d64c",
+      "sha256": "e8549899dc64072dac532a42c5be80196ac7b1f63070b3c8ecf567943ed9621b"
+    },
+    {
+      "start_rva": "0xd0d7b8",
+      "end_exclusive": "0xd0d8d0",
+      "sha256": "f738eb7b00f05a66045f613c0330abcdd3c20cc72d73be22c8c4cf9b57397eec"
+    },
+    {
+      "start_rva": "0xd0d8d0",
+      "end_exclusive": "0xd0d9a0",
+      "sha256": "3d7800151ea3fd5e601dae4c8a7536bd126632b481aa21df122c83ae75834dd5"
+    },
+    {
+      "start_rva": "0xd0d9a0",
+      "end_exclusive": "0xd0da24",
+      "sha256": "8a52717c9ce48b292f9dcaba82f0ab114bda0af36d433bb44fdd902c500d0430"
+    },
+    {
+      "start_rva": "0xd10b48",
+      "end_exclusive": "0xd10b58",
+      "sha256": "9bffeb44f1313d0242451eff6f7fd703b4d822370cdc1faa6e6efe0658977d03"
+    },
+    {
+      "start_rva": "0xd10d48",
+      "end_exclusive": "0xd10d58",
+      "sha256": "9bffeb44f1313d0242451eff6f7fd703b4d822370cdc1faa6e6efe0658977d03"
+    },
+    {
+      "start_rva": "0xd10c7c",
+      "end_exclusive": "0xd10c8c",
+      "sha256": "5c1fd0c27a4ecb46a0ffa71f9b4b6531d7ab2c9a55d09f10fc729662a4867765"
+    },
+    {
+      "start_rva": "0xd10b68",
+      "end_exclusive": "0xd10bd0",
+      "sha256": "e9c5c154660a7c6b21bdb1a36652b33e8ccf779f4fb637b3d6567f09e726135a"
+    }
+  ],
+  "results": {
+    "action_facade_samples": 60,
+    "cases": {
+      "0x200000:crouch": {
+        "interactable_false": [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "interactable_true": [
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "0x200000:jump": {
+        "interactable_false": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "interactable_true": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "0x200000:run": {
+        "interactable_false": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "interactable_true": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "0x500000:crouch": {
+        "interactable_false": [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "interactable_true": [
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "0x500000:jump": {
+        "interactable_false": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "interactable_true": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "0x500000:run": {
+        "interactable_false": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "interactable_true": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "individual_histories": 12,
+    "paired_histories": 6
+  },
+  "gate": "HOLD",
+  "not_exercised": [
+    "active widget scene and binding",
+    "raycast overlapping/moved hit areas",
+    "actual Dynamic/Interactable settings",
+    "UI dispatch and type-admission",
+    "player controller/physics/camera",
+    "owner phone",
+    "APK/native change"
+  ]
+}

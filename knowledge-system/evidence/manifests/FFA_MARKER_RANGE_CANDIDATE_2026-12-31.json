@@ -1,0 +1,159 @@
+{
+  "schema": "ffa-marker-range-candidate-analysis-v1",
+  "base": "5e3756d572c3679337734c5bbffd4affbe9dc336",
+  "plan": "28efd7732697b217ca48f841c70d98371a4854aa",
+  "originalArchive": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "nativeGitBlob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+  "ownerNativeSha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "fullHashProvenance": "existing exact owner archive evidence; new check exact bounded original windows by blob and their SHA256, not independent full-library download/hash; owner verifier refuses any full file digest mismatch",
+  "windowSha256": "seven ranges embedded in read-only model source",
+  "scope": "separate conditional initial FFA marker draw and retained-life marker draw; not other gameplay",
+  "method": "authored little-endian A32 subset interpreter executing decoded actual archive words plus two-word authored analysis variant in memory; synthetic memory and branch/engine lookup stubs; prior original host experiment not repeated",
+  "results": {
+    "initial": {
+      "positiveCountPairs": 8,
+      "unchangedCountLE1Pairs": 10,
+      "wrapperCachedOrResolverPairs": 36,
+      "originalAndVariantIndexLookups": 58,
+      "nullAndReadFaultPairs": 4,
+      "suppliedShrinkCounterexamples": 2,
+      "selectionSupport": {
+        "1": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "2": [
+          [
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "3": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "10": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        ]
+      }
+    },
+    "rebirth": {
+      "positiveCountPairs": 8,
+      "unchangedCountLE1Pairs": 10,
+      "wrapperCachedOrResolverPairs": 36,
+      "originalAndVariantIndexLookups": 58,
+      "nullAndReadFaultPairs": 4,
+      "suppliedShrinkCounterexamples": 2,
+      "selectionSupport": {
+        "1": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "2": [
+          [
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "3": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "10": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        ]
+      }
+    }
+  },
+  "candidateSource": "research-models/ffa_marker_bound_analysis.py",
+  "sourceWritesModifiedPayload": false,
+  "actualNativeIntegration": false,
+  "actualAndroidExecution": false,
+  "eligibleForDeployment": false,
+  "blockers": [
+    "verified stable valid marker collection across draw and later use; initial GR.Start rereads roots at d15cc8 and d15d38 across original calls",
+    "real controlled original FFA map/controller/lifecycle and engine RNG/marker outcomes",
+    "independent QA and separate authorization"
+  ],
+  "limitations": [
+    "no full function or Unity engine execution",
+    "mocked resolver and RNG return support; no actual RNG state or distribution",
+    "null guard stopped at call and invalid-count-read memory fault synthetic; no Android exception handling tested",
+    "signed invalid counts preserve original args including wrap; no claim invalid Range/list is safe",
+    "shrink differential is supplied between draw and lookup, not observed stock race",
+    "normal retained actor path captures same root; distinct reread occurs only exceptional receiver-null path"
+  ],
+  "candidateDisposition": "HOLD read-only comparison; no deployable transformer"
+}

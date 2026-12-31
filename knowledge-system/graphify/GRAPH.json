@@ -512,6 +512,97 @@
       "label": "44 synthetic lifetime receipt example cases, zero game passes",
       "path": "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_RECEIPT_ORACLE_2026-12-31.json",
       "evidence": "synthetic-receipt-example-only"
+    },
+    {
+      "id": "isolated_repair_source_trial_handoff_20261231",
+      "kind": "finding",
+      "label": "Isolated repair source and trial handoff — branch-only source, no local release",
+      "path": "knowledge-system/vault/ISOLATED_REPAIR_SOURCE_AND_TRIAL_HANDOFF_2026-12-31.md",
+      "evidence": "integrated-source-host-results-and-independent-delivery-gate-no-android"
+    },
+    {
+      "id": "tdm_post_result_spawn_guard_revalidation_20261231",
+      "kind": "finding",
+      "label": "Pinned narrow TDM post-result spawn recipe source revalidation with HOLD",
+      "path": "knowledge-system/vault/TDM_POST_RESULT_SPAWN_GUARD_REVALIDATION_2026-12-31.md",
+      "evidence": "authored-generator-reproduction-prior-host-and-no-game-runtime"
+    },
+    {
+      "id": "tdm_post_result_spawn_guard_revalidation_20261231_receipt",
+      "kind": "experiment",
+      "label": "Two exact authored generator rows and reservation manifest crosscheck",
+      "path": "knowledge-system/evidence/manifests/TDM_POST_RESULT_SPAWN_GUARD_REVALIDATION_2026-12-31.json",
+      "evidence": "source-only-no-native-or-android"
+    },
+    {
+      "id": "player_touch_minimal_repair_admission_20261231",
+      "kind": "finding",
+      "label": "Minimal player input repair HOLD: actual pressed-only comparison",
+      "path": "knowledge-system/vault/PLAYER_TOUCH_MINIMAL_REPAIR_ADMISSION_2026-12-31.md",
+      "evidence": "original bounded host plus scoped static; actual UI binding/termination unverified"
+    },
+    {
+      "id": "isolated_spawn_experiment_readiness_20261231",
+      "kind": "document",
+      "label": "Isolated FFA/TDM source and owner-local trial readiness",
+      "path": "knowledge-system/vault/ISOLATED_SPAWN_EXPERIMENT_READINESS_2026-12-31.md",
+      "evidence": "source/host-provenance and preflight review; no trial"
+    },
+    {
+      "id": "isolated_local_delivery_admission_20261231",
+      "kind": "finding",
+      "label": "Isolated small local delivery architecture — HOLD",
+      "path": "knowledge-system/vault/ISOLATED_LOCAL_DELIVERY_ADMISSION_2026-12-31.md",
+      "evidence": "authored-packager-source-verified-gate-review-no-package"
+    },
+    {
+      "id": "player_action_button_input_alternative_20261231",
+      "kind": "finding",
+      "label": "Original action button input alternative: Interactable and Dynamic",
+      "path": "knowledge-system/vault/PLAYER_ACTION_BUTTON_INPUT_ALTERNATIVE_2026-12-31.md",
+      "evidence": "bounded original ARM32 host/static; active UI scene unknown"
+    },
+    {
+      "id": "ffa_marker_candidate_20261231",
+      "kind": "proposal",
+      "label": "FFA marker bound candidate — HOLD stable-list prerequisite",
+      "path": "knowledge-system/vault/FFA_MARKER_RANGE_CANDIDATE_2026-12-31.md",
+      "evidence": "bounded-original-encoded-subset-model-not-android"
+    },
+    {
+      "id": "ffa_marker_candidate_receipt_20261231",
+      "kind": "experiment",
+      "label": "FFA read-only candidate encoded comparison",
+      "path": "knowledge-system/evidence/manifests/FFA_MARKER_RANGE_CANDIDATE_2026-12-31.json",
+      "evidence": "original-instruction-windows-with-authored-variant-and-supplied-memory"
+    },
+    {
+      "id": "independent_narrow_candidate_qa_20261231",
+      "kind": "finding",
+      "label": "Independent narrow repair candidate QA and holds",
+      "path": "knowledge-system/vault/INDEPENDENT_NARROW_CANDIDATE_QA_2026-12-31.md",
+      "evidence": "authored source/recipe comparison and prior scoped evidence only"
+    },
+    {
+      "id": "independent_narrow_candidate_qa_20261231_receipt",
+      "kind": "evidence",
+      "label": "Authored manifest and layout recheck",
+      "path": "knowledge-system/evidence/manifests/INDEPENDENT_NARROW_CANDIDATE_QA_2026-12-31.json",
+      "evidence": "no original/native/device run"
+    },
+    {
+      "id": "team_lethal_credit_timed_scope_revision_20261231",
+      "kind": "finding",
+      "label": "Source-only correction of held timed-result lethal-credit scope defect",
+      "path": "knowledge-system/vault/TEAM_LETHAL_CREDIT_TIMED_END_SCOPE_REVISION_2026-12-31.md",
+      "evidence": "authored-wrapper-execution-only-old-original-host-finding-release-held"
+    },
+    {
+      "id": "team_lethal_credit_timed_scope_revision_20261231_receipt",
+      "kind": "experiment",
+      "label": "12 exact nonzero scope pairs + 28 matched pairs + 12 authored mutants",
+      "path": "knowledge-system/evidence/manifests/TEAM_LETHAL_CREDIT_TIMED_END_SCOPE_REVISION_2026-12-31.json",
+      "evidence": "synthetic-authored-wrapper-guard-only-not-original-runtime"
     }
   ],
   "edges": [
@@ -1364,6 +1455,151 @@
       "from": "common_observation_receipt_envelope_20261231",
       "to": "character_lifetime_observation_receipt_20261231",
       "relation": "routes-scoped-evidence-contract"
+    },
+    {
+      "from": "tdm_post_result_spawn_guard_revalidation_20261231",
+      "to": "tdm_post_result_spawn_guard_revalidation_20261231_receipt",
+      "relation": "supported-by"
+    },
+    {
+      "from": "tdm_post_result_spawn_guard_revalidation_20261231",
+      "to": "character_lifetime_contract_feasibility_20261231",
+      "relation": "retains-feasibility-hold"
+    },
+    {
+      "from": "tdm_post_result_spawn_guard_revalidation_20261231",
+      "to": "original_match_lifecycle_atlas_20261231",
+      "relation": "uses-existing-source-evidence"
+    },
+    {
+      "from": "player_touch_minimal_repair_admission_20261231",
+      "to": "player_pointer_native_admission_20261231",
+      "relation": "constrains-repair-admission"
+    },
+    {
+      "from": "player_touch_minimal_repair_admission_20261231",
+      "to": "player_touch_observation_receipt_20261231",
+      "relation": "constrains-repair-admission"
+    },
+    {
+      "from": "isolated_spawn_experiment_readiness_20261231",
+      "to": "original_repair_design_review_release_gates_20261231",
+      "relation": "retains-release-hold"
+    },
+    {
+      "from": "isolated_spawn_experiment_readiness_20261231",
+      "to": "repair_acceptance_authority_addendum_20261231",
+      "relation": "requires-evidence-authority"
+    },
+    {
+      "from": "isolated_spawn_experiment_readiness_20261231",
+      "to": "local_packaging_control_20261231",
+      "relation": "requires-verified-fallback"
+    },
+    {
+      "from": "isolated_local_delivery_admission_20261231",
+      "to": "repair_acceptance_decisions_20261231",
+      "relation": "delivery-requires-independent-admission"
+    },
+    {
+      "from": "isolated_local_delivery_admission_20261231",
+      "to": "character_lifetime_contract_feasibility_20261231",
+      "relation": "delivery-requires-independent-admission"
+    },
+    {
+      "from": "player_action_button_input_alternative_20261231",
+      "to": "original_player_multitouch_ownership_20261231",
+      "relation": "narrows-alternative-player-input-cause"
+    },
+    {
+      "from": "player_action_button_input_alternative_20261231",
+      "to": "player_pointer_native_admission_20261231",
+      "relation": "narrows-alternative-player-input-cause"
+    },
+    {
+      "from": "player_action_button_input_alternative_20261231",
+      "to": "player_avatar_mechanics_20261231",
+      "relation": "narrows-alternative-player-input-cause"
+    },
+    {
+      "from": "original_bot_lifetime_deep_audit_20261231",
+      "to": "ffa_marker_candidate_20261231",
+      "relation": "motivates-isolated-marker-candidate"
+    },
+    {
+      "from": "ffa_marker_candidate_20261231",
+      "to": "ffa_marker_candidate_receipt_20261231",
+      "relation": "bounded-comparison"
+    },
+    {
+      "from": "independent_narrow_candidate_qa_20261231",
+      "to": "independent_narrow_candidate_qa_20261231_receipt",
+      "relation": "verified-authored-source"
+    },
+    {
+      "from": "independent_narrow_candidate_qa_20261231",
+      "to": "original_state_ownership_verification_20261231",
+      "relation": "conditional-candidate-admission"
+    },
+    {
+      "from": "team_lethal_credit_timed_scope_revision_20261231",
+      "to": "team_lethal_credit_timed_scope_revision_20261231_receipt",
+      "relation": "supported-by"
+    },
+    {
+      "from": "team_lethal_credit_timed_scope_revision_20261231",
+      "to": "original_match_lifecycle_atlas_20261231",
+      "relation": "uses-confirmed-original-end-latch"
+    },
+    {
+      "from": "team_lethal_credit_timed_scope_revision_20261231",
+      "to": "character_lifetime_contract_feasibility_20261231",
+      "relation": "retains-live-HOLD"
+    },
+    {
+      "from": "original_repair_design_review_release_gates_20261231",
+      "to": "isolated_repair_source_trial_handoff_20261231",
+      "relation": "records-isolated-source-evaluation-without-release"
+    },
+    {
+      "from": "isolated_repair_source_trial_handoff_20261231",
+      "to": "tdm_post_result_spawn_guard_revalidation_20261231",
+      "relation": "integrates-isolated-source-and-readiness"
+    },
+    {
+      "from": "isolated_repair_source_trial_handoff_20261231",
+      "to": "player_touch_minimal_repair_admission_20261231",
+      "relation": "integrates-isolated-source-and-readiness"
+    },
+    {
+      "from": "isolated_repair_source_trial_handoff_20261231",
+      "to": "isolated_spawn_experiment_readiness_20261231",
+      "relation": "integrates-isolated-source-and-readiness"
+    },
+    {
+      "from": "isolated_repair_source_trial_handoff_20261231",
+      "to": "isolated_local_delivery_admission_20261231",
+      "relation": "integrates-isolated-source-and-readiness"
+    },
+    {
+      "from": "isolated_repair_source_trial_handoff_20261231",
+      "to": "player_action_button_input_alternative_20261231",
+      "relation": "integrates-isolated-source-and-readiness"
+    },
+    {
+      "from": "isolated_repair_source_trial_handoff_20261231",
+      "to": "ffa_marker_candidate_20261231",
+      "relation": "integrates-isolated-source-and-readiness"
+    },
+    {
+      "from": "isolated_repair_source_trial_handoff_20261231",
+      "to": "independent_narrow_candidate_qa_20261231",
+      "relation": "integrates-isolated-source-and-readiness"
+    },
+    {
+      "from": "isolated_repair_source_trial_handoff_20261231",
+      "to": "team_lethal_credit_timed_scope_revision_20261231",
+      "relation": "integrates-isolated-source-and-readiness"
     }
   ]
 }

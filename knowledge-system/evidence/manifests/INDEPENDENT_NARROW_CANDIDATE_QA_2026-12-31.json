@@ -1,0 +1,354 @@
+{
+  "encoded_external_branches": {
+    "respawn_bl": [
+      [
+        14,
+        false,
+        5223760
+      ],
+      [
+        14,
+        false,
+        5224308
+      ]
+    ],
+    "respawn_gr": [
+      [
+        14,
+        false,
+        17308264
+      ]
+    ]
+  },
+  "manifest_exact": true,
+  "new_android": 0,
+  "new_native_executions": 0,
+  "original_bytes_independently_checked": false,
+  "payload_lengths": [
+    12,
+    400
+  ],
+  "previous_external_QA_counts": {
+    "actualStoreThenLateCallback": 4,
+    "dead_positive_preserved": 96,
+    "deathGuardIgnoresTimedEndOrUnknownLatch": 12,
+    "different_manager_preserved": 16,
+    "invalid_scope_fallback": 50,
+    "other_hit_unchanged": 224,
+    "sentinel_checks": 12,
+    "spawn_skip": 16,
+    "spawn_unchanged": 1008,
+    "two_hits_then_respawn_decisions": 16
+  },
+  "source_pins": [
+    "f9dee539fd719d62569073df411e701603b809a4",
+    "025df0260448dd7334dd7004d9cbadd8f666df6f",
+    "c3a1588a5b7e739460ffc1477836e7a1d21c6f13",
+    "852499604f5f54a9201536a35872e482db97fb83"
+  ],
+  "stationary_emitted_byte_conflicts": [],
+  "stationary_reserved_capacity_conflicts": [
+    [
+      "stationary_guard",
+      "respawn_gr"
+    ],
+    [
+      "stationary_guard",
+      "respawn_bl"
+    ]
+  ],
+  "base": "5e3756d572c3679337734c5bbffd4affbe9dc336",
+  "source_commit": "361f57c6518a9280c7e5aa097f6bc8089bcc2ad2",
+  "decisions": {
+    "tdm_existing_recipe": "verified_source_only_HOLD_runtime",
+    "ffa": "signed_and_encoded_bound_supported_HOLD_collection_and_runtime",
+    "touch": "HOLD",
+    "revised_lethal_credit": "exact_authored_delta_supported_HOLD_full_original_replay_and_runtime"
+  },
+  "touch_owner_source": "cf1b285854e7b2d66b0b7f4b0836d71d728193e5",
+  "scope": "authored-only audit; no original/device/patch",
+  "followup": {
+    "source_commit": "da33c338ccadd93ad8d781fb68b5e320aa7dba96",
+    "pinned_sibling_sources": [
+      {
+        "ref": "b29ec45a15d340cf5dffcc1ad5e81105ac7fe029",
+        "path": "knowledge-system/vault/FFA_MARKER_RANGE_CANDIDATE_2026-12-31.md",
+        "blob": "cfceec1942daf16aa75f37afb8072d30924b953a",
+        "name": "ffaDoc"
+      },
+      {
+        "ref": "b29ec45a15d340cf5dffcc1ad5e81105ac7fe029",
+        "path": "knowledge-system/evidence/manifests/FFA_MARKER_RANGE_CANDIDATE_2026-12-31.json",
+        "blob": "81a937dc6fec7f54e68fbc26065ae54fc4c46da6",
+        "name": "ffaReceipt"
+      },
+      {
+        "ref": "b29ec45a15d340cf5dffcc1ad5e81105ac7fe029",
+        "path": "research-models/ffa_marker_bound_analysis.py",
+        "blob": "278c245544a37c66bb7c438d6b9e1e990d698c8b",
+        "name": "ffaSource"
+      },
+      {
+        "ref": "a9d7a338c69d4471f87d43f19c52a60f889b08f2",
+        "path": "implementation/lethal_hit_guard.py",
+        "blob": "5401e64b91a0cbaec83460adffa451eca993dc8f",
+        "name": "deathSource"
+      },
+      {
+        "ref": "a9d7a338c69d4471f87d43f19c52a60f889b08f2",
+        "path": "implementation/manifest.json",
+        "blob": "9f67d78f7cee142bc7639138c26c3ce0bfc7d0d7",
+        "name": "deathManifest"
+      },
+      {
+        "ref": "a9d7a338c69d4471f87d43f19c52a60f889b08f2",
+        "path": "implementation/scope_revision_receipt.json",
+        "blob": "7a35b1f62e6341f95e39ece0edb8f2080f699262",
+        "name": "deathReceipt"
+      },
+      {
+        "ref": "a9d7a338c69d4471f87d43f19c52a60f889b08f2",
+        "path": "implementation/test_timed_end_guard_only.py",
+        "blob": "bbe6f221e492a55f1ab76ef8137189704eb4f7aa",
+        "name": "deathTest"
+      }
+    ],
+    "ffa_independent_arithmetic": {
+      "distinct_int32_values": 14102,
+      "signed_count_le_1_preserved": 7040,
+      "signed_count_gt_1_expanded": 7062,
+      "collection_identity_counterfactual": [
+        {
+          "count_snapshot": 2,
+          "use_count": 2,
+          "stock_last": 0,
+          "revised_last": 1,
+          "stock_valid": true,
+          "revised_valid": true
+        },
+        {
+          "count_snapshot": 2,
+          "use_count": 1,
+          "stock_last": 0,
+          "revised_last": 1,
+          "stock_valid": true,
+          "revised_valid": false
+        },
+        {
+          "count_snapshot": 3,
+          "use_count": 2,
+          "stock_last": 1,
+          "revised_last": 2,
+          "stock_valid": true,
+          "revised_valid": false
+        },
+        {
+          "count_snapshot": 10,
+          "use_count": 9,
+          "stock_last": 8,
+          "revised_last": 9,
+          "stock_valid": true,
+          "revised_valid": false
+        }
+      ],
+      "claim": "synthetic math and hypothetical changed-collection witness; no original wrapper execution"
+    },
+    "ffa_sibling_read_only_receipt": {
+      "schema": "ffa-marker-range-candidate-analysis-v1",
+      "base": "5e3756d572c3679337734c5bbffd4affbe9dc336",
+      "plan": "28efd7732697b217ca48f841c70d98371a4854aa",
+      "originalArchive": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+      "nativeGitBlob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+      "ownerNativeSha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+      "fullHashProvenance": "existing exact owner archive evidence; new check exact bounded original windows by blob and their SHA256, not independent full-library download/hash; owner verifier refuses any full file digest mismatch",
+      "windowSha256": "seven ranges embedded in read-only model source",
+      "scope": "separate conditional initial FFA marker draw and retained-life marker draw; not other gameplay",
+      "method": "authored little-endian A32 subset interpreter executing decoded actual archive words plus two-word authored analysis variant in memory; synthetic memory and branch/engine lookup stubs; prior original host experiment not repeated",
+      "results": {
+        "initial": {
+          "positiveCountPairs": 8,
+          "unchangedCountLE1Pairs": 10,
+          "wrapperCachedOrResolverPairs": 36,
+          "originalAndVariantIndexLookups": 58,
+          "nullAndReadFaultPairs": 4,
+          "suppliedShrinkCounterexamples": 2,
+          "selectionSupport": {
+            "1": [
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ],
+            "2": [
+              [
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "3": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "10": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            ]
+          }
+        },
+        "rebirth": {
+          "positiveCountPairs": 8,
+          "unchangedCountLE1Pairs": 10,
+          "wrapperCachedOrResolverPairs": 36,
+          "originalAndVariantIndexLookups": 58,
+          "nullAndReadFaultPairs": 4,
+          "suppliedShrinkCounterexamples": 2,
+          "selectionSupport": {
+            "1": [
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ],
+            "2": [
+              [
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "3": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "10": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            ]
+          }
+        }
+      },
+      "candidateSource": "research-models/ffa_marker_bound_analysis.py",
+      "sourceWritesModifiedPayload": false,
+      "actualNativeIntegration": false,
+      "actualAndroidExecution": false,
+      "eligibleForDeployment": false,
+      "blockers": [
+        "verified stable valid marker collection across draw and later use; initial GR.Start rereads roots at d15cc8 and d15d38 across original calls",
+        "real controlled original FFA map/controller/lifecycle and engine RNG/marker outcomes",
+        "independent QA and separate authorization"
+      ],
+      "limitations": [
+        "no full function or Unity engine execution",
+        "mocked resolver and RNG return support; no actual RNG state or distribution",
+        "null guard stopped at call and invalid-count-read memory fault synthetic; no Android exception handling tested",
+        "signed invalid counts preserve original args including wrap; no claim invalid Range/list is safe",
+        "shrink differential is supplied between draw and lookup, not observed stock race",
+        "normal retained actor path captures same root; distinct reread occurs only exceptional receiver-null path"
+      ],
+      "candidateDisposition": "HOLD read-only comparison; no deployable transformer"
+    },
+    "death_independent_authored_comparison": {
+      "old_instruction_words": 150,
+      "new_instruction_words": 153,
+      "inserted_gate_offset": 300,
+      "old_literal_targets": [
+        16782592,
+        16714236,
+        16784946,
+        16719976
+      ],
+      "old_branch_targets_preserved": 53,
+      "old_unchanged_words": 93,
+      "source_generate_ast_exact_delta": true,
+      "all_critical_manifest_keys_equal": true,
+      "old_new_guard_length": [
+        616,
+        628
+      ],
+      "sibling_wrapper_receipt_counts": {
+        "targeted_scope_pairs": 12,
+        "prior_wrong_early_exit_reproduced": 12,
+        "revised_stock_transfer": 12,
+        "bypass_mutant_caught": 12,
+        "matched_control_pairs": 28,
+        "active_prior_nonpositive": 4,
+        "living_first_hit": 4,
+        "zero_amount": 4,
+        "elimination": 4,
+        "other_mode": 4,
+        "different_td": 4,
+        "cleanup": 4
+      },
+      "new_native_executions": 0,
+      "new_device_executions": 0
+    },
+    "source_only_tests": true,
+    "actual_original_replay_new_death_guard": false,
+    "game_deployment_admitted": false
+  }
+}

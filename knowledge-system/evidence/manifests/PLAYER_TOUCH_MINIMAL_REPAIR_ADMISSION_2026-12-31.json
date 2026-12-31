@@ -1,0 +1,232 @@
+{
+  "schema": "cf-player-touch-repair-admission-v1",
+  "base_main": "5e3756d572c3679337734c5bbffd4affbe9dc336",
+  "evidence": "bounded_original_ARM32_host_replay_and_source_review",
+  "archive": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "native_git_blob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+  "native_sha256_from_archive": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "full_native_recomputed_in_this_read": false,
+  "source_hashes": [
+    {
+      "start_rva": "0xd128ec",
+      "end_exclusive": "0xd12d08",
+      "sha256": "46dbd6135a147fd22b590eca62857005c1d86cadd7ccc4c2b2d81383b5ee28c5"
+    },
+    {
+      "start_rva": "0xd12868",
+      "end_exclusive": "0xd128ec",
+      "sha256": "0337f51f445f7fdae4564c4e9da8af636e7b387c004e27cce25100d401fc1532"
+    },
+    {
+      "start_rva": "0xd12d08",
+      "end_exclusive": "0xd12d64",
+      "sha256": "b67bf803f7c0ecb21cc78b507ccdfecd6a2af42edb9c85ee15d7641bac660cd5"
+    },
+    {
+      "start_rva": "0xd12d64",
+      "end_exclusive": "0xd12d6c",
+      "sha256": "a096808ff38b8dc7f0601916838ce656840509a7ddcead1ea9a344fde976e47b"
+    },
+    {
+      "start_rva": "0xd12f24",
+      "end_exclusive": "0xd12f5c",
+      "sha256": "59a3045986405eb7e5eda0dcb11066983f918869c8ff974a3e69ebd8f808f64e"
+    },
+    {
+      "start_rva": "0xd0e36c",
+      "end_exclusive": "0xd0e390",
+      "sha256": "e7de38e2d70e7c3abf09bad9419bbc8038e375ae7fbda4bcb91467fcb879016a"
+    },
+    {
+      "start_rva": "0xd12838",
+      "end_exclusive": "0xd12840",
+      "sha256": "0918def5053a5ecc875c5f649bfc79ddf591250048498781860b16b8390caa23"
+    }
+  ],
+  "results": {
+    "cases": {
+      "0x200000:large_drag": {
+        "pressed_false": [
+          [
+            -97,
+            -59
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pressed_true": [
+          [
+            -97,
+            -59
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "0x200000:ordinary_drag": {
+        "pressed_false": [
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pressed_true": [
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "0x200000:release_residual": {
+        "pressed_false": [
+          [
+            10,
+            -5
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pressed_true": [
+          [
+            10,
+            -5
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "0x200000:rest": {
+        "pressed_false": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pressed_true": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "0x500000:large_drag": {
+        "pressed_false": [
+          [
+            -97,
+            -59
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pressed_true": [
+          [
+            -97,
+            -59
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "0x500000:ordinary_drag": {
+        "pressed_false": [
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pressed_true": [
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "0x500000:release_residual": {
+        "pressed_false": [
+          [
+            10,
+            -5
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pressed_true": [
+          [
+            10,
+            -5
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "0x500000:rest": {
+        "pressed_false": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pressed_true": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "matched_pairs": 8,
+    "original_widget_update_and_input_facade_runs": 32
+  },
+  "output_gate": "HOLD",
+  "independent_review": "agreed replacement/unqualified addition/pressed gate have unresolved original compatibility; no active route or terminal authority",
+  "game_changes": 0,
+  "device_tests": 0
+}

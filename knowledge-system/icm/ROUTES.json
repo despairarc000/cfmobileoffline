@@ -9,6 +9,91 @@
   ],
   "routes": [
     {
+      "topic": "isolated repair source trial handoff death guard timed scope ffa marker shrink TDM spawn input alternative local signing small patch release HOLD",
+      "files": [
+        "knowledge-system/vault/ISOLATED_REPAIR_SOURCE_AND_TRIAL_HANDOFF_2026-12-31.md",
+        "knowledge-system/vault/TDM_POST_RESULT_SPAWN_GUARD_REVALIDATION_2026-12-31.md",
+        "knowledge-system/vault/PLAYER_TOUCH_MINIMAL_REPAIR_ADMISSION_2026-12-31.md",
+        "knowledge-system/vault/ISOLATED_SPAWN_EXPERIMENT_READINESS_2026-12-31.md",
+        "knowledge-system/vault/ISOLATED_LOCAL_DELIVERY_ADMISSION_2026-12-31.md",
+        "knowledge-system/vault/PLAYER_ACTION_BUTTON_INPUT_ALTERNATIVE_2026-12-31.md",
+        "knowledge-system/vault/FFA_MARKER_RANGE_CANDIDATE_2026-12-31.md",
+        "knowledge-system/vault/INDEPENDENT_NARROW_CANDIDATE_QA_2026-12-31.md",
+        "knowledge-system/vault/TEAM_LETHAL_CREDIT_TIMED_END_SCOPE_REVISION_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "TDM post-result respawn guard f3e94fe source exact manifest generator revalidation stationary reserved overlap package feasibility HOLD current runtime manager end scope",
+      "files": [
+        "knowledge-system/vault/TDM_POST_RESULT_SPAWN_GUARD_REVALIDATION_2026-12-31.md",
+        "knowledge-system/evidence/manifests/TDM_POST_RESULT_SPAWN_GUARD_REVALIDATION_2026-12-31.json",
+        "knowledge-system/vault/CHARACTER_LIFETIME_CONTRACT_FEASIBILITY_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md",
+        "knowledge-system/vault/CHARACTER_LIFETIME_OBSERVATION_RECEIPT_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "multitouch minimal repair admission HOLD pressed flag facade EndDrag PointerUp contact release widget scope",
+      "files": [
+        "knowledge-system/vault/PLAYER_TOUCH_MINIMAL_REPAIR_ADMISSION_2026-12-31.md",
+        "knowledge-system/evidence/manifests/PLAYER_TOUCH_MINIMAL_REPAIR_ADMISSION_2026-12-31.json",
+        "knowledge-system/evidence/diagnostics/PLAYER_TOUCH_MINIMAL_REPAIR_ADMISSION_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "isolated FFA marker selection and TDM post-result spawn experimental readiness; exact source QA, normal baseline, owner-local signing, scoped trial and rollback; multitouch remains held",
+      "files": [
+        "knowledge-system/vault/ISOLATED_SPAWN_EXPERIMENT_READINESS_2026-12-31.md",
+        "knowledge-system/vault/REPAIR_ACCEPTANCE_DECISIONS_2026-12-31.md",
+        "knowledge-system/vault/LOCAL_PACKAGING_CONTROL_2026-12-31.md",
+        "knowledge-system/vault/TERMUX_APK_UPDATE_WORKFLOW.md"
+      ]
+    },
+    {
+      "topic": "isolated owner local delivery admission low bandwidth Termux original sha verified signing package hold distinct TDM spawn FFA marker no APKS baseline stationary comparator",
+      "files": [
+        "knowledge-system/vault/ISOLATED_LOCAL_DELIVERY_ADMISSION_2026-12-31.md",
+        "knowledge-system/vault/LOCAL_PACKAGING_CONTROL_2026-12-31.md",
+        "knowledge-system/vault/OWNER_ELF_LAYOUT_2026-12-31.md",
+        "knowledge-system/vault/TERMUX_APK_UPDATE_WORKFLOW.md"
+      ]
+    },
+    {
+      "topic": "player multitouch alternative input root movement joystick action button run jump crouch Interactable Dynamic moved HUD raycast overlap",
+      "files": [
+        "knowledge-system/vault/PLAYER_ACTION_BUTTON_INPUT_ALTERNATIVE_2026-12-31.md",
+        "knowledge-system/evidence/manifests/PLAYER_ACTION_BUTTON_INPUT_ALTERNATIVE_2026-12-31.json",
+        "knowledge-system/evidence/diagnostics/PLAYER_ACTION_BUTTON_INPUT_ALTERNATIVE_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "FFA sa8 original spawn marker Range exclusive final Count candidate isolated stable list initial rebirth host encoded comparison no-go",
+      "files": [
+        "knowledge-system/vault/FFA_MARKER_RANGE_CANDIDATE_2026-12-31.md",
+        "knowledge-system/evidence/manifests/FFA_MARKER_RANGE_CANDIDATE_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_BOT_LIFETIME_DEEP_AUDIT_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "independent narrow repair admission team spawn ffa markers touch hold isolated source-only qa",
+      "files": [
+        "knowledge-system/vault/INDEPENDENT_NARROW_CANDIDATE_QA_2026-12-31.md",
+        "knowledge-system/evidence/manifests/INDEPENDENT_NARROW_CANDIDATE_QA_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_BOT_LIFETIME_DEEP_AUDIT_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_PLAYER_MULTITOUCH_OWNERSHIP_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "team lethal credit death scope correction timed match result latch TD.kes prior candidate c342c3e independent qa 5d0a19a source-only wrapper test held unknown latch original fallback",
+      "files": [
+        "knowledge-system/vault/TEAM_LETHAL_CREDIT_TIMED_END_SCOPE_REVISION_2026-12-31.md",
+        "knowledge-system/evidence/manifests/TEAM_LETHAL_CREDIT_TIMED_END_SCOPE_REVISION_2026-12-31.json",
+        "knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md",
+        "knowledge-system/vault/CHARACTER_LIFETIME_CONTRACT_FEASIBILITY_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "common observation receipt envelope six issues evidence privacy minimal owner card team motion lifetime player touch visual metadata static selected renderer cross-lane acceptance test source authority unknown no-go",
       "files": [
         "knowledge-system/vault/COMMON_OBSERVATION_RECEIPT_ENVELOPE_2026-12-31.md",

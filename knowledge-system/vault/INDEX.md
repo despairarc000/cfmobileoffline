@@ -13,6 +13,15 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 - [State ownership and verification contracts (follow-up)](ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md) — decision, scheduler, mode and visual evidence; what next observation actually resolves.
 - [Repair design review: candidate comparisons, red team, and release NO-GO](ORIGINAL_REPAIR_DESIGN_REVIEW_AND_RELEASE_GATES_2026-12-31.md) — current feasibility, eight interface gates and issue-specific next evidence.
 - [Common observation receipt envelope (current evidence routing)](COMMON_OBSERVATION_RECEIPT_ENVELOPE_2026-12-31.md) — all five lane specs, scope, privacy and independent synthetic checker; no changes or data collection.
+- [Isolated repair source and trial handoff](ISOLATED_REPAIR_SOURCE_AND_TRIAL_HANDOFF_2026-12-31.md) — exact FFA, TDM, death scope and input evidence; local trial HOLD.
+- [TDM post-result spawn guard source revalidation](TDM_POST_RESULT_SPAWN_GUARD_REVALIDATION_2026-12-31.md) — exact existing authored recipe, independent evidence and isolated packaging HOLD.
+- [Minimal input repair admission](PLAYER_TOUCH_MINIMAL_REPAIR_ADMISSION_2026-12-31.md) — original pressed-state-only camera-input comparison and exact no-go conditions, no patch.
+- [Isolated spawn experiment readiness](ISOLATED_SPAWN_EXPERIMENT_READINESS_2026-12-31.md) — separates FFA source evaluation, TDM post-result guard and normal control/rollback; no trial released.
+- [Isolated owner-local delivery admission (HOLD)](ISOLATED_LOCAL_DELIVERY_ADMISSION_2026-12-31.md) — prior packager/ordinary signature reuse limits; no executable or new APK.
+- [Action-button input alternative](PLAYER_ACTION_BUTTON_INPUT_ALTERNATIVE_2026-12-31.md) — original Interactable and Dynamic semantics, separate joystick/action witness and conditional moving HUD overlap.
+- [FFA marker range candidate (HOLD)](FFA_MARKER_RANGE_CANDIDATE_2026-12-31.md) — bounded actual encoded argument/lookup analysis, stable-list final-index support, collection-shrink guard counterexample; no deployable payload.
+- [Independent narrow candidate QA](INDEPENDENT_NARROW_CANDIDATE_QA_2026-12-31.md) — exact source checks and scoped GO/HOLD gates.
+- [Timed-result lethal-credit scope revision](TEAM_LETHAL_CREDIT_TIMED_END_SCOPE_REVISION_2026-12-31.md) — exact previous guard narrowed by one latch check; reproducible authored-wrapper source-only experiment, original/runtime release HOLD.
 - [One-model owner-local visual metadata receipt specification](SELECTED_VISUAL_METADATA_RECEIPT_SPEC_2026-12-31.md) — unfilled metadata contract; static sample, actual selection, activation and visible output kept separate.
 - [Read-only TDM motion observation receipt](TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md) — synthetic receipt-quality acceptance oracle, source-local coverage, requests versus actual motion; no live telemetry or gameplay.
 - [Cross-lane receipt evidence acceptance](CROSS_LANE_EVIDENCE_ACCEPTANCE_2026-12-31.md) — independent evidence quality/authority projections; not actual-game PASS.
