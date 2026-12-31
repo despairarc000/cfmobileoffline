@@ -9,6 +9,15 @@
   ],
   "routes": [
     {
+      "topic": "cross-mode actor ownership which match rule lifetimes actor and scene identity testable visibility ordinary TDM elimination FFA melee ambiguity callback validation",
+      "files": [
+        "knowledge-system/vault/CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.md",
+        "knowledge-system/evidence/manifests/CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_CONTROLLER_MECHANICS_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "original game AI deeper analysis poor AI visual inaccuracy missing bullet trails death bug spawn bug player movement multitouch queued original bots decision scheduler motor animation effect actor lifecycle",
       "files": [
         "knowledge-system/vault/ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md",

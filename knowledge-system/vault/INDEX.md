@@ -6,6 +6,8 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 
 ## Original in-game AI deep audit
 
+- [Cross-mode ownership: what observations discriminate?](CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.md) — tested ambiguity of flags and names; mode-specific lifecycle and visual QA criteria.
+
 - [Original in-game AI deep audit (start here)](ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md) — issue map, new host findings, verified boundaries and follow-up evidence.
 - [Team scheduling and wait ownership](TEAM_DECISION_CALLBACK_2026-12-31.md)
 - [Team navigation/motor order](TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md)

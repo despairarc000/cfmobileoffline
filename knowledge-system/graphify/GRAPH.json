@@ -260,6 +260,20 @@
       "label": "Original in-game bot AI deep audit and reported issue map",
       "path": "knowledge-system/vault/ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md",
       "evidence": "confirmed-static-and-bounded-original-host-not-android"
+    },
+    {
+      "id": "cross_mode_state_ownership_oracles_20261231",
+      "kind": "finding",
+      "label": "Cross-mode actor identity and match-rule observability",
+      "path": "knowledge-system/vault/CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.md",
+      "evidence": "authored-static-catalog-recomparison-and-fixture-controls-no-android"
+    },
+    {
+      "id": "cross_mode_state_ownership_oracles_20261231_receipt",
+      "kind": "evidence",
+      "label": "Cross-mode selector/actor projection results",
+      "path": "knowledge-system/evidence/manifests/CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.json",
+      "evidence": "authored-metadata-only"
     }
   ],
   "edges": [
@@ -692,6 +706,21 @@
       "from": "original_ai_deep_audit_20261231",
       "to": "team_bot_behavior_20261231",
       "relation": "routes-evidence-by-reported-issue"
+    },
+    {
+      "from": "cross_mode_state_ownership_oracles_20261231",
+      "to": "cross_mode_state_ownership_oracles_20261231_receipt",
+      "relation": "supported-by-bounded-catalog-check"
+    },
+    {
+      "from": "cross_mode_state_ownership_oracles_20261231",
+      "to": "original_match_lifecycle_atlas_20261231",
+      "relation": "compares-rule-ownership"
+    },
+    {
+      "from": "cross_mode_state_ownership_oracles_20261231",
+      "to": "original_bot_lifetime_deep_audit_20261231",
+      "relation": "distinguishes-lifecycle-oracles"
     }
   ]
 }
