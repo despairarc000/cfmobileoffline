@@ -19,3 +19,7 @@ Immediately after branching, update the **new branch’s root `AGENTS.md`**. Its
 The new branch’s first work should be review, reverse engineering, research, and study. The branch owner then authors or revises `TECHNICAL_PLAN.md`. Only after the plan is supported or explicitly locked may the branch create `implementation/` and copy original files into it. Record hashes, provenance, expected behavior, rollback, and test status for every implementation change.
 
 Never rewrite `main`’s role to accommodate a branch-specific implementation. If a branch is abandoned, `main` remains the clean place from which to start again.
+
+## Branch-specific evidence scope
+
+`research/character-lifetime-receipt-contract-2026-12-31` is owned by the lifetime QA schema lane. Branch review, plan, read-only receipt specification and synthetic checker first. Existing original evidence, prior research and receipts are immutable. No gameplay source, patch, APK, game operation, device, original assets or native data in this work; documentation, fixtures and bounded metadata verification only. Parent integrates documentation-only main as appropriate.
