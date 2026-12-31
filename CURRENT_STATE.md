@@ -1,6 +1,8 @@
 # CF Mobile Offline 9.99: current state
 
-**Latest consolidated evidence · 31 December 2026.** `main` is the place to understand this project. It holds the current decisions and verified research, not a downloadable mod. For implementation, follow the pinned source for the **specific mode and feature** rather than picking the most active branch.
+**Latest consolidated evidence · 1 January 2027.** `main` is the place to understand this project. It holds the current decisions and verified research, not a downloadable mod. For implementation, follow the pinned source for the **specific mode and feature** rather than picking the most active branch.
+
+**Visible motion.** The [offline checker](https://github.com/despairarc000/cfmobileoffline/blob/f961e7cecf0256399061a463632208a05ffe7900/implementation/README.md) compares one marked subject with two fixed landmarks in a local clip. It distinguishes camera pan from subject motion in controlled recordings. Its tests used generated clips and the earlier Godot replay. No normal-speed Android match was analysed. The [one-match card](knowledge-system/vault/OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md) still works without a recording.
 
 **Movement test.** The [Godot test course](https://github.com/despairarc000/cfmobileoffline/blob/c6190f63d845424a019b5d08873b236b83ed55a2/implementation/README.md) exposed a four-second cutoff in the adaptive C prototype. With measured progress, the bot now completes a 10 m route in 5 s and a 14 m detour in 7 s. It still stops after 1.8 s without progress. All 72 desktop and emulated ARM32 pairs matched. This result covers the standalone prototype. Android movement remains unverified.
 

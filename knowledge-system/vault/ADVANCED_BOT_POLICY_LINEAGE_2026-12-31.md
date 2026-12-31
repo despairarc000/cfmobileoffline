@@ -51,6 +51,14 @@ At 60 Hz the previous policy stopped a clear 10 m trip exactly four seconds afte
 
 The [reproducible comparison](https://github.com/despairarc000/cfmobileoffline/blob/c6190f63d845424a019b5d08873b236b83ed55a2/implementation/verify_motor.py) covered 12 scenarios at 30, 60 and 90 Hz, two policy revisions and two CPU targets. All 144 runs passed. All 72 desktop and emulated ARM32 pairs matched on command traffic and recorded motion. Removing the serial comparison from a disposable copy broke both delayed-release tests. Godot supplied one stable actor and captured the serial at issue. The original game’s equivalent identity, displacement and release remain open in the [motion observation guide](TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md).
 
+## What can an existing clip establish?
+
+**Ordinary visual observation, 1 January 2027.** The [offline checker at `f961e7c`](https://github.com/despairarc000/cfmobileoffline/blob/f961e7cecf0256399061a463632208a05ffe7900/implementation/README.md) measures the movement of a marked image feature after subtracting the average shift of two nearby scenery features. It works locally and can export a small numeric summary. An unconfirmed build, other mode or zero-speed diagnostic does not qualify for comparison with ordinary TDM motion. Build, mode and continuity are viewer observations. No recording is required by the [existing observation card](OWNER_SINGLE_MATCH_OBSERVATION_CARD_2026-12-31.md).
+
+The [browser tests](https://github.com/despairarc000/cfmobileoffline/blob/f961e7cecf0256399061a463632208a05ffe7900/implementation/test_ui.js) used six generated clips. With camera motion alone, a 49 px screen shift became 0 px relative to scenery. When the camera followed the subject, 0 px on screen became 49 px relative to scenery. A covered subject and inconsistent background references each stopped analysis at 2 s. On a [separate 30 fps replay](https://github.com/despairarc000/cfmobileoffline/blob/f961e7cecf0256399061a463632208a05ffe7900/implementation/test_replay.js) of the earlier Godot detour, checking the decoded presentation time reduced the largest measured discrepancy from 5.10 to 0.71 analysis pixels across 51 samples. The replay stayed in the measurement-only category.
+
+These are calibration results. Animation, depth changes, turns and a mistaken subject can still mislead tracking. There is no new game recording, original-device movement trace or APK change. A small image shift cannot tell us whether a bot waited, attempted a route, collided or received a late callback. The [motion evidence requirements](TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md) still apply.
+
 ## What is missing between the policy and a live match?
 
 These are complementary pieces, not six competing versions of the same bot.
