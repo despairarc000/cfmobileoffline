@@ -1,0 +1,79 @@
+{
+  "actual_android": false,
+  "callback_scope_changes_and_rejection_are_fixture_hypotheses": true,
+  "counts": {
+    "active_control": 8,
+    "first_engine_request_rejected": 8,
+    "foreign_to_current": 8,
+    "mode8_to1": 8,
+    "stable_mode7": 8,
+    "stable_mode8": 8
+  },
+  "deployment_admitted": false,
+  "examples_attempted_accepted_mock": {
+    "active_control": {
+      "candidate": [
+        1,
+        1
+      ],
+      "stock": [
+        2,
+        2
+      ]
+    },
+    "first_engine_request_rejected": {
+      "candidate": [
+        1,
+        0
+      ],
+      "stock": [
+        2,
+        1
+      ]
+    },
+    "foreign_to_current": {
+      "candidate": [
+        1,
+        1
+      ],
+      "stock": [
+        2,
+        2
+      ]
+    },
+    "mode8_to1": {
+      "candidate": [
+        1,
+        1
+      ],
+      "stock": [
+        2,
+        2
+      ]
+    },
+    "stable_mode7": {
+      "candidate": [
+        2,
+        2
+      ],
+      "stock": [
+        2,
+        2
+      ]
+    },
+    "stable_mode8": {
+      "candidate": [
+        2,
+        2
+      ],
+      "stock": [
+        2,
+        2
+      ]
+    }
+  },
+  "original_arm_replay": true,
+  "paired_histories": 48,
+  "schema": "cf-td-result-same-update-independent-host-adversary-v1",
+  "source_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e"
+}
