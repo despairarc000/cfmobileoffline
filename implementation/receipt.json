@@ -1,0 +1,24 @@
+{
+  "evidence": "exact-displaced-word-and-authored-observer-host-replay-with-mocked-Unity",
+  "baselineRef": "3a33f16164400db003c73e55906c79c881f83dee",
+  "inheritedCases": 156,
+  "newHistories": 280,
+  "newEncodedAbiComparisons": 3788,
+  "newWriteBoundaryChecks": 3788,
+  "categoryCounts": {
+    "nativeCallerMiss": 24,
+    "distinguishableOldDeathIgnored": 32,
+    "distinguishableOldDestroyReturnIgnored": 32,
+    "ambiguousOldDeathAttributedToThird": 32,
+    "ambiguousMismatchedRootPoisoned": 16,
+    "ambiguousOldDestroyReturnAttributedToThird": 16,
+    "provisionalEventAfterScopeChanged": 84,
+    "otherActorPreserved": 8,
+    "externalEpochRefused": 8,
+    "roundCommitRefused": 28
+  },
+  "orderedOutcomesSha256": "794db64a54d62fd8b526e1414635a8ba74de9f4d25469b38226f61c85cda0770",
+  "allLiveReadyRemovalConfirmedTimeValidZero": true,
+  "publishedNormalAndStationaryPackagesIncludeThisWitness": false,
+  "androidGameplayTested": false
+}
