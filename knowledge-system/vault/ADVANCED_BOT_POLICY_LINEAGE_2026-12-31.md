@@ -14,6 +14,20 @@ There is no single `advanced` branch. For the **personality and squad design**, 
 | Strongest callable policy test | [`work/phase4-arm32-callable-host-policy-2026-12-31` · `db49695`](https://github.com/despairarc000/cfmobileoffline/blob/db49695aae299bf1b010af906fdc54944b93953d/implementation/HOST_CALLABLE_RECEIPT.md) | At each of two emulated load addresses the published receipt records 553 reference checks and 820 verified call/return events; 21 decision events and seven summary fields matched. It used supplied observations. No actual game input, actuator or Android gameplay was tested. |
 | Latest callable ownership correction | [work/phase4-observer-ownership-2026-12-31 · `b45e61b`](https://github.com/despairarc000/cfmobileoffline/blob/b45e61b8da790db3206b4b760e153f3a2fc5cc0f/implementation/README.md) | New wrong-owner invariant failures 140/160→0/160; nine legitimate controls remain. Archived single-bot events and ABI checks pass at both ARM addresses. Source-only host policy; trustworthy origin attribution still required. |
 
+## Long sessions and route cooldowns
+
+Use [`work/phase4-route-cooldowns-2026-12-31` at `098e592`](https://github.com/despairarc000/cfmobileoffline/blob/098e592e8e4ab6664f81871a4005eaf21cd8c837/implementation/README.md) for the newest host-tested C policy. It retains the ownership correction and changes only how the policy frees expired movement records. The previous ARM32 results apply to the earlier sources.
+
+In the [public interface test](https://github.com/despairarc000/cfmobileoffline/blob/098e592e8e4ab6664f81871a4005eaf21cd8c837/implementation/test_route_cooldowns.c), one new route arrived every second. All actions completed successfully. The previous policy kept the 32 completed routes in its retry table, leaving no space for an unfamiliar route, a new target response or urgent recovery. The [revised policy](https://github.com/despairarc000/cfmobileoffline/blob/098e592e8e4ab6664f81871a4005eaf21cd8c837/implementation/phase4_policy.c) frees expired 600 ms movement cooldowns with zero failures. It still waits when all records represent real failures or active cooldowns, and it requires confirmation that the prior command has released control.
+
+| Synthetic input | Before | After |
+|---|---|---|
+| 256 different route requests | 32 roam offers | 256 roam offers |
+| Two sightings 220 ms apart | Observe twice | Notice, then respond |
+| Urgent recovery | No offer | Recover |
+
+The tests cover synthetic decisions on x86-64, including 18,432 additional steps at nine request intervals per version. They establish no original-game cause or phone behavior. Repeat the checks on ARM32 before carrying forward the earlier target-specific claims. For a live movement complaint, start with the [motion observation guide](TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md).
+
 ## What is missing between the policy and a live match?
 
 These are complementary pieces, not six competing versions of the same bot.

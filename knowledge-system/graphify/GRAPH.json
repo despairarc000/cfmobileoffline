@@ -621,7 +621,7 @@
     {
       "id": "cf_advanced_lineage_20261231",
       "kind": "index",
-      "label": "Advanced policy prototypes, host proof and missing game evidence",
+      "label": "Advanced bot policy, route cooldown regression and limits of host evidence",
       "path": "knowledge-system/vault/ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md",
       "evidence": "repository-readback; underlying evidence tier retained in linked record"
     },
