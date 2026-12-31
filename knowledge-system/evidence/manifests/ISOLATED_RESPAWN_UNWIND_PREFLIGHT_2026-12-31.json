@@ -1,0 +1,78 @@
+{
+  "actual_android_loader_tested": false,
+  "cfg_normal_exits": {
+    "return": 1,
+    "stock_tail": 2
+  },
+  "cfg_saved_depths": {
+    "0": 5,
+    "16": 94
+  },
+  "cfg_unique_pc_depth_states": 99,
+  "deployment_admitted": false,
+  "duplicate_original_starts": 9,
+  "exidx_entries": 48929,
+  "exidx_range_sha256": "5042ec9062e9c2aaaf76d699abc5f91ee7d5bcdfe4f031c4902545dc6b457d5a",
+  "modeled_exidx_lookup": {
+    "wrapper_file_offset": {
+      "terminal_cantunwind": 99
+    },
+    "wrapper_rva": {
+      "terminal_cantunwind": 99
+    }
+  },
+  "native_unwinder_executed": false,
+  "new_unwind_verified": false,
+  "new_wrapper_pc_states_in_original_alloc_executable_sections": 0,
+  "old_geometry_16384": {
+    "align_at_least_page": false,
+    "congruence": false,
+    "disjoint_rounded_loads": false,
+    "file_bounds": true
+  },
+  "old_geometry_4096": {
+    "align_at_least_page": true,
+    "congruence": true,
+    "disjoint_rounded_loads": true,
+    "file_bounds": true
+  },
+  "old_phdr_predicates": {
+    "exactly_one_pt_phdr": true,
+    "first_descriptor_pt_phdr": true,
+    "mapped_phdr_file_backed": true,
+    "table_file_range": true
+  },
+  "original_dynamic_sections_match": true,
+  "original_unwind_section_names": [
+    ".ARM.exidx",
+    ".ARM.extab"
+  ],
+  "owner_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "projected_geometry_16384": {
+    "align_at_least_page": false,
+    "congruence": false,
+    "disjoint_rounded_loads": false,
+    "file_bounds": true
+  },
+  "projected_geometry_4096": {
+    "align_at_least_page": true,
+    "congruence": true,
+    "disjoint_rounded_loads": true,
+    "file_bounds": true
+  },
+  "projected_phdr_predicates": {
+    "exactly_one_pt_phdr": true,
+    "first_descriptor_pt_phdr": true,
+    "mapped_phdr_file_backed": true,
+    "table_file_range": true
+  },
+  "section_header_count": 29,
+  "terminal_exidx_rva": "0xd26764",
+  "schema": "cf-respawn-unwind-static-preflight-v1",
+  "adapter_pin": "ff8c89ae981306e64443158358e54762ae668cbf",
+  "elf_archive_pin": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "fixture_tests_passed": 5,
+  "original_native_read_in_memory": true,
+  "candidate_materialized": false,
+  "raw_bytes_exported": false
+}
