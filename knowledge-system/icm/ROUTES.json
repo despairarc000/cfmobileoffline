@@ -9,6 +9,16 @@
   ],
   "routes": [
     {
+      "topic": "original match systems mechanics manager configuration mode routing stt moskket TD GR dz mos TZ ZJ ttl fenst clock countdown score objective win result round start end actor roster spawn respawn death retirement",
+      "files": [
+        "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md",
+        "knowledge-system/evidence/manifests/ORIGINAL_MATCH_ATLAS_STATIC_RECEIPT_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_BOT_ARCHITECTURE_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_MAP_ARCHITECTURE_2026-12-31.md",
+        "knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "death system repair health lethality corpse motion death latch animation root motion stop agent retirement respawn replacement death cleanup delayed callback scoring simultaneous terminal deaths round epoch TD GRais AIHP",
       "files": [
         "knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md",
