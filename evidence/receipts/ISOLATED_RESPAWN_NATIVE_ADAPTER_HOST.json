@@ -1,0 +1,163 @@
+{
+  "schema": "cf-isolated-respawn-adapter-host-receipt-v1",
+  "actual_read_only_host_image": {
+    "actual_android": false,
+    "changed_original_field_ranges": [
+      [
+        28,
+        32
+      ],
+      [
+        44,
+        46
+      ],
+      [
+        5891784,
+        5891788
+      ],
+      [
+        5891940,
+        5891944
+      ]
+    ],
+    "deployment_admitted": false,
+    "host_image_bytes": 16781312,
+    "host_image_sha256": "0f9a061f34d35e82873fce4e3a47c6d64137488c8864f964edce35fa8588f130",
+    "linked_entry_count": 2,
+    "new_loads": 1,
+    "new_phdr_count": 9,
+    "new_rx_offset": 16777216,
+    "new_rx_rva": 17305600,
+    "new_unwind_verified": false,
+    "new_writable_map_added": false,
+    "old_native_bytes": 16776768,
+    "original_other_bytes_preserved": true,
+    "original_other_phdr_preserved": true,
+    "phase_layout_manifest_sha256": "258166d57ae5f35f4dd4bfc3dbdf9d33885720730b6ee4675268fafc72090eeb",
+    "schema": "cf-isolated-team-respawn-host-adapter-v1",
+    "source_native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+    "spawn_manifest_sha256": "7cf5a0a9e13c3874d43088305f3a1dcd15f44dff60746590746393841f7fbdf6"
+  },
+  "synthetic": {
+    "actual_game_execution": false,
+    "deployment_admitted": false,
+    "deterministic_rebuild": true,
+    "negative_cases": [
+      {
+        "reason": "inseparable two rows",
+        "test": "half guard"
+      },
+      {
+        "reason": "inseparable two rows",
+        "test": "diagnostic stacking"
+      },
+      {
+        "reason": "row identity/linked geometry mismatch",
+        "test": "wrong entry link"
+      },
+      {
+        "reason": "original linked replacement differs",
+        "test": "wrong original word"
+      },
+      {
+        "reason": "entry branch digest mismatch",
+        "test": "wrong transfer digest"
+      },
+      {
+        "reason": "row identity/linked geometry mismatch",
+        "test": "declared capacity differs"
+      },
+      {
+        "reason": "authored body mismatch",
+        "test": "new payload digest"
+      },
+      {
+        "reason": "external branch graph differs",
+        "test": "wrong external list"
+      },
+      {
+        "reason": "missing or extra shared-body BX LR",
+        "test": "missing BX LR even with matching recomputed digest"
+      },
+      {
+        "reason": "external branch graph differs",
+        "test": "cross transfer into unreviewed slot offset"
+      },
+      {
+        "reason": "reviewed RX location changed",
+        "test": "wrong new RX location"
+      },
+      {
+        "reason": "overlapping load pages",
+        "test": "old load overlap"
+      },
+      {
+        "reason": "original PHDR table not readably mapped",
+        "test": "PHDR table location mismatch"
+      },
+      {
+        "reason": "unexpected original tail change",
+        "test": "unexpected original byte"
+      },
+      {
+        "reason": "unexpected original-data difference",
+        "test": "old program-header table mutation"
+      },
+      {
+        "reason": "candidate PHDR/header mismatch",
+        "test": "header PHDR offset"
+      },
+      {
+        "reason": "candidate PHDR/header mismatch",
+        "test": "header PHDR count"
+      },
+      {
+        "reason": "candidate PHDR/header mismatch",
+        "test": "new load permission"
+      },
+      {
+        "reason": "linked entry changed",
+        "test": "linked entry changed to nonlinked"
+      },
+      {
+        "reason": "nonzero alignment padding",
+        "test": "alignment padding"
+      },
+      {
+        "reason": "unexpected new-page padding",
+        "test": "new page prelude padding"
+      },
+      {
+        "reason": "new payload readback differs",
+        "test": "payload mutation"
+      },
+      {
+        "reason": "unexpected new-page padding",
+        "test": "between slots padding"
+      },
+      {
+        "reason": "unexpected new-page suffix",
+        "test": "new page trailing padding"
+      },
+      {
+        "reason": "candidate length",
+        "test": "extra candidate byte"
+      },
+      {
+        "reason": "candidate length",
+        "test": "truncated candidate"
+      },
+      {
+        "reason": "wrong original native identity",
+        "test": "synthetic input cannot enter public exact constructor"
+      }
+    ],
+    "negative_fixture_controls": 27,
+    "positive_fixture_image_count": 1
+  },
+  "original_archive_ref": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "actual_candidate_written": false,
+  "actual_apk_built": false,
+  "actual_android_loaded": false,
+  "environment": "Python 3.12.16 standard library"
+}
