@@ -1,5 +1,10 @@
 # CrossFire Mobile Offline
 
+## Start with the current status
+
+- [Six reported issues and current evidence](../CURRENT_STATE.md) links the two development checkpoints, owner observations, implementation pins and open Android checks. Use a normal-speed control for movement comparisons.
+- [Advanced bot lineage](../knowledge-system/vault/ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md) distinguishes the Python prototype, previous ARM32 checks, actor ownership and the [C cooldown fix](https://github.com/despairarc000/cfmobileoffline/blob/098e592e8e4ab6664f81871a4005eaf21cd8c837/implementation/README.md). The last change is verified with synthetic inputs on x86-64. Run the [route test](https://github.com/despairarc000/cfmobileoffline/blob/098e592e8e4ab6664f81871a4005eaf21cd8c837/implementation/test_route_cooldowns.c) against the prior ownership revision before drawing conclusions about a long session.
+
 ## Find a system or trace a match
 
 - [App hierarchy](../knowledge-system/vault/APP_SYSTEM_HIERARCHY_2026-12-31.md) covers both original game assemblies. Use the 14-system index and 95 responsibility groups for menu, inventory, player input, weapon, AI, lifecycle, HUD or rendering questions. Follow the linked declarations or one of the eight event paths. The groups are analytical and the calls are static.

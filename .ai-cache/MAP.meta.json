@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "despairarc000/cfmobileoffline",
-  "source_commit": "98ff25075c088b66a4dd6d6544f427e0f7f8645a",
-  "fingerprint": "01f29c7d8c223a0c6fd5a2e33b4ec25f59ead495eaf99b75466e3cc76ee60881",
+  "source_commit": "5789b9c3e3d33e0893e722662d179de4034545e1",
+  "fingerprint": "e46f0bde506c3183127311368845fbd955563fa82a5b487cf5b1a16656fe0922",
   "evidence_paths": [
     "AGENTS.md",
     "IDEA_PLAN.md",
@@ -23,7 +23,11 @@
     "knowledge-system/vault/APP_SYSTEM_HIERARCHY_2026-12-31.md",
     "knowledge-system/vault/TEAM_BOT_DEATH_SYSTEM_2026-12-31.md",
     "knowledge-system/vault/TEAM_BOT_DYNAMIC_DESIGN_REVIEW_2026-12-31.md",
-    "knowledge-system/vault/OWNER_ELF_LAYOUT_2026-12-31.md"
+    "knowledge-system/vault/OWNER_ELF_LAYOUT_2026-12-31.md",
+    "CURRENT_STATE.md",
+    "knowledge-system/vault/ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md",
+    "knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_2_2026-12-31.md",
+    "knowledge-system/vault/TEAM_MOTION_OBSERVATION_RECEIPT_2026-12-31.md"
   ],
-  "map_digest": "74817fa583f0b8d5208d5713938488eaa08b50c4143395f665421ae79de4f4d8"
+  "map_digest": "143de4165e2e5acd32721f450fca1bdbf0ab8671b26380f591de359bc1e99596"
 }
