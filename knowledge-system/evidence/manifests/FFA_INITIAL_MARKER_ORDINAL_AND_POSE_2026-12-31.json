@@ -1,0 +1,165 @@
+{
+  "policy": {
+    "adverse_fixtures_preserving_original": 42,
+    "alternate_selected": 70,
+    "android_tested": false,
+    "cohort_fixtures": 1342,
+    "complete_cohort_sizes": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      10,
+      16,
+      31
+    ],
+    "engine_rng_calls_by_policy": 0,
+    "evidence": "authored_policy_only",
+    "original_selected": 1272
+  },
+  "original": {
+    "authored_policy_link_given_fixture_scopes": {
+      "different-unused-element": "no-coherent-capture",
+      "lookup-shrunk": "not-completed-in-scope",
+      "root-rebound-equal": "no-coherent-capture",
+      "same-list-replaced-equal": "no-coherent-capture",
+      "selected-null": "not-completed-in-scope",
+      "stable": "alternate-final"
+    },
+    "cases": {
+      "different-unused-element": {
+        "positions": [
+          1
+        ],
+        "ranges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "rotations": [
+          1
+        ],
+        "stop": "instantiate-boundary"
+      },
+      "lookup-shrunk": {
+        "positions": [
+          1
+        ],
+        "ranges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "rotations": [],
+        "stop": "bounds-entry"
+      },
+      "root-rebound-equal": {
+        "positions": [
+          1
+        ],
+        "ranges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "rotations": [
+          4
+        ],
+        "stop": "instantiate-boundary"
+      },
+      "same-list-replaced-equal": {
+        "positions": [
+          1
+        ],
+        "ranges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "rotations": [
+          6
+        ],
+        "stop": "instantiate-boundary"
+      },
+      "selected-null": {
+        "positions": [
+          1
+        ],
+        "ranges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "rotations": [],
+        "stop": "null-entry"
+      },
+      "stable": {
+        "positions": [
+          1
+        ],
+        "ranges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "rotations": [
+          1
+        ],
+        "stop": "instantiate-boundary"
+      }
+    },
+    "evidence": "original_ARM_instructions_with_stubbed_engine",
+    "native_engine_or_android": false,
+    "original_histories": 12,
+    "paired_load_biases": [
+      0,
+      33554432
+    ],
+    "source_window_sha256": "a39c204a8375222efe3e2496d9da7ee312a8cc7a2ab31fcca06a548e53f80d19",
+    "stock_mutations_are_injected": true
+  },
+  "wrong_window_rejections": 2,
+  "readback_blobs": [
+    "63f29a472fe5d38bfe16b1b811625f118acb39b2",
+    "569eecadb270ede359c1fb22062ce5d89a3315a6"
+  ],
+  "published_source_sha256": [
+    "a879f15d75a481888933bfb60e7a2cdf9f42ed287fce72262b1a4bef800bcd7c",
+    "1c08c43551b2739db82f1afd5021afa10ab5cd176cfd2c879cbd38787bc26c4d"
+  ],
+  "schema": "cf-ffa-initial-marker-ordinal-and-pose-v1",
+  "source_revision": "3db3c2ef740cf7be53917ca100638003c8b1097b",
+  "approval": "host research only; no policy adapter or Android delivery",
+  "vendor_bytes_exported": false
+}
