@@ -1,0 +1,3 @@
+# Independent narrow repair-candidate QA
+
+Evaluate source-only f3e94fe team result/spawn predicate and separately proposed FFA marker range and pointer input correction. Existing original build and prior held candidates are distinct. Reproduce authored-only recipe/manifest and independently audit output/negative control coverage where practical without original binaries, raw assets, APK, device/ADB or hooks. Check supported scope, lifetime/sequence, unchanged behavior in nonmatching modes, count/empty/single cases and owner-specific boundaries. Distinguish source-only experimental admission from phone-ready proof. No main edits, code changes or candidate authoring in this branch; QA artifacts only, exact readback.

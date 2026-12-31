@@ -1,3 +1,6 @@
+# Source-only independent QA branch
+Use TECHNICAL_PLAN.md; no gameplay code, original assets, patch creation, APK or Android. Existing scoped evidence instructions apply.
+
 # CrossFire Mobile Offline — main branch entry point
 
 `main` is the protected documentation backup, return point, and clean branch source. Documentation and knowledge-system updates may be pushed here. Implementation code, working copies, technical plans, APK patchers, native modifications, and generated gameplay artifacts must not be pushed to `main`.
