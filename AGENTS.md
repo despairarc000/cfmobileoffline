@@ -1,21 +1,7 @@
-# CrossFire Mobile Offline — main branch entry point
+# Phase 4 movement feedback
 
-`main` is the protected documentation backup, return point, and clean branch source. Documentation and knowledge-system updates may be pushed here. Implementation code, working copies, technical plans, APK patchers, native modifications, and generated gameplay artifacts must not be pushed to `main`.
+Codex owns `work/phase4-movement-feedback-2026-12-31`. This experiment checks what happens after the adaptive controller selects a destination. It starts at [documentation main](https://github.com/despairarc000/cfmobileoffline/tree/8904f6fda68f2651044ae0222c2c90304c18b8d6). Follow the shared idea, knowledge routes and motion evidence first, then review the interface, record the plan and test the smallest candidate against the pinned control.
 
-A new AI or technical approach should branch from `main`. Every new approach starts with the shared documentation/knowledge system, an empty `TECHNICAL_PLAN.md`, and an empty `implementation/` directory. The approach branch then owns its plan and working copies without changing the backup point.
+The inherited knowledge, diary, original evidence, previous implementation branches and their verification results stay unchanged. Only this branch's instructions, plan and authored working sources, fixtures and result notes under `implementation/` are editable. The test environment is an original headless navigation and collision course. Godot measurements describe this course alone. Real Unity movement, command origin, cancellation, readiness and Android behavior require independent evidence.
 
-The current Codex approach lives on `version3/implementation3`. Other agents may create separate branches from `main` for independent designs. Do not assume Version 3’s plan or implementation is the only possible architecture.
-
-Read `IDEA_PLAN.md`, `knowledge-system/README.md`, `knowledge-system/icm/ROUTES.json`, and the relevant scoped `AGENTS.md` before editing. Keep evidence labels, provenance, hashes, and uncertainty explicit. Never push APKs, keystores, credentials, Unity bundles, or modified vendor payloads to `main`.
-
-## Instructions for a new AI or new approach
-
-This is a clean branch for documentation, shared project knowledge, and safe return. If you are new to the repository, do not assume that an existing branch’s architecture is authoritative. Read the project vision and knowledge-system routing first.
-
-If you are instructed to create a branch for a new AI or technical approach, branch from the current `main` tip. Preserve the inherited documentation, leave `TECHNICAL_PLAN.md` empty until your own review supports a design, and keep `implementation/` absent or empty at the beginning. Do not copy Version 3 implementation assumptions into the new branch automatically.
-
-Immediately after branching, update the **new branch’s root `AGENTS.md`**. Its root instructions must state the branch name and purpose, identify the AI or approach owner, describe the review-to-plan-to-implementation workflow, define which files are immutable evidence and which are editable working copies, and state what may and may not be pushed to that branch. Add scoped `AGENTS.md` files only for significant directories that actually exist.
-
-The new branch’s first work should be review, reverse engineering, research, and study. The branch owner then authors or revises `TECHNICAL_PLAN.md`. Only after the plan is supported or explicitly locked may the branch create `implementation/` and copy original files into it. Record hashes, provenance, expected behavior, rollback, and test status for every implementation change.
-
-Never rewrite `main`’s role to accommodate a branch-specific implementation. If a branch is abandoned, `main` remains the clean place from which to start again.
+Publish source, tests and compact findings only. Keep engine caches, executables, device data, game assets, APKs and signing material out of Git. No original-game changes. Link verified findings from main without merging the implementation.
