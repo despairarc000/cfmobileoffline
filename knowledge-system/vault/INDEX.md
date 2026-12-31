@@ -7,6 +7,11 @@ All findings are evidence-only. Labels: `confirmed-static`, `confirmed-runtime`,
 ## Original in-game AI deep audit
 
 - [Original in-game AI deep audit (start here)](ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md) — issue map, new host findings, verified boundaries and follow-up evidence.
+- [State ownership and verification contracts (follow-up)](ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md) — decision, scheduler, mode and visual evidence; what next observation actually resolves.
+- [Who owns a team bot’s state?](TEAM_STATE_OWNERSHIP_2026-12-31.md) maps original GRais field readers and writers and shows which distinct decisions produce identical snapshots. [Machine receipt](../evidence/manifests/TEAM_STATE_OWNERSHIP_2026-12-31.json) · [reproduction](../evidence/diagnostics/TEAM_STATE_OWNERSHIP_PROJECTION_2026-12-31.md).
+- [Team actor life and scheduler ownership](TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md) — two same-name callbacks, two same-name timers, five owners, and what actually stops each.
+- [Cross-mode ownership: what observations discriminate?](CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.md) — tested ambiguity of flags and names; mode-specific lifecycle and visual QA criteria.
+- [Do the published bot model records bind a rendered streak?](ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.md)
 - [Team scheduling and wait ownership](TEAM_DECISION_CALLBACK_2026-12-31.md)
 - [Team navigation/motor order](TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md)
 - [Non-team AI decision audit](ORIGINAL_NON_TEAM_AI_DECISIONS_2026-12-31.md)

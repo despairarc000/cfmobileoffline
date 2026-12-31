@@ -9,6 +9,54 @@
   ],
   "routes": [
     {
+      "topic": "original gameplay state ownership verification contracts mode manager lifecycle identity observation discriminators callback requests final snapshots visible animation movement effect binding six open issues",
+      "files": [
+        "knowledge-system/vault/ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md",
+        "knowledge-system/vault/TEAM_STATE_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/vault/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/vault/CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "team bot state ownership matrix GRais direct field readers writers decision motor animation wait flags snapshot aliasing and ordered event receipts",
+      "files": [
+        "knowledge-system/vault/TEAM_STATE_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/evidence/manifests/TEAM_STATE_OWNERSHIP_2026-12-31.json",
+        "knowledge-system/evidence/diagnostics/TEAM_STATE_OWNERSHIP_PROJECTION_2026-12-31.md",
+        "knowledge-system/vault/TEAM_NAVIGATION_MOTOR_ORDER_2026-12-31.md",
+        "knowledge-system/vault/TEAM_DECISION_CALLBACK_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "team bot life authority owner spawn binding initial readiness coroutine cancellation gameobject disabled behaviour disabled s1 AIHP GRais Updates fdis invoke manager death replacement identity versus teardown",
+      "files": [
+        "knowledge-system/vault/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md",
+        "knowledge-system/evidence/manifests/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.json",
+        "knowledge-system/evidence/diagnostics/TEAM_LIFETIME_SCHEDULER_CENSUS_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_BOT_LIFETIME_DEEP_AUDIT_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "cross-mode actor ownership which match rule lifetimes actor and scene identity testable visibility ordinary TDM elimination FFA melee ambiguity callback validation",
+      "files": [
+        "knowledge-system/vault/CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.md",
+        "knowledge-system/evidence/manifests/CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_MATCH_LIFECYCLE_ATLAS_2026-12-31.md",
+        "knowledge-system/vault/ORIGINAL_CONTROLLER_MECHANICS_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "original bot missing bullet streak visual flash attachment pose prefab owner iteme renderer particle trails same-name hand bone first pulse repeated pulse evidence next test",
+      "files": [
+        "knowledge-system/vault/ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.md",
+        "knowledge-system/evidence/manifests/ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.json",
+        "knowledge-system/vault/ORIGINAL_BOT_VISUAL_EVENT_AUDIT_2026-12-31.md"
+      ]
+    },
+    {
       "topic": "original game AI deeper analysis poor AI visual inaccuracy missing bullet trails death bug spawn bug player movement multitouch queued original bots decision scheduler motor animation effect actor lifecycle",
       "files": [
         "knowledge-system/vault/ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md",

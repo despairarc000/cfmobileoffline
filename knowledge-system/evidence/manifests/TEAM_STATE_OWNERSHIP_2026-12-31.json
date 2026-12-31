@@ -1,0 +1,1339 @@
+{
+  "schema": "cf.team-state-ownership.v1",
+  "game": "CrossFire Mobile Offline 9.99 owner-native lineage; TD / GRais only",
+  "base": "799caf58c498e0fdf1bf6576d270f7ef77ac6d8f",
+  "plan": "dc87b8dcfd0be5680e9e88ae50f67bdd474224c5",
+  "originalArchive": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "ownerApkSha256": "96bbd6f3f1f1d53a7e4ee6543aa32f302bb22f28ae442edf9375071a50de5209",
+  "nativeSha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+  "nativeGitBlob": "2401fc1c29241fdfddc91938141e3197adf004a2",
+  "recoveredFieldDeclarationGitBlob": "18e35c9841947b2a511c5f5e0bbf88292ed4a53b",
+  "methodScopeColumns": [
+    "name",
+    "startRvaInclusive",
+    "endRvaExclusive",
+    "staticReachableInstructionCandidates",
+    "rangeSha256"
+  ],
+  "methodScope": [
+    [
+      "Start",
+      "0xd17f88",
+      "0xd185fc",
+      372,
+      "8ff3781bdfc78aa27a96e1884db2fc7c6fb26e8e15b1616a0701a5c13ec66da4"
+    ],
+    [
+      "jump",
+      "0xd185fc",
+      "0xd187b0",
+      100,
+      "96c74a72fba06327bd991e458c0a2cba6187663ef8185443fc3f9bdfcc82b504"
+    ],
+    [
+      "Updates",
+      "0xd187b0",
+      "0xd18a84",
+      156,
+      "434f6f1de6e6168e2b5f30de73acaa0dff8134b6ab771ec40b9a2626a08d14e9"
+    ],
+    [
+      "lus",
+      "0xd18a84",
+      "0xd18f38",
+      283,
+      "25e666c3799d103fc1617526a21230395c5eb04495688e0f077ca0da3d41a644"
+    ],
+    [
+      "fds",
+      "0xd18f38",
+      "0xd18f94",
+      23,
+      "6d3800868d75f02606abd11c593432dce1d5bc964091292d5b7eb65e596f9765"
+    ],
+    [
+      "qin",
+      "0xd18f94",
+      "0xd18fd0",
+      15,
+      "4f5fdd18dd730cff9f4852dd841f0cff172bfdece59eeb627f22dd184996784b"
+    ],
+    [
+      "s1",
+      "0xcf8274",
+      "0xcf8360",
+      56,
+      "7228e42dff525e300a77a727684317289c99d1db79cc3b619036d7d8bf8a7903"
+    ]
+  ],
+  "rangeScope": "bounded static original ARM32 disassembly with direct-immediate actor-base accesses, not original executions, whole writer completeness, or game source reconstruction. Reads through aliases/calls/references are not counted; externally identified owners reported in Markdown.",
+  "uniqueSites": 83,
+  "reads": 52,
+  "writes": 31,
+  "metadataFields": 34,
+  "fieldsWithADirectReadOrWrite": 26,
+  "actorFields": [
+    {
+      "name": "gam",
+      "type": "NavMeshAgent",
+      "offset": 12,
+      "reads": [
+        "jump@0xd18648",
+        "jump@0xd1866c",
+        "Updates@0xd188b8",
+        "Updates@0xd188d8",
+        "Updates@0xd18940",
+        "lus@0xd18c88"
+      ],
+      "writes": [
+        "Start@0xd18564"
+      ]
+    },
+    {
+      "name": "isjump",
+      "type": "bool",
+      "offset": 16,
+      "reads": [
+        "lus@0xd18c14"
+      ],
+      "writes": [
+        "jump@0xd18784"
+      ]
+    },
+    {
+      "name": "player",
+      "type": "GameObject",
+      "offset": 20,
+      "reads": [],
+      "writes": [
+        "Start@0xd1852c"
+      ]
+    },
+    {
+      "name": "ss",
+      "type": "Animator",
+      "offset": 24,
+      "reads": [
+        "jump@0xd18690",
+        "jump@0xd186f4",
+        "jump@0xd18720",
+        "jump@0xd18758",
+        "lus@0xd18c20",
+        "lus@0xd18e6c"
+      ],
+      "writes": [
+        "Start@0xd18074"
+      ]
+    },
+    {
+      "name": "Roadpoint",
+      "type": "GameObject[]",
+      "offset": 28,
+      "reads": [
+        "lus@0xd18af8",
+        "lus@0xd18b34",
+        "lus@0xd18d74",
+        "lus@0xd18d94",
+        "lus@0xd18e10"
+      ],
+      "writes": [
+        "Start@0xd1853c"
+      ]
+    },
+    {
+      "name": "DI",
+      "type": "GameObject[]",
+      "offset": 32,
+      "reads": [],
+      "writes": [
+        "Start@0xd1854c"
+      ]
+    },
+    {
+      "name": "stag",
+      "type": "string",
+      "offset": 36,
+      "reads": [
+        "Start@0xd18538"
+      ],
+      "writes": []
+    },
+    {
+      "name": "HP",
+      "type": "float",
+      "offset": 40,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "name": "type",
+      "type": "int",
+      "offset": 44,
+      "reads": [
+        "Updates@0xd188fc"
+      ],
+      "writes": [
+        "Updates@0xd18a50",
+        "lus@0xd18ee8"
+      ]
+    },
+    {
+      "name": "ove",
+      "type": "bool",
+      "offset": 48,
+      "reads": [
+        "lus@0xd18ae0"
+      ],
+      "writes": [
+        "lus@0xd18af0",
+        "qin@0xd18fa4",
+        "s1@0xcf8348"
+      ]
+    },
+    {
+      "name": "speed",
+      "type": "float",
+      "offset": 52,
+      "reads": [
+        "Updates@0xd188dc"
+      ],
+      "writes": [
+        "jump@0xd186a0",
+        "jump@0xd18704",
+        "jump@0xd18728",
+        "lus@0xd18c30",
+        "lus@0xd18d2c",
+        "fds@0xd18f8c"
+      ]
+    },
+    {
+      "name": "sui",
+      "type": "float",
+      "offset": 56,
+      "reads": [
+        "s1@0xcf82e0"
+      ],
+      "writes": [
+        "lus@0xd18b38"
+      ]
+    },
+    {
+      "name": "mus",
+      "type": "GameObject",
+      "offset": 60,
+      "reads": [
+        "lus@0xd18ba0",
+        "lus@0xd18c84",
+        "lus@0xd18d9c"
+      ],
+      "writes": [
+        "lus@0xd18b68"
+      ]
+    },
+    {
+      "name": "ingss",
+      "type": "bool",
+      "offset": 64,
+      "reads": [
+        "lus@0xd18e98"
+      ],
+      "writes": [
+        "lus@0xd18afc",
+        "lus@0xd18eac",
+        "qin@0xd18fac"
+      ]
+    },
+    {
+      "name": "kes",
+      "type": "bool",
+      "offset": 65,
+      "reads": [
+        "Updates@0xd189e8",
+        "lus@0xd18d64"
+      ],
+      "writes": [
+        "lus@0xd18afc",
+        "lus@0xd18e0c",
+        "qin@0xd18fac"
+      ]
+    },
+    {
+      "name": "zhu",
+      "type": "GameObject",
+      "offset": 68,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "name": "cess",
+      "type": "cess",
+      "offset": 72,
+      "reads": [
+        "qin@0xd18f9c",
+        "s1@0xcf8320"
+      ],
+      "writes": [
+        "Start@0xd184e4"
+      ]
+    },
+    {
+      "name": "fdis",
+      "type": "fdis",
+      "offset": 76,
+      "reads": [
+        "Updates@0xd18918",
+        "Updates@0xd18970",
+        "Updates@0xd189cc",
+        "Updates@0xd18a30",
+        "lus@0xd18cf8",
+        "lus@0xd18d10",
+        "lus@0xd18d24",
+        "lus@0xd18d48",
+        "lus@0xd18ea4",
+        "lus@0xd18ec8"
+      ],
+      "writes": [
+        "Start@0xd184fc"
+      ]
+    },
+    {
+      "name": "AIHP",
+      "type": "AIHP",
+      "offset": 80,
+      "reads": [
+        "Updates@0xd18894"
+      ],
+      "writes": [
+        "Start@0xd184cc"
+      ]
+    },
+    {
+      "name": "fus",
+      "type": "bool",
+      "offset": 84,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "name": "ites",
+      "type": "int",
+      "offset": 88,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "name": "clone",
+      "type": "GameObject",
+      "offset": 92,
+      "reads": [
+        "Start@0xd1847c"
+      ],
+      "writes": []
+    },
+    {
+      "name": "shou",
+      "type": "GameObject",
+      "offset": 96,
+      "reads": [
+        "Start@0xd18298",
+        "Start@0xd182e4",
+        "Start@0xd183bc"
+      ],
+      "writes": []
+    },
+    {
+      "name": "amme",
+      "type": "int",
+      "offset": 100,
+      "reads": [],
+      "writes": [
+        "Start@0xd18488"
+      ]
+    },
+    {
+      "name": "dehp",
+      "type": "float",
+      "offset": 104,
+      "reads": [],
+      "writes": [
+        "Start@0xd184b4"
+      ]
+    },
+    {
+      "name": "ammee",
+      "type": "bool",
+      "offset": 108,
+      "reads": [],
+      "writes": [
+        "Start@0xd180c4"
+      ]
+    },
+    {
+      "name": "se",
+      "type": "bool",
+      "offset": 109,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "name": "ssee",
+      "type": "GameObject",
+      "offset": 112,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "name": "lutag",
+      "type": "string",
+      "offset": 116,
+      "reads": [
+        "Start@0xd18520"
+      ],
+      "writes": []
+    },
+    {
+      "name": "juss",
+      "type": "bool",
+      "offset": 120,
+      "reads": [
+        "lus@0xd18c58"
+      ],
+      "writes": [
+        "lus@0xd18c6c"
+      ]
+    },
+    {
+      "name": "gose",
+      "type": "gose",
+      "offset": 124,
+      "reads": [
+        "Start@0xd181d0",
+        "Start@0xd181fc",
+        "Start@0xd18228"
+      ],
+      "writes": [
+        "Start@0xd180b0"
+      ]
+    },
+    {
+      "name": "nan",
+      "type": "bool",
+      "offset": 128,
+      "reads": [
+        "Start@0xd180b8"
+      ],
+      "writes": []
+    },
+    {
+      "name": "item",
+      "type": "int",
+      "offset": 132,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "name": "id",
+      "type": "int",
+      "offset": 136,
+      "reads": [],
+      "writes": []
+    }
+  ],
+  "siteColumns": [
+    "ownerMethod",
+    "siteRva",
+    "actorByteOffset",
+    "bytes",
+    "kind",
+    "mnemonic"
+  ],
+  "sites": [
+    [
+      "Start",
+      "0xd18074",
+      24,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "Start",
+      "0xd180b0",
+      124,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "Start",
+      "0xd180b8",
+      128,
+      1,
+      "R",
+      "ldrb"
+    ],
+    [
+      "Start",
+      "0xd180c4",
+      108,
+      1,
+      "W",
+      "strb"
+    ],
+    [
+      "Start",
+      "0xd181d0",
+      124,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Start",
+      "0xd181fc",
+      124,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Start",
+      "0xd18228",
+      124,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Start",
+      "0xd18298",
+      96,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Start",
+      "0xd182e4",
+      96,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Start",
+      "0xd183bc",
+      96,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Start",
+      "0xd1847c",
+      92,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Start",
+      "0xd18488",
+      100,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "Start",
+      "0xd184b4",
+      104,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "Start",
+      "0xd184cc",
+      80,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "Start",
+      "0xd184e4",
+      72,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "Start",
+      "0xd184fc",
+      76,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "Start",
+      "0xd18520",
+      116,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Start",
+      "0xd1852c",
+      20,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "Start",
+      "0xd18538",
+      36,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Start",
+      "0xd1853c",
+      28,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "Start",
+      "0xd1854c",
+      32,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "Start",
+      "0xd18564",
+      12,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "jump",
+      "0xd18648",
+      12,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "jump",
+      "0xd1866c",
+      12,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "jump",
+      "0xd18690",
+      24,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "jump",
+      "0xd186a0",
+      52,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "jump",
+      "0xd186f4",
+      24,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "jump",
+      "0xd18704",
+      52,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "jump",
+      "0xd18720",
+      24,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "jump",
+      "0xd18728",
+      52,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "jump",
+      "0xd18758",
+      24,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "jump",
+      "0xd18784",
+      16,
+      1,
+      "W",
+      "strb"
+    ],
+    [
+      "Updates",
+      "0xd18894",
+      80,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Updates",
+      "0xd188b8",
+      12,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Updates",
+      "0xd188d8",
+      12,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Updates",
+      "0xd188dc",
+      52,
+      4,
+      "R",
+      "vldr"
+    ],
+    [
+      "Updates",
+      "0xd188fc",
+      44,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Updates",
+      "0xd18918",
+      76,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Updates",
+      "0xd18940",
+      12,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Updates",
+      "0xd18970",
+      76,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Updates",
+      "0xd189cc",
+      76,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Updates",
+      "0xd189e8",
+      65,
+      1,
+      "R",
+      "ldrb"
+    ],
+    [
+      "Updates",
+      "0xd18a30",
+      76,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "Updates",
+      "0xd18a50",
+      44,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "lus",
+      "0xd18ae0",
+      48,
+      1,
+      "R",
+      "ldrb"
+    ],
+    [
+      "lus",
+      "0xd18af0",
+      48,
+      1,
+      "W",
+      "strb"
+    ],
+    [
+      "lus",
+      "0xd18af8",
+      28,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18afc",
+      64,
+      2,
+      "W",
+      "strh"
+    ],
+    [
+      "lus",
+      "0xd18b34",
+      28,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18b38",
+      56,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "lus",
+      "0xd18b68",
+      60,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "lus",
+      "0xd18ba0",
+      60,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18c14",
+      16,
+      1,
+      "R",
+      "ldrb"
+    ],
+    [
+      "lus",
+      "0xd18c20",
+      24,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18c30",
+      52,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "lus",
+      "0xd18c58",
+      120,
+      1,
+      "R",
+      "ldrb"
+    ],
+    [
+      "lus",
+      "0xd18c6c",
+      120,
+      1,
+      "W",
+      "strb"
+    ],
+    [
+      "lus",
+      "0xd18c84",
+      60,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18c88",
+      12,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18cf8",
+      76,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18d10",
+      76,
+      4,
+      "R",
+      "ldreq"
+    ],
+    [
+      "lus",
+      "0xd18d24",
+      76,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18d2c",
+      52,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "lus",
+      "0xd18d48",
+      76,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18d64",
+      65,
+      1,
+      "R",
+      "ldrb"
+    ],
+    [
+      "lus",
+      "0xd18d74",
+      28,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18d94",
+      28,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18d9c",
+      60,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18e0c",
+      65,
+      1,
+      "W",
+      "strbne"
+    ],
+    [
+      "lus",
+      "0xd18e10",
+      28,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18e6c",
+      24,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18e98",
+      64,
+      1,
+      "R",
+      "ldrb"
+    ],
+    [
+      "lus",
+      "0xd18ea4",
+      76,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18eac",
+      64,
+      1,
+      "W",
+      "strb"
+    ],
+    [
+      "lus",
+      "0xd18ec8",
+      76,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "lus",
+      "0xd18ee8",
+      44,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "fds",
+      "0xd18f8c",
+      52,
+      4,
+      "W",
+      "str"
+    ],
+    [
+      "qin",
+      "0xd18f9c",
+      72,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "qin",
+      "0xd18fa4",
+      48,
+      1,
+      "W",
+      "strb"
+    ],
+    [
+      "qin",
+      "0xd18fac",
+      64,
+      2,
+      "W",
+      "strh"
+    ],
+    [
+      "s1",
+      "0xcf82e0",
+      56,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "s1",
+      "0xcf8320",
+      72,
+      4,
+      "R",
+      "ldr"
+    ],
+    [
+      "s1",
+      "0xcf8348",
+      48,
+      1,
+      "W",
+      "strb"
+    ]
+  ],
+  "packedPairs": [
+    [
+      "lus",
+      "0xd18afc",
+      "ingss",
+      "kes"
+    ],
+    [
+      "qin",
+      "0xd18fac",
+      "ingss",
+      "kes"
+    ]
+  ],
+  "sourceMotorReceipt": {
+    "path": "knowledge-system/evidence/manifests/TEAM_NAVIGATION_MOTOR_RECEIPT_2026-12-31.json",
+    "gitBlob": "54cd7ce28f7645fc32cbe152cbc03f14aec80289",
+    "reader": "results.ordered only; each detailed row once, including legitimate repeats; no imputation from other aggregate tests"
+  },
+  "outcomeFields": [
+    "agentRequest",
+    "stored",
+    "jump",
+    "run",
+    "waiting",
+    "turn",
+    "goal"
+  ],
+  "counts": {
+    "rows": 22,
+    "snapshots": 5,
+    "uniqueEventTraces": 7,
+    "possiblePairs": 231,
+    "equalSnapshotPairs": 48,
+    "ambiguousPairs": 15,
+    "channels": [
+      "coroutine",
+      "destination",
+      "enabled",
+      "jump",
+      "look",
+      "run",
+      "speed"
+    ],
+    "minimalPresenceSets": [
+      [
+        "coroutine",
+        "destination",
+        "jump"
+      ],
+      [
+        "coroutine",
+        "enabled",
+        "jump"
+      ],
+      [
+        "coroutine",
+        "jump",
+        "run"
+      ],
+      [
+        "coroutine",
+        "jump",
+        "speed"
+      ]
+    ],
+    "minCount": 3
+  },
+  "projectionSensitivity": [
+    {
+      "name": "fields",
+      "distinct": 5,
+      "equal": 48,
+      "ambiguous": 15,
+      "minPresenceChannels": 3,
+      "minimalSets": [
+        [
+          "coroutine",
+          "destination",
+          "jump"
+        ],
+        [
+          "coroutine",
+          "enabled",
+          "jump"
+        ],
+        [
+          "coroutine",
+          "jump",
+          "run"
+        ],
+        [
+          "coroutine",
+          "jump",
+          "speed"
+        ]
+      ]
+    },
+    {
+      "name": "fields + frame%5",
+      "distinct": 6,
+      "equal": 46,
+      "ambiguous": 13,
+      "minPresenceChannels": 2,
+      "minimalSets": [
+        [
+          "coroutine",
+          "jump"
+        ]
+      ]
+    },
+    {
+      "name": "only waiting/turn/goal",
+      "distinct": 2,
+      "equal": 111,
+      "ambiguous": 78,
+      "minPresenceChannels": null,
+      "minimalSets": []
+    },
+    {
+      "name": "only stored speed and visual flags",
+      "distinct": 3,
+      "equal": 74,
+      "ambiguous": 39,
+      "minPresenceChannels": null,
+      "minimalSets": []
+    },
+    {
+      "name": "only last agent speed",
+      "distinct": 3,
+      "equal": 94,
+      "ambiguous": 59,
+      "minPresenceChannels": 3,
+      "minimalSets": [
+        [
+          "coroutine",
+          "destination",
+          "jump"
+        ]
+      ]
+    },
+    {
+      "name": "only final run",
+      "distinct": 2,
+      "equal": 119,
+      "ambiguous": 84,
+      "minPresenceChannels": null,
+      "minimalSets": []
+    }
+  ],
+  "ambiguousPairs": [
+    [
+      "near:0",
+      "near:1"
+    ],
+    [
+      "near:0",
+      "near:2"
+    ],
+    [
+      "near:0",
+      "near:3"
+    ],
+    [
+      "near:0",
+      "near:4"
+    ],
+    [
+      "near:0",
+      "leave_near:2"
+    ],
+    [
+      "near:0",
+      "leave_near:4"
+    ],
+    [
+      "near:1",
+      "leave_near:0"
+    ],
+    [
+      "near:2",
+      "leave_near:0"
+    ],
+    [
+      "near:3",
+      "leave_near:0"
+    ],
+    [
+      "near:4",
+      "leave_near:0"
+    ],
+    [
+      "reenable:0",
+      "skip:0"
+    ],
+    [
+      "reenable:0",
+      "skip:1"
+    ],
+    [
+      "skip:0",
+      "skip:1"
+    ],
+    [
+      "leave_near:0",
+      "leave_near:2"
+    ],
+    [
+      "leave_near:0",
+      "leave_near:4"
+    ]
+  ],
+  "limitations": [
+    "not input sampling or frame stability measurement",
+    "not a new original host execution",
+    "not a device test or proof of live occurrence",
+    "no estimator of frequency or exhaustive set of possible histories; pairs not independent",
+    "post-state run/jump names refer to Animator parameter memory in the fixture; agentRequest is last submitted value not velocity",
+    "no global optimum or real-world telemetry sufficiency inference",
+    "no primary APK or proprietary raw bytes exported"
+  ],
+  "gameplayChanges": false,
+  "actualDeviceTest": false
+}

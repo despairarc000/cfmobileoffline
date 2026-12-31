@@ -1,0 +1,315 @@
+{
+  "field_counts": {
+    "active": 10,
+    "enabled": 14
+  },
+  "grd_explicitly_disabled_by": [],
+  "grd_explicitly_enabled_by": [
+    8
+  ],
+  "modes": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "ordinary_active_only": {
+    "not_separated": [
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "separated": 0,
+    "total_pairs": 6
+  },
+  "prefabs": {
+    "cross_family_name_entries": 54,
+    "cross_family_roots": 0,
+    "distinct_names": 37,
+    "distinct_roots": 71,
+    "enabled_component_class_sets": [
+      {
+        "classes": [
+          "AIHP",
+          "GRais",
+          "cess",
+          "fdis",
+          "pnst"
+        ],
+        "owners": [
+          "TD"
+        ]
+      },
+      {
+        "classes": [
+          "AIHPs",
+          "dai"
+        ],
+        "owners": [
+          "dz"
+        ]
+      },
+      {
+        "classes": [
+          "enemys_gr",
+          "grAI",
+          "grsethp",
+          "jiaodu"
+        ],
+        "owners": [
+          "GR"
+        ]
+      }
+    ],
+    "entries": 71,
+    "names_by_number_of_families": {
+      "1": 17,
+      "2": 6,
+      "3": 14
+    },
+    "owners": {
+      "GR": {
+        "cross_family_name": 20,
+        "entries": 24
+      },
+      "TD": {
+        "cross_family_name": 14,
+        "entries": 20
+      },
+      "dz": {
+        "cross_family_name": 20,
+        "entries": 27
+      }
+    }
+  },
+  "projections": {
+    "active_only": {
+      "not_separated": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "separated": 30,
+      "total_pairs": 36
+    },
+    "all": {
+      "not_separated": [
+        [
+          1,
+          7
+        ]
+      ],
+      "separated": 35,
+      "total_pairs": 36
+    },
+    "enabled_only": {
+      "not_separated": [
+        [
+          1,
+          7
+        ]
+      ],
+      "separated": 35,
+      "total_pairs": 36
+    },
+    "three_managers": {
+      "not_separated": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "separated": 20,
+      "total_pairs": 36
+    },
+    "three_managers_and_tdhps": {
+      "not_separated": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "separated": 25,
+      "total_pairs": 36
+    }
+  },
+  "records": 186,
+  "schema": "cf-cross-mode-static-observation-oracles-v1",
+  "td_ordered_lengths": [
+    20,
+    20
+  ],
+  "td_ordered_requests_equal_after_omitting_site": true,
+  "wiring_git_blob": "44ff816eb108e752af52276a6c40cabf61634287",
+  "baseline_main": "799caf58c498e0fdf1bf6576d270f7ef77ac6d8f",
+  "source_wiring_commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+  "checker_and_tests_commit": "ac385dab1231214a8147c2c7095f274b7083631f",
+  "checks": [
+    "all_pairs_vs_typed_requests",
+    "four_ordinary_prefixes_have_no_conflicting_active_request",
+    "team_requests_identical_in_order",
+    "partial_fields_do_not_default_false",
+    "missing_false_on_ffa_gate",
+    "actor_label_ambiguity_by_family",
+    "root_disjoint_but_shared_names",
+    "class_signature_positive_control",
+    "opposite_team_enable_request_visible_to_type_aware_projection",
+    "order_not_confused_with_last_value",
+    "same_root_new_label_does_not_reassign_family"
+  ],
+  "wrong_source_rejected": true,
+  "source": "existing authored selector and template registry records only",
+  "limitations": [
+    "Compared recorded setter requests, not engine enable state or screen pixels.",
+    "Partial keys unknown unless written by both compared prefixes.",
+    "Actor registry roots and scripts are templates, not live identities.",
+    "Actual runtime selection, coroutine delivery, lifetime and presentation unverified here."
+  ]
+}

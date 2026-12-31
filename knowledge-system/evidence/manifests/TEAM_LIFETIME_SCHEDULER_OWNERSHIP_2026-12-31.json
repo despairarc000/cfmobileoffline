@@ -1,0 +1,250 @@
+{
+  "schema": "cf-team-life-scheduler-crosswalk-v1",
+  "scope": "static, derived original game metadata; version-matched general engine API references; no new ARM replay, Android runtime, patch, or original payloads",
+  "source": {
+    "repository": "despairarc000/cfmobileoffline",
+    "baseline": "799caf58c498e0fdf1bf6576d270f7ef77ac6d8f",
+    "catalog_commit": "b2a9ec05f39d16f4ea6fda860dd0896f5d737c8f",
+    "catalog_path": "knowledge-system/vault/OFFLINE_AI_FUNCTION_CATALOG.json",
+    "catalog_git_blob": "067514266643ce88bd1957ca2c3a7a871f59f6b7"
+  },
+  "census": {
+    "scope": "derived metadata and filtered named direct edges; not runtime",
+    "native_sha256": "ed5b510562d576b4607790a5d8741920c3c08a256efb223d95ac045c3455408e",
+    "metadata_sha256": "cfc2b0debd688f23ff5731039808c17bce6462f725314caa823724136e4d6c36",
+    "owner_declarations": {
+      "AIHP": {
+        "method_count": 7,
+        "declarations_matching_teardown": [],
+        "declared_fields_of_coroutine_handle_type": []
+      },
+      "GRais": {
+        "method_count": 16,
+        "declarations_matching_teardown": [],
+        "declared_fields_of_coroutine_handle_type": []
+      },
+      "TD": {
+        "method_count": 18,
+        "declarations_matching_teardown": [],
+        "declared_fields_of_coroutine_handle_type": []
+      },
+      "cess": {
+        "method_count": 5,
+        "declarations_matching_teardown": [],
+        "declared_fields_of_coroutine_handle_type": []
+      },
+      "fdis": {
+        "method_count": 5,
+        "declarations_matching_teardown": [],
+        "declared_fields_of_coroutine_handle_type": []
+      }
+    },
+    "scheduler_registration_sites": [
+      {
+        "owner": "AIHP",
+        "method": "Update",
+        "site": "0x77dfec",
+        "operation": "StartCoroutine(string)",
+        "method_scope_literal_candidates": [
+          "s1"
+        ]
+      },
+      {
+        "owner": "GRais",
+        "method": "Start",
+        "site": "0xd18588",
+        "operation": "InvokeRepeating",
+        "method_scope_literal_candidates": [
+          "Updates"
+        ]
+      },
+      {
+        "owner": "GRais",
+        "method": "goji1",
+        "site": "0xd1906c",
+        "operation": "StartCoroutine(string)",
+        "method_scope_literal_candidates": [
+          "kii1",
+          "kii2",
+          "rell"
+        ]
+      },
+      {
+        "owner": "GRais",
+        "method": "goji1",
+        "site": "0xd19188",
+        "operation": "StartCoroutine(string)",
+        "method_scope_literal_candidates": [
+          "kii1",
+          "kii2",
+          "rell"
+        ]
+      },
+      {
+        "owner": "GRais",
+        "method": "lus",
+        "site": "0xd18c80",
+        "operation": "StartCoroutine(string)",
+        "method_scope_literal_candidates": [
+          "jus",
+          "s1"
+        ]
+      },
+      {
+        "owner": "GRais",
+        "method": "lus",
+        "site": "0xd18f00",
+        "operation": "StartCoroutine(string)",
+        "method_scope_literal_candidates": [
+          "jus",
+          "s1"
+        ]
+      },
+      {
+        "owner": "TD",
+        "method": "jiesd",
+        "site": "0x4faa40",
+        "operation": "StartCoroutine(string)",
+        "method_scope_literal_candidates": [
+          "bujiss"
+        ]
+      },
+      {
+        "owner": "TD",
+        "method": "jies",
+        "site": "0x4fad70",
+        "operation": "StartCoroutine(string)",
+        "method_scope_literal_candidates": [
+          "bujis"
+        ]
+      },
+      {
+        "owner": "TD",
+        "method": "chus",
+        "site": "0x4fa1d0",
+        "operation": "StartCoroutine(string)",
+        "method_scope_literal_candidates": [
+          "runse"
+        ]
+      },
+      {
+        "owner": "fdis",
+        "method": "Start",
+        "site": "0x9fd760",
+        "operation": "InvokeRepeating",
+        "method_scope_literal_candidates": [
+          "Updates"
+        ]
+      }
+    ],
+    "iterator_layouts": [
+      {
+        "owner": "AIHP",
+        "name": "s1",
+        "declaration": "AIHP.<s1>d__19",
+        "move_next_rva": "0x59e3b8",
+        "capture_fields": [
+          "private int <ids>5__2; // 0x14"
+        ],
+        "owner_reference": true
+      },
+      {
+        "owner": "GRais",
+        "name": "kii1",
+        "declaration": "GRais.<kii1>d__38",
+        "move_next_rva": "0xcf7aa8",
+        "capture_fields": [],
+        "owner_reference": true
+      },
+      {
+        "owner": "GRais",
+        "name": "kii2",
+        "declaration": "GRais.<kii2>d__39",
+        "move_next_rva": "0xcf7d4c",
+        "capture_fields": [],
+        "owner_reference": true
+      },
+      {
+        "owner": "GRais",
+        "name": "rell",
+        "declaration": "GRais.<rell>d__45",
+        "move_next_rva": "0xcf7ff0",
+        "capture_fields": [],
+        "owner_reference": true
+      },
+      {
+        "owner": "GRais",
+        "name": "s1",
+        "declaration": "GRais.<s1>d__46",
+        "move_next_rva": "0xcf8274",
+        "capture_fields": [],
+        "owner_reference": true
+      },
+      {
+        "owner": "GRais",
+        "name": "jus",
+        "declaration": "GRais.<jus>d__48",
+        "move_next_rva": "0xcf77ec",
+        "capture_fields": [],
+        "owner_reference": true
+      },
+      {
+        "owner": "TD",
+        "name": "runse",
+        "declaration": "TD.<runse>d__54",
+        "move_next_rva": "0xd00200",
+        "capture_fields": [],
+        "owner_reference": true
+      },
+      {
+        "owner": "TD",
+        "name": "bujiss",
+        "declaration": "TD.<bujiss>d__55",
+        "move_next_rva": "0xcffb08",
+        "capture_fields": [],
+        "owner_reference": true
+      },
+      {
+        "owner": "TD",
+        "name": "fua",
+        "declaration": "TD.<fua>d__64",
+        "move_next_rva": "0xcffe08",
+        "capture_fields": [],
+        "owner_reference": true
+      },
+      {
+        "owner": "TD",
+        "name": "bujis",
+        "declaration": "TD.<bujis>d__66",
+        "move_next_rva": "0xcff8c0",
+        "capture_fields": [],
+        "owner_reference": true
+      }
+    ],
+    "cancellation_symbol_present_in_filtered_catalog": false
+  },
+  "static_checks": [
+    "51 catalog declarations across five specified owners",
+    "No OnEnable/OnDisable/OnDestroy declaration or explicitly typed coroutine-handle field in the five records",
+    "Distinct string-coroutine and repeating-invoke registrations",
+    "Updates timer name collides on two different owners",
+    "Same s1 name on two distinct owners with distinct original resume entries",
+    "Ten distinct iterator bodies hold the declaring component reference",
+    "Exactly one of ten iterator layouts captures a further field: retirement roster index",
+    "No cancellation target alias in filtered catalog: absence cannot test app-wide cancellation"
+  ],
+  "mutation_controls_rejected": [
+    "wrong native source",
+    "new actor-captured token cannot silently pass",
+    "missing sibling s1 cannot silently pass",
+    "new cancellation alias invalidates absence premise",
+    "teardown declaration invalidates absence premise",
+    "missing actor timer cannot silently pass"
+  ],
+  "limitations": [
+    "Filtered named direct-edge catalog does not have cancellation aliases: it cannot support an app-wide assertion about absence of cancellation.",
+    "Methods may dispatch by name, inherited implementation, Unity engine or reflection. Cross-references and field layouts cannot establish the actual game object, owner epoch, schedule delivery or current controller.",
+    "Sites list method-scope candidate literals not site-to-literal dataflow. Enumeration of a generated class does not establish its activation.",
+    "All checks above are audits of sanitized metadata and adversarial variants of that metadata only."
+  ]
+}

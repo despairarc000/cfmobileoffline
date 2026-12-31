@@ -260,6 +260,62 @@
       "label": "Original in-game bot AI deep audit and reported issue map",
       "path": "knowledge-system/vault/ORIGINAL_AI_DEEP_AUDIT_2026-12-31.md",
       "evidence": "confirmed-static-and-bounded-original-host-not-android"
+    },
+    {
+      "id": "team_state_ownership_20261231",
+      "kind": "finding",
+      "label": "TDM team state ownership and indistinguishable final snapshots",
+      "path": "knowledge-system/vault/TEAM_STATE_OWNERSHIP_2026-12-31.md",
+      "evidence": "bounded-original-static-and-derived-archived-host-traces-not-android"
+    },
+    {
+      "id": "team_state_projection_20261231",
+      "kind": "experiment",
+      "label": "Team state direct-site ledger and event projection",
+      "path": "knowledge-system/evidence/manifests/TEAM_STATE_OWNERSHIP_2026-12-31.json",
+      "evidence": "static-site-crosswalk-and-recomputed-projection-not-live"
+    },
+    {
+      "id": "team_lifetime_scheduler_ownership_20261231",
+      "kind": "finding",
+      "label": "Separate team actor life, coroutine owner, scheduling family and actual teardown",
+      "path": "knowledge-system/vault/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.md",
+      "evidence": "confirmed-scoped-static-derived-catalog-and-documented-unity-contract-not-android"
+    },
+    {
+      "id": "team_lifetime_scheduler_ownership_20261231_census",
+      "kind": "experiment",
+      "label": "Original-derived team scheduler declaration census and sensitivity controls",
+      "path": "knowledge-system/evidence/manifests/TEAM_LIFETIME_SCHEDULER_OWNERSHIP_2026-12-31.json",
+      "evidence": "metadata-crosscheck-not-an-engine-or-android-run"
+    },
+    {
+      "id": "cross_mode_state_ownership_oracles_20261231",
+      "kind": "finding",
+      "label": "Cross-mode actor identity and match-rule observability",
+      "path": "knowledge-system/vault/CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.md",
+      "evidence": "authored-static-catalog-recomparison-and-fixture-controls-no-android"
+    },
+    {
+      "id": "cross_mode_state_ownership_oracles_20261231_receipt",
+      "kind": "evidence",
+      "label": "Cross-mode selector/actor projection results",
+      "path": "knowledge-system/evidence/manifests/CROSS_MODE_STATE_OWNERSHIP_ORACLES_2026-12-31.json",
+      "evidence": "authored-metadata-only"
+    },
+    {
+      "id": "original_bot_visual_binding_coverage_20261231",
+      "kind": "finding",
+      "label": "Bot visual prefab binding coverage (missing streak and wrong pose)",
+      "path": "knowledge-system/vault/ORIGINAL_BOT_VISUAL_BINDING_COVERAGE_2026-12-31.md",
+      "evidence": "derived-qualified-asset-metadata-not-runtime"
+    },
+    {
+      "id": "original_state_ownership_verification_20261231",
+      "kind": "finding",
+      "label": "Original state ownership and verification contracts (analysis-only continuation)",
+      "path": "knowledge-system/vault/ORIGINAL_STATE_OWNERSHIP_AND_VERIFICATION_CONTRACTS_2026-12-31.md",
+      "evidence": "integrated-bounded-static-derived-archived-findings-without-new-runtime"
     }
   ],
   "edges": [
@@ -692,6 +748,91 @@
       "from": "original_ai_deep_audit_20261231",
       "to": "team_bot_behavior_20261231",
       "relation": "routes-evidence-by-reported-issue"
+    },
+    {
+      "from": "original_ai_deep_audit_20261231",
+      "to": "team_state_ownership_20261231",
+      "relation": "extends-team-state-owner-audit"
+    },
+    {
+      "from": "team_state_ownership_20261231",
+      "to": "team_navigation_motor_order_20261231",
+      "relation": "reanalyzes-ordered-callback-rows"
+    },
+    {
+      "from": "team_state_ownership_20261231",
+      "to": "team_decision_callback_20261231",
+      "relation": "maps-shared-reset-and-wait-ownership"
+    },
+    {
+      "from": "team_state_ownership_20261231",
+      "to": "team_state_projection_20261231",
+      "relation": "supported-by"
+    },
+    {
+      "from": "team_lifetime_scheduler_ownership_20261231",
+      "to": "team_lifetime_scheduler_ownership_20261231_census",
+      "relation": "supported-by"
+    },
+    {
+      "from": "team_lifetime_scheduler_ownership_20261231",
+      "to": "original_match_lifecycle_atlas_20261231",
+      "relation": "refines"
+    },
+    {
+      "from": "team_lifetime_scheduler_ownership_20261231",
+      "to": "team_decision_callback_20261231",
+      "relation": "separates-retirement-from-waypoint-callback"
+    },
+    {
+      "from": "team_lifetime_scheduler_ownership_20261231",
+      "to": "original_retained_lifetime_replay_20261231",
+      "relation": "contrasts-replacement-with-retained-life"
+    },
+    {
+      "from": "cross_mode_state_ownership_oracles_20261231",
+      "to": "cross_mode_state_ownership_oracles_20261231_receipt",
+      "relation": "supported-by-bounded-catalog-check"
+    },
+    {
+      "from": "cross_mode_state_ownership_oracles_20261231",
+      "to": "original_match_lifecycle_atlas_20261231",
+      "relation": "compares-rule-ownership"
+    },
+    {
+      "from": "cross_mode_state_ownership_oracles_20261231",
+      "to": "original_bot_lifetime_deep_audit_20261231",
+      "relation": "distinguishes-lifecycle-oracles"
+    },
+    {
+      "from": "original_bot_visual_binding_coverage_20261231",
+      "to": "original_bot_visual_event_audit_20261231",
+      "relation": "bounds-prefab-binding-of-visual-request"
+    },
+    {
+      "from": "original_ai_deep_audit_20261231",
+      "to": "original_state_ownership_verification_20261231",
+      "relation": "extends-verification-criteria"
+    },
+    {
+      "from": "original_state_ownership_verification_20261231",
+      "to": "team_state_ownership_20261231",
+      "relation": "integrates-scoped-research"
+    },
+    {
+      "from": "original_state_ownership_verification_20261231",
+      "to": "team_lifetime_scheduler_ownership_20261231",
+      "relation": "integrates-scoped-research"
+    },
+    {
+      "from": "original_state_ownership_verification_20261231",
+      "to": "cross_mode_state_ownership_oracles_20261231",
+      "relation": "integrates-scoped-research"
+    },
+    {
+      "from": "original_state_ownership_verification_20261231",
+      "to": "original_bot_visual_binding_coverage_20261231",
+      "relation": "integrates-scoped-research"
     }
   ]
 }
