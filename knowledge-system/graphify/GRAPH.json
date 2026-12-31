@@ -512,6 +512,13 @@
       "label": "44 synthetic lifetime receipt example cases, zero game passes",
       "path": "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_RECEIPT_ORACLE_2026-12-31.json",
       "evidence": "synthetic-receipt-example-only"
+    },
+    {
+      "id": "isolated_spawn_experiment_readiness_20261231",
+      "kind": "document",
+      "label": "Isolated FFA/TDM source and owner-local trial readiness",
+      "path": "knowledge-system/vault/ISOLATED_SPAWN_EXPERIMENT_READINESS_2026-12-31.md",
+      "evidence": "source/host-provenance and preflight review; no trial"
     }
   ],
   "edges": [
@@ -1364,6 +1371,21 @@
       "from": "common_observation_receipt_envelope_20261231",
       "to": "character_lifetime_observation_receipt_20261231",
       "relation": "routes-scoped-evidence-contract"
+    },
+    {
+      "from": "isolated_spawn_experiment_readiness_20261231",
+      "to": "original_repair_design_review_release_gates_20261231",
+      "relation": "retains-release-hold"
+    },
+    {
+      "from": "isolated_spawn_experiment_readiness_20261231",
+      "to": "repair_acceptance_authority_addendum_20261231",
+      "relation": "requires-evidence-authority"
+    },
+    {
+      "from": "isolated_spawn_experiment_readiness_20261231",
+      "to": "local_packaging_control_20261231",
+      "relation": "requires-verified-fallback"
     }
   ]
 }

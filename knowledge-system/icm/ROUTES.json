@@ -9,6 +9,15 @@
   ],
   "routes": [
     {
+      "topic": "isolated FFA marker selection and TDM post-result spawn experimental readiness; exact source QA, normal baseline, owner-local signing, scoped trial and rollback; multitouch remains held",
+      "files": [
+        "knowledge-system/vault/ISOLATED_SPAWN_EXPERIMENT_READINESS_2026-12-31.md",
+        "knowledge-system/vault/REPAIR_ACCEPTANCE_DECISIONS_2026-12-31.md",
+        "knowledge-system/vault/LOCAL_PACKAGING_CONTROL_2026-12-31.md",
+        "knowledge-system/vault/TERMUX_APK_UPDATE_WORKFLOW.md"
+      ]
+    },
+    {
       "topic": "common observation receipt envelope six issues evidence privacy minimal owner card team motion lifetime player touch visual metadata static selected renderer cross-lane acceptance test source authority unknown no-go",
       "files": [
         "knowledge-system/vault/COMMON_OBSERVATION_RECEIPT_ENVELOPE_2026-12-31.md",
