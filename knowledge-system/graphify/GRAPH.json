@@ -512,6 +512,13 @@
       "label": "44 synthetic lifetime receipt example cases, zero game passes",
       "path": "knowledge-system/evidence/manifests/CHARACTER_LIFETIME_RECEIPT_ORACLE_2026-12-31.json",
       "evidence": "synthetic-receipt-example-only"
+    },
+    {
+      "id": "player_touch_minimal_repair_admission_20261231",
+      "kind": "finding",
+      "label": "Minimal player input repair HOLD: actual pressed-only comparison",
+      "path": "knowledge-system/vault/PLAYER_TOUCH_MINIMAL_REPAIR_ADMISSION_2026-12-31.md",
+      "evidence": "original bounded host plus scoped static; actual UI binding/termination unverified"
     }
   ],
   "edges": [
@@ -1364,6 +1371,16 @@
       "from": "common_observation_receipt_envelope_20261231",
       "to": "character_lifetime_observation_receipt_20261231",
       "relation": "routes-scoped-evidence-contract"
+    },
+    {
+      "from": "player_touch_minimal_repair_admission_20261231",
+      "to": "player_pointer_native_admission_20261231",
+      "relation": "constrains-repair-admission"
+    },
+    {
+      "from": "player_touch_minimal_repair_admission_20261231",
+      "to": "player_touch_observation_receipt_20261231",
+      "relation": "constrains-repair-admission"
     }
   ]
 }
