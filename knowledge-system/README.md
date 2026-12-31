@@ -1,6 +1,6 @@
 # CrossFire Mobile Offline knowledge system
 
-Start at [current project state](../CURRENT_STATE.md), [advanced bot lineage](vault/ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md), [latest gameplay development checkpoint](vault/GAMEPLAY_DEVELOPMENT_WAVE_2_2026-12-31.md), or the [branch catalog](vault/BRANCH_CATALOG_2026-12-31.md).
+Start at [current project state](../CURRENT_STATE.md), [advanced bot lineage](vault/ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md), [latest gameplay development checkpoint](vault/GAMEPLAY_DEVELOPMENT_WAVE_3_2026-12-31.md), or the [branch catalog](vault/BRANCH_CATALOG_2026-12-31.md).
 
 `main` is the documentation-only backup and return point. It holds the shared vision, curated evidence conventions, research navigation, and knowledge-system records. It does not hold an implementation plan or implementation files.
 

@@ -645,6 +645,13 @@
       "label": "Gameplay development wave 2 — local QA, selected diagnostics, scoped host verification",
       "path": "knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_2_2026-12-31.md",
       "evidence": "repository-source-pins-and-synthetic-or-bounded-original-host-not-Android"
+    },
+    {
+      "id": "gameplay_dev_wave3_20261231",
+      "kind": "index",
+      "label": "Gameplay development wave 3 — scoped package source, unwind NO-GO, receipt QA",
+      "path": "knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_3_2026-12-31.md",
+      "evidence": "pinned-source-and-bounded-host-evidence-not-device"
     }
   ],
   "edges": [
@@ -1741,6 +1748,46 @@
     {
       "from": "gameplay_dev_wave2_20261231",
       "to": "isolated_local_delivery_admission_20261231",
+      "relation": "qualifies-with-new-lane-evidence"
+    },
+    {
+      "from": "cf_current_state_20261231",
+      "to": "gameplay_dev_wave3_20261231",
+      "relation": "routes-latest-development"
+    },
+    {
+      "from": "gameplay_dev_wave3_20261231",
+      "to": "gameplay_dev_wave2_20261231",
+      "relation": "continues"
+    },
+    {
+      "from": "gameplay_dev_wave3_20261231",
+      "to": "cf_advanced_lineage_20261231",
+      "relation": "qualifies-with-new-lane-evidence"
+    },
+    {
+      "from": "gameplay_dev_wave3_20261231",
+      "to": "original_bot_lifetime_deep_audit_20261231",
+      "relation": "qualifies-with-new-lane-evidence"
+    },
+    {
+      "from": "gameplay_dev_wave3_20261231",
+      "to": "original_bot_visual_binding_coverage_20261231",
+      "relation": "qualifies-with-new-lane-evidence"
+    },
+    {
+      "from": "gameplay_dev_wave3_20261231",
+      "to": "isolated_repair_source_trial_handoff_20261231",
+      "relation": "qualifies-with-new-lane-evidence"
+    },
+    {
+      "from": "gameplay_dev_wave3_20261231",
+      "to": "isolated_local_delivery_admission_20261231",
+      "relation": "qualifies-with-new-lane-evidence"
+    },
+    {
+      "from": "gameplay_dev_wave3_20261231",
+      "to": "tdm_post_result_spawn_guard_revalidation_20261231",
       "relation": "qualifies-with-new-lane-evidence"
     }
   ]

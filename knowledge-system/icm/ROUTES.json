@@ -21,12 +21,22 @@
       "topic": "current state main all branches advanced branch workflow project status phase guide six gameplay bugs consolidation lineage implementation archive old hourly",
       "files": [
         "CURRENT_STATE.md",
+        "knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_3_2026-12-31.md",
         "knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_2_2026-12-31.md",
         "knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_2026-12-31.md",
         "knowledge-system/vault/ADVANCED_BOT_POLICY_LINEAGE_2026-12-31.md",
         "knowledge-system/vault/BRANCH_CATALOG_2026-12-31.md",
         "knowledge-system/vault/HISTORICAL_BRANCH_HANDOFF_2026-12-31.md",
         "knowledge-system/vault/ISOLATED_REPAIR_SOURCE_AND_TRIAL_HANDOFF_2026-12-31.md"
+      ]
+    },
+    {
+      "topic": "latest gameplay development wave 3 isolated respawn package source blocked native loader unwind CANTUNWIND 4K vs 16K signer receipt strict compatibility Start root result re-entry",
+      "files": [
+        "knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_3_2026-12-31.md",
+        "knowledge-system/vault/GAMEPLAY_DEVELOPMENT_WAVE_2_2026-12-31.md",
+        "CURRENT_STATE.md",
+        "knowledge-system/vault/ISOLATED_LOCAL_DELIVERY_ADMISSION_2026-12-31.md"
       ]
     },
     {
