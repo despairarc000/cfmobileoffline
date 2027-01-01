@@ -1,0 +1,75 @@
+{
+  "schema": "cfapk-patch-spec-schema-v1",
+  "id": "bug1_auto_reload",
+  "bug": "ammo reaching zero should auto reload until it has still remaining spare ammo",
+  "target": "libil2cpp.so",
+  "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+  "abi": "armeabi-v7a",
+  "patches": [
+    {
+      "id": "bug1_cave",
+      "bug": "bug1_auto_reload",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00E2B13C",
+      "file_offset": "0x00E2B13C",
+      "orig_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patch_hex": "000050E31EFF2F01B41090E5000051E31EFF2F013C2091E5000052E31EFF2FC1342091E5000052E31EFF2FD14C20D0E5000052E31EFF2F117820D1E5000052E30000001A6F7EE7EA0020A0E3CC20C0E5E87DE7EA0F402DE90400A0E1E7FFFFEB0F40BDE8B44094E51EFF2FE10F402DE90900A0E1E1FFFFEB0F40BDE8B44099E51EFF2FE1000086E5000050E31EFF2FC10F402DE90500A0E1D8FFFFEB0F40BDE81EFF2FE1000086E5000050E31EFF2FC1C41095E5000051E31EFF2F01342091E5000052E31EFF2FD14820D5E5000052E31EFF2F110F402DE90500A0E1573CF0EB0F40BDE81EFF2FE1",
+      "description": "RX cave for Bug 1 auto-reload helpers & trampolines",
+      "caveats": "",
+      "rollback": "Restore 232 original bytes at file_offset 0x00E2B13C"
+    },
+    {
+      "id": "bug1_as1_pcs",
+      "bug": "bug1_auto_reload",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x0080A894",
+      "file_offset": "0x0080A894",
+      "orig_hex": "B44094E5",
+      "patch_hex": "3D8218EB",
+      "description": "Hook as1.pcs after as1$$kis to auto-reload when fmms reaches 0 and ammx > 0",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x0080A894"
+    },
+    {
+      "id": "bug1_as1_tutusss",
+      "bug": "bug1_auto_reload",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x0080B7D4",
+      "file_offset": "0x0080B7D4",
+      "orig_hex": "B44099E5",
+      "patch_hex": "737E18EB",
+      "description": "Hook as1.tutusss after as1$$kis to auto-reload when fmms reaches 0 and ammx > 0",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x0080B7D4"
+    },
+    {
+      "id": "bug1_as1_ki_coro",
+      "bug": "bug1_auto_reload",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00D0B780",
+      "file_offset": "0x00D0B780",
+      "orig_hex": "000086E5",
+      "patch_hex": "8E7E04EB",
+      "description": "Hook as1.<ki>d__108.MoveNext after fmms decrement to auto-reload when fmms reaches 0",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x00D0B780"
+    },
+    {
+      "id": "bug1_as3_ki_coro",
+      "bug": "bug1_auto_reload",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00CE236C",
+      "file_offset": "0x00CE236C",
+      "orig_hex": "000086E5",
+      "patch_hex": "9B2305EB",
+      "description": "Hook as3.<ki>d__71.MoveNext after fmms decrement to auto-reload when fmms reaches 0",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x00CE236C"
+    }
+  ]
+}

@@ -1,0 +1,3172 @@
+{
+  "metadata_sha256": "CFC2B0DEBD688F23FF5731039808C17BCE6462F725314CAA823724136E4D6C36",
+  "metadata_version": 27,
+  "total_literals": 6979,
+  "cjk_literal_count": 221,
+  "non_cjk_non_ascii_count": 134,
+  "counts": {
+    "SAFE": 104,
+    "SAFE_DEBUG": 37,
+    "UNSAFE": 80,
+    "SKIP": 0
+  },
+  "entries": [
+    {
+      "index": 426,
+      "offset": 12416,
+      "abs_offset": 68504,
+      "length": 2232,
+      "original": "$%+,0:<?A[^_`{|}~¢«¬­®·¸»¼¿ÀȡȢȴɐʮʰ˯̀͐͠ͰʹͶͺͻ΄·Έ΋Ό΍Ύ΢ΣϏϐϷЀ҇҈ӏӐӶӸӺԀԐԱ՗ՙ՚աֈֺֻ֑֢֣־ֿ׀ׁ׃ׅׄא׫װ׳ءػـٖ٠٪ٮ۔ە۝۞ۮ۰ۿܐܭܰ݋ހ޲ँऄअऺ़ॎॐॕक़।०॰ঁ঄অ঍এ঑ও঩প঱ল঳শ঺়ঽা৅ে৉োৎৗ৘ড়৞য়৤০৻ਂਃਅ਋ਏ਑ਓ਩ਪ਱ਲ਴ਵ਷ਸ਺਼਽ਾ੃ੇ੉ੋ੎ਖ਼੝ਫ਼੟੦ੵઁ઄અઌઍ઎એ઒ઓ઩પ઱લ઴વ઺઼૆ે૊ો૎ૐ૑ૠૡ૦૰ଁ଄ଅ଍ଏ଑ଓ଩ପ଱ଲ଴ଶ଺଼ୄେ୉ୋ୎ୖ୘ଡ଼୞ୟୢ୦ୱஂ஄அ஋எ஑ஒ஖ங஛ஜ஝ஞ஠ண஥ந஫மஶஷ஺ா௃ெ௉ொ௎ௗ௘௧௳ఁఄఅ఍ఎ఑ఒ఩పఴవ఺ా౅ె౉ొ౎ౕ౗ౠౢ౦౰ಂ಄ಅ಍ಎ಑ಒ಩ಪ಴ವ಺ಾ೅ೆ೉ೊ೎ೕ೗ೞ೟ೠೢ೦೰ംഄഅ഍എ഑ഒഩപഺാൄെ൉ൊൎൗ൘ൠൢ൦൰ං඄අ඗ක඲ඳ඼ල඾ව෇්෋ා෕ූ෗ෘ෠ෲ෴ก฻฿๏๐๚ກ຃ຄ຅ງຉຊ຋ຍຎດຘນຠມ຤ລ຦ວຨສຬອ຺ົ຾ເ໅ໆ໇່໎໐໚ໜໞༀ༄༓༺༾཈ཉཫཱ྅྆ྌྐ྘ྙ྽྾࿍࿏࿐ကဢဣဨဩါာဳံ်၀၊ၐၚႠ჆აჹᄀᅚᅟᆣᆨᇺሀሇለቇቈ቉ቊ቎ቐ቗ቘ቙ቚ቞በኇኈ኉ኊ኎ነኯኰ኱ኲ኶ኸ኿ዀ዁ዂ዆ወዏዐ዗ዘዯደጏጐ጑ጒ጖ጘጟጠፇፈ፛፩፽ᎠᏵᐁ᙭ᙯᙷᚁ᚛ᚠ᛫ᛮᛱᜀᜍᜎ᜕ᜠ᜵ᝀ᝔ᝠ᝭ᝮ᝱ᝲ᝴ក។ៗ៘៛៝០៪᠋᠎᠐᠚ᠠᡸᢀᢪḀẜẠỺἀ἖Ἐ἞ἠ὆Ὀ὎ὐ὘Ὑ὚Ὓ὜Ὕ὞Ὗ὾ᾀ᾵ᾶ῅ῆ῔ῖ῜῝῰ῲ῵ῶ῿⁄⁅⁒⁓⁰⁲⁴⁽ⁿ₍₠₲⃫⃐℀℻ℽ⅌⅓ↄ←〈⌫⎴⎷⏏␀␧⑀⑋①⓿─☔☖☘☙♾⚀⚊✁✅✆✊✌✨✩❌❍❎❏❓❖❗❘❟❡❨❶➕➘➰➱➿⟐⟦⟰⦃⦙⧘⧜⧼⧾⬀⺀⺚⺛⻴⼀⿖⿰⿼〄〈〒〔〠〰〱〽〾぀ぁ゗゙゠ァ・ー㄀ㄅㄭㄱ㆏㆐ㆸㇰ㈝㈠㉄㉑㉼㉿㋌㋐㋿㌀㍷㍻㏞㏠㏿㐀䶶一龦ꀀ꒍꒐꓇가힤豈郞侮恵ﬀ﬇ﬓ﬘יִ﬷טּ﬽מּ﬿נּ﭂ףּ﭅צּ﮲ﯓ﴾ﵐ﶐ﶒ﷈ﷰ﷽︀︐︠︤﹢﹣﹤﹧﹩﹪ﹰ﹵ﹶ﻽＄％＋，０：＜？Ａ［＾＿｀｛｜｝～｟ｦ﾿ￂ￈ￊ￐ￒ￘ￚ￝￠￧￨￯￼￾",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 570,
+      "offset": 19744,
+      "abs_offset": 75832,
+      "length": 8,
+      "original": "(永久)",
+      "classification": "SAFE",
+      "english": "(Permanent)",
+      "english_byte_length": 11,
+      "methods": [
+        "logins$$fus",
+        "uis$$tsii"
+      ],
+      "reason": "Shop/login UI suffix concatenated in uis.tsii & logins.fus"
+    },
+    {
+      "index": 618,
+      "offset": 20263,
+      "abs_offset": 76351,
+      "length": 1586,
+      "original": "-.09AZ__az··ÀÖØöøıĴľŁňŊžƀǃǍǰǴǵǺȗɐʨʻˁːˑ̀͠͡ͅΆΊΌΌΎΡΣώϐϖϚϚϜϜϞϞϠϠϢϳЁЌЎяёќўҁ҃҆ҐӄӇӈӋӌӐӫӮӵӸӹԱՖՙՙաֆֹֻֽֿֿׁׂ֑֣֡ׄׄאתװײءغـْ٠٩ٰڷںھۀێېۓە۪ۭۨ۰۹ँःअह़्॑॔क़ॣ०९ঁঃঅঌএঐওনপরললশহ়়াৄেৈো্ৗৗড়ঢ়য়ৣ০ৱਂਂਅਊਏਐਓਨਪਰਲਲ਼ਵਸ਼ਸਹ਼਼ਾੂੇੈੋ੍ਖ਼ੜਫ਼ਫ਼੦ੴઁઃઅઋઍઍએઑઓનપરલળવહ઼ૅેૉો્ૠૠ૦૯ଁଃଅଌଏଐଓନପରଲଳଶହ଼ୃେୈୋ୍ୖୗଡ଼ଢ଼ୟୡ୦୯ஂஃஅஊஎஐஒகஙசஜஜஞடணதநபமவஷஹாூெைொ்ௗௗ௧௯ఁఃఅఌఎఐఒనపళవహాౄెైొ్ౕౖౠౡ౦౯ಂಃಅಌಎಐಒನಪಳವಹಾೄೆೈೊ್ೕೖೞೞೠೡ೦೯ംഃഅഌഎഐഒനപഹാൃെൈൊ്ൗൗൠൡ൦൯กฮะฺเ๎๐๙ກຂຄຄງຈຊຊຍຍດທນຟມຣລລວວສຫອຮະູົຽເໄໆໆ່ໍ໐໙༘༙༠༩༹༹༵༵༷༷༾ཇཉཀྵ྄ཱ྆ྋྐྕྗྗྙྭྱྷྐྵྐྵႠჅაჶᄀᄀᄂᄃᄅᄇᄉᄉᄋᄌᄎᄒᄼᄼᄾᄾᅀᅀᅌᅌᅎᅎᅐᅐᅔᅕᅙᅙᅟᅡᅣᅣᅥᅥᅧᅧᅩᅩᅭᅮᅲᅳᅵᅵᆞᆞᆨᆨᆫᆫᆮᆯᆷᆸᆺᆺᆼᇂᇫᇫᇰᇰᇹᇹḀẛẠỹἀἕἘἝἠὅὈὍὐὗὙὙὛὛὝὝὟώᾀᾴᾶᾼιιῂῄῆῌῐΐῖΊῠῬῲῴῶῼ⃐⃜⃡⃡ΩΩKÅ℮℮ↀↂ々々〇〇〡〯〱〵ぁゔ゙゚ゝゞァヺーヾㄅㄬ一龥가힣",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Xml.XmlCharType$$InitInstance"
+      ],
+      "reason": ".NET System.Xml character class table (DO NOT PATCH)"
+    },
+    {
+      "index": 620,
+      "offset": 21853,
+      "abs_offset": 77941,
+      "length": 1586,
+      "original": "-/0;A[_`a{·¸À×Ø÷øĲĴĿŁŉŊſƀǄǍǱǴǶǺȘɐʩʻ˂ː˒̀͆͢͠Ά΋Ό΍Ύ΢ΣϏϐϗϚϛϜϝϞϟϠϡϢϴЁЍЎѐёѝў҂҃҇ҐӅӇӉӋӍӐӬӮӶӸӺԱ՗ՙ՚աևֺֻ֑֢֣־ֿ׀ׁ׃ׅׄא׫װ׳ءػـٓ٠٪ٰڸںڿۀۏې۔ە۩۪ۮ۰ۺँऄअऺ़ॎ॑ॕक़।०॰ঁ঄অ঍এ঑ও঩প঱ল঳শ঺়ঽা৅ে৉োৎৗ৘ড়৞য়৤০৲ਂਃਅ਋ਏ਑ਓ਩ਪ਱ਲ਴ਵ਷ਸ਺਼਽ਾ੃ੇ੉ੋ੎ਖ਼੝ਫ਼੟੦ੵઁ઄અઌઍ઎એ઒ઓ઩પ઱લ઴વ઺઼૆ે૊ો૎ૠૡ૦૰ଁ଄ଅ଍ଏ଑ଓ଩ପ଱ଲ଴ଶ଺଼ୄେ୉ୋ୎ୖ୘ଡ଼୞ୟୢ୦୰ஂ஄அ஋எ஑ஒ஖ங஛ஜ஝ஞ஠ண஥ந஫மஶஷ஺ா௃ெ௉ொ௎ௗ௘௧௰ఁఄఅ఍ఎ఑ఒ఩పఴవ఺ా౅ె౉ొ౎ౕ౗ౠౢ౦౰ಂ಄ಅ಍ಎ಑ಒ಩ಪ಴ವ಺ಾ೅ೆ೉ೊ೎ೕ೗ೞ೟ೠೢ೦೰ംഄഅ഍എ഑ഒഩപഺാൄെ൉ൊൎൗ൘ൠൢ൦൰กฯะ฻เ๏๐๚ກ຃ຄ຅ງຉຊ຋ຍຎດຘນຠມ຤ລ຦ວຨສຬອຯະ຺ົ຾ເ໅ໆ໇່໎໐໚༘༚༠༪༵༶༷༸༹༺༾཈ཉཪཱ྅྆ྌྐྖྗ྘ྙྮྱྸྐྵྺႠ჆აჷᄀᄁᄂᄄᄅᄈᄉᄊᄋᄍᄎᄓᄼᄽᄾᄿᅀᅁᅌᅍᅎᅏᅐᅑᅔᅖᅙᅚᅟᅢᅣᅤᅥᅦᅧᅨᅩᅪᅭᅯᅲᅴᅵᅶᆞᆟᆨᆩᆫᆬᆮᆰᆷᆹᆺᆻᆼᇃᇫᇬᇰᇱᇹᇺḀẜẠỺἀ἖Ἐ἞ἠ὆Ὀ὎ὐ὘Ὑ὚Ὓ὜Ὕ὞Ὗ὾ᾀ᾵ᾶ᾽ι᾿ῂ῅ῆ῍ῐ῔ῖ῜ῠ῭ῲ῵ῶ´⃐⃝⃡⃢Ω℧Kℬ℮ℯↀↃ々〆〇〈〡〰〱〶ぁゕ゙゛ゝゟァ・ーヿㄅㄭ一龦가힤",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 709,
+      "offset": 24726,
+      "abs_offset": 80814,
+      "length": 112,
+      "original": "0:٠٪۰ۺ०॰০ৰ੦ੰ૦૰୦୰௧௰౦౰೦೰൦൰๐๚໐໚༠༪၀၊፩፲០៪᠐᠚０：",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 785,
+      "offset": 26038,
+      "abs_offset": 82126,
+      "length": 13,
+      "original": "1秒后复活",
+      "classification": "SAFE",
+      "english": "Respawn in 1s",
+      "english_byte_length": 13,
+      "methods": [
+        "tzhp.<fuse>d__16$$MoveNext"
+      ],
+      "reason": "Respawn countdown label in tzhp.<fuse>d__16.MoveNext"
+    },
+    {
+      "index": 806,
+      "offset": 26290,
+      "abs_offset": 82378,
+      "length": 13,
+      "original": "2秒后复活",
+      "classification": "SAFE",
+      "english": "Respawn in 2s",
+      "english_byte_length": 13,
+      "methods": [
+        "tzhp.<fuse>d__16$$MoveNext"
+      ],
+      "reason": "Respawn countdown label in tzhp.<fuse>d__16.MoveNext"
+    },
+    {
+      "index": 813,
+      "offset": 26329,
+      "abs_offset": 82417,
+      "length": 13,
+      "original": "3秒后复活",
+      "classification": "SAFE",
+      "english": "Respawn in 3s",
+      "english_byte_length": 13,
+      "methods": [
+        "tzhp.<fuse>d__16$$MoveNext"
+      ],
+      "reason": "Respawn countdown label in tzhp.<fuse>d__16.MoveNext"
+    },
+    {
+      "index": 818,
+      "offset": 26384,
+      "abs_offset": 82472,
+      "length": 13,
+      "original": "4秒后复活",
+      "classification": "SAFE",
+      "english": "Respawn in 4s",
+      "english_byte_length": 13,
+      "methods": [
+        "tzhp.<fuse>d__16$$MoveNext"
+      ],
+      "reason": "Respawn countdown label in tzhp.<fuse>d__16.MoveNext"
+    },
+    {
+      "index": 825,
+      "offset": 26411,
+      "abs_offset": 82499,
+      "length": 13,
+      "original": "5秒后复活",
+      "classification": "SAFE",
+      "english": "Respawn in 5s",
+      "english_byte_length": 13,
+      "methods": [
+        "tzhp.<fuse>d__16$$MoveNext"
+      ],
+      "reason": "Respawn countdown label in tzhp.<fuse>d__16.MoveNext"
+    },
+    {
+      "index": 853,
+      "offset": 26659,
+      "abs_offset": 82747,
+      "length": 1128,
+      "original": ":;A[_`a{À×Ø÷øĲĴĿŁŉŊſƀǄǍǱǴǶǺȘɐʩʻ˂Ά·Έ΋Ό΍Ύ΢ΣϏϐϗϚϛϜϝϞϟϠϡϢϴЁЍЎѐёѝў҂ҐӅӇӉӋӍӐӬӮӶӸӺԱ՗ՙ՚աևא׫װ׳ءػفًٱڸںڿۀۏې۔ەۖۥۧअऺऽाक़ॢঅ঍এ঑ও঩প঱ল঳শ঺ড়৞য়ৢৰ৲ਅ਋ਏ਑ਓ਩ਪ਱ਲ਴ਵ਷ਸ਺ਖ਼੝ਫ਼੟ੲੵઅઌઍ઎એ઒ઓ઩પ઱લ઴વ઺ઽાૠૡଅ଍ଏ଑ଓ଩ପ଱ଲ଴ଶ଺ଽାଡ଼୞ୟୢஅ஋எ஑ஒ஖ங஛ஜ஝ஞ஠ண஥ந஫மஶஷ஺అ఍ఎ఑ఒ఩పఴవ఺ౠౢಅ಍ಎ಑ಒ಩ಪ಴ವ಺ೞ೟ೠೢഅ഍എ഑ഒഩപഺൠൢกฯะัาิเๆກ຃ຄ຅ງຉຊ຋ຍຎດຘນຠມ຤ລ຦ວຨສຬອຯະັາິຽ຾ເ໅ཀ཈ཉཪႠ჆აჷᄀᄁᄂᄄᄅᄈᄉᄊᄋᄍᄎᄓᄼᄽᄾᄿᅀᅁᅌᅍᅎᅏᅐᅑᅔᅖᅙᅚᅟᅢᅣᅤᅥᅦᅧᅨᅩᅪᅭᅯᅲᅴᅵᅶᆞᆟᆨᆩᆫᆬᆮᆰᆷᆹᆺᆻᆼᇃᇫᇬᇰᇱᇹᇺḀẜẠỺἀ἖Ἐ἞ἠ὆Ὀ὎ὐ὘Ὑ὚Ὓ὜Ὕ὞Ὗ὾ᾀ᾵ᾶ᾽ι᾿ῂ῅ῆ῍ῐ῔ῖ῜ῠ῭ῲ῵ῶ´Ω℧Kℬ℮ℯↀↃ〇〈〡〪ぁゕァ・ㄅㄭ一龦가힤",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 950,
+      "offset": 29114,
+      "abs_offset": 85202,
+      "length": 23,
+      "original": "======开始触摸=====",
+      "classification": "SAFE_DEBUG",
+      "english": "=====Touch Start=====",
+      "english_byte_length": 21,
+      "methods": [
+        "CameraRotate$$Update"
+      ],
+      "reason": "Debug.Log in CameraRotate.Update"
+    },
+    {
+      "index": 951,
+      "offset": 29137,
+      "abs_offset": 85225,
+      "length": 23,
+      "original": "======释放触摸=====",
+      "classification": "SAFE_DEBUG",
+      "english": "=====Touch End=====",
+      "english_byte_length": 19,
+      "methods": [
+        "CameraRotate$$Update"
+      ],
+      "reason": "Debug.Log in CameraRotate.Update"
+    },
+    {
+      "index": 995,
+      "offset": 31935,
+      "abs_offset": 88023,
+      "length": 12,
+      "original": "AA-12-秘银",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Conservative UNSAFE: bare weapon name in dengji.tis (paired with dengji.set / PlayerPrefs unlock flow; verify before renaming)"
+    },
+    {
+      "index": 1005,
+      "offset": 32063,
+      "abs_offset": 88151,
+      "length": 1126,
+      "original": "AZ__azÀÖØöøıĴľŁňŊžƀǃǍǰǴǵǺȗɐʨʻˁΆΆΈΊΌΌΎΡΣώϐϖϚϚϜϜϞϞϠϠϢϳЁЌЎяёќўҁҐӄӇӈӋӌӐӫӮӵӸӹԱՖՙՙաֆאתװײءغفيٱڷںھۀێېۓەەۥۦअहऽऽक़ॡঅঌএঐওনপরললশহড়ঢ়য়ৡৰৱਅਊਏਐਓਨਪਰਲਲ਼ਵਸ਼ਸਹਖ਼ੜਫ਼ਫ਼ੲੴઅઋઍઍએઑઓનપરલળવહઽઽૠૠଅଌଏଐଓନପରଲଳଶହଽଽଡ଼ଢ଼ୟୡஅஊஎஐஒகஙசஜஜஞடணதநபமவஷஹఅఌఎఐఒనపళవహౠౡಅಌಎಐಒನಪಳವಹೞೞೠೡഅഌഎഐഒനപഹൠൡกฮะะาำเๅກຂຄຄງຈຊຊຍຍດທນຟມຣລລວວສຫອຮະະາຳຽຽເໄཀཇཉཀྵႠჅაჶᄀᄀᄂᄃᄅᄇᄉᄉᄋᄌᄎᄒᄼᄼᄾᄾᅀᅀᅌᅌᅎᅎᅐᅐᅔᅕᅙᅙᅟᅡᅣᅣᅥᅥᅧᅧᅩᅩᅭᅮᅲᅳᅵᅵᆞᆞᆨᆨᆫᆫᆮᆯᆷᆸᆺᆺᆼᇂᇫᇫᇰᇰᇹᇹḀẛẠỹἀἕἘἝἠὅὈὍὐὗὙὙὛὛὝὝὟώᾀᾴᾶᾼιιῂῄῆῌῐΐῖΊῠῬῲῴῶῼΩΩKÅ℮℮ↀↂ〇〇〡〩ぁゔァヺㄅㄬ一龥가힣",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Xml.XmlCharType$$InitInstance"
+      ],
+      "reason": ".NET System.Xml character class table (DO NOT PATCH)"
+    },
+    {
+      "index": 1006,
+      "offset": 33189,
+      "abs_offset": 89277,
+      "length": 1124,
+      "original": "AZazÀÖØöøıĴľŁňŊžƀǃǍǰǴǵǺȗɐʨʻˁΆΆΈΊΌΌΎΡΣώϐϖϚϚϜϜϞϞϠϠϢϳЁЌЎяёќўҁҐӄӇӈӋӌӐӫӮӵӸӹԱՖՙՙաֆאתװײءغفيٱڷںھۀێېۓەەۥۦअहऽऽक़ॡঅঌএঐওনপরললশহড়ঢ়য়ৡৰৱਅਊਏਐਓਨਪਰਲਲ਼ਵਸ਼ਸਹਖ਼ੜਫ਼ਫ਼ੲੴઅઋઍઍએઑઓનપરલળવહઽઽૠૠଅଌଏଐଓନପରଲଳଶହଽଽଡ଼ଢ଼ୟୡஅஊஎஐஒகஙசஜஜஞடணதநபமவஷஹఅఌఎఐఒనపళవహౠౡಅಌಎಐಒನಪಳವಹೞೞೠೡഅഌഎഐഒനപഹൠൡกฮะะาำเๅກຂຄຄງຈຊຊຍຍດທນຟມຣລລວວສຫອຮະະາຳຽຽເໄཀཇཉཀྵႠჅაჶᄀᄀᄂᄃᄅᄇᄉᄉᄋᄌᄎᄒᄼᄼᄾᄾᅀᅀᅌᅌᅎᅎᅐᅐᅔᅕᅙᅙᅟᅡᅣᅣᅥᅥᅧᅧᅩᅩᅭᅮᅲᅳᅵᅵᆞᆞᆨᆨᆫᆫᆮᆯᆷᆸᆺᆺᆼᇂᇫᇫᇰᇰᇹᇹḀẛẠỹἀἕἘἝἠὅὈὍὐὗὙὙὛὛὝὝὟώᾀᾴᾶᾼιιῂῄῆῌῐΐῖΊῠῬῲῴῶῼΩΩKÅ℮℮ↀↂ〇〇〡〩ぁゔァヺㄅㄬ一龥가힣",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Xml.XmlCharType$$InitInstance"
+      ],
+      "reason": ".NET System.Xml character class table (DO NOT PATCH)"
+    },
+    {
+      "index": 1492,
+      "offset": 51486,
+      "abs_offset": 107574,
+      "length": 14,
+      "original": "Cop 357-秘银",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Conservative UNSAFE: bare weapon name in dengji.tis (paired with dengji.set / PlayerPrefs unlock flow; verify before renaming)"
+    },
+    {
+      "index": 1676,
+      "offset": 57898,
+      "abs_offset": 113986,
+      "length": 23,
+      "original": "E:\\素材\\模型导出\\",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "tu2d$$get_pathOutput"
+      ],
+      "reason": "Filesystem path passed to Directory.Exists / Directory.CreateDirectory in tu2d.get_pathOutput"
+    },
+    {
+      "index": 1698,
+      "offset": 58131,
+      "abs_offset": 114219,
+      "length": 16,
+      "original": "EVO III - 秘银",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Conservative UNSAFE: bare weapon name in dengji.tis (paired with dengji.set / PlayerPrefs unlock flow; verify before renaming)"
+    },
+    {
+      "index": 1959,
+      "offset": 67534,
+      "abs_offset": 123622,
+      "length": 8,
+      "original": "GZ不足",
+      "classification": "SAFE",
+      "english": "Insufficient GZ",
+      "english_byte_length": 15,
+      "methods": [
+        "chou$$kes",
+        "chou$$kes2",
+        "chou$$kes3"
+      ],
+      "reason": "Toast via uis.ts in chou.kes/kes2/kes3"
+    },
+    {
+      "index": 1960,
+      "offset": 67542,
+      "abs_offset": 123630,
+      "length": 11,
+      "original": "GZ科技：",
+      "classification": "SAFE",
+      "english": "GZ Tech: ",
+      "english_byte_length": 9,
+      "methods": [
+        "liao$$mmq"
+      ],
+      "reason": "Chat prefix via String.Concat in liao.mmq"
+    },
+    {
+      "index": 2527,
+      "offset": 84935,
+      "abs_offset": 141023,
+      "length": 10,
+      "original": "KAC-秘银",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Conservative UNSAFE: bare weapon name in dengji.tis (paired with dengji.set / PlayerPrefs unlock flow; verify before renaming)"
+    },
+    {
+      "index": 2610,
+      "offset": 86629,
+      "abs_offset": 142717,
+      "length": 12,
+      "original": "M1216-秘银",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Conservative UNSAFE: bare weapon name in dengji.tis (paired with dengji.set / PlayerPrefs unlock flow; verify before renaming)"
+    },
+    {
+      "index": 3490,
+      "offset": 112666,
+      "abs_offset": 168754,
+      "length": 16,
+      "original": "S后大门开启",
+      "classification": "SAFE",
+      "english": "s until gate opens",
+      "english_byte_length": 18,
+      "methods": [
+        "pensd.<akil>d__8$$MoveNext"
+      ],
+      "reason": "Countdown suffix via String.Concat in pensd.<akil>d__8.MoveNext"
+    },
+    {
+      "index": 4589,
+      "offset": 164555,
+      "abs_offset": 220643,
+      "length": 26,
+      "original": "ai全部感染追击主角",
+      "classification": "SAFE_DEBUG",
+      "english": "All AI infected, chasing player",
+      "english_byte_length": 31,
+      "methods": [
+        "fai$$Update"
+      ],
+      "reason": "AI debug status string in fai.Update"
+    },
+    {
+      "index": 4713,
+      "offset": 165780,
+      "abs_offset": 221868,
+      "length": 19,
+      "original": "bl阵营只攻击ai",
+      "classification": "SAFE_DEBUG",
+      "english": "BL team attacks AI only",
+      "english_byte_length": 23,
+      "methods": [
+        "GRai$$Update"
+      ],
+      "reason": "Debug.Log in GRai.Update"
+    },
+    {
+      "index": 6255,
+      "offset": 184011,
+      "abs_offset": 240099,
+      "length": 23,
+      "original": "tempCell不能为空！",
+      "classification": "SAFE_DEBUG",
+      "english": "tempCell cannot be null!",
+      "english_byte_length": 24,
+      "methods": [
+        "ScrollGridHorizontal$$Init",
+        "ScrollGridVertical$$Init"
+      ],
+      "reason": "Debug.LogError in ScrollGridHorizontal/Vertical.Init"
+    },
+    {
+      "index": 6698,
+      "offset": 189179,
+      "abs_offset": 245267,
+      "length": 6,
+      "original": "Ⴀᄀ",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6699,
+      "offset": 189185,
+      "abs_offset": 245273,
+      "length": 6,
+      "original": "ᄀሀ",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6727,
+      "offset": 189350,
+      "abs_offset": 245438,
+      "length": 21,
+      "original": "␀\u0000ﾻ꿿￿蟿￾߿",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Xml.XmlCharType$$IsPubidChar"
+      ],
+      "reason": ".NET System.Xml character class table (DO NOT PATCH)"
+    },
+    {
+      "index": 6743,
+      "offset": 189461,
+      "abs_offset": 245549,
+      "length": 6,
+      "original": "⺀⼀",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6745,
+      "offset": 189473,
+      "abs_offset": 245561,
+      "length": 6,
+      "original": "⿰　",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6746,
+      "offset": 189479,
+      "abs_offset": 245567,
+      "length": 6,
+      "original": "　぀",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6747,
+      "offset": 189485,
+      "abs_offset": 245573,
+      "length": 6,
+      "original": "぀゠",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6748,
+      "offset": 189491,
+      "abs_offset": 245579,
+      "length": 6,
+      "original": "゠㄀",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6749,
+      "offset": 189497,
+      "abs_offset": 245585,
+      "length": 6,
+      "original": "㄀㄰",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6750,
+      "offset": 189503,
+      "abs_offset": 245591,
+      "length": 6,
+      "original": "㄰㆐",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6751,
+      "offset": 189509,
+      "abs_offset": 245597,
+      "length": 6,
+      "original": "㆐ㆠ",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6752,
+      "offset": 189515,
+      "abs_offset": 245603,
+      "length": 6,
+      "original": "ㆠ㇀",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6753,
+      "offset": 189521,
+      "abs_offset": 245609,
+      "length": 6,
+      "original": "ㇰ㈀",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6754,
+      "offset": 189527,
+      "abs_offset": 245615,
+      "length": 6,
+      "original": "㈀㌀",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6755,
+      "offset": 189533,
+      "abs_offset": 245621,
+      "length": 6,
+      "original": "㌀㐀",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6756,
+      "offset": 189539,
+      "abs_offset": 245627,
+      "length": 6,
+      "original": "㐀䷀",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6757,
+      "offset": 189545,
+      "abs_offset": 245633,
+      "length": 6,
+      "original": "䷀一",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6758,
+      "offset": 189551,
+      "abs_offset": 245639,
+      "length": 6,
+      "original": "一ꀀ",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6759,
+      "offset": 189557,
+      "abs_offset": 245645,
+      "length": 9,
+      "original": "不可用",
+      "classification": "SAFE",
+      "english": "Unavailable",
+      "english_byte_length": 11,
+      "methods": [
+        "jueit$$hzuang"
+      ],
+      "reason": "Toast via uis.ts in jueit.hzuang"
+    },
+    {
+      "index": 6760,
+      "offset": 189566,
+      "abs_offset": 245654,
+      "length": 15,
+      "original": "不能在少啦",
+      "classification": "SAFE",
+      "english": "Cannot go lower",
+      "english_byte_length": 15,
+      "methods": [
+        "TDs$$sup",
+        "TDs$$sups",
+        "newMainUI$$sup",
+        "newMainUI$$sups"
+      ],
+      "reason": "Toast via uis.ts in TDs.sup/sups & newMainUI.sup/sups"
+    },
+    {
+      "index": 6761,
+      "offset": 189581,
+      "abs_offset": 245669,
+      "length": 12,
+      "original": "中華民國",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.CalendarData$$InitializeEraNames"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6762,
+      "offset": 189593,
+      "abs_offset": 245681,
+      "length": 15,
+      "original": "中華民國曆",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.CalendarData$$.ctor"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6763,
+      "offset": 189608,
+      "abs_offset": 245696,
+      "length": 6,
+      "original": "主角",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "killt$$kiddd"
+      ],
+      "reason": "Internal entity/role identifier '主角' in killt.kiddd (DO NOT PATCH)"
+    },
+    {
+      "index": 6764,
+      "offset": 189614,
+      "abs_offset": 245702,
+      "length": 26,
+      "original": "主角变异开始追击ai",
+      "classification": "SAFE_DEBUG",
+      "english": "Player mutated, chasing AI",
+      "english_byte_length": 26,
+      "methods": [
+        "fai$$Update"
+      ],
+      "reason": "AI debug status string in fai.Update"
+    },
+    {
+      "index": 6765,
+      "offset": 189640,
+      "abs_offset": 245728,
+      "length": 49,
+      "original": "主角距离大于其他ai距离，追击其他ai",
+      "classification": "SAFE_DEBUG",
+      "english": "Player farther than AI, chasing AI",
+      "english_byte_length": 34,
+      "methods": [
+        "fai$$Update"
+      ],
+      "reason": "AI debug status string in fai.Update"
+    },
+    {
+      "index": 6766,
+      "offset": 189689,
+      "abs_offset": 245777,
+      "length": 50,
+      "original": "主角距离小于其他ai距离开始追击主角",
+      "classification": "SAFE_DEBUG",
+      "english": "Player closer than AI, chasing player",
+      "english_byte_length": 37,
+      "methods": [
+        "fai$$Update"
+      ],
+      "reason": "AI debug status string in fai.Update"
+    },
+    {
+      "index": 6767,
+      "offset": 189739,
+      "abs_offset": 245827,
+      "length": 19,
+      "original": "人数达到上限!",
+      "classification": "SAFE",
+      "english": "Max players reached!",
+      "english_byte_length": 20,
+      "methods": [
+        "TDs$$sup",
+        "TDs$$sups",
+        "newMainUI$$sup",
+        "newMainUI$$sups"
+      ],
+      "reason": "Toast via uis.ts in TDs.sup/sups & newMainUI.sup/sups"
+    },
+    {
+      "index": 6768,
+      "offset": 189758,
+      "abs_offset": 245846,
+      "length": 12,
+      "original": "人类胜利",
+      "classification": "SAFE",
+      "english": "Humans Win",
+      "english_byte_length": 10,
+      "methods": [
+        "jishiq$$jie"
+      ],
+      "reason": "Result display/print in jishiq.jie"
+    },
+    {
+      "index": 6769,
+      "offset": 189770,
+      "abs_offset": 245858,
+      "length": 12,
+      "original": "任务失败",
+      "classification": "SAFE",
+      "english": "Mission Failed",
+      "english_byte_length": 14,
+      "methods": [
+        "ZJ$$Update",
+        "fet$$Update"
+      ],
+      "reason": "Result UI text in ZJ.Update & fet.Update"
+    },
+    {
+      "index": 6770,
+      "offset": 189782,
+      "abs_offset": 245870,
+      "length": 12,
+      "original": "任务胜利",
+      "classification": "SAFE",
+      "english": "Mission Victory",
+      "english_byte_length": 15,
+      "methods": [
+        "fet$$Update"
+      ],
+      "reason": "Result UI text in fet.Update"
+    },
+    {
+      "index": 6771,
+      "offset": 189794,
+      "abs_offset": 245882,
+      "length": 13,
+      "original": "传送终点1",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "tlss$$Start"
+      ],
+      "reason": "Scene object name passed to GameObject.Find in tlss.Start"
+    },
+    {
+      "index": 6772,
+      "offset": 189807,
+      "abs_offset": 245895,
+      "length": 14,
+      "original": "保卫者AI：",
+      "classification": "SAFE",
+      "english": "GR AI: ",
+      "english_byte_length": 7,
+      "methods": [
+        "TDs$$Update"
+      ],
+      "reason": "Counter label via String.Concat in TDs.Update"
+    },
+    {
+      "index": 6773,
+      "offset": 189821,
+      "abs_offset": 245909,
+      "length": 27,
+      "original": "修改成功，下关生效",
+      "classification": "SAFE",
+      "english": "Saved; takes effect next round",
+      "english_byte_length": 30,
+      "methods": [
+        "TZ$$gsg"
+      ],
+      "reason": "Notice text in TZ.gsg"
+    },
+    {
+      "index": 6774,
+      "offset": 189848,
+      "abs_offset": 245936,
+      "length": 3,
+      "original": "倍",
+      "classification": "SAFE",
+      "english": "x",
+      "english_byte_length": 1,
+      "methods": [
+        "xius$$StJump",
+        "xius$$StSpeed",
+        "xius$$stShtehp"
+      ],
+      "reason": "Multiplier suffix via String.Concat in xius.StSpeed/StJump/stShtehp"
+    },
+    {
+      "index": 6775,
+      "offset": 189851,
+      "abs_offset": 245939,
+      "length": 3,
+      "original": "关",
+      "classification": "SAFE",
+      "english": "",
+      "english_byte_length": 0,
+      "allow_empty": true,
+      "methods": [
+        "xius$$stTz"
+      ],
+      "reason": "Stage suffix via String.Concat in xius.stTz ('Stage ' + N)"
+    },
+    {
+      "index": 6776,
+      "offset": 189854,
+      "abs_offset": 245942,
+      "length": 6,
+      "original": "关闭",
+      "classification": "SAFE",
+      "english": "Off",
+      "english_byte_length": 3,
+      "methods": [
+        "xius$$StJump",
+        "xius$$StSpeed",
+        "xius$$stKd",
+        "xius$$stTdwd",
+        "xius$$stWxdy",
+        "xius$$stsh1",
+        "xius$$stsh2"
+      ],
+      "reason": "Toggle label in xius.StSpeed/StJump/stTdwd/stWxdy/stKd/stsh1/stsh2"
+    },
+    {
+      "index": 6777,
+      "offset": 189860,
+      "abs_offset": 245948,
+      "length": 12,
+      "original": "出生点位",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "TD$$Start"
+      ],
+      "reason": "Scene object name passed to GameObject.Find in TD.Start"
+    },
+    {
+      "index": 6778,
+      "offset": 189872,
+      "abs_offset": 245960,
+      "length": 6,
+      "original": "出错",
+      "classification": "SAFE",
+      "english": "Error",
+      "english_byte_length": 5,
+      "methods": [
+        "MIS.<SendGetc>d__42$$MoveNext"
+      ],
+      "reason": "Toast via uis.ts in MIS.<SendGetc>d__42.MoveNext"
+    },
+    {
+      "index": 6779,
+      "offset": 189878,
+      "abs_offset": 245966,
+      "length": 3,
+      "original": "分",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.DateTimeFormatInfo$$CreateTokenHashTable",
+        "System.Globalization.DateTimeFormatInfoScanner$$get_KnownWords",
+        "jie$$Start",
+        "zons$$Start"
+      ],
+      "reason": "SHARED_WITH_DOTNET: used by DateTimeFormatInfo/DateTimeFormatInfoScanner AND zons/jie"
+    },
+    {
+      "index": 6780,
+      "offset": 189881,
+      "abs_offset": 245969,
+      "length": 9,
+      "original": "分数：",
+      "classification": "SAFE",
+      "english": "Score: ",
+      "english_byte_length": 7,
+      "methods": [
+        "TZ$$sheng"
+      ],
+      "reason": "Score label via String.Concat in TZ.sheng"
+    },
+    {
+      "index": 6781,
+      "offset": 189890,
+      "abs_offset": 245978,
+      "length": 18,
+      "original": "列表有问题！",
+      "classification": "SAFE_DEBUG",
+      "english": "List error!",
+      "english_byte_length": 11,
+      "methods": [
+        "UIHorizontal$$Refresh"
+      ],
+      "reason": "Debug.LogError in UIHorizontal.Refresh"
+    },
+    {
+      "index": 6782,
+      "offset": 189908,
+      "abs_offset": 245996,
+      "length": 18,
+      "original": "到达目标地点",
+      "classification": "SAFE_DEBUG",
+      "english": "Reached destination",
+      "english_byte_length": 19,
+      "methods": [
+        "sbot$$xuns",
+        "sfai$$xuns"
+      ],
+      "reason": "AI debug status string in sbot.xuns & sfai.xuns"
+    },
+    {
+      "index": 6783,
+      "offset": 189926,
+      "abs_offset": 246014,
+      "length": 6,
+      "original": "发现",
+      "classification": "SAFE_DEBUG",
+      "english": "Found ",
+      "english_byte_length": 6,
+      "methods": [
+        "GRai$$sb2",
+        "GRai$$sbl"
+      ],
+      "reason": "Debug.Log prefix in GRai.sbl & GRai.sb2"
+    },
+    {
+      "index": 6784,
+      "offset": 189932,
+      "abs_offset": 246020,
+      "length": 8,
+      "original": "发现ai",
+      "classification": "SAFE_DEBUG",
+      "english": "Found AI",
+      "english_byte_length": 8,
+      "methods": [
+        "GRai$$Update"
+      ],
+      "reason": "Debug.Log in GRai.Update"
+    },
+    {
+      "index": 6785,
+      "offset": 189940,
+      "abs_offset": 246028,
+      "length": 12,
+      "original": "发现敌人",
+      "classification": "SAFE_DEBUG",
+      "english": "Enemy spotted",
+      "english_byte_length": 13,
+      "methods": [
+        "knidot$$CanSeePlayer1"
+      ],
+      "reason": "Debug.Log in knidot.CanSeePlayer1"
+    },
+    {
+      "index": 6786,
+      "offset": 189952,
+      "abs_offset": 246040,
+      "length": 15,
+      "original": "发现新版本",
+      "classification": "SAFE",
+      "english": "New version available",
+      "english_byte_length": 21,
+      "methods": [
+        "logins.<SendGet>d__39$$MoveNext"
+      ],
+      "reason": "Update dialog text in logins.<SendGet>d__39.MoveNext"
+    },
+    {
+      "index": 6787,
+      "offset": 189967,
+      "abs_offset": 246055,
+      "length": 24,
+      "original": "嗨，哥们，你挂了",
+      "classification": "SAFE",
+      "english": "Hey buddy, you died",
+      "english_byte_length": 19,
+      "methods": [
+        "NPC_Attacked$$numAdjust"
+      ],
+      "reason": "Death message string in NPC_Attacked.numAdjust"
+    },
+    {
+      "index": 6788,
+      "offset": 189991,
+      "abs_offset": 246079,
+      "length": 13,
+      "original": "图片导出-",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "tu2d$$ExportTxt2Ds"
+      ],
+      "reason": "Export filename prefix in tu2d.ExportTxt2Ds"
+    },
+    {
+      "index": 6789,
+      "offset": 190004,
+      "abs_offset": 246092,
+      "length": 6,
+      "original": "圆形",
+      "classification": "SAFE",
+      "english": "Circle",
+      "english_byte_length": 6,
+      "methods": [
+        "seu$$Start",
+        "seu$$setzx"
+      ],
+      "reason": "Crosshair shape UI label in seu.Start/setzx"
+    },
+    {
+      "index": 6790,
+      "offset": 190010,
+      "abs_offset": 246098,
+      "length": 6,
+      "original": "坚守",
+      "classification": "SAFE",
+      "english": "Hold ",
+      "english_byte_length": 5,
+      "methods": [
+        "pensd.<aki2>d__9$$MoveNext"
+      ],
+      "reason": "Countdown prefix via String.Concat in pensd.<aki2>d__9.MoveNext"
+    },
+    {
+      "index": 6791,
+      "offset": 190016,
+      "abs_offset": 246104,
+      "length": 3,
+      "original": "大",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.JapaneseCalendar$$GetEraInfo"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6792,
+      "offset": 190019,
+      "abs_offset": 246107,
+      "length": 6,
+      "original": "大正",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.JapaneseCalendar$$GetEraInfo"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6793,
+      "offset": 190025,
+      "abs_offset": 246113,
+      "length": 11,
+      "original": "奖励GZ：",
+      "classification": "SAFE",
+      "english": "GZ Reward: ",
+      "english_byte_length": 11,
+      "methods": [
+        "jie$$Start"
+      ],
+      "reason": "Reward label via String.Concat in jie.Start"
+    },
+    {
+      "index": 6794,
+      "offset": 190036,
+      "abs_offset": 246124,
+      "length": 12,
+      "original": "奖励GZ：0",
+      "classification": "SAFE",
+      "english": "GZ Reward: 0",
+      "english_byte_length": 12,
+      "methods": [
+        "jie$$Start"
+      ],
+      "reason": "Zero-reward fallback UI text in jie.Start"
+    },
+    {
+      "index": 6795,
+      "offset": 190048,
+      "abs_offset": 246136,
+      "length": 21,
+      "original": "奖励：AA-12-秘银",
+      "classification": "SAFE",
+      "english": "Reward: AA-12-Mithril",
+      "english_byte_length": 21,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Level-up reward UI display in dengji.tis"
+    },
+    {
+      "index": 6796,
+      "offset": 190069,
+      "abs_offset": 246157,
+      "length": 23,
+      "original": "奖励：Cop 357-秘银",
+      "classification": "SAFE",
+      "english": "Reward: Cop 357-Mithril",
+      "english_byte_length": 23,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Level-up reward UI display in dengji.tis"
+    },
+    {
+      "index": 6797,
+      "offset": 190092,
+      "abs_offset": 246180,
+      "length": 23,
+      "original": "奖励：EVO III-秘银",
+      "classification": "SAFE",
+      "english": "Reward: EVO III-Mithril",
+      "english_byte_length": 23,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Level-up reward UI display in dengji.tis"
+    },
+    {
+      "index": 6798,
+      "offset": 190115,
+      "abs_offset": 246203,
+      "length": 19,
+      "original": "奖励：KAC-秘银",
+      "classification": "SAFE",
+      "english": "Reward: KAC-Mithril",
+      "english_byte_length": 19,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Level-up reward UI display in dengji.tis"
+    },
+    {
+      "index": 6799,
+      "offset": 190134,
+      "abs_offset": 246222,
+      "length": 21,
+      "original": "奖励：M1216-秘银",
+      "classification": "SAFE",
+      "english": "Reward: M1216-Mithril",
+      "english_byte_length": 21,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Level-up reward UI display in dengji.tis"
+    },
+    {
+      "index": 6800,
+      "offset": 190155,
+      "abs_offset": 246243,
+      "length": 25,
+      "original": "奖励：斯泰尔-秘银",
+      "classification": "SAFE",
+      "english": "Reward: Steyr-Mithril",
+      "english_byte_length": 21,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Level-up reward UI display in dengji.tis"
+    },
+    {
+      "index": 6801,
+      "offset": 190180,
+      "abs_offset": 246268,
+      "length": 12,
+      "original": "奖励：无",
+      "classification": "SAFE",
+      "english": "Reward: None",
+      "english_byte_length": 12,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Level-up reward UI display in dengji.tis"
+    },
+    {
+      "index": 6802,
+      "offset": 190192,
+      "abs_offset": 246280,
+      "length": 25,
+      "original": "奖励：火麒麟-秘银",
+      "classification": "SAFE",
+      "english": "Reward: Fire Qilin-Mithril",
+      "english_byte_length": 26,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Level-up reward UI display in dengji.tis"
+    },
+    {
+      "index": 6803,
+      "offset": 190217,
+      "abs_offset": 246305,
+      "length": 9,
+      "original": "寻路中",
+      "classification": "SAFE_DEBUG",
+      "english": "Pathfinding",
+      "english_byte_length": 11,
+      "methods": [
+        "sbot$$xuns",
+        "sfai$$xuns"
+      ],
+      "reason": "AI debug status string in sbot.xuns & sfai.xuns"
+    },
+    {
+      "index": 6804,
+      "offset": 190226,
+      "abs_offset": 246314,
+      "length": 9,
+      "original": "已关闭",
+      "classification": "SAFE",
+      "english": "Disabled",
+      "english_byte_length": 8,
+      "methods": [
+        "seu$$Start",
+        "seu$$setrg"
+      ],
+      "reason": "Setting state label in seu.Start/setrg"
+    },
+    {
+      "index": 6805,
+      "offset": 190235,
+      "abs_offset": 246323,
+      "length": 9,
+      "original": "已开启",
+      "classification": "SAFE",
+      "english": "Enabled",
+      "english_byte_length": 7,
+      "methods": [
+        "seu$$Start",
+        "seu$$setrg"
+      ],
+      "reason": "Setting state label in seu.Start/setrg"
+    },
+    {
+      "index": 6806,
+      "offset": 190244,
+      "abs_offset": 246332,
+      "length": 9,
+      "original": "已拥有",
+      "classification": "SAFE",
+      "english": "Already owned",
+      "english_byte_length": 13,
+      "methods": [
+        "DemoCell$$ButtonListener"
+      ],
+      "reason": "Toast via uis.ts in DemoCell.ButtonListener"
+    },
+    {
+      "index": 6807,
+      "offset": 190253,
+      "abs_offset": 246341,
+      "length": 18,
+      "original": "已是最新版本",
+      "classification": "SAFE",
+      "english": "Already up to date",
+      "english_byte_length": 18,
+      "methods": [
+        "logins.<SendGet>d__39$$MoveNext"
+      ],
+      "reason": "Update check UI text in logins.<SendGet>d__39.MoveNext"
+    },
+    {
+      "index": 6808,
+      "offset": 190271,
+      "abs_offset": 246359,
+      "length": 9,
+      "original": "已解锁",
+      "classification": "SAFE",
+      "english": "Unlocked",
+      "english_byte_length": 8,
+      "methods": [
+        "items$$Update"
+      ],
+      "reason": "Item status label in items.Update"
+    },
+    {
+      "index": 6809,
+      "offset": 190280,
+      "abs_offset": 246368,
+      "length": 3,
+      "original": "平",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.JapaneseCalendar$$GetEraInfo"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6810,
+      "offset": 190283,
+      "abs_offset": 246371,
+      "length": 6,
+      "original": "平成",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.JapaneseCalendar$$GetEraInfo"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6811,
+      "offset": 190289,
+      "abs_offset": 246377,
+      "length": 3,
+      "original": "年",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.DateTimeFormatInfo$$CreateTokenHashTable",
+        "System.Globalization.DateTimeFormatInfoScanner$$get_KnownWords"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6812,
+      "offset": 190292,
+      "abs_offset": 246380,
+      "length": 12,
+      "original": "幽灵猎手",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "sfai.<Reload>d__63$$MoveNext",
+        "sfais.<seai>d__48$$MoveNext"
+      ],
+      "reason": "Runtime match token passed to String.Contains in sfais.<seai>d__48 & sfai.<Reload>d__63"
+    },
+    {
+      "index": 6813,
+      "offset": 190304,
+      "abs_offset": 246392,
+      "length": 12,
+      "original": "幽灵胜利",
+      "classification": "SAFE",
+      "english": "Ghosts Win",
+      "english_byte_length": 10,
+      "methods": [
+        "jishiq$$jie"
+      ],
+      "reason": "Result display/print in jishiq.jie"
+    },
+    {
+      "index": 6814,
+      "offset": 190316,
+      "abs_offset": 246404,
+      "length": 33,
+      "original": "应该有叫'content'的子物体",
+      "classification": "SAFE_DEBUG",
+      "english": "Expected child object named 'content'",
+      "english_byte_length": 37,
+      "methods": [
+        "MyLoopList<object, object>$$Init"
+      ],
+      "reason": "Debug.LogError in MyLoopList.Init"
+    },
+    {
+      "index": 6815,
+      "offset": 190349,
+      "abs_offset": 246437,
+      "length": 6,
+      "original": "开启",
+      "classification": "SAFE",
+      "english": "On",
+      "english_byte_length": 2,
+      "methods": [
+        "xius$$stKd",
+        "xius$$stTdwd",
+        "xius$$stWxdy",
+        "xius$$stsh1",
+        "xius$$stsh2"
+      ],
+      "reason": "Toggle label in xius.stTdwd/stWxdy/stKd/stsh1/stsh2"
+    },
+    {
+      "index": 6816,
+      "offset": 190355,
+      "abs_offset": 246443,
+      "length": 12,
+      "original": "开始传送",
+      "classification": "SAFE",
+      "english": "Teleporting...",
+      "english_byte_length": 14,
+      "methods": [
+        "bugce.<chuan>d__10$$MoveNext"
+      ],
+      "reason": "Safe-zone teleport notice in bugce.<chuan>d__10.MoveNext"
+    },
+    {
+      "index": 6817,
+      "offset": 190367,
+      "abs_offset": 246455,
+      "length": 12,
+      "original": "开始接触",
+      "classification": "SAFE_DEBUG",
+      "english": "Contact started",
+      "english_byte_length": 15,
+      "methods": [
+        "fires$$OnTriggerEnter"
+      ],
+      "reason": "Debug.Log in fires.OnTriggerEnter"
+    },
+    {
+      "index": 6818,
+      "offset": 190379,
+      "abs_offset": 246467,
+      "length": 6,
+      "original": "开门",
+      "classification": "SAFE",
+      "english": "Door opened",
+      "english_byte_length": 11,
+      "methods": [
+        "hp$$OnTriggerEnter"
+      ],
+      "reason": "Trigger notice text in hp.OnTriggerEnter"
+    },
+    {
+      "index": 6819,
+      "offset": 190385,
+      "abs_offset": 246473,
+      "length": 19,
+      "original": "当前生命值 ：",
+      "classification": "SAFE",
+      "english": "Current HP: ",
+      "english_byte_length": 12,
+      "methods": [
+        "NPC_Attacked$$numAdjust"
+      ],
+      "reason": "HP label via String.Concat in NPC_Attacked.numAdjust"
+    },
+    {
+      "index": 6820,
+      "offset": 190404,
+      "abs_offset": 246492,
+      "length": 6,
+      "original": "思考",
+      "classification": "SAFE_DEBUG",
+      "english": "Thinking",
+      "english_byte_length": 8,
+      "methods": [
+        "sbot.<s1>d__54$$MoveNext"
+      ],
+      "reason": "AI debug status string in sbot.<s1>d__54.MoveNext"
+    },
+    {
+      "index": 6821,
+      "offset": 190410,
+      "abs_offset": 246498,
+      "length": 12,
+      "original": "感染主角",
+      "classification": "SAFE_DEBUG",
+      "english": "Infect player",
+      "english_byte_length": 13,
+      "methods": [
+        "sfai.<Reloadd>d__62$$MoveNext"
+      ],
+      "reason": "Debug.Log in sfai.<Reloadd>d__62.MoveNext"
+    },
+    {
+      "index": 6822,
+      "offset": 190422,
+      "abs_offset": 246510,
+      "length": 16,
+      "original": "感染主角ssss",
+      "classification": "SAFE_DEBUG",
+      "english": "Infect player (ssss)",
+      "english_byte_length": 20,
+      "methods": [
+        "sfai.<Reloadd>d__62$$MoveNext"
+      ],
+      "reason": "Debug.Log in sfai.<Reloadd>d__62.MoveNext"
+    },
+    {
+      "index": 6823,
+      "offset": 190438,
+      "abs_offset": 246526,
+      "length": 12,
+      "original": "我在守点",
+      "classification": "SAFE_DEBUG",
+      "english": "Holding point",
+      "english_byte_length": 13,
+      "methods": [
+        "cte$$sf"
+      ],
+      "reason": "AI debug status string in cte.sf"
+    },
+    {
+      "index": 6824,
+      "offset": 190450,
+      "abs_offset": 246538,
+      "length": 15,
+      "original": "我的分数：",
+      "classification": "SAFE",
+      "english": "My Score: ",
+      "english_byte_length": 10,
+      "methods": [
+        "fens$$Start"
+      ],
+      "reason": "Score label via String.Concat in fens.Start"
+    },
+    {
+      "index": 6825,
+      "offset": 190465,
+      "abs_offset": 246553,
+      "length": 9,
+      "original": "扎针中",
+      "classification": "SAFE_DEBUG",
+      "english": "Healing...",
+      "english_byte_length": 10,
+      "methods": [
+        "medical$$tutu"
+      ],
+      "reason": "Debug.Log in medical.tutu"
+    },
+    {
+      "index": 6826,
+      "offset": 190474,
+      "abs_offset": 246562,
+      "length": 18,
+      "original": "找到新目标！",
+      "classification": "SAFE_DEBUG",
+      "english": "New target found!",
+      "english_byte_length": 17,
+      "methods": [
+        "AIBehaviour$$NewTargetAppearsWhileMoving"
+      ],
+      "reason": "Debug.Log in AIBehaviour.NewTargetAppearsWhileMoving"
+    },
+    {
+      "index": 6827,
+      "offset": 190492,
+      "abs_offset": 246580,
+      "length": 6,
+      "original": "拉枪",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "as1$$pcs",
+        "as1$$tutusss"
+      ],
+      "reason": "Coroutine name passed to MonoBehaviour.StartCoroutine in as1.pcs & as1.tutusss!"
+    },
+    {
+      "index": 6828,
+      "offset": 190498,
+      "abs_offset": 246586,
+      "length": 12,
+      "original": "提示模块",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "jishiq.<kenss>d__14$$MoveNext"
+      ],
+      "reason": "Scene object name passed to GameObject.Find in jishiq.<kenss>d__14.MoveNext"
+    },
+    {
+      "index": 6829,
+      "offset": 190510,
+      "abs_offset": 246598,
+      "length": 6,
+      "original": "攻击",
+      "classification": "SAFE_DEBUG",
+      "english": "Attack",
+      "english_byte_length": 6,
+      "methods": [
+        "killt$$kiddd"
+      ],
+      "reason": "Debug status string in killt.kiddd"
+    },
+    {
+      "index": 6830,
+      "offset": 190516,
+      "abs_offset": 246604,
+      "length": 15,
+      "original": "攻击力提升",
+      "classification": "SAFE",
+      "english": "ATK UP ",
+      "english_byte_length": 7,
+      "methods": [
+        "mos$$tehpUP"
+      ],
+      "reason": "Buff text via String.Concat in mos.tehpUP"
+    },
+    {
+      "index": 6831,
+      "offset": 190531,
+      "abs_offset": 246619,
+      "length": 12,
+      "original": "数值有误",
+      "classification": "SAFE",
+      "english": "Invalid value",
+      "english_byte_length": 13,
+      "methods": [
+        "TZ$$gsg"
+      ],
+      "reason": "Toast via jiance.tise in TZ.gsg"
+    },
+    {
+      "index": 6832,
+      "offset": 190543,
+      "abs_offset": 246631,
+      "length": 7,
+      "original": "斩杀k",
+      "classification": "SAFE_DEBUG",
+      "english": "Execute k",
+      "english_byte_length": 9,
+      "methods": [
+        "Ghostbladek$$zhan"
+      ],
+      "reason": "Debug.Log in Ghostbladek.zhan"
+    },
+    {
+      "index": 6833,
+      "offset": 190550,
+      "abs_offset": 246638,
+      "length": 12,
+      "original": "斩杀触发",
+      "classification": "SAFE_DEBUG",
+      "english": "Execute triggered",
+      "english_byte_length": 17,
+      "methods": [
+        "sfais$$upd"
+      ],
+      "reason": "Debug.Log in sfais.upd"
+    },
+    {
+      "index": 6834,
+      "offset": 190562,
+      "abs_offset": 246650,
+      "length": 16,
+      "original": "斯泰尔-秘银",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Conservative UNSAFE: bare weapon name in dengji.tis (paired with dengji.set / PlayerPrefs unlock flow; verify before renaming)"
+    },
+    {
+      "index": 6835,
+      "offset": 190578,
+      "abs_offset": 246666,
+      "length": 6,
+      "original": "新的",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "siteui$$saa"
+      ],
+      "reason": "Protocol/prefix token passed to String.op_Equality & String.Replace in siteui.saa"
+    },
+    {
+      "index": 6836,
+      "offset": 190584,
+      "abs_offset": 246672,
+      "length": 37,
+      "original": "无法获取手机特征码,请重试",
+      "classification": "SAFE",
+      "english": "Failed to get device ID, retry",
+      "english_byte_length": 30,
+      "methods": [
+        "MIS$$getid"
+      ],
+      "reason": "Toast via uis.ts in MIS.getid"
+    },
+    {
+      "index": 6837,
+      "offset": 190621,
+      "abs_offset": 246709,
+      "length": 15,
+      "original": "无网络连接",
+      "classification": "SAFE",
+      "english": "No network connection",
+      "english_byte_length": 21,
+      "methods": [
+        "logins$$Start"
+      ],
+      "reason": "Login status text in logins.Start"
+    },
+    {
+      "index": 6838,
+      "offset": 190636,
+      "abs_offset": 246724,
+      "length": 3,
+      "original": "日",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.DateTimeFormatInfo$$CreateTokenHashTable",
+        "System.Globalization.DateTimeFormatInfoScanner$$get_KnownWords"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6839,
+      "offset": 190639,
+      "abs_offset": 246727,
+      "length": 3,
+      "original": "时",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.DateTimeFormatInfo$$CreateTokenHashTable",
+        "System.Globalization.DateTimeFormatInfoScanner$$get_KnownWords",
+        "zons$$Start"
+      ],
+      "reason": "SHARED_WITH_DOTNET: used by DateTimeFormatInfo/DateTimeFormatInfoScanner AND zons.Start"
+    },
+    {
+      "index": 6840,
+      "offset": 190642,
+      "abs_offset": 246730,
+      "length": 3,
+      "original": "明",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.JapaneseCalendar$$GetEraInfo"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6841,
+      "offset": 190645,
+      "abs_offset": 246733,
+      "length": 6,
+      "original": "明治",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.JapaneseCalendar$$GetEraInfo"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6842,
+      "offset": 190651,
+      "abs_offset": 246739,
+      "length": 9,
+      "original": "星期一",
+      "classification": "SAFE",
+      "english": "Monday",
+      "english_byte_length": 6,
+      "methods": [
+        "zons$$Start"
+      ],
+      "reason": "DayOfWeek display mapping (compares against 'Monday') in zons.Start"
+    },
+    {
+      "index": 6843,
+      "offset": 190660,
+      "abs_offset": 246748,
+      "length": 9,
+      "original": "星期三",
+      "classification": "SAFE",
+      "english": "Wednesday",
+      "english_byte_length": 9,
+      "methods": [
+        "zons$$Start"
+      ],
+      "reason": "DayOfWeek display mapping in zons.Start"
+    },
+    {
+      "index": 6844,
+      "offset": 190669,
+      "abs_offset": 246757,
+      "length": 9,
+      "original": "星期二",
+      "classification": "SAFE",
+      "english": "Tuesday",
+      "english_byte_length": 7,
+      "methods": [
+        "zons$$Start"
+      ],
+      "reason": "DayOfWeek display mapping in zons.Start"
+    },
+    {
+      "index": 6845,
+      "offset": 190678,
+      "abs_offset": 246766,
+      "length": 9,
+      "original": "星期五",
+      "classification": "SAFE",
+      "english": "Friday",
+      "english_byte_length": 6,
+      "methods": [
+        "zons$$Start"
+      ],
+      "reason": "DayOfWeek display mapping in zons.Start"
+    },
+    {
+      "index": 6846,
+      "offset": 190687,
+      "abs_offset": 246775,
+      "length": 9,
+      "original": "星期六",
+      "classification": "SAFE",
+      "english": "Saturday",
+      "english_byte_length": 8,
+      "methods": [
+        "zons$$Start"
+      ],
+      "reason": "DayOfWeek display mapping in zons.Start"
+    },
+    {
+      "index": 6847,
+      "offset": 190696,
+      "abs_offset": 246784,
+      "length": 9,
+      "original": "星期四",
+      "classification": "SAFE",
+      "english": "Thursday",
+      "english_byte_length": 8,
+      "methods": [
+        "zons$$Start"
+      ],
+      "reason": "DayOfWeek display mapping in zons.Start"
+    },
+    {
+      "index": 6848,
+      "offset": 190705,
+      "abs_offset": 246793,
+      "length": 9,
+      "original": "星期日",
+      "classification": "SAFE",
+      "english": "Sunday",
+      "english_byte_length": 6,
+      "methods": [
+        "zons$$Start"
+      ],
+      "reason": "DayOfWeek display mapping in zons.Start"
+    },
+    {
+      "index": 6849,
+      "offset": 190714,
+      "abs_offset": 246802,
+      "length": 3,
+      "original": "昭",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.JapaneseCalendar$$GetEraInfo"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6850,
+      "offset": 190717,
+      "abs_offset": 246805,
+      "length": 6,
+      "original": "昭和",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.JapaneseCalendar$$GetEraInfo"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6851,
+      "offset": 190723,
+      "abs_offset": 246811,
+      "length": 18,
+      "original": "昵称获取失败",
+      "classification": "SAFE",
+      "english": "Failed to fetch nickname",
+      "english_byte_length": 24,
+      "methods": [
+        "site.<SendGets>d__17$$MoveNext"
+      ],
+      "reason": "Nickname fetch error UI in site.<SendGets>d__17.MoveNext"
+    },
+    {
+      "index": 6852,
+      "offset": 190741,
+      "abs_offset": 246829,
+      "length": 12,
+      "original": "显示背包",
+      "classification": "SAFE_DEBUG",
+      "english": "Show backpack",
+      "english_byte_length": 13,
+      "methods": [
+        "bbg$$bbgss1"
+      ],
+      "reason": "Debug.Log in bbg.bbgss1"
+    },
+    {
+      "index": 6853,
+      "offset": 190753,
+      "abs_offset": 246841,
+      "length": 3,
+      "original": "時",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.DateTimeFormatInfo$$CreateTokenHashTable",
+        "System.Globalization.DateTimeFormatInfoScanner$$get_KnownWords"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6854,
+      "offset": 190756,
+      "abs_offset": 246844,
+      "length": 6,
+      "original": "暂无",
+      "classification": "SAFE",
+      "english": "None",
+      "english_byte_length": 4,
+      "methods": [
+        "fenst.<sw>d__21$$MoveNext"
+      ],
+      "reason": "Empty rank slot placeholder in fenst.<sw>d__21.MoveNext"
+    },
+    {
+      "index": 6855,
+      "offset": 190762,
+      "abs_offset": 246850,
+      "length": 3,
+      "original": "月",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.DateTimeFormatInfo$$CreateTokenHashTable",
+        "System.Globalization.DateTimeFormatInfoScanner$$get_KnownWords"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6856,
+      "offset": 190765,
+      "abs_offset": 246853,
+      "length": 21,
+      "original": "服务器连接失败",
+      "classification": "SAFE",
+      "english": "Server connection failed",
+      "english_byte_length": 24,
+      "methods": [
+        "logins.<SendGet>d__39$$MoveNext"
+      ],
+      "reason": "Login error UI in logins.<SendGet>d__39.MoveNext"
+    },
+    {
+      "index": 6857,
+      "offset": 190786,
+      "abs_offset": 246874,
+      "length": 50,
+      "original": "服务器连接失败(服务器可能正在睡觉)",
+      "classification": "SAFE",
+      "english": "Server connection failed (sleeping?)",
+      "english_byte_length": 36,
+      "methods": [
+        "logins.<SendGet>d__39$$MoveNext"
+      ],
+      "reason": "Login error UI in logins.<SendGet>d__39.MoveNext"
+    },
+    {
+      "index": 6858,
+      "offset": 190836,
+      "abs_offset": 246924,
+      "length": 9,
+      "original": "未发现",
+      "classification": "SAFE_DEBUG",
+      "english": "Not spotted",
+      "english_byte_length": 11,
+      "methods": [
+        "knidot$$CanSeePlayer1"
+      ],
+      "reason": "Debug.Log in knidot.CanSeePlayer1"
+    },
+    {
+      "index": 6859,
+      "offset": 190845,
+      "abs_offset": 246933,
+      "length": 9,
+      "original": "未死亡",
+      "classification": "SAFE_DEBUG",
+      "english": "Alive",
+      "english_byte_length": 5,
+      "methods": [
+        "killt$$kiddd"
+      ],
+      "reason": "Debug status string in killt.kiddd"
+    },
+    {
+      "index": 6860,
+      "offset": 190854,
+      "abs_offset": 246942,
+      "length": 9,
+      "original": "未解锁",
+      "classification": "SAFE",
+      "english": "Locked",
+      "english_byte_length": 6,
+      "methods": [
+        "items$$Update"
+      ],
+      "reason": "Item status label in items.Update"
+    },
+    {
+      "index": 6861,
+      "offset": 190863,
+      "abs_offset": 246951,
+      "length": 12,
+      "original": "杀敌显示",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "kisuic$$Start",
+        "sfai$$Update"
+      ],
+      "reason": "Scene object name passed to GameObject.Find in sfai.Update & kisuic.Start"
+    },
+    {
+      "index": 6862,
+      "offset": 190875,
+      "abs_offset": 246963,
+      "length": 6,
+      "original": "标准",
+      "classification": "SAFE",
+      "english": "Standard",
+      "english_byte_length": 8,
+      "methods": [
+        "seu$$Start",
+        "seu$$setzx"
+      ],
+      "reason": "Crosshair shape UI label in seu.Start/setzx"
+    },
+    {
+      "index": 6863,
+      "offset": 190881,
+      "abs_offset": 246969,
+      "length": 15,
+      "original": "检测更新中",
+      "classification": "SAFE",
+      "english": "Checking for updates...",
+      "english_byte_length": 23,
+      "methods": [
+        "logins$$Start"
+      ],
+      "reason": "Login status text in logins.Start"
+    },
+    {
+      "index": 6864,
+      "offset": 190896,
+      "abs_offset": 246984,
+      "length": 6,
+      "original": "模式",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "TD$$Start",
+        "fenst$$Start",
+        "moskket$$Start"
+      ],
+      "reason": "Scene object name passed to GameObject.Find in TD.Start, moskket.Start, fenst.Start"
+    },
+    {
+      "index": 6865,
+      "offset": 190902,
+      "abs_offset": 246990,
+      "length": 19,
+      "original": "横纵不能为0！",
+      "classification": "SAFE_DEBUG",
+      "english": "Width and height cannot be 0!",
+      "english_byte_length": 29,
+      "methods": [
+        "UIHorizontal$$InitData"
+      ],
+      "reason": "Debug.LogError in UIHorizontal.InitData"
+    },
+    {
+      "index": 6866,
+      "offset": 190921,
+      "abs_offset": 247009,
+      "length": 25,
+      "original": "正在传送安全区(1s)",
+      "classification": "SAFE",
+      "english": "Teleporting to safe zone (1s)",
+      "english_byte_length": 29,
+      "methods": [
+        "bugce.<chuan>d__10$$MoveNext"
+      ],
+      "reason": "Countdown notice in bugce.<chuan>d__10.MoveNext"
+    },
+    {
+      "index": 6867,
+      "offset": 190946,
+      "abs_offset": 247034,
+      "length": 25,
+      "original": "正在传送安全区(2s)",
+      "classification": "SAFE",
+      "english": "Teleporting to safe zone (2s)",
+      "english_byte_length": 29,
+      "methods": [
+        "bugce.<chuan>d__10$$MoveNext"
+      ],
+      "reason": "Countdown notice in bugce.<chuan>d__10.MoveNext"
+    },
+    {
+      "index": 6868,
+      "offset": 190971,
+      "abs_offset": 247059,
+      "length": 25,
+      "original": "正在传送安全区(3s)",
+      "classification": "SAFE",
+      "english": "Teleporting to safe zone (3s)",
+      "english_byte_length": 29,
+      "methods": [
+        "bugce.<chuan>d__10$$MoveNext"
+      ],
+      "reason": "Countdown notice in bugce.<chuan>d__10.MoveNext"
+    },
+    {
+      "index": 6869,
+      "offset": 190996,
+      "abs_offset": 247084,
+      "length": 12,
+      "original": "武器数据",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "chou$$Start",
+        "uis$$Start"
+      ],
+      "reason": "Scene object name passed to GameObject.Find in uis.Start & chou.Start"
+    },
+    {
+      "index": 6870,
+      "offset": 191008,
+      "abs_offset": 247096,
+      "length": 6,
+      "original": "永久",
+      "classification": "SAFE",
+      "english": "Permanent",
+      "english_byte_length": 9,
+      "methods": [
+        "jueit$$Start"
+      ],
+      "reason": "Duration label in jueit.Start"
+    },
+    {
+      "index": 6871,
+      "offset": 191014,
+      "abs_offset": 247102,
+      "length": 15,
+      "original": "游戏控制器",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "GRais$$Start"
+      ],
+      "reason": "Scene object name passed to GameObject.Find in GRais.Start"
+    },
+    {
+      "index": 6872,
+      "offset": 191029,
+      "abs_offset": 247117,
+      "length": 12,
+      "original": "游戏结束",
+      "classification": "SAFE_DEBUG",
+      "english": "Game Over",
+      "english_byte_length": 9,
+      "methods": [
+        "TD$$jies"
+      ],
+      "reason": "Debug.Log in TD.jies"
+    },
+    {
+      "index": 6873,
+      "offset": 191041,
+      "abs_offset": 247129,
+      "length": 14,
+      "original": "潜伏者AI：",
+      "classification": "SAFE",
+      "english": "BL AI: ",
+      "english_byte_length": 7,
+      "methods": [
+        "TDs$$Update"
+      ],
+      "reason": "Counter label via String.Concat in TDs.Update"
+    },
+    {
+      "index": 6874,
+      "offset": 191055,
+      "abs_offset": 247143,
+      "length": 16,
+      "original": "火麒麟-秘银",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "dengji$$tis"
+      ],
+      "reason": "Conservative UNSAFE: bare weapon name in dengji.tis (paired with dengji.set / PlayerPrefs unlock flow; verify before renaming)"
+    },
+    {
+      "index": 6875,
+      "offset": 191071,
+      "abs_offset": 247159,
+      "length": 14,
+      "original": "猎杀开始!!",
+      "classification": "SAFE",
+      "english": "The Hunt Begins!!",
+      "english_byte_length": 17,
+      "methods": [
+        "ZJ.<daojishi>d__20$$MoveNext"
+      ],
+      "reason": "Bio/escape countdown end label in ZJ.<daojishi>d__20.MoveNext"
+    },
+    {
+      "index": 6876,
+      "offset": 191085,
+      "abs_offset": 247173,
+      "length": 6,
+      "original": "玩家",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "architem$$OnTriggerEnter",
+        "bome$$CanSeePlayer1",
+        "fire$$kus",
+        "fire$$tus",
+        "hlh$$OnTriggerEnter",
+        "sfai$$Update"
+      ],
+      "reason": "Tag/entity literal '玩家' used across architem, sfai, fire, bome, hlh"
+    },
+    {
+      "index": 6877,
+      "offset": 191091,
+      "abs_offset": 247179,
+      "length": 15,
+      "original": "玩家加载中",
+      "classification": "SAFE",
+      "english": "Loading players...",
+      "english_byte_length": 18,
+      "methods": [
+        "daojishi$$Update"
+      ],
+      "reason": "Match start status text in daojishi.Update"
+    },
+    {
+      "index": 6878,
+      "offset": 191106,
+      "abs_offset": 247194,
+      "length": 33,
+      "original": "玩家加载完成，游戏开始",
+      "classification": "SAFE",
+      "english": "Players ready, game starting!",
+      "english_byte_length": 29,
+      "methods": [
+        "daojishi$$Update"
+      ],
+      "reason": "Match start status text in daojishi.Update"
+    },
+    {
+      "index": 6879,
+      "offset": 191139,
+      "abs_offset": 247227,
+      "length": 12,
+      "original": "禁言成功",
+      "classification": "SAFE",
+      "english": "Muted successfully",
+      "english_byte_length": 18,
+      "methods": [
+        "siteui.<jins>d__40$$MoveNext"
+      ],
+      "reason": "Toast via uis.ts in siteui.<jins>d__40.MoveNext"
+    },
+    {
+      "index": 6880,
+      "offset": 191151,
+      "abs_offset": 247239,
+      "length": 12,
+      "original": "离线模式",
+      "classification": "SAFE",
+      "english": "Offline Mode",
+      "english_byte_length": 12,
+      "methods": [
+        "logins$$extts"
+      ],
+      "reason": "Login status text in logins.extts"
+    },
+    {
+      "index": 6881,
+      "offset": 191163,
+      "abs_offset": 247251,
+      "length": 3,
+      "original": "秒",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.DateTimeFormatInfo$$CreateTokenHashTable",
+        "System.Globalization.DateTimeFormatInfoScanner$$get_KnownWords",
+        "fenst$$Update",
+        "fenst.<sw>d__21$$MoveNext"
+      ],
+      "reason": "SHARED_WITH_DOTNET: used by DateTimeFormatInfo/DateTimeFormatInfoScanner AND fenst"
+    },
+    {
+      "index": 6882,
+      "offset": 191166,
+      "abs_offset": 247254,
+      "length": 27,
+      "original": "移动时未找到新目标",
+      "classification": "SAFE_DEBUG",
+      "english": "No new target while moving",
+      "english_byte_length": 26,
+      "methods": [
+        "AIBehaviour$$NewTargetAppearsWhileMoving"
+      ],
+      "reason": "Debug.Log in AIBehaviour.NewTargetAppearsWhileMoving"
+    },
+    {
+      "index": 6883,
+      "offset": 191193,
+      "abs_offset": 247281,
+      "length": 3,
+      "original": "第",
+      "classification": "SAFE",
+      "english": "Stage ",
+      "english_byte_length": 6,
+      "methods": [
+        "xius$$stTz"
+      ],
+      "reason": "Stage prefix via String.Concat in xius.stTz"
+    },
+    {
+      "index": 6884,
+      "offset": 191196,
+      "abs_offset": 247284,
+      "length": 12,
+      "original": "等级不足",
+      "classification": "SAFE",
+      "english": "Level too low",
+      "english_byte_length": 13,
+      "methods": [
+        "items$$zhuang"
+      ],
+      "reason": "Toast via tans.tan in items.zhuang"
+    },
+    {
+      "index": 6885,
+      "offset": 191208,
+      "abs_offset": 247296,
+      "length": 14,
+      "original": "终极猎手ss",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "mos$$Start"
+      ],
+      "reason": "Scene object name passed to GameObject.Find in mos.Start"
+    },
+    {
+      "index": 6886,
+      "offset": 191222,
+      "abs_offset": 247310,
+      "length": 12,
+      "original": "网络错误",
+      "classification": "SAFE",
+      "english": "Network error",
+      "english_byte_length": 13,
+      "methods": [
+        "MIS.<ps>d__45$$MoveNext",
+        "MIS.<psc>d__47$$MoveNext"
+      ],
+      "reason": "Toast via uis.ts in MIS.<ps>/<psc>.MoveNext"
+    },
+    {
+      "index": 6887,
+      "offset": 191234,
+      "abs_offset": 247322,
+      "length": 9,
+      "original": "胜利!!!",
+      "classification": "SAFE",
+      "english": "Victory!!!",
+      "english_byte_length": 10,
+      "methods": [
+        "ZJ$$shengs"
+      ],
+      "reason": "Victory UI text in ZJ.shengs"
+    },
+    {
+      "index": 6888,
+      "offset": 191243,
+      "abs_offset": 247331,
+      "length": 15,
+      "original": "获得经验：",
+      "classification": "SAFE",
+      "english": "EXP Gained: ",
+      "english_byte_length": 12,
+      "methods": [
+        "fens$$Start"
+      ],
+      "reason": "EXP label via String.Concat in fens.Start"
+    },
+    {
+      "index": 6889,
+      "offset": 191258,
+      "abs_offset": 247346,
+      "length": 12,
+      "original": "装备成功",
+      "classification": "SAFE",
+      "english": "Equipped!",
+      "english_byte_length": 9,
+      "methods": [
+        "items$$zhuang"
+      ],
+      "reason": "Toast via tans.tan in items.zhuang"
+    },
+    {
+      "index": 6890,
+      "offset": 191270,
+      "abs_offset": 247358,
+      "length": 9,
+      "original": "观战中",
+      "classification": "SAFE_DEBUG",
+      "english": "Spectating",
+      "english_byte_length": 10,
+      "methods": [
+        "yhps.<mnnhd>d__29$$MoveNext"
+      ],
+      "reason": "Debug.Log in yhps.<mnnhd>d__29.MoveNext"
+    },
+    {
+      "index": 6891,
+      "offset": 191279,
+      "abs_offset": 247367,
+      "length": 10,
+      "original": "触摸中~",
+      "classification": "SAFE_DEBUG",
+      "english": "Touching~",
+      "english_byte_length": 9,
+      "methods": [
+        "hzuan$$OnGUI",
+        "test$$OnGUI"
+      ],
+      "reason": "MonoBehaviour.print in test.OnGUI & hzuan.OnGUI"
+    },
+    {
+      "index": 6892,
+      "offset": 191289,
+      "abs_offset": 247377,
+      "length": 42,
+      "original": "误入bug区系统已自动拉回出生地",
+      "classification": "SAFE",
+      "english": "Entered bug zone, returning to spawn",
+      "english_byte_length": 36,
+      "methods": [
+        "sove$$OnTriggerEnter"
+      ],
+      "reason": "Anti-bug trigger notice in sove.OnTriggerEnter"
+    },
+    {
+      "index": 6893,
+      "offset": 191331,
+      "abs_offset": 247419,
+      "length": 18,
+      "original": "请勿重复提交",
+      "classification": "SAFE",
+      "english": "Do not submit repeatedly",
+      "english_byte_length": 24,
+      "methods": [
+        "fenst$$hus"
+      ],
+      "reason": "Notice text in fenst.hus"
+    },
+    {
+      "index": 6894,
+      "offset": 191349,
+      "abs_offset": 247437,
+      "length": 15,
+      "original": "请求提交中",
+      "classification": "SAFE",
+      "english": "Submitting request...",
+      "english_byte_length": 21,
+      "methods": [
+        "MIS$$getid"
+      ],
+      "reason": "Status notice in MIS.getid"
+    },
+    {
+      "index": 6895,
+      "offset": 191364,
+      "abs_offset": 247452,
+      "length": 21,
+      "original": "请联网更新版本",
+      "classification": "SAFE",
+      "english": "Connect online to update",
+      "english_byte_length": 24,
+      "methods": [
+        "logins$$Start"
+      ],
+      "reason": "Login notice text in logins.Start"
+    },
+    {
+      "index": 6896,
+      "offset": 191385,
+      "abs_offset": 247473,
+      "length": 6,
+      "original": "转化",
+      "classification": "SAFE_DEBUG",
+      "english": "Transform",
+      "english_byte_length": 9,
+      "methods": [
+        "medical$$zz"
+      ],
+      "reason": "Debug.Log in medical.zz"
+    },
+    {
+      "index": 6897,
+      "offset": 191391,
+      "abs_offset": 247479,
+      "length": 12,
+      "original": "转生成功",
+      "classification": "SAFE_DEBUG",
+      "english": "Rebirth succeeded",
+      "english_byte_length": 17,
+      "methods": [
+        "mos$$zhuansheng"
+      ],
+      "reason": "Debug.Log in mos.zhuansheng"
+    },
+    {
+      "index": 6898,
+      "offset": 191403,
+      "abs_offset": 247491,
+      "length": 9,
+      "original": "输出：",
+      "classification": "SAFE",
+      "english": "Output: ",
+      "english_byte_length": 8,
+      "methods": [
+        "MIS.<SendGetc>d__42$$MoveNext"
+      ],
+      "reason": "Result prefix via String.Concat in MIS.<SendGetc>d__42.MoveNext"
+    },
+    {
+      "index": 6899,
+      "offset": 191412,
+      "abs_offset": 247500,
+      "length": 9,
+      "original": "还有：",
+      "classification": "SAFE",
+      "english": "Remaining: ",
+      "english_byte_length": 11,
+      "methods": [
+        "zons$$Start"
+      ],
+      "reason": "Countdown prefix in zons.Start"
+    },
+    {
+      "index": 6900,
+      "offset": 191421,
+      "abs_offset": 247509,
+      "length": 75,
+      "original": "这是一堆文字，具体多少我也不知道，反正就是一堆文字",
+      "classification": "SAFE",
+      "english": "Placeholder sample text.",
+      "english_byte_length": 24,
+      "methods": [
+        "texts$$Start"
+      ],
+      "reason": "Demo text component placeholder in texts.Start"
+    },
+    {
+      "index": 6901,
+      "offset": 191496,
+      "abs_offset": 247584,
+      "length": 21,
+      "original": "逃跑时间!（10）",
+      "classification": "SAFE",
+      "english": "Escape time! (10)",
+      "english_byte_length": 17,
+      "methods": [
+        "ZJ.<daojishi>d__20$$MoveNext"
+      ],
+      "reason": "Countdown label in ZJ.<daojishi>d__20.MoveNext"
+    },
+    {
+      "index": 6902,
+      "offset": 191517,
+      "abs_offset": 247605,
+      "length": 20,
+      "original": "逃跑时间!（1）",
+      "classification": "SAFE",
+      "english": "Escape time! (1)",
+      "english_byte_length": 16,
+      "methods": [
+        "ZJ.<daojishi>d__20$$MoveNext"
+      ],
+      "reason": "Countdown label in ZJ.<daojishi>d__20.MoveNext"
+    },
+    {
+      "index": 6903,
+      "offset": 191537,
+      "abs_offset": 247625,
+      "length": 20,
+      "original": "逃跑时间!（2）",
+      "classification": "SAFE",
+      "english": "Escape time! (2)",
+      "english_byte_length": 16,
+      "methods": [
+        "ZJ.<daojishi>d__20$$MoveNext"
+      ],
+      "reason": "Countdown label in ZJ.<daojishi>d__20.MoveNext"
+    },
+    {
+      "index": 6904,
+      "offset": 191557,
+      "abs_offset": 247645,
+      "length": 20,
+      "original": "逃跑时间!（3）",
+      "classification": "SAFE",
+      "english": "Escape time! (3)",
+      "english_byte_length": 16,
+      "methods": [
+        "ZJ.<daojishi>d__20$$MoveNext"
+      ],
+      "reason": "Countdown label in ZJ.<daojishi>d__20.MoveNext"
+    },
+    {
+      "index": 6905,
+      "offset": 191577,
+      "abs_offset": 247665,
+      "length": 20,
+      "original": "逃跑时间!（4）",
+      "classification": "SAFE",
+      "english": "Escape time! (4)",
+      "english_byte_length": 16,
+      "methods": [
+        "ZJ.<daojishi>d__20$$MoveNext"
+      ],
+      "reason": "Countdown label in ZJ.<daojishi>d__20.MoveNext"
+    },
+    {
+      "index": 6906,
+      "offset": 191597,
+      "abs_offset": 247685,
+      "length": 20,
+      "original": "逃跑时间!（5）",
+      "classification": "SAFE",
+      "english": "Escape time! (5)",
+      "english_byte_length": 16,
+      "methods": [
+        "ZJ.<daojishi>d__20$$MoveNext"
+      ],
+      "reason": "Countdown label in ZJ.<daojishi>d__20.MoveNext"
+    },
+    {
+      "index": 6907,
+      "offset": 191617,
+      "abs_offset": 247705,
+      "length": 20,
+      "original": "逃跑时间!（6）",
+      "classification": "SAFE",
+      "english": "Escape time! (6)",
+      "english_byte_length": 16,
+      "methods": [
+        "ZJ.<daojishi>d__20$$MoveNext"
+      ],
+      "reason": "Countdown label in ZJ.<daojishi>d__20.MoveNext"
+    },
+    {
+      "index": 6908,
+      "offset": 191637,
+      "abs_offset": 247725,
+      "length": 20,
+      "original": "逃跑时间!（7）",
+      "classification": "SAFE",
+      "english": "Escape time! (7)",
+      "english_byte_length": 16,
+      "methods": [
+        "ZJ.<daojishi>d__20$$MoveNext"
+      ],
+      "reason": "Countdown label in ZJ.<daojishi>d__20.MoveNext"
+    },
+    {
+      "index": 6909,
+      "offset": 191657,
+      "abs_offset": 247745,
+      "length": 20,
+      "original": "逃跑时间!（8）",
+      "classification": "SAFE",
+      "english": "Escape time! (8)",
+      "english_byte_length": 16,
+      "methods": [
+        "ZJ.<daojishi>d__20$$MoveNext"
+      ],
+      "reason": "Countdown label in ZJ.<daojishi>d__20.MoveNext"
+    },
+    {
+      "index": 6910,
+      "offset": 191677,
+      "abs_offset": 247765,
+      "length": 20,
+      "original": "逃跑时间!（9）",
+      "classification": "SAFE",
+      "english": "Escape time! (9)",
+      "english_byte_length": 16,
+      "methods": [
+        "ZJ.<daojishi>d__20$$MoveNext"
+      ],
+      "reason": "Countdown label in ZJ.<daojishi>d__20.MoveNext"
+    },
+    {
+      "index": 6911,
+      "offset": 191697,
+      "abs_offset": 247785,
+      "length": 12,
+      "original": "重新寻路",
+      "classification": "SAFE_DEBUG",
+      "english": "Re-pathfinding",
+      "english_byte_length": 14,
+      "methods": [
+        "sbot.<s1>d__54$$MoveNext"
+      ],
+      "reason": "AI debug status string in sbot.<s1>d__54.MoveNext"
+    },
+    {
+      "index": 6912,
+      "offset": 191709,
+      "abs_offset": 247797,
+      "length": 17,
+      "original": "钢铁终结者ss",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "mos$$Start"
+      ],
+      "reason": "Scene object name passed to GameObject.Find in mos.Start"
+    },
+    {
+      "index": 6913,
+      "offset": 191726,
+      "abs_offset": 247814,
+      "length": 3,
+      "original": "门",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "hp$$OnTriggerEnter"
+      ],
+      "reason": "Name/tag comparison passed to String.op_Equality in hp.OnTriggerEnter"
+    },
+    {
+      "index": 6914,
+      "offset": 191729,
+      "abs_offset": 247817,
+      "length": 15,
+      "original": "阵亡次数：",
+      "classification": "SAFE",
+      "english": "Deaths: ",
+      "english_byte_length": 8,
+      "methods": [
+        "TZ$$sheng"
+      ],
+      "reason": "Deaths label via String.Concat in TZ.sheng"
+    },
+    {
+      "index": 6915,
+      "offset": 191744,
+      "abs_offset": 247832,
+      "length": 12,
+      "original": "限制购买",
+      "classification": "SAFE",
+      "english": "Purchase restricted",
+      "english_byte_length": 19,
+      "methods": [
+        "DemoCell$$ButtonListener"
+      ],
+      "reason": "Toast via uis.ts in DemoCell.ButtonListener"
+    },
+    {
+      "index": 6916,
+      "offset": 191756,
+      "abs_offset": 247844,
+      "length": 6,
+      "original": "隐藏",
+      "classification": "SAFE",
+      "english": "Hidden",
+      "english_byte_length": 6,
+      "methods": [
+        "jueit$$Start"
+      ],
+      "reason": "Character visibility/status label in jueit.Start"
+    },
+    {
+      "index": 6917,
+      "offset": 191762,
+      "abs_offset": 247850,
+      "length": 47,
+      "original": "需要添加一个<LineRenderer>组件！！！",
+      "classification": "SAFE_DEBUG",
+      "english": "Requires a <LineRenderer> component!!!",
+      "english_byte_length": 38,
+      "methods": [
+        "trail_test$$Start"
+      ],
+      "reason": "Warning string in trail_test.Start"
+    },
+    {
+      "index": 6918,
+      "offset": 191809,
+      "abs_offset": 247897,
+      "length": 9,
+      "original": "非卖品",
+      "classification": "SAFE",
+      "english": "Not for sale",
+      "english_byte_length": 12,
+      "methods": [
+        "DemoCell$$setDate",
+        "itemli$$shuaui"
+      ],
+      "reason": "Shop price label in DemoCell.setDate & itemli.shuaui"
+    },
+    {
+      "index": 6919,
+      "offset": 191818,
+      "abs_offset": 247906,
+      "length": 33,
+      "original": "首次进入需要先连接网络",
+      "classification": "SAFE",
+      "english": "First launch requires network",
+      "english_byte_length": 29,
+      "methods": [
+        "logins$$Start"
+      ],
+      "reason": "Login notice text in logins.Start"
+    },
+    {
+      "index": 6922,
+      "offset": 191863,
+      "abs_offset": 247951,
+      "length": 6,
+      "original": "가ힰ",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6923,
+      "offset": 191869,
+      "abs_offset": 247957,
+      "length": 3,
+      "original": "년",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.DateTimeFormatInfo$$CreateTokenHashTable",
+        "System.Globalization.DateTimeFormatInfoScanner$$get_KnownWords"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6924,
+      "offset": 191872,
+      "abs_offset": 247960,
+      "length": 6,
+      "original": "단기",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.CalendarData$$InitializeEraNames"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6925,
+      "offset": 191878,
+      "abs_offset": 247966,
+      "length": 3,
+      "original": "분",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.DateTimeFormatInfo$$CreateTokenHashTable",
+        "System.Globalization.DateTimeFormatInfoScanner$$get_KnownWords"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6926,
+      "offset": 191881,
+      "abs_offset": 247969,
+      "length": 3,
+      "original": "시",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.DateTimeFormatInfo$$CreateTokenHashTable",
+        "System.Globalization.DateTimeFormatInfoScanner$$get_KnownWords"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6927,
+      "offset": 191884,
+      "abs_offset": 247972,
+      "length": 3,
+      "original": "월",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.DateTimeFormatInfo$$CreateTokenHashTable",
+        "System.Globalization.DateTimeFormatInfoScanner$$get_KnownWords"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6928,
+      "offset": 191887,
+      "abs_offset": 247975,
+      "length": 3,
+      "original": "일",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.DateTimeFormatInfo$$CreateTokenHashTable",
+        "System.Globalization.DateTimeFormatInfoScanner$$get_KnownWords"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6929,
+      "offset": 191890,
+      "abs_offset": 247978,
+      "length": 3,
+      "original": "초",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Globalization.DateTimeFormatInfo$$CreateTokenHashTable",
+        "System.Globalization.DateTimeFormatInfoScanner$$get_KnownWords"
+      ],
+      "reason": ".NET System.Globalization locale/era/calendar token (DO NOT PATCH)"
+    },
+    {
+      "index": 6965,
+      "offset": 192036,
+      "abs_offset": 248124,
+      "length": 6,
+      "original": "豈",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6967,
+      "offset": 192045,
+      "abs_offset": 248133,
+      "length": 6,
+      "original": "豈ﬀ",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6971,
+      "offset": 192069,
+      "abs_offset": 248157,
+      "length": 6,
+      "original": "︠︰",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6972,
+      "offset": 192075,
+      "abs_offset": 248163,
+      "length": 6,
+      "original": "︰﹐",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6974,
+      "offset": 192087,
+      "abs_offset": 248175,
+      "length": 6,
+      "original": "ﹰ＀",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6975,
+      "offset": 192093,
+      "abs_offset": 248181,
+      "length": 6,
+      "original": "＀￰",
+      "classification": "UNSAFE",
+      "english": null,
+      "english_byte_length": null,
+      "methods": [
+        "System.Text.RegularExpressions.RegexCharClass$$.cctor"
+      ],
+      "reason": ".NET RegexCharClass Unicode category table (DO NOT PATCH)"
+    },
+    {
+      "index": 6976,
+      "offset": 192099,
+      "abs_offset": 248187,
+      "length": 3,
+      "original": "：",
+      "classification": "SAFE",
+      "english": ": ",
+      "english_byte_length": 2,
+      "methods": [
+        "siteui$$at"
+      ],
+      "reason": "Fullwidth colon separator via String.Concat in siteui.at"
+    }
+  ]
+}

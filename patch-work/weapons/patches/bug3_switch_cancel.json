@@ -1,0 +1,62 @@
+{
+  "schema": "cfapk-patch-spec-schema-v1",
+  "id": "bug3_switch_cancel",
+  "bug": "i cant switch to cancel scope and cancel fire, grenades when get switched, will still shoot later",
+  "target": "libil2cpp.so",
+  "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+  "abi": "armeabi-v7a",
+  "patches": [
+    {
+      "id": "bug3_cave",
+      "bug": "bug3_switch_cancel",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00E346EC",
+      "file_offset": "0x00E346EC",
+      "orig_hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patch_hex": "31402DE90040A0E10050A0E3DC5084E5E450C4E5CC50C4E54850C4E5D850C4E5D950C4E5400094E5000050E30200000A0010A0E30020A0E3B700DDEB440094E5000050E30200000A0110A0E30020A0E3B100DDEBD0040AE3190040E300008FE0000090E5000050E30600000A5C0090E5000050E30300000A000090E5000050E30000000A5C50C0E53140BDE8104C2DE92A14F0EA0F402DE90000A0E3BAF3D7EBFF0000E23910D4E53900C4E5010050E10700000A012081E2FF2002E2020050E10300000A0020A0E31820C4E52820C4E52920C4E50F40BDE82C5094E51EFF2FE10F402DE90000A0E3A7F3D7EBFF0000E27211D4E57201C4E5010050E10900000A012081E2FF2002E2020050E10500000A0020A0E3B820C4E5CC20C4E57121C4E54C20C4E56921C4E50F40BDE87101D4E51EFF2FE1",
+      "description": "RX cave for Bug 3 switch-cancel (as3 scope/fire, as4 grenade, as1 fire)",
+      "caveats": "",
+      "rollback": "Restore 308 original bytes at file_offset 0x00E346EC"
+    },
+    {
+      "id": "bug3_as3_ondisable",
+      "bug": "bug3_switch_cancel",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00A39828",
+      "file_offset": "0x00A39828",
+      "orig_hex": "104C2DE9",
+      "patch_hex": "AFEB0FEA",
+      "description": "Hook as3.OnDisable to reset sma/kens/dowe/rels/seed/seea, plen/plen1, and fps.jus",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x00A39828"
+    },
+    {
+      "id": "bug3_as4_update",
+      "bug": "bug3_switch_cancel",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00A3ABB0",
+      "file_offset": "0x00A3ABB0",
+      "orig_hex": "2C5094E5",
+      "patch_hex": "F2E60FEB",
+      "description": "Hook as4.Update to detect disable/switch-back frame gap and clear se/sp/dwee",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x00A3ABB0"
+    },
+    {
+      "id": "bug3_as1_update",
+      "bug": "bug3_switch_cancel",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x0080B8C4",
+      "file_offset": "0x0080B8C4",
+      "orig_hex": "7101D4E5",
+      "patch_hex": "C0A318EB",
+      "description": "Hook as1.Update to detect disable/switch-back frame gap and clear dowe/tutus/tks/rels/scontinuity",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x0080B8C4"
+    }
+  ]
+}

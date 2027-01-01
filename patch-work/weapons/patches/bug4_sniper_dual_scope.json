@@ -1,0 +1,75 @@
+{
+  "schema": "cfapk-patch-spec-schema-v1",
+  "id": "bug4_sniper_dual_scope",
+  "bug": "most sniper should have two scope in them, find out why it isnt present",
+  "target": "libil2cpp.so",
+  "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+  "abi": "armeabi-v7a",
+  "patches": [
+    {
+      "id": "bug4_cave",
+      "bug": "bug4_sniper_dual_scope",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00D8C1F0",
+      "file_offset": "0x00D8C1F0",
+      "orig_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patch_hex": "DC0094E5000050E31700000A010050E31600001A0200A0E3DC0084E5101094E5000051E30200000A002000E3802E43E3302081E5EC1902E3241040E301108FE0001091E5000051E30600000A5C1091E5000051E30300000A001091E5000051E30000000A5C00C1E5F2B6F2EA01B7F2EAE8B6F2EA5C00D4E5020050E3000000E3A001441320014403100A00EE1EFF2FE15C00D4E5020050E3A0114413201144030600A0E11EFF2FE1",
+      "description": "RX cave for Bug 4 2-stage sniper scope (sma 0->1->2->0 + FOV 20/10)",
+      "caveats": "Per-sniper prefab config (plen sprite, as3 vs as1 assignment) is in data.unity3d.",
+      "rollback": "Restore 168 original bytes at file_offset 0x00D8C1F0"
+    },
+    {
+      "id": "bug4_as3_pcs_scope",
+      "bug": "bug4_sniper_dual_scope",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00A39DFC",
+      "file_offset": "0x00A39DFC",
+      "orig_hex": "E400D4E5",
+      "patch_hex": "FB480DEA",
+      "description": "Upgrade as3.pcs right-click scope from 1-stage (0<->1) to 2-stage (0->1->2->0)",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x00A39DFC"
+    },
+    {
+      "id": "bug4_as3_pcs_fire_unscope",
+      "bug": "bug4_sniper_dual_scope",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00A39E44",
+      "file_offset": "0x00A39E44",
+      "orig_hex": "0500001A",
+      "patch_hex": "050000BA",
+      "description": "Change as3.pcs fire-unscope check from sma==1 (bne) to sma>=1 (blt) so 2nd scope also unscopes on fire",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x00A39E44"
+    },
+    {
+      "id": "bug4_fps_fov_cmp",
+      "bug": "bug4_sniper_dual_scope",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00A050E4",
+      "file_offset": "0x00A050E4",
+      "orig_hex": "040AB3EE",
+      "patch_hex": "5E1C0EEB",
+      "description": "Hook fps.Update FOV target check to use 10.0f when fps.jus==2 and 20.0f when fps.jus==1",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x00A050E4"
+    },
+    {
+      "id": "bug4_fps_fov_lerp",
+      "bug": "bug4_sniper_dual_scope",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00A05134",
+      "file_offset": "0x00A05134",
+      "orig_hex": "A01144E3",
+      "patch_hex": "511C0EEB",
+      "description": "Hook fps.Update Mathf.Lerp target to use 10.0f when fps.jus==2 and 20.0f when fps.jus==1",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x00A05134"
+    }
+  ]
+}

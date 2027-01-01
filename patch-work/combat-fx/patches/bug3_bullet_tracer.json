@@ -1,0 +1,49 @@
+{
+  "schema": "cfapk-patch-spec-v1",
+  "id": "combat_fx_bug3_bullet_tracer",
+  "bug": "bug3",
+  "target": "libil2cpp.so",
+  "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+  "abi": "armeabi-v7a",
+  "description": "Spawn a short-lived (0.06s) UnityEngine.LineRenderer projectile tracer from camera/muzzle to RaycastHit.point in fire.tus.",
+  "patches": [
+    {
+      "id": "cfx_bug3_cave",
+      "bug": "bug3",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "file_offset": "0x00D93AAC",
+      "rva": "0x00D93AAC",
+      "symbol": "cave3_bullet_tracer",
+      "orig_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patch_hex": "878DFCEBF0402DE91CD04DE280409DE50C408DE584409DE510408DE588409DE514408DE50C009AE5000050E33B00000A0010A0E3A771DFEB000050E33700000A0010A0E10D00A0E10020A0E30A7ADAEB010A9DEDCC409FE5104A01EE410A30EE010A8DEDA0090DE3FC0040E3000090E5CC27D3EB0040A0E1000054E32700000A0010A0E3AA84DFEBB40E0BE3FC0040E3000090E50010A0E332B3ECEB0010A0E10400A0E10020A0E34383DFEB0050A0E1000055E31500000A0500A0E10210A0E30020A0E35699DFEB08609DE504309DE500209DE500608DE50060A0E304608DE50500A0E10010A0E36399DFEB0C209DE510309DE514609DE500608DE50060A0E304608DE50500A0E10110A0E35A99DFEB0400A0E110109FE50020A0E310C6DFEB1CD08DE2F080BDE80AD7A33D8FC2753D",
+      "description": "Cave3 (552B @ 0x00D93AAC): LineRenderer tracer spawner (2 vertices, 0.06s Destroy).",
+      "risk": "medium",
+      "caveats": [
+        "UnityEngine.Shader.Find and Material.SetColor are stripped from libil2cpp.so; a newly created LineRenderer without an assigned Material renders with Unity's default/magenta fallback unless a material/prefab from data.unity3d is assigned."
+      ],
+      "rollback": "Restore 304B orig_hex at 0x00D93AAC",
+      "require_exec_segment": true,
+      "enabled": true
+    },
+    {
+      "id": "cfx_bug3_hook_fire_tus_tracer",
+      "bug": "bug3",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "file_offset": "0x00A04238",
+      "rva": "0x00A04238",
+      "symbol": "fire$$tus",
+      "orig_hex": "A4CB0AEB",
+      "patch_hex": "1B3E0EEB",
+      "description": "Hook fire.tus RaycastHit.get_point at 0x00A04238 to spawn bullet tracer line.",
+      "risk": "medium",
+      "caveats": [
+        "See bug3_cave material caveat; data.unity3d prefab/material assignment is recommended for production visuals."
+      ],
+      "rollback": "Restore 4B orig_hex at 0x00A04238",
+      "require_exec_segment": true,
+      "enabled": true
+    }
+  ]
+}

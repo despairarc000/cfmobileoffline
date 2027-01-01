@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cfapk-patch-spec-schema-v1",
+  "title": "CF Mobile Guarded Binary Patch Specification",
+  "description": "Schema for guarded, fail-closed ARM32 libil2cpp.so and global-metadata.dat patch specifications. Accepts either a single patch object or a manifest containing a 'patches' array.",
+  "oneOf": [
+    { "$ref": "#/$defs/patchManifest" },
+    { "$ref": "#/$defs/patchEntry" },
+    {
+      "type": "array",
+      "items": { "$ref": "#/$defs/patchEntry" }
+    }
+  ],
+  "$defs": {
+    "hexString": {
+      "type": "string",
+      "pattern": "^(?:[0-9A-Fa-f]{2}|\\s)*$",
+      "description": "Whitespace-tolerant even-length hexadecimal byte string."
+    },
+    "intOrHex": {
+      "oneOf": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "string", "pattern": "^0[xX][0-9A-Fa-f]+$" }
+      ]
+    },
+    "patchTarget": {
+      "type": "string",
+      "enum": [
+        "libil2cpp.so",
+        "lib/armeabi-v7a/libil2cpp.so",
+        "lib",
+        "global-metadata.dat",
+        "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+        "metadata"
+      ]
+    },
+    "patchManifest": {
+      "type": "object",
+      "required": ["patches"],
+      "properties": {
+        "schema": { "type": "string" },
+        "id": { "type": "string" },
+        "description": { "type": "string" },
+        "target": { "$ref": "#/$defs/patchTarget" },
+        "expected_sha256": {
+          "type": "string",
+          "pattern": "^[0-9A-Fa-f]{64}$"
+        },
+        "lib_sha256": {
+          "type": "string",
+          "pattern": "^[0-9A-Fa-f]{64}$"
+        },
+        "metadata_sha256": {
+          "type": "string",
+          "pattern": "^[0-9A-Fa-f]{64}$"
+        },
+        "abi": { "type": "string", "example": "armeabi-v7a" },
+        "patches": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/patchEntry" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "patchEntry": {
+      "type": "object",
+      "required": ["id", "file_offset", "orig_hex", "patch_hex"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unique identifier for this patch entry."
+        },
+        "target": {
+          "$ref": "#/$defs/patchTarget",
+          "default": "libil2cpp.so"
+        },
+        "expected_sha256": {
+          "type": "string",
+          "pattern": "^[0-9A-Fa-f]{64}$",
+          "description": "Optional explicit SHA-256 of the unpatched target binary; cross-checked against the runner's pinned hashes."
+        },
+        "file_offset": {
+          "$ref": "#/$defs/intOrHex",
+          "description": "Exact byte offset in the target binary."
+        },
+        "rva": {
+          "$ref": "#/$defs/intOrHex",
+          "description": "Optional virtual address (RVA) for libil2cpp.so; cross-checked against ELF32 PHDR mapping."
+        },
+        "orig_hex": {
+          "$ref": "#/$defs/hexString",
+          "minLength": 2,
+          "description": "Expected original bytes at file_offset (fail-closed guard)."
+        },
+        "patch_hex": {
+          "$ref": "#/$defs/hexString",
+          "minLength": 2,
+          "description": "Replacement bytes; must match orig_hex byte length for in-place patching."
+        },
+        "description": { "type": "string" },
+        "bug": { "type": "string" },
+        "symbol": { "type": "string" },
+        "method": { "type": "string" },
+        "risk": { "type": "string" },
+        "caveats": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "rollback": {
+          "description": "Human-readable note or rollback metadata; runner always derives exact byte rollback from orig_hex <-> patch_hex."
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "require_exec_segment": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, verifies the byte range lies inside a PF_X PT_LOAD segment in libil2cpp.so."
+        },
+        "is_code_cave": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, marks that this range intentionally writes into verified executable padding/code-cave space."
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

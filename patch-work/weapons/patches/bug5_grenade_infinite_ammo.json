@@ -1,0 +1,75 @@
+{
+  "schema": "cfapk-patch-spec-schema-v1",
+  "id": "bug5_grenade_infinite_ammo",
+  "bug": "some grenades somehow have infinite ammo",
+  "target": "libil2cpp.so",
+  "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+  "abi": "armeabi-v7a",
+  "patches": [
+    {
+      "id": "bug5_cave",
+      "bug": "bug5_grenade_infinite_ammo",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00E2A2F0",
+      "file_offset": "0x00E2A2F0",
+      "orig_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patch_hex": "100094E5000050E30400000A380090E5000050E3010000DA2800D4E54642F0EA4942F0EA100094E5000050E30400000A380090E5000050E3010000DA1800D4E54442F0EA0000A0E31800C4E52800C4E52900C4E53C42F0EA010057E20000A0B31EFF2FE1",
+      "description": "RX cave for Bug 5 grenade ammo guards & clamp",
+      "caveats": "",
+      "rollback": "Restore 100 original bytes at file_offset 0x00E2A2F0"
+    },
+    {
+      "id": "bug5_bens_leis_le",
+      "bug": "bug5_grenade_infinite_ammo",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00A431D4",
+      "file_offset": "0x00A431D4",
+      "orig_hex": "0A00000A",
+      "patch_hex": "0A0000DA",
+      "description": "Change bens.Update leis check from beq (==0) to ble (<=0) so negative leis cannot keep m4 active",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x00A431D4"
+    },
+    {
+      "id": "bug5_as4_start_throw",
+      "bug": "bug5_grenade_infinite_ammo",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00A3AC28",
+      "file_offset": "0x00A3AC28",
+      "orig_hex": "2800D4E5",
+      "patch_hex": "B0BD0FEA",
+      "description": "Guard as4.Update throw start on bens != null && bens.leis > 0",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x00A3AC28"
+    },
+    {
+      "id": "bug5_as4_release_throw",
+      "bug": "bug5_grenade_infinite_ammo",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00A3AC44",
+      "file_offset": "0x00A3AC44",
+      "orig_hex": "1800D4E5",
+      "patch_hex": "B2BD0FEA",
+      "description": "Guard as4.Update throw release on bens != null && bens.leis > 0",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x00A3AC44"
+    },
+    {
+      "id": "bug5_as4_clamp_leis",
+      "bug": "bug5_grenade_infinite_ammo",
+      "target": "libil2cpp.so",
+      "expected_sha256": "ED5B510562D576B4607790A5D8741920C3C08A256EFB223D95AC045C3455408E",
+      "rva": "0x00CE25F0",
+      "file_offset": "0x00CE25F0",
+      "orig_hex": "010047E2",
+      "patch_hex": "541F05EB",
+      "description": "Clamp bens.leis >= 0 in as4.<Reload1>d__16.MoveNext",
+      "caveats": "",
+      "rollback": "Restore 4 original bytes at file_offset 0x00CE25F0"
+    }
+  ]
+}
